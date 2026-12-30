@@ -18,10 +18,10 @@ public record Vegetable(String name, Item food, Item seeds, Block crop, Block wi
 	/** How often a patch grows in a chunk. */
 	public enum Rarity {
 		/** Most tries in a river land in the water, which leaves about as many patches as {@link #COMMON}. */
-		RIVERBANK("riverbank", 5),
-		COMMON("common", 24),
-		UNCOMMON("uncommon", 80),
-		RARE("rare", 300);
+		RIVERBANK("riverbank", 2),
+		COMMON("common", 16),
+		UNCOMMON("uncommon", 40),
+		RARE("rare", 120);
 
 		public static final List<Rarity> ALL = List.of(values());
 

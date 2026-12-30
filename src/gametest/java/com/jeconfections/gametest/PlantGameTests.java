@@ -348,8 +348,13 @@ public class PlantGameTests {
 		helper.runAfterDelay(5, () -> {
 			BlockPos pos = helper.absolutePos(PLANT);
 			BlockState state = helper.getLevel().getBlockState(pos);
-			helper.assertValueEqual(state.getValue(LeavesBlock.DISTANCE), LeavesBlock.DECAY_DISTANCE, "distance to a log");
-			state.randomTick(helper.getLevel(), pos, helper.getLevel().getRandom());
+
+			// Once in a while, the world's own random tick is faster.
+			if (!state.isAir()) {
+				helper.assertValueEqual(state.getValue(LeavesBlock.DISTANCE), LeavesBlock.DECAY_DISTANCE, "distance to a log");
+				state.randomTick(helper.getLevel(), pos, helper.getLevel().getRandom());
+			}
+
 			helper.assertBlockPresent(Blocks.AIR, PLANT);
 			helper.killAllEntities();
 			helper.succeed();

@@ -123,9 +123,10 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 	 */
 	private static int chunksPerWaterPatch(Vegetable.Rarity rarity) {
 		return switch (rarity) {
-			case RIVERBANK -> 3;
-			case COMMON, UNCOMMON -> 8;
-			case RARE -> 30;
+			case RIVERBANK -> 2;
+			case COMMON -> 5;
+			case UNCOMMON -> 4;
+			case RARE -> 12;
 		};
 	}
 
