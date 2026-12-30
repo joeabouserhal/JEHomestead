@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"cake_sponge": "jehomestead:block/plated/cake_sponge",
-		"cake_icing": "jehomestead:block/plated/cake_icing",
-		"cake_cherry": "jehomestead:block/plated/cake_cherry",
-		"particle": "jehomestead:block/plated/cake_sponge"
+		"food": "jehomestead:block/plated/minecraft/cake",
+		"particle": "jehomestead:block/plated/minecraft/cake"
 	},
 	"elements": [
 		{
@@ -21,48 +19,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.0,
 						8.0,
-						4.0
+						0.0,
+						12.0,
+						1.0
 					],
-					"texture": "#cake_sponge"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						12.0,
 						0.0,
-						2.0,
-						8.0,
-						4.0
+						16.0,
+						1.0
 					],
-					"texture": "#cake_sponge"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						11.0,
-						13.0
+						0.0,
+						0.0,
+						4.0,
+						4.0
 					],
-					"texture": "#cake_sponge"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						12.0,
-						14.0,
-						14.0
+						0.0,
+						4.0,
+						4.0,
+						5.0
 					],
-					"texture": "#cake_sponge"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						12.0,
-						14.0,
-						14.0
+						4.0,
+						4.0,
+						8.0,
+						5.0
 					],
-					"texture": "#cake_sponge"
+					"texture": "#food"
 				}
 			}
 		},
@@ -81,48 +79,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						6.0,
 						8.0,
-						8.0
+						4.0,
+						12.0,
+						5.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						6.0,
-						8.0,
-						8.0
+						12.0,
+						4.0,
+						16.0,
+						5.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						11.0,
-						13.0
+						4.0,
+						0.0,
+						8.0,
+						4.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						2.0,
-						14.0,
-						4.0
+						0.0,
+						5.0,
+						4.0,
+						6.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						2.0,
-						14.0,
-						4.0
+						4.0,
+						5.0,
+						8.0,
+						6.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -141,57 +139,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.5
+						8.75,
+						6.0,
+						9.0,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.5
+						9.0,
+						6.0,
+						9.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						8.0,
-						13.0,
-						9.5,
-						13.1
+						11.75,
+						6.0,
+						12.5,
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						8.0,
-						13.0,
-						9.5,
-						13.1
+						12.5,
+						6.0,
+						13.25,
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						11.0,
-						13.5,
-						12.5,
-						14.5
+						10.75,
+						5.0,
+						11.5,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						11.0,
-						13.5,
-						12.5,
-						14.5
+						11.5,
+						5.0,
+						12.25,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -210,57 +208,57 @@
 			"faces": {
 				"west": {
 					"uv": [
+						12.25,
 						5.0,
-						3.5,
-						6.5,
-						4.5
+						13.0,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						13.0,
 						5.0,
-						3.5,
-						6.5,
-						4.5
+						13.75,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						10.0,
-						11.1,
-						11.5
+						8.0,
+						5.0,
+						8.25,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						10.0,
-						11.1,
-						11.5
+						8.25,
+						5.0,
+						8.5,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.5
+						9.25,
+						6.0,
+						9.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.5
+						9.0,
+						6.0,
+						9.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -279,57 +277,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.5
+						9.5,
+						6.0,
+						9.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.5
+						9.75,
+						6.0,
+						10.0,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						12.5,
-						13.0,
+						13.25,
+						6.0,
 						14.0,
-						13.1
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						12.5,
-						13.0,
 						14.0,
-						13.1
+						6.0,
+						14.75,
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						1.0,
-						13.5,
-						2.5,
-						14.5
+						13.75,
+						5.0,
+						14.5,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						1.0,
-						13.5,
-						2.5,
-						14.5
+						14.5,
+						5.0,
+						15.25,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -348,57 +346,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						9.5,
-						3.5,
-						11.0,
-						4.5
+						15.25,
+						5.0,
+						16.0,
+						5.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						9.5,
-						3.5,
-						11.0,
-						4.5
+						0.0,
+						6.0,
+						0.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						0.0,
-						11.1,
-						1.5
+						8.5,
+						5.0,
+						8.75,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						0.0,
-						11.1,
-						1.5
+						8.75,
+						5.0,
+						9.0,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.5
+						9.5,
+						6.0,
+						9.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.5
+						10.0,
+						6.0,
+						10.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -417,57 +415,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						4.0,
-						8.1,
-						4.7
+						0.0,
+						6.75,
+						0.25,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						4.0,
-						8.1,
-						4.7
+						0.25,
+						6.75,
+						0.5,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						2.0,
-						13.0,
-						3.5,
-						13.1
+						14.75,
+						6.0,
+						15.5,
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						2.0,
-						13.0,
-						3.5,
-						13.1
+						0.0,
+						6.5,
+						0.75,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						5.0,
-						14.0,
+						0.75,
 						6.5,
-						14.7
+						1.5,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						5.0,
-						14.0,
-						6.5,
-						14.7
+						14.75,
+						6.0,
+						15.5,
+						6.25
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -486,57 +484,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						13.5,
-						4.0,
-						15.0,
-						4.7
+						1.5,
+						6.5,
+						2.25,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						13.5,
-						4.0,
-						15.0,
-						4.7
+						2.25,
+						6.5,
+						3.0,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						4.0,
-						11.1,
-						5.5
+						9.0,
+						5.0,
+						9.25,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						4.0,
-						11.1,
-						5.5
+						9.25,
+						5.0,
+						9.5,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						14.0,
-						14.1,
-						14.7
+						0.5,
+						6.75,
+						0.75,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						14.0,
-						14.1,
-						14.7
+						0.75,
+						6.75,
+						1.0,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -555,57 +553,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						4.0,
-						8.1,
-						4.7
+						1.0,
+						6.75,
+						1.25,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						4.0,
-						8.1,
-						4.7
+						1.25,
+						6.75,
+						1.5,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						4.0,
-						13.0,
-						5.5,
-						13.1
+						3.0,
+						6.5,
+						3.75,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						4.0,
-						13.0,
-						5.5,
-						13.1
+						3.75,
+						6.5,
+						4.5,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						7.0,
-						14.0,
-						8.5,
-						14.7
+						4.5,
+						6.5,
+						5.25,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						7.0,
-						14.0,
-						8.5,
-						14.7
+						5.25,
+						6.5,
+						6.0,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -624,57 +622,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						4.0,
-						2.5,
-						4.7
+						6.0,
+						6.5,
+						6.75,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						1.0,
-						4.0,
-						2.5,
-						4.7
+						6.75,
+						6.5,
+						7.5,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						6.0,
-						11.1,
-						7.5
+						9.5,
+						5.0,
+						9.75,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						6.0,
-						11.1,
-						7.5
+						9.75,
+						5.0,
+						10.0,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						14.0,
-						14.1,
-						14.7
+						1.5,
+						6.75,
+						1.75,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						14.0,
-						14.1,
-						14.7
+						1.75,
+						6.75,
+						2.0,
+						7.0
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -693,57 +691,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.6
+						10.25,
+						6.0,
+						10.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.6
+						10.5,
+						6.0,
+						10.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						12.0,
-						13.0,
-						13.5,
-						13.1
+						7.5,
+						6.5,
+						8.25,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						12.0,
-						13.0,
-						13.5,
-						13.1
+						8.25,
+						6.5,
+						9.0,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						0.5,
-						13.5,
-						2.0,
-						14.6
+						0.75,
+						6.0,
+						1.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						0.5,
-						13.5,
-						2.0,
-						14.6
+						1.5,
+						6.0,
+						2.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -762,57 +760,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						9.0,
-						3.5,
-						10.5,
-						4.6
+						2.25,
+						6.0,
+						3.0,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						9.0,
-						3.5,
-						10.5,
-						4.6
+						3.0,
+						6.0,
+						3.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						14.0,
-						11.1,
-						15.5
+						10.0,
+						5.0,
+						10.25,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						14.0,
-						11.1,
-						15.5
+						10.25,
+						5.0,
+						10.5,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.6
+						10.25,
+						6.0,
+						10.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.6
+						10.75,
+						6.0,
+						11.0,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -831,57 +829,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.6
+						11.0,
+						6.0,
+						11.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						8.0,
-						3.5,
-						8.1,
-						4.6
+						11.25,
+						6.0,
+						11.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						8.5,
-						13.0,
-						10.0,
-						13.1
+						9.0,
+						6.5,
+						9.75,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						8.5,
-						13.0,
-						10.0,
-						13.1
+						9.75,
+						6.5,
+						10.5,
+						6.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						11.5,
-						13.5,
-						13.0,
-						14.6
+						3.75,
+						6.0,
+						4.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						11.5,
-						13.5,
-						13.0,
-						14.6
+						4.5,
+						6.0,
+						5.25,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -900,57 +898,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						5.5,
-						3.5,
-						7.0,
-						4.6
+						5.25,
+						6.0,
+						6.0,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						5.5,
-						3.5,
-						7.0,
-						4.6
+						6.0,
+						6.0,
+						6.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						10.5,
-						11.1,
-						12.0
+						9.5,
+						5.0,
+						9.75,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
 						10.5,
-						11.1,
-						12.0
+						5.0,
+						10.75,
+						5.75
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.6
+						11.5,
+						6.0,
+						11.75,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						13.5,
-						14.1,
-						14.6
+						11.25,
+						6.0,
+						11.5,
+						6.5
 					],
-					"texture": "#cake_icing"
+					"texture": "#food"
 				}
 			}
 		},
@@ -970,47 +968,47 @@
 				"west": {
 					"uv": [
 						10.5,
-						8.5,
-						11.6,
-						8.8
+						6.5,
+						11.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						10.5,
-						8.5,
-						11.6,
-						8.8
+						11.0,
+						6.5,
+						11.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						13.5,
-						0.5,
-						14.6,
-						1.6
+						6.75,
+						6.0,
+						7.25,
+						6.5
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						1.5,
-						2.5,
-						2.6,
-						2.8
+						11.5,
+						6.5,
+						12.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						1.5,
-						2.5,
-						2.6,
-						2.8
+						11.0,
+						6.5,
+						11.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1029,48 +1027,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						11.0,
-						8.5,
-						12.1,
-						8.8
+						12.0,
+						6.5,
+						12.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						11.0,
-						8.5,
-						12.1,
-						8.8
+						12.5,
+						6.5,
+						13.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						6.5,
-						1.0,
-						7.6,
-						2.1
+						7.25,
+						6.0,
+						7.75,
+						6.5
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						9.5,
-						2.5,
-						10.6,
-						2.8
+						12.0,
+						6.5,
+						12.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						9.5,
-						2.5,
-						10.6,
-						2.8
+						13.0,
+						6.5,
+						13.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1089,48 +1087,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.5,
-						8.5,
-						1.6,
-						8.8
+						11.0,
+						6.5,
+						11.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.5,
-						8.5,
-						1.6,
-						8.8
+						13.5,
+						6.5,
+						14.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.5,
-						4.1,
-						6.6
+						7.75,
+						6.0,
+						8.25,
+						6.5
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						2.5,
-						7.1,
-						2.8
+						12.0,
+						6.5,
+						12.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						2.5,
-						7.1,
-						2.8
+						13.0,
+						6.5,
+						13.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1149,48 +1147,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						4.5,
-						8.5,
-						5.6,
-						8.8
+						11.0,
+						6.5,
+						11.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						4.5,
-						8.5,
-						5.6,
-						8.8
+						14.0,
+						6.5,
+						14.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						13.5,
-						9.5,
-						14.6,
-						10.6
+						7.75,
+						6.0,
+						8.25,
+						6.5
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						1.5,
-						2.5,
-						2.6,
-						2.8
+						12.0,
+						6.5,
+						12.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						1.5,
-						2.5,
-						2.6,
-						2.8
+						14.5,
+						6.5,
+						15.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1209,48 +1207,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						4.0,
-						8.5,
-						5.1,
-						8.8
+						15.0,
+						6.5,
+						15.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						4.0,
-						8.5,
-						5.1,
-						8.8
+						15.5,
+						6.5,
+						16.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						7.5,
-						9.0,
-						8.6,
-						10.1
+						8.25,
+						6.0,
+						8.75,
+						6.5
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						10.5,
-						2.5,
-						11.6,
-						2.8
+						15.0,
+						6.5,
+						15.5,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						10.5,
-						2.5,
-						11.6,
-						2.8
+						15.5,
+						6.5,
+						16.0,
+						6.75
 					],
-					"texture": "#cake_cherry"
+					"texture": "#food"
 				}
 			}
 		}

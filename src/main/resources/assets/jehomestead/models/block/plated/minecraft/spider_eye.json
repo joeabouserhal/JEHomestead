@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"spider_eye": "jehomestead:block/plated/spider_eye",
-		"spider_eye_pupil": "jehomestead:block/plated/spider_eye_pupil",
-		"white": "jehomestead:block/plated/white",
-		"particle": "jehomestead:block/plated/spider_eye"
+		"food": "jehomestead:block/plated/minecraft/spider_eye",
+		"particle": "jehomestead:block/plated/minecraft/spider_eye"
 	},
 	"elements": [
 		{
@@ -31,56 +29,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						4.0,
 						5.5,
-						7.75
+						5.5,
+						9.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						4.0,
 						5.5,
-						7.75
+						5.5,
+						11.0,
+						9.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						8.5,
-						10.5
+						0.0,
+						0.0,
+						5.5,
+						5.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						8.5,
-						10.5
+						5.5,
+						0.0,
+						11.0,
+						5.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						1.5,
-						11.5,
-						5.25
+						0.0,
+						9.5,
+						5.5,
+						13.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						1.5,
-						11.5,
-						5.25
+						5.5,
+						9.5,
+						11.0,
+						13.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				}
 			}
 		},
@@ -108,48 +106,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						8.0,
-						4.25,
-						8.5
+						5.5,
+						13.5,
+						9.5,
+						14.0
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						8.0,
-						4.25,
-						8.5
+						9.5,
+						13.5,
+						13.5,
+						14.0
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						7.25,
-						9.25
+						11.0,
+						9.5,
+						15.0,
+						13.5
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						2.5,
-						10.25,
-						3.0
+						0.0,
+						15.5,
+						4.0,
+						16.0
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						2.5,
-						10.25,
-						3.0
+						4.0,
+						15.5,
+						8.0,
+						16.0
 					],
-					"texture": "#spider_eye"
+					"texture": "#food"
 				}
 			}
 		},
@@ -177,48 +175,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						5.5,
-						4.0,
-						5.6,
-						6.2
+						2.5,
+						13.5,
+						3.0,
+						15.5
 					],
-					"texture": "#spider_eye_pupil"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						5.5,
-						4.0,
-						5.6,
-						6.2
+						3.0,
+						13.5,
+						3.5,
+						15.5
 					],
-					"texture": "#spider_eye_pupil"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.5,
+						8.0,
+						15.5,
 						10.5,
-						5.9,
-						10.6
+						16.0
 					],
-					"texture": "#spider_eye_pupil"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.5,
 						10.5,
-						5.9,
-						10.6
+						15.5,
+						13.0,
+						16.0
 					],
-					"texture": "#spider_eye_pupil"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.5,
 						0.0,
-						8.9,
-						2.2
+						13.5,
+						2.5,
+						15.5
 					],
-					"texture": "#spider_eye_pupil"
+					"texture": "#food"
 				}
 			}
 		},
@@ -246,48 +244,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						5.5,
+						4.5,
+						13.5,
 						5.0,
-						5.6,
-						5.8
+						14.5
 					],
-					"texture": "#white"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						5.5,
 						5.0,
-						5.6,
-						5.8
+						13.5,
+						5.5,
+						14.5
 					],
-					"texture": "#white"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						2.0,
-						10.5,
-						2.8,
-						10.6
+						13.0,
+						15.5,
+						14.0,
+						16.0
 					],
-					"texture": "#white"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						2.0,
-						10.5,
-						2.8,
-						10.6
+						14.0,
+						15.5,
+						15.0,
+						16.0
 					],
-					"texture": "#white"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						5.0,
-						15.0,
-						5.8,
-						15.8
+						3.5,
+						13.5,
+						4.5,
+						14.5
 					],
-					"texture": "#white"
+					"texture": "#food"
 				}
 			}
 		}

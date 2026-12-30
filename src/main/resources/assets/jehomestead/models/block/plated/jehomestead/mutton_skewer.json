@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"stick": "jehomestead:block/plated/stick",
-		"skewer_mutton": "jehomestead:block/plated/skewer_mutton",
-		"roasted_carrot": "jehomestead:block/plated/roasted_carrot",
-		"particle": "jehomestead:block/plated/stick"
+		"food": "jehomestead:block/plated/jehomestead/mutton_skewer",
+		"particle": "jehomestead:block/plated/jehomestead/mutton_skewer"
 	},
 	"elements": [
 		{
@@ -30,57 +28,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.5,
-						0.6,
-						3.1
+						11.5,
+						8.5,
+						12.0,
+						9.0
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						2.5,
-						0.6,
-						3.1
+						12.0,
+						8.5,
+						12.5,
+						9.0
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						14.5,
-						5.6
+						0.0,
+						7.0,
+						11.5,
+						7.5
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						14.5,
-						5.6
+						0.0,
+						7.5,
+						11.5,
+						8.0
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						1.5,
-						12.5,
-						13.0,
-						13.1
+						0.0,
+						8.0,
+						11.5,
+						8.5
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						1.5,
-						12.5,
-						13.0,
-						13.1
+						0.0,
+						8.5,
+						11.5,
+						9.0
 					],
-					"texture": "#stick"
+					"texture": "#food"
 				}
 			}
 		},
@@ -111,55 +109,55 @@
 					"uv": [
 						0.0,
 						0.0,
-						2.6,
-						2.6
+						2.5,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						2.5,
 						0.0,
-						0.0,
-						2.6,
-						2.6
+						5.0,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						5.05,
-						7.6
+						12.5,
+						0.0,
+						14.5,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						5.05,
-						7.6
+						0.0,
+						2.5,
+						2.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						8.05,
-						12.6
+						2.0,
+						2.5,
+						4.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
+						4.0,
+						2.5,
 						6.0,
-						10.0,
-						8.05,
-						12.6
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				}
 			}
 		},
@@ -189,56 +187,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						0.0,
+						5.0,
 						2.0,
-						2.0
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
 						2.0,
-						2.0
+						5.0,
+						4.0,
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
+						6.0,
 						5.0,
-						4.15,
+						7.0,
 						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
+						7.0,
 						5.0,
-						4.15,
+						8.0,
 						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						7.15,
-						12.0
+						8.0,
+						5.0,
+						9.0,
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
+						9.0,
+						5.0,
 						10.0,
-						7.15,
-						12.0
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				}
 			}
 		},
@@ -267,57 +265,57 @@
 			"faces": {
 				"west": {
 					"uv": [
+						5.0,
 						0.0,
-						0.0,
-						2.6,
-						2.6
+						7.5,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						2.5,
 						0.0,
-						0.0,
-						2.6,
-						2.6
+						5.0,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						5.05,
-						7.6
+						6.0,
+						2.5,
+						8.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						5.05,
-						7.6
+						8.0,
+						2.5,
+						10.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						8.05,
-						12.6
+						2.0,
+						2.5,
+						4.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
+						4.0,
+						2.5,
 						6.0,
-						10.0,
-						8.05,
-						12.6
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				}
 			}
 		},
@@ -347,56 +345,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						0.0,
+						5.0,
 						2.0,
-						2.0
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						2.0,
-						2.0
+						4.0,
+						5.0,
+						6.0,
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
+						6.0,
 						5.0,
-						4.15,
+						7.0,
 						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
+						7.0,
 						5.0,
-						4.15,
+						8.0,
 						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						7.15,
-						12.0
+						8.0,
+						5.0,
+						9.0,
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
+						9.0,
+						5.0,
 						10.0,
-						7.15,
-						12.0
+						7.0
 					],
-					"texture": "#roasted_carrot"
+					"texture": "#food"
 				}
 			}
 		},
@@ -425,57 +423,57 @@
 			"faces": {
 				"west": {
 					"uv": [
+						7.5,
 						0.0,
-						0.0,
-						2.4,
-						2.4
+						10.0,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						10.0,
 						0.0,
-						0.0,
-						2.4,
-						2.4
+						12.5,
+						2.5
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						4.85,
-						7.4
+						6.0,
+						2.5,
+						8.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						4.85,
-						7.4
+						10.0,
+						2.5,
+						12.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						7.85,
-						12.4
+						12.0,
+						2.5,
+						14.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						7.85,
-						12.4
+						14.0,
+						2.5,
+						16.0,
+						5.0
 					],
-					"texture": "#skewer_mutton"
+					"texture": "#food"
 				}
 			}
 		}

@@ -1,8 +1,7 @@
 {
 	"textures": {
-		"cooked_rabbit": "jehomestead:block/plated/cooked_rabbit",
-		"bone": "jehomestead:block/plated/bone",
-		"particle": "jehomestead:block/plated/cooked_rabbit"
+		"food": "jehomestead:block/plated/jehomestead/rabbit_leg",
+		"particle": "jehomestead:block/plated/jehomestead/rabbit_leg"
 	},
 	"elements": [
 		{
@@ -29,57 +28,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.0,
-						3.4,
-						4.0
+						9.0,
+						3.5,
+						12.5,
+						5.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						2.0,
-						3.4,
-						4.0
+						12.5,
+						3.5,
+						16.0,
+						5.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						6.0,
-						5.0,
-						10.4,
-						8.4
+						0.0,
+						0.0,
+						4.5,
+						3.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						6.0,
-						5.0,
-						10.4,
-						8.4
+						4.5,
+						0.0,
+						9.0,
+						3.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						9.0,
-						12.0,
-						13.4,
-						14.0
+						0.0,
+						3.5,
+						4.5,
+						5.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
+						4.5,
+						3.5,
 						9.0,
-						12.0,
-						13.4,
-						14.0
+						5.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				}
 			}
 		},
@@ -108,47 +107,47 @@
 				"west": {
 					"uv": [
 						0.0,
-						4.5,
-						2.4,
-						5.0
+						8.5,
+						2.5,
+						9.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						4.5,
-						2.4,
-						5.0
+						2.5,
+						8.5,
+						5.0,
+						9.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						6.0,
-						5.0,
-						9.4,
-						7.4
+						9.0,
+						0.0,
+						12.5,
+						2.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
 						9.0,
-						14.5,
-						12.4,
-						15.0
+						7.5,
+						12.5,
+						8.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						9.0,
-						14.5,
-						12.4,
-						15.0
+						12.5,
+						7.5,
+						16.0,
+						8.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				}
 			}
 		},
@@ -176,48 +175,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.0,
-						2.2,
-						3.4
+						4.0,
+						5.5,
+						6.0,
+						7.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						14.0,
-						5.0,
-						15.8,
-						7.2
+						0.0,
+						5.5,
+						2.0,
+						7.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						14.0,
-						5.0,
-						15.8,
-						7.2
+						2.0,
+						5.5,
+						4.0,
+						7.5
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						3.0,
-						12.0,
-						4.8,
-						13.4
+						6.0,
+						5.5,
+						8.0,
+						7.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						3.0,
-						12.0,
-						4.8,
-						13.4
+						8.0,
+						5.5,
+						10.0,
+						7.0
 					],
-					"texture": "#cooked_rabbit"
+					"texture": "#food"
 				}
 			}
 		},
@@ -245,39 +244,39 @@
 			"faces": {
 				"down": {
 					"uv": [
-						10.0,
-						5.0,
 						12.0,
-						5.8
+						5.5,
+						14.0,
+						6.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						5.0,
-						12.0,
-						5.8
+						14.0,
+						5.5,
+						16.0,
+						6.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.5,
-						15.0,
-						12.3
+						0.0,
+						7.5,
+						2.0,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.5,
-						15.0,
-						12.3
+						2.0,
+						7.5,
+						4.0,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				}
 			}
 		},
@@ -305,57 +304,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
-						1.5,
-						2.5
+						4.0,
+						7.5,
+						5.5,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						1.5,
-						2.5
+						5.5,
+						7.5,
+						7.0,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						9.0,
-						5.0,
-						9.8,
-						6.5
+						10.0,
+						5.5,
+						11.0,
+						7.0
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						9.0,
-						5.0,
-						9.8,
-						6.5
+						11.0,
+						5.5,
+						12.0,
+						7.0
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						12.0,
-						11.5,
-						12.8,
-						12.5
+						7.0,
+						7.5,
+						8.0,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						12.0,
-						11.5,
-						12.8,
-						12.5
+						8.0,
+						7.5,
+						9.0,
+						8.5
 					],
-					"texture": "#bone"
+					"texture": "#food"
 				}
 			}
 		}

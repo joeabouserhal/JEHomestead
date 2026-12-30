@@ -1,8 +1,7 @@
 {
 	"textures": {
-		"cucumber": "jehomestead:block/plated/cucumber",
-		"cucumber_line": "jehomestead:block/plated/cucumber_line",
-		"particle": "jehomestead:block/plated/cucumber"
+		"food": "jehomestead:block/plated/jehomestead/cucumber",
+		"particle": "jehomestead:block/plated/jehomestead/cucumber"
 	},
 	"elements": [
 		{
@@ -30,56 +29,56 @@
 				"west": {
 					"uv": [
 						0.0,
+						5.0,
 						2.5,
-						2.5,
-						5.0
+						7.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
 						2.5,
-						2.5,
-						5.0
+						5.0,
+						5.0,
+						7.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						11.0,
-						7.5
+						0.0,
+						0.0,
+						8.0,
+						2.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						11.0,
-						7.5
+						8.0,
+						0.0,
+						16.0,
+						2.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						12.5,
-						14.0,
-						15.0
+						0.0,
+						2.5,
+						8.0,
+						5.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						12.5,
-						14.0,
-						15.0
+						8.0,
+						2.5,
+						16.0,
+						5.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				}
 			}
 		},
@@ -107,57 +106,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.5,
-						1.7,
-						4.2
+						9.5,
+						10.5,
+						11.0,
+						12.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						2.5,
-						1.7,
-						4.2
+						11.0,
+						10.5,
+						12.5,
+						12.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
 						5.0,
-						12.5,
-						6.7
+						5.0,
+						14.5,
+						6.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						12.5,
-						6.7
+						0.0,
+						7.5,
+						9.5,
+						9.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						12.5,
-						15.5,
-						14.2
+						0.0,
+						9.0,
+						9.5,
+						10.5
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						12.5,
-						15.5,
-						14.2
+						0.0,
+						10.5,
+						9.5,
+						12.0
 					],
-					"texture": "#cucumber"
+					"texture": "#food"
 				}
 			}
 		},
@@ -185,48 +184,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						14.5,
-						5.0,
-						14.9,
-						5.05
+						13.0,
+						13.0,
+						13.5,
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						14.5,
-						5.0,
-						14.9,
-						5.05
+						13.5,
+						13.0,
+						14.0,
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						2.5,
-						4.0,
-						8.9,
-						4.4
+						0.0,
+						12.0,
+						6.5,
+						12.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						5.5,
-						15.0,
-						11.9,
-						15.05
+						6.5,
+						12.0,
+						13.0,
+						12.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						5.5,
-						15.0,
-						11.9,
-						15.05
+						0.0,
+						12.5,
+						6.5,
+						13.0
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				}
 			}
 		},
@@ -254,48 +253,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						5.0,
-						1.4,
-						5.05
+						13.0,
+						13.0,
+						13.5,
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						1.0,
-						5.0,
-						1.4,
-						5.05
+						14.0,
+						13.0,
+						14.5,
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.5,
-						6.0,
-						9.9,
-						6.4
+						6.5,
+						12.5,
+						13.0,
+						13.0
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
+						0.0,
+						13.0,
 						6.5,
-						15.0,
-						12.9,
-						15.05
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
 						6.5,
-						15.0,
-						12.9,
-						15.05
+						13.0,
+						13.0,
+						13.5
 					],
-					"texture": "#cucumber_line"
+					"texture": "#food"
 				}
 			}
 		}

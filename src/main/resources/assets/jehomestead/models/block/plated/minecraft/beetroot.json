@@ -1,8 +1,7 @@
 {
 	"textures": {
-		"beetroot": "jehomestead:block/plated/beetroot",
-		"beetroot_stem": "jehomestead:block/plated/beetroot_stem",
-		"particle": "jehomestead:block/plated/beetroot"
+		"food": "jehomestead:block/plated/minecraft/beetroot",
+		"particle": "jehomestead:block/plated/minecraft/beetroot"
 	},
 	"elements": [
 		{
@@ -30,56 +29,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						3.0,
 						5.0,
-						6.25
+						5.0,
+						8.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						3.0,
 						5.0,
-						6.25
+						5.0,
+						10.0,
+						8.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
+						0.0,
+						0.0,
 						5.0,
-						8.0,
-						10.0
+						5.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
 						5.0,
-						8.0,
-						10.0
+						0.0,
+						10.0,
+						5.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						0.5,
-						11.0,
-						3.75
+						10.0,
+						5.0,
+						15.0,
+						8.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						0.5,
-						11.0,
-						3.75
+						0.0,
+						8.0,
+						5.0,
+						11.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				}
 			}
 		},
@@ -107,48 +106,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						7.0,
-						3.75,
-						7.6
+						11.0,
+						12.0,
+						15.0,
+						12.5
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
 						0.0,
-						7.0,
-						3.75,
-						7.6
+						13.0,
+						4.0,
+						13.5
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						6.75,
-						8.75
+						10.0,
+						0.0,
+						14.0,
+						4.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						1.5,
-						9.75,
-						2.1
+						4.0,
+						13.0,
+						8.0,
+						13.5
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						1.5,
-						9.75,
-						2.1
+						8.0,
+						13.0,
+						12.0,
+						13.5
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				}
 			}
 		},
@@ -176,48 +175,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						3.0,
-						1.2,
-						4.2
+						6.0,
+						12.0,
+						7.0,
+						13.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						5.0,
-						12.5,
-						6.2
+						0.0,
+						12.0,
+						1.5,
+						13.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						5.0,
-						12.5,
-						6.2
+						1.5,
+						12.0,
+						3.0,
+						13.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						13.0,
-						15.5,
-						14.2
+						3.0,
+						12.0,
+						4.5,
+						13.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						13.0,
-						15.5,
-						14.2
+						4.5,
+						12.0,
+						6.0,
+						13.0
 					],
-					"texture": "#beetroot"
+					"texture": "#food"
 				}
 			}
 		},
@@ -246,57 +245,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						0.8
+						7.0,
+						12.0,
+						8.0,
+						13.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						0.8
+						8.0,
+						12.0,
+						9.0,
+						13.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
 						5.0,
-						5.8,
-						5.8
+						8.0,
+						8.0,
+						9.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						5.8,
-						5.8
+						8.0,
+						8.0,
+						11.0,
+						9.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						8.8,
-						10.8
+						11.0,
+						8.0,
+						14.0,
+						9.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						8.8,
-						10.8
+						0.0,
+						11.0,
+						3.0,
+						12.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				}
 			}
 		},
@@ -325,57 +324,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						0.8
+						9.0,
+						12.0,
+						10.0,
+						13.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						0.8
+						10.0,
+						12.0,
+						11.0,
+						13.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
 						3.0,
-						5.0,
-						5.8,
-						5.8
+						11.0,
+						6.0,
+						12.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						5.8,
-						5.8
+						6.0,
+						11.0,
+						9.0,
+						12.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						8.8,
-						10.8
+						9.0,
+						11.0,
+						12.0,
+						12.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						8.8,
-						10.8
+						12.0,
+						11.0,
+						15.0,
+						12.0
 					],
-					"texture": "#beetroot_stem"
+					"texture": "#food"
 				}
 			}
 		}

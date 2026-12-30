@@ -1,8 +1,7 @@
 {
 	"textures": {
-		"bread_crust": "jehomestead:block/plated/bread_crust",
-		"bread_crumb": "jehomestead:block/plated/bread_crumb",
-		"particle": "jehomestead:block/plated/bread_crust"
+		"food": "jehomestead:block/plated/minecraft/bread",
+		"particle": "jehomestead:block/plated/minecraft/bread"
 	},
 	"elements": [
 		{
@@ -29,57 +28,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						2.0,
-						4.75,
-						4.25
+						9.5,
+						2.5,
+						12.0,
+						3.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						2.0,
-						4.75,
-						4.25
+						12.0,
+						2.5,
+						14.5,
+						3.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						12.5,
-						9.75
+						0.0,
+						0.0,
+						4.75,
+						2.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						12.5,
-						9.75
+						4.75,
+						0.0,
+						9.5,
+						2.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						12.0,
-						15.5,
-						14.25
+						0.0,
+						2.5,
+						4.75,
+						3.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						12.0,
-						15.5,
-						14.25
+						4.75,
+						2.5,
+						9.5,
+						3.5
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -107,48 +106,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						5.0,
-						3.75,
-						5.75
+						8.5,
+						3.5,
+						10.5,
+						4.0
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						5.0,
-						3.75,
-						5.75
+						10.5,
+						3.5,
+						12.5,
+						4.0
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						11.5,
-						8.75
+						9.5,
+						0.0,
+						13.75,
+						2.0
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
 						0.0,
-						14.5,
-						0.75
+						3.5,
+						4.25,
+						4.0
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						0.0,
-						14.5,
-						0.75
+						4.25,
+						3.5,
+						8.5,
+						4.0
 					],
-					"texture": "#bread_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -176,57 +175,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						12.5,
+						3.5,
+						14.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						14.0,
+						3.5,
+						15.5,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						13.75,
+						0.0,
+						14.25,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						14.25,
+						0.0,
+						14.75,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						15.5,
+						3.5,
+						16.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						0.0,
+						4.0,
+						0.5,
+						4.25
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -254,57 +253,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						12.5,
+						3.5,
+						14.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						14.0,
+						3.5,
+						15.5,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						13.75,
+						0.0,
+						14.25,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						14.25,
+						0.0,
+						14.75,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						15.5,
+						3.5,
+						16.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						0.0,
+						4.0,
+						0.5,
+						4.25
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -332,57 +331,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						12.5,
+						3.5,
+						14.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.0,
-						0.2
+						14.0,
+						3.5,
+						15.5,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						13.75,
+						0.0,
+						14.25,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.8,
-						8.0
+						14.25,
+						0.0,
+						14.75,
+						1.5
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						15.5,
+						3.5,
+						16.0,
+						3.75
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						10.2
+						0.0,
+						4.0,
+						0.5,
+						4.25
 					],
-					"texture": "#bread_crumb"
+					"texture": "#food"
 				}
 			}
 		}

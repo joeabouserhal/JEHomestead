@@ -1,8 +1,7 @@
 {
 	"textures": {
-		"cactus": "jehomestead:block/plated/cactus",
-		"cactus_char": "jehomestead:block/plated/cactus_char",
-		"particle": "jehomestead:block/plated/cactus"
+		"food": "jehomestead:block/plated/jehomestead/grilled_cactus",
+		"particle": "jehomestead:block/plated/jehomestead/grilled_cactus"
 	},
 	"elements": [
 		{
@@ -29,57 +28,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
-						5.0,
-						2.8
+						13.0,
+						2.5,
+						15.5,
+						3.25
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
 						0.0,
-						1.5,
-						5.0,
-						2.8
+						4.0,
+						2.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
+						0.0,
+						0.0,
 						3.0,
-						5.0,
-						9.0,
-						10.0
+						2.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
 						3.0,
-						5.0,
-						9.0,
-						10.0
+						0.0,
+						6.0,
+						2.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						11.5,
-						12.0,
-						12.8
+						1.0,
+						2.5,
+						4.0,
+						3.25
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						11.5,
-						12.0,
-						12.8
+						4.0,
+						2.5,
+						7.0,
+						3.25
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -107,48 +106,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
-						3.0,
-						2.8
+						7.5,
+						4.0,
+						9.0,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						5.0,
-						12.0,
-						8.0
+						13.5,
+						0.0,
+						14.0,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						5.0,
-						12.0,
-						8.0
+						14.0,
+						0.0,
+						14.5,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
+						13.5,
+						4.0,
 						14.0,
-						11.5,
-						15.0,
-						12.8
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
 						14.0,
-						11.5,
-						15.0,
-						12.8
+						4.0,
+						14.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -176,48 +175,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						3.0,
-						2.8
+						9.0,
+						4.0,
+						10.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						8.0
+						14.5,
+						0.0,
+						15.0,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						8.0
+						15.0,
+						0.0,
+						15.5,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.8
+						14.5,
+						4.0,
+						15.0,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.8
+						15.0,
+						4.0,
+						15.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -245,57 +244,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						1.5,
+						4.75,
+						3.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						3.25,
+						4.75,
+						5.0,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.0,
+						0.0,
+						12.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.25,
+						0.0,
+						12.5,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.25,
+						4.75,
+						12.5,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		},
@@ -323,57 +322,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						1.5,
+						4.75,
+						3.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						3.25,
+						4.75,
+						5.0,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.0,
+						0.0,
+						12.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.5,
+						0.0,
+						12.75,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.25,
+						4.75,
+						12.5,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		},
@@ -401,57 +400,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						1.5,
+						4.75,
+						3.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						3.25,
+						4.75,
+						5.0,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.0,
+						0.0,
+						12.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						12.75,
+						0.0,
+						13.0,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.25,
+						4.75,
+						12.5,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		},
@@ -480,57 +479,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
+						2.5,
+						4.0,
 						5.0,
-						2.8
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
 						5.0,
-						2.8
+						4.0,
+						7.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
+						6.0,
+						0.0,
 						9.0,
-						10.0
+						2.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
 						9.0,
-						10.0
+						0.0,
+						12.0,
+						2.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						11.5,
-						12.0,
-						12.8
+						7.0,
+						2.5,
+						10.0,
+						3.25
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						11.5,
-						12.0,
-						12.8
+						10.0,
+						2.5,
+						13.0,
+						3.25
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -559,48 +558,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
-						3.0,
-						2.8
+						10.5,
+						4.0,
+						12.0,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						5.0,
-						12.0,
-						8.0
+						15.5,
+						0.0,
+						16.0,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						5.0,
-						12.0,
-						8.0
+						0.0,
+						2.5,
+						0.5,
+						4.0
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						11.5,
-						15.0,
-						12.8
+						15.5,
+						4.0,
+						16.0,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						11.5,
-						15.0,
-						12.8
+						0.0,
+						4.75,
+						0.5,
+						5.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -629,48 +628,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						3.0,
-						2.8
+						12.0,
+						4.0,
+						13.5,
+						4.75
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						8.0
+						14.5,
+						0.0,
+						15.0,
+						1.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						8.0
+						0.5,
+						2.5,
+						1.0,
+						4.0
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.8
+						0.5,
+						4.75,
+						1.0,
+						5.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.8
+						1.0,
+						4.75,
+						1.5,
+						5.5
 					],
-					"texture": "#cactus"
+					"texture": "#food"
 				}
 			}
 		},
@@ -699,57 +698,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						5.0,
+						4.75,
+						6.75,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						6.75,
+						4.75,
+						8.5,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.0,
+						0.0,
+						13.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.25,
+						0.0,
+						13.5,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.5,
+						4.75,
+						12.75,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		},
@@ -778,57 +777,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						5.0,
+						4.75,
+						6.75,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						8.5,
+						4.75,
+						10.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.0,
+						0.0,
+						13.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.25,
+						0.0,
+						13.5,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.5,
+						4.75,
+						12.75,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		},
@@ -857,57 +856,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						10.25,
+						4.75,
+						12.0,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						8.5,
+						4.75,
+						10.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.0,
+						0.0,
+						13.25,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						13.25,
+						0.0,
+						13.5,
+						1.75
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.5,
+						4.75,
+						12.75,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						12.0,
+						4.75,
+						12.25,
+						5.0
 					],
-					"texture": "#cactus_char"
+					"texture": "#food"
 				}
 			}
 		}

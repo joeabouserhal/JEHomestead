@@ -88,7 +88,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - Redraw the textures: `python tools/textures.py`
-- Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
+- Rebuild the 3D foods and their textures: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 
 The plate model is `tools/plate.bbmodel`. After editing it in Blockbench, export it as a Java block model to `src/main/resources/assets/jehomestead/models/block/plate.json`.
 

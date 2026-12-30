@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"cooked_fat": "jehomestead:block/plated/cooked_fat",
-		"cooked_beef": "jehomestead:block/plated/cooked_beef",
-		"grill_mark": "jehomestead:block/plated/grill_mark",
-		"particle": "jehomestead:block/plated/cooked_fat"
+		"food": "jehomestead:block/plated/minecraft/cooked_beef",
+		"particle": "jehomestead:block/plated/minecraft/cooked_beef"
 	},
 	"elements": [
 		{
@@ -31,47 +29,47 @@
 				"west": {
 					"uv": [
 						10.0,
-						1.5,
+						9.0,
 						11.0,
-						2.9
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						10.0,
-						1.5,
 						11.0,
-						2.9
+						9.0,
+						12.0,
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						2.0,
-						0.0,
-						9.0,
-						1.0
+						5.0,
+						10.5,
+						12.0,
+						11.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						2.0,
 						0.0,
-						9.0,
-						1.0
+						12.0,
+						7.0,
+						13.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
 						5.0,
-						11.5,
+						4.0,
 						12.0,
-						12.9
+						5.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -100,47 +98,47 @@
 				"west": {
 					"uv": [
 						0.0,
-						1.5,
+						9.0,
 						4.0,
-						2.9
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						9.0,
-						5.0,
-						10.0,
-						9.0
+						14.0,
+						0.0,
+						15.0,
+						4.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						9.0,
-						5.0,
-						10.0,
-						9.0
+						15.0,
+						0.0,
+						16.0,
+						4.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
 						12.0,
-						11.5,
+						9.0,
 						13.0,
-						12.9
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						12.0,
-						11.5,
 						13.0,
-						12.9
+						9.0,
+						14.0,
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -168,39 +166,39 @@
 			"faces": {
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
 						4.0,
-						2.9
+						9.0,
+						8.0,
+						10.5
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						2.0,
-						5.0,
-						9.0,
-						9.0
+						0.0,
+						0.0,
+						7.0,
+						4.0
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						2.0,
-						5.0,
-						9.0,
-						9.0
+						7.0,
+						0.0,
+						14.0,
+						4.0
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						5.0,
-						11.5,
-						12.0,
-						12.9
+						0.0,
+						7.5,
+						7.0,
+						9.0
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				}
 			}
 		},
@@ -228,39 +226,39 @@
 			"faces": {
 				"east": {
 					"uv": [
-						12.0,
-						1.5,
-						13.0,
-						2.9
+						14.0,
+						9.0,
+						15.0,
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						2.0,
-						11.0,
-						3.0
+						6.0,
+						13.0,
+						7.0,
+						14.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						2.0,
-						11.0,
-						3.0
+						7.0,
+						13.0,
+						8.0,
+						14.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.9
+						15.0,
+						9.0,
+						16.0,
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -288,21 +286,21 @@
 			"faces": {
 				"down": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						7.0
+						1.0,
+						4.0,
+						2.0,
+						6.0
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						5.0,
-						11.0,
-						7.0
+						2.0,
+						4.0,
+						3.0,
+						6.0
 					],
-					"texture": "#cooked_beef"
+					"texture": "#food"
 				}
 			}
 		},
@@ -330,48 +328,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						2.0,
-						2.9
+						8.0,
+						9.0,
+						10.0,
+						10.5
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						12.0,
-						5.0,
-						13.0,
-						7.0
+						3.0,
+						4.0,
+						4.0,
+						6.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						12.0,
+						4.0,
+						4.0,
 						5.0,
-						13.0,
-						7.0
+						6.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
 						0.0,
-						11.5,
+						10.5,
 						1.0,
-						12.9
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						0.0,
-						11.5,
 						1.0,
-						12.9
+						10.5,
+						2.0,
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -399,39 +397,39 @@
 			"faces": {
 				"east": {
 					"uv": [
+						2.0,
+						10.5,
 						3.0,
-						1.5,
-						4.0,
-						2.9
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						8.0,
-						11.0,
-						9.0
+						6.0,
+						13.0,
+						7.0,
+						14.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
 						8.0,
-						11.0,
-						9.0
+						13.0,
+						9.0,
+						14.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.5,
-						14.0,
-						12.9
+						1.0,
+						10.5,
+						2.0,
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -459,48 +457,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						5.0,
-						1.5,
-						6.0,
-						2.9
+						3.0,
+						10.5,
+						4.0,
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
+						4.0,
+						10.5,
 						5.0,
-						1.5,
-						6.0,
-						2.9
+						12.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						1.0,
-						10.0,
 						7.0,
-						11.0
+						12.0,
+						13.0,
+						13.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						1.0,
-						10.0,
-						7.0,
-						11.0
+						0.0,
+						13.0,
+						6.0,
+						14.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						4.0,
-						11.5,
-						10.0,
-						12.9
+						7.0,
+						7.5,
+						13.0,
+						9.0
 					],
-					"texture": "#cooked_fat"
+					"texture": "#food"
 				}
 			}
 		},
@@ -528,57 +526,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						9.0,
+						13.0,
+						12.5,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						12.5,
+						13.0,
+						16.0,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.0,
+						4.0,
+						0.5,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.5,
+						4.0,
+						1.0,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.0,
+						14.0,
+						0.5,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.5,
+						14.0,
+						1.0,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				}
 			}
 		},
@@ -606,57 +604,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						9.0,
+						13.0,
+						12.5,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						12.5,
+						13.0,
+						16.0,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.0,
+						4.0,
+						0.5,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.5,
+						4.0,
+						1.0,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.0,
+						14.0,
+						0.5,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.5,
+						14.0,
+						1.0,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				}
 			}
 		},
@@ -684,57 +682,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						9.0,
+						13.0,
+						12.5,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						3.4,
-						0.1
+						12.5,
+						13.0,
+						16.0,
+						13.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.0,
+						4.0,
+						0.5,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						3.6,
-						8.4
+						0.5,
+						4.0,
+						1.0,
+						7.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.0,
+						14.0,
+						0.5,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.6,
-						10.1
+						0.5,
+						14.0,
+						1.0,
+						14.5
 					],
-					"texture": "#grill_mark"
+					"texture": "#food"
 				}
 			}
 		}

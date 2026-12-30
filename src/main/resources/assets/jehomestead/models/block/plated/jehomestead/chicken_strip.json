@@ -1,7 +1,7 @@
 {
 	"textures": {
-		"cooked_chicken": "jehomestead:block/plated/cooked_chicken",
-		"particle": "jehomestead:block/plated/cooked_chicken"
+		"food": "jehomestead:block/plated/jehomestead/chicken_strip",
+		"particle": "jehomestead:block/plated/jehomestead/chicken_strip"
 	},
 	"elements": [
 		{
@@ -29,56 +29,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						1.0,
-						1.9,
-						2.2
+						14.0,
+						2.0,
+						15.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.0,
-						1.9,
-						2.2
+						2.0,
+						14.0,
+						4.0,
+						15.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
 						5.0,
-						10.5,
-						6.9
+						2.5,
+						12.5,
+						4.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
+						0.0,
 						5.0,
-						10.5,
-						6.9
+						7.5,
+						7.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						11.0,
-						13.5,
-						12.2
+						0.0,
+						12.0,
+						7.5,
+						13.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						11.0,
-						13.5,
-						12.2
+						7.5,
+						12.0,
+						15.0,
+						13.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				}
 			}
 		},
@@ -107,56 +107,56 @@
 				"west": {
 					"uv": [
 						0.0,
-						1.5,
-						2.4,
-						3.1
+						10.5,
+						2.5,
+						12.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						2.4,
-						3.1
+						2.5,
+						10.5,
+						5.0,
+						12.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.5,
+						0.0,
+						0.0,
 						5.0,
-						8.5,
-						7.4
+						2.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.5,
 						5.0,
-						8.5,
-						7.4
+						0.0,
+						10.0,
+						2.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.5,
-						11.5,
-						11.5,
-						13.1
+						7.5,
+						7.0,
+						12.5,
+						8.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.5,
-						11.5,
-						11.5,
-						13.1
+						0.0,
+						9.0,
+						5.0,
+						10.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				}
 			}
 		},
@@ -184,57 +184,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.0,
-						1.9,
-						2.2
+						4.0,
+						14.0,
+						6.0,
+						15.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.0,
-						1.9,
-						2.2
+						6.0,
+						14.0,
+						8.0,
+						15.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
+						7.5,
 						5.0,
-						10.5,
-						6.9
+						15.0,
+						7.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						10.5,
-						6.9
+						0.0,
+						7.0,
+						7.5,
+						9.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						11.0,
-						13.5,
-						12.2
+						0.0,
+						13.0,
+						7.5,
+						14.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						11.0,
-						13.5,
-						12.2
+						7.5,
+						13.0,
+						15.0,
+						14.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				}
 			}
 		},
@@ -262,57 +262,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						1.5,
-						2.4,
-						3.1
+						5.0,
+						10.5,
+						7.5,
+						12.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						1.5,
-						2.4,
-						3.1
+						7.5,
+						10.5,
+						10.0,
+						12.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.5,
-						5.0,
-						8.5,
-						7.4
+						10.0,
+						0.0,
+						15.0,
+						2.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.5,
+						0.0,
+						2.5,
 						5.0,
-						8.5,
-						7.4
+						5.0
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.5,
-						11.5,
-						11.5,
-						13.1
+						5.0,
+						9.0,
+						10.0,
+						10.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.5,
-						11.5,
-						11.5,
-						13.1
+						10.0,
+						9.0,
+						15.0,
+						10.5
 					],
-					"texture": "#cooked_chicken"
+					"texture": "#food"
 				}
 			}
 		}

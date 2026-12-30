@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"grilled_crust": "jehomestead:block/plated/grilled_crust",
-		"grilled_crumb": "jehomestead:block/plated/grilled_crumb",
-		"cheese": "jehomestead:block/plated/cheese",
-		"particle": "jehomestead:block/plated/grilled_crust"
+		"food": "jehomestead:block/plated/jehomestead/grilled_cheese",
+		"particle": "jehomestead:block/plated/jehomestead/grilled_cheese"
 	},
 	"elements": [
 		{
@@ -30,48 +28,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						12.0,
-						1.0,
-						13.0,
-						2.0
+						15.0,
+						7.5,
+						15.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						12.0,
-						1.0,
-						13.0,
-						2.0
+						15.5,
+						7.5,
+						16.0,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						8.5,
+						5.5,
+						12.0,
+						6.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						12.0,
+						5.5,
+						15.5,
+						6.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
+						0.0,
 						6.0,
-						11.0,
-						13.0,
-						12.0
+						3.5,
+						6.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -99,48 +97,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						1.0,
-						4.0,
-						2.0
+						6.0,
+						7.5,
+						7.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						14.75,
+						2.0,
+						15.25,
+						3.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						15.25,
+						2.0,
+						15.75,
+						3.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.0,
-						14.0,
-						12.0
+						0.0,
+						8.0,
+						0.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.0,
-						14.0,
-						12.0
+						0.5,
+						8.0,
+						1.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -168,21 +166,21 @@
 			"faces": {
 				"down": {
 					"uv": [
-						3.0,
-						6.0,
-						10.0,
-						9.0
+						4.25,
+						2.0,
+						7.75,
+						3.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
+						3.5,
 						6.0,
-						11.0,
-						13.0,
-						12.0
+						7.0,
+						6.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -210,48 +208,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						1.0,
-						1.0,
-						4.0,
-						2.0
+						7.5,
+						7.5,
+						9.0,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						0.0,
+						4.0,
+						0.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						0.5,
+						4.0,
+						1.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						11.0,
-						15.0,
-						12.0
+						1.0,
+						8.0,
+						1.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						11.0,
-						15.0,
-						12.0
+						1.5,
+						8.0,
+						2.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -279,57 +277,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.5,
-						3.0,
-						4.6,
-						3.8
+						14.0,
+						7.0,
+						16.0,
+						7.5
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.5,
-						3.0,
-						4.6,
-						3.8
+						0.0,
+						7.5,
+						2.0,
+						8.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.5,
-						11.6,
-						9.6
+						0.0,
+						0.0,
+						4.25,
+						2.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.5,
-						11.6,
-						9.6
+						4.25,
+						0.0,
+						8.5,
+						2.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						13.0,
-						14.6,
-						13.8
+						3.5,
+						4.0,
+						7.75,
+						4.5
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						13.0,
-						14.6,
-						13.8
+						7.75,
+						4.0,
+						12.0,
+						4.5
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				}
 			}
 		},
@@ -357,39 +355,39 @@
 			"faces": {
 				"west": {
 					"uv": [
-						4.5,
-						1.5,
-						4.8,
-						2.1
+						10.5,
+						8.0,
+						10.75,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						4.5,
-						1.5,
-						4.8,
-						2.1
+						10.75,
+						8.0,
+						11.0,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						13.0,
+						8.5,
+						8.0,
 						9.5,
-						14.75,
-						9.8
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						2.0,
-						11.5,
-						3.75,
-						12.1
+						9.5,
+						8.0,
+						10.5,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				}
 			}
 		},
@@ -417,48 +415,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						12.0,
-						4.5,
-						13.0,
-						5.5
+						2.0,
+						8.0,
+						2.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						12.0,
-						4.5,
-						13.0,
-						5.5
+						2.5,
+						8.0,
+						3.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						7.0,
+						6.0,
+						10.5,
+						6.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						10.5,
+						6.0,
+						14.0,
+						6.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						14.5,
-						13.0,
-						15.5
+						0.0,
+						6.5,
+						3.5,
+						7.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -486,48 +484,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						4.5,
-						4.0,
-						5.5
+						9.0,
+						7.5,
+						10.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						1.0,
+						4.0,
+						1.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						1.5,
+						4.0,
+						2.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						14.5,
-						14.0,
-						15.5
+						3.0,
+						8.0,
+						3.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						14.5,
-						14.0,
-						15.5
+						3.5,
+						8.0,
+						4.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -555,21 +553,21 @@
 			"faces": {
 				"up": {
 					"uv": [
-						3.0,
-						6.0,
-						10.0,
-						9.0
+						7.75,
+						2.0,
+						11.25,
+						3.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						14.5,
-						13.0,
-						15.5
+						3.5,
+						6.5,
+						7.0,
+						7.0
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -597,48 +595,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						1.0,
-						4.5,
-						4.0,
-						5.5
+						10.5,
+						7.5,
+						12.0,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						2.0,
+						4.0,
+						2.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						2.5,
+						4.0,
+						3.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						14.5,
-						15.0,
-						15.5
+						4.0,
+						8.0,
+						4.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						14.5,
-						15.0,
-						15.5
+						4.5,
+						8.0,
+						5.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -666,48 +664,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						12.0,
-						1.0,
-						13.0,
-						2.0
+						5.0,
+						8.0,
+						5.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						12.0,
-						1.0,
-						13.0,
-						2.0
+						5.5,
+						8.0,
+						6.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						8.5,
+						5.5,
+						12.0,
+						6.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						7.0,
+						6.5,
+						10.5,
+						7.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						11.0,
-						13.0,
-						12.0
+						10.5,
+						6.5,
+						14.0,
+						7.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -735,48 +733,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						1.0,
-						4.0,
-						2.0
+						6.0,
+						7.5,
+						7.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						14.75,
+						2.0,
+						15.25,
+						3.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						3.0,
+						4.0,
+						3.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						11.0,
-						14.0,
-						12.0
+						0.0,
+						8.0,
+						0.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						11.0,
-						14.0,
-						12.0
+						6.0,
+						8.0,
+						6.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -804,21 +802,21 @@
 			"faces": {
 				"down": {
 					"uv": [
-						3.0,
-						6.0,
-						10.0,
-						9.0
+						4.25,
+						2.0,
+						7.75,
+						3.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						11.0,
-						13.0,
-						12.0
+						0.0,
+						7.0,
+						3.5,
+						7.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -846,48 +844,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						1.0,
-						1.0,
-						4.0,
-						2.0
+						12.0,
+						7.5,
+						13.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						0.0,
+						4.0,
+						0.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						0.5,
+						4.0,
+						1.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						11.0,
-						15.0,
-						12.0
+						6.5,
+						8.0,
+						7.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						11.0,
-						15.0,
-						12.0
+						1.5,
+						8.0,
+						2.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -915,57 +913,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.5,
-						3.0,
-						4.6,
-						3.8
+						2.0,
+						7.5,
+						4.0,
+						8.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.5,
-						3.0,
-						4.6,
-						3.8
+						4.0,
+						7.5,
+						6.0,
+						8.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.5,
-						11.6,
-						9.6
+						8.5,
+						0.0,
+						12.75,
+						2.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.5,
-						11.6,
-						9.6
+						0.0,
+						2.0,
+						4.25,
+						4.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						13.0,
-						14.6,
-						13.8
+						0.0,
+						5.5,
+						4.25,
+						6.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						13.0,
-						14.6,
-						13.8
+						4.25,
+						5.5,
+						8.5,
+						6.0
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				}
 			}
 		},
@@ -993,39 +991,39 @@
 			"faces": {
 				"west": {
 					"uv": [
-						4.5,
-						1.5,
-						4.8,
-						2.1
+						10.5,
+						8.0,
+						10.75,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						4.5,
-						1.5,
-						4.8,
-						2.1
+						10.75,
+						8.0,
+						11.0,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						13.0,
+						8.5,
+						8.0,
 						9.5,
-						14.75,
-						9.8
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						2.0,
-						11.5,
-						3.75,
-						12.1
+						9.5,
+						8.0,
+						10.5,
+						8.25
 					],
-					"texture": "#cheese"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1053,48 +1051,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						12.0,
-						4.5,
-						13.0,
-						5.5
+						2.0,
+						8.0,
+						2.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						12.0,
-						4.5,
-						13.0,
-						5.5
+						7.0,
+						8.0,
+						7.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						3.5,
+						7.0,
+						7.0,
+						7.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						2.0,
-						10.0,
-						3.0
+						10.5,
+						6.0,
+						14.0,
+						6.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						14.5,
-						13.0,
-						15.5
+						7.0,
+						7.0,
+						10.5,
+						7.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1122,48 +1120,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						1.0,
-						4.5,
-						4.0,
-						5.5
+						9.0,
+						7.5,
+						10.5,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						1.0,
+						4.0,
+						1.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						10.0,
-						6.0,
-						11.0,
-						9.0
+						1.5,
+						4.0,
+						2.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						13.0,
-						14.5,
-						14.0,
-						15.5
+						3.0,
+						8.0,
+						3.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						13.0,
-						14.5,
-						14.0,
-						15.5
+						7.5,
+						8.0,
+						8.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1191,21 +1189,21 @@
 			"faces": {
 				"up": {
 					"uv": [
-						3.0,
-						6.0,
-						10.0,
-						9.0
+						11.25,
+						2.0,
+						14.75,
+						3.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						14.5,
-						13.0,
-						15.5
+						10.5,
+						7.0,
+						14.0,
+						7.5
 					],
-					"texture": "#grilled_crumb"
+					"texture": "#food"
 				}
 			}
 		},
@@ -1233,48 +1231,48 @@
 			"faces": {
 				"east": {
 					"uv": [
-						1.0,
-						4.5,
-						4.0,
-						5.5
+						13.5,
+						7.5,
+						15.0,
+						8.0
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						2.0,
+						4.0,
+						2.5,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						11.0,
-						6.0,
-						12.0,
-						9.0
+						2.5,
+						4.0,
+						3.0,
+						5.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						14.0,
-						14.5,
-						15.0,
-						15.5
+						8.0,
+						8.0,
+						8.5,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						14.0,
-						14.5,
-						15.0,
-						15.5
+						4.5,
+						8.0,
+						5.0,
+						8.5
 					],
-					"texture": "#grilled_crust"
+					"texture": "#food"
 				}
 			}
 		}

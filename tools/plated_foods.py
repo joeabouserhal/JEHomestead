@@ -6,25 +6,30 @@
 Each function below builds one food, measured in model units (16 to a block)
 from the middle of the plate's hollow. x goes right, z goes towards the player
 who placed it, and y goes up from the surface it stands on. The hollow is 10
-wide. Surfaces are named in tools/textures.py.
+wide. Surfaces are named in tools/food_painting.py, which also paints each food's
+texture.
 
 Keep the shapes simple: a few rounded parts each, with details nearly flush.
 
 The models can also be opened and edited in Blockbench as Java block models.
 Rebuilding a food replaces such edits.
 """
-import kitchen_art as kitchen
 import contextlib
 import json
 import math
+import multiprocessing
 import pathlib
 import sys
+
+import food_painting as painting
+import kitchen_art as kitchen
+from textures import png
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src/main/resources/assets/jehomestead"
 CENTERS = {"plated": (8, 1, 8), "placed": (8, 0, 8)}
 FOODS = {}
-AXES = {"west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1), "north": (2, -1), "south": (2, 1)}
+AXES = painting.FACES
 
 
 def food(namespace, *names, folder="plated"):
@@ -60,6 +65,7 @@ class Model:
     def __init__(self, center):
         self.groups = [(rotation(0, 0, 0), center, [])]
         self.group = self.groups[0]
+        self.ground = center[1]
         self.scale = 1
 
     @contextlib.contextmanager
@@ -124,18 +130,16 @@ class Model:
                         if not any(all(c[1][n] < point[n] < c[2][n] for n in range(3)) for c in boxes):
                             yield f"{a[0]} and {b[0]} share their {face} side near {[round(p, 2) for p in point]}"
 
-    def build(self):
-        elements, textures = [], {}
+    def build(self, texture_name):
+        """Returns the model and its texture."""
+        found, index = [], -1
         for matrix, origin, boxes in self.groups:
-            turn = angles(matrix)
             for surface, low, high, glow in boxes:
-                if not (ASSETS / f"textures/block/plated/{surface}.png").exists():
-                    raise SystemExit(f"There is no surface named {surface}")
-                textures[surface] = f"jehomestead:block/plated/{surface}"
+                index += 1
                 size = [high[n] - low[n] for n in range(3)]
                 middle = [(high[n] + low[n]) / 2 for n in range(3)]
                 middle = [origin[i] + sum(matrix[i][j] * middle[j] for j in range(3)) for i in range(3)]
-                faces = {}
+                faces = []
                 for face, (axis, side) in AXES.items():
                     across, down = {0: (2, 1), 1: (0, 2), 2: (0, 1)}[axis]
                     edge = high[axis] if side > 0 else low[axis]
@@ -143,28 +147,32 @@ class Model:
                         c[1][axis] - 0.001 <= edge + side * 0.002 <= c[2][axis] + 0.001 and c[1:3] != (low, high)
                         and all(c[1][n] - 0.001 <= low[n] and c[2][n] + 0.001 >= high[n] for n in (across, down))
                         for c in boxes)
-                    if covered:
-                        continue
-                    # Take a different part of the texture depending on where the box is.
-                    u = round((low[across] * 2 + 16 + axis * 3) % max(16 - size[across], 0.01) * 2) / 2
-                    v = round((low[down] * 2 + 16 + axis * 5) % max(16 - size[down], 0.01) * 2) / 2
-                    u, v = min(u, 16 - size[across]), min(v, 16 - size[down])
-                    faces[face] = {"uv": [round(n, 3) for n in (u, v, u + size[across], v + size[down])], "texture": f"#{surface}"}
-                if not faces:
-                    continue
-                element = {"name": surface, "from": [round(middle[n] - size[n] / 2, 4) for n in range(3)],
-                           "to": [round(middle[n] + size[n] / 2, 4) for n in range(3)]}
-                if any(turn):
-                    pivot = [round(n, 4) for n in middle]
-                    used = [n for n in range(3) if turn[n]]
-                    element["rotation"] = ({"angle": turn[used[0]], "axis": "xyz"[used[0]], "origin": pivot} if len(used) == 1
-                                           else {"x": turn[0], "y": turn[1], "z": turn[2], "origin": pivot})
-                if glow:
-                    element["light_emission"] = glow
-                element["faces"] = faces
-                elements.append(element)
-        textures["particle"] = next(iter(textures.values()))
-        return {"textures": textures, "elements": elements}
+                    if not covered:
+                        faces.append(face)
+                if faces:
+                    found.append((index, surface, angles(matrix), middle, size, glow, faces))
+
+        pictures = painting.bake(self.groups, self.ground, {(index, face) for index, *_, faces in found for face in faces})
+        texture, places = painting.pack(pictures)
+        pixel = 16 / len(texture)
+        elements = []
+        for index, surface, turn, middle, size, glow, faces in found:
+            element = {"name": surface, "from": [round(middle[n] - size[n] / 2, 4) for n in range(3)],
+                       "to": [round(middle[n] + size[n] / 2, 4) for n in range(3)]}
+            if any(turn):
+                pivot = [round(n, 4) for n in middle]
+                used = [n for n in range(3) if turn[n]]
+                element["rotation"] = ({"angle": turn[used[0]], "axis": "xyz"[used[0]], "origin": pivot} if len(used) == 1
+                                       else {"x": turn[0], "y": turn[1], "z": turn[2], "origin": pivot})
+            if glow:
+                element["light_emission"] = glow
+            element["faces"] = {}
+            for face in faces:
+                x, y = places[index, face]
+                picture = pictures[index, face]
+                element["faces"][face] = {"uv": [n * pixel for n in (x, y, x + len(picture[0]), y + len(picture))], "texture": "#food"}
+            elements.append(element)
+        return {"textures": {"food": texture_name, "particle": texture_name}, "elements": elements}, texture
 
 
 # --- Bread, toast and sandwiches ---------------------------------------------
@@ -1793,24 +1801,30 @@ def write(path, content):
     path.write_text(json.dumps(content, indent="\t") + "\n", newline="\n")
 
 
+def make(name):
+    """Writes one food. Returns its number of boxes and its problems."""
+    namespace, build, folder = FOODS[name]
+    model = Model(CENTERS[folder])
+    build(model)
+    path = f"{folder}/{namespace}/{name}"
+    built, texture = model.build(f"jehomestead:block/{path}")
+    file = ASSETS / f"textures/block/{path}.png"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(png(texture))
+    write(ASSETS / f"models/block/{path}.json", built)
+    write(ASSETS / f"items/{path}.json", {"model": {"type": "minecraft:model", "model": f"jehomestead:block/{path}"}})
+    return len(built["elements"]), [f"{name}: {problem}" for problem in model.problems()]
+
+
 def main(names):
     unknown = [name for name in names if name not in FOODS]
     if unknown:
         raise SystemExit(f"No such food: {', '.join(unknown)}")
-    most, problems = 0, 0
-    for name in names or FOODS:
-        namespace, build, folder = FOODS[name]
-        model = Model(CENTERS[folder])
-        build(model)
-        for problem in model.problems():
-            problems += 1
-            print(f"{name}: {problem}")
-        built = model.build()
-        most = max(most, len(built["elements"]))
-        write(ASSETS / f"models/block/{folder}/{namespace}/{name}.json", built)
-        write(ASSETS / f"items/{folder}/{namespace}/{name}.json",
-              {"model": {"type": "minecraft:model", "model": f"jehomestead:block/{folder}/{namespace}/{name}"}})
-    print(f"Wrote {len(names or FOODS)} models of at most {most} boxes, with {problems} flickering surfaces")
+    with multiprocessing.Pool(min(8, multiprocessing.cpu_count())) as pool:
+        results = pool.map(make, names or FOODS, chunksize=1)
+    problems = [problem for _, found in results for problem in found]
+    print(*problems, sep="\n", end="\n" if problems else "")
+    print(f"Wrote {len(results)} models of at most {max(boxes for boxes, _ in results)} boxes, with {len(problems)} flickering surfaces")
 
 
 if __name__ == "__main__":

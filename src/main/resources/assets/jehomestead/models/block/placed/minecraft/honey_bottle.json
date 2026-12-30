@@ -1,9 +1,7 @@
 {
 	"textures": {
-		"bottle_glass": "jehomestead:block/plated/bottle_glass",
-		"honey": "jehomestead:block/plated/honey",
-		"cork": "jehomestead:block/plated/cork",
-		"particle": "jehomestead:block/plated/bottle_glass"
+		"food": "jehomestead:block/placed/minecraft/honey_bottle",
+		"particle": "jehomestead:block/placed/minecraft/honey_bottle"
 	},
 	"elements": [
 		{
@@ -31,47 +29,47 @@
 				"west": {
 					"uv": [
 						0.0,
-						0.5,
-						5.25,
-						0.9
+						12.5,
+						5.0,
+						13.0
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.5,
-						5.25,
-						0.9
+						5.0,
+						12.5,
+						10.0,
+						13.0
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
+						0.0,
+						0.0,
 						5.0,
-						8.25,
-						10.25
+						5.0
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.5,
-						11.25,
-						10.9
+						10.0,
+						12.5,
+						15.0,
+						13.0
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.5,
-						11.25,
-						10.9
+						0.0,
+						13.0,
+						5.0,
+						13.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				}
 			}
 		},
@@ -99,39 +97,39 @@
 			"faces": {
 				"west": {
 					"uv": [
+						10.0,
 						0.0,
-						3.5,
-						5.25,
-						6.25
+						15.0,
+						3.0
 					],
-					"texture": "#honey"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
 						0.0,
-						3.5,
-						5.25,
-						6.25
+						5.0,
+						5.0,
+						8.0
 					],
-					"texture": "#honey"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						0.5,
-						11.25,
-						3.25
+						5.0,
+						5.0,
+						10.0,
+						8.0
 					],
-					"texture": "#honey"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						0.5,
-						11.25,
-						3.25
+						10.0,
+						5.0,
+						15.0,
+						8.0
 					],
-					"texture": "#honey"
+					"texture": "#food"
 				}
 			}
 		},
@@ -160,47 +158,47 @@
 				"west": {
 					"uv": [
 						0.0,
-						7.0,
-						5.25,
-						7.75
+						10.5,
+						5.0,
+						11.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						7.0,
-						5.25,
-						7.75
+						5.0,
+						10.5,
+						10.0,
+						11.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
 						5.0,
-						8.25,
-						10.25
+						0.0,
+						10.0,
+						5.0
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						2.0,
-						11.25,
-						2.75
+						10.0,
+						10.5,
+						15.0,
+						11.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						2.0,
-						11.25,
-						2.75
+						0.0,
+						11.5,
+						5.0,
+						12.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				}
 			}
 		},
@@ -228,48 +226,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						9.5,
-						2.5,
-						11.0
+						4.5,
+						8.0,
+						7.0,
+						9.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
+						7.0,
+						8.0,
 						9.5,
-						2.5,
-						11.0
+						9.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						5.5,
-						7.5
+						0.0,
+						8.0,
+						2.5,
+						10.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						5.0,
-						8.5,
-						6.5
+						9.5,
+						8.0,
+						12.0,
+						9.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						5.0,
-						8.5,
-						6.5
+						12.0,
+						8.0,
+						14.5,
+						9.5
 					],
-					"texture": "#bottle_glass"
+					"texture": "#food"
 				}
 			}
 		},
@@ -297,48 +295,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
+						5.0,
 						11.5,
-						1.9,
-						12.4
+						7.0,
+						12.5
 					],
-					"texture": "#cork"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
+						7.0,
 						11.5,
-						1.9,
-						12.4
+						9.0,
+						12.5
 					],
-					"texture": "#cork"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						4.9,
-						6.9
+						2.5,
+						8.0,
+						4.5,
+						10.0
 					],
-					"texture": "#cork"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						6.5,
-						7.9,
-						7.4
+						9.0,
+						11.5,
+						11.0,
+						12.5
 					],
-					"texture": "#cork"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						6.5,
-						7.9,
-						7.4
+						11.0,
+						11.5,
+						13.0,
+						12.5
 					],
-					"texture": "#cork"
+					"texture": "#food"
 				}
 			}
 		}

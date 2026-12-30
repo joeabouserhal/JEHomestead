@@ -1,10 +1,7 @@
 {
 	"textures": {
-		"apple": "jehomestead:block/plated/apple",
-		"shine": "jehomestead:block/plated/shine",
-		"stem": "jehomestead:block/plated/stem",
-		"leaf": "jehomestead:block/plated/leaf",
-		"particle": "jehomestead:block/plated/apple"
+		"food": "jehomestead:block/plated/minecraft/apple",
+		"particle": "jehomestead:block/plated/minecraft/apple"
 	},
 	"elements": [
 		{
@@ -32,47 +29,47 @@
 				"west": {
 					"uv": [
 						0.0,
-						0.5,
-						5.0,
-						1.0
+						4.5,
+						2.5,
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.5,
+						2.5,
+						4.5,
 						5.0,
-						1.0
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						3.0,
-						5.0,
-						8.0,
-						10.0
+						6.0,
+						0.0,
+						8.5,
+						2.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
-						10.5,
-						11.0,
-						11.0
+						5.0,
+						4.5,
+						7.5,
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.5,
-						11.0,
-						11.0
+						7.5,
+						4.5,
+						10.0,
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				}
 			}
 		},
@@ -100,57 +97,57 @@
 			"faces": {
 				"west": {
 					"uv": [
+						11.0,
 						0.0,
-						4.0,
-						6.0,
-						7.25
+						14.0,
+						1.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
 						0.0,
-						4.0,
-						6.0,
-						7.25
+						3.0,
+						3.0,
+						4.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
+						0.0,
+						0.0,
 						3.0,
-						5.0,
-						9.0,
-						11.0
+						3.0
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
 						3.0,
-						5.0,
-						9.0,
-						11.0
+						0.0,
+						6.0,
+						3.0
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
+						3.0,
+						3.0,
 						6.0,
-						1.5,
-						12.0,
-						4.75
+						4.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
 						6.0,
-						1.5,
-						12.0,
-						4.75
+						3.0,
+						9.0,
+						4.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				}
 			}
 		},
@@ -178,48 +175,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						8.0,
-						4.75,
-						8.5
+						10.0,
+						4.5,
+						12.5,
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						8.0,
-						4.75,
-						8.5
+						12.5,
+						4.5,
+						15.0,
+						4.75
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						3.0,
-						5.0,
-						7.75,
-						9.75
+						8.5,
+						0.0,
+						11.0,
+						2.5
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
+						0.0,
+						4.75,
 						2.5,
-						10.75,
-						3.0
+						5.0
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
 						2.5,
-						10.75,
-						3.0
+						4.75,
+						5.0,
+						5.0
 					],
-					"texture": "#apple"
+					"texture": "#food"
 				}
 			}
 		},
@@ -247,48 +244,48 @@
 			"faces": {
 				"west": {
 					"uv": [
-						6.0,
-						5.0,
-						6.05,
-						6.0
+						14.5,
+						3.0,
+						14.75,
+						3.5
 					],
-					"texture": "#shine"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						6.0,
-						5.0,
-						6.05,
-						6.0
+						14.5,
+						3.0,
+						14.75,
+						3.5
 					],
-					"texture": "#shine"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
-						14.5,
-						11.0,
-						15.5,
-						11.05
+						7.0,
+						4.75,
+						7.5,
+						5.0
 					],
-					"texture": "#shine"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						11.0,
-						15.5,
-						11.05
+						7.0,
+						4.75,
+						7.5,
+						5.0
 					],
-					"texture": "#shine"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						2.5,
-						0.0,
-						3.5,
-						1.0
+						13.0,
+						3.0,
+						13.5,
+						3.5
 					],
-					"texture": "#shine"
+					"texture": "#food"
 				}
 			}
 		},
@@ -317,57 +314,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						1.4
+						9.0,
+						3.0,
+						9.5,
+						3.75
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						0.8,
-						1.4
+						9.5,
+						3.0,
+						10.0,
+						3.75
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
+						13.5,
 						3.0,
-						5.0,
-						3.8,
-						5.8
+						14.0,
+						3.5
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
+						14.0,
 						3.0,
-						5.0,
-						3.8,
-						5.8
+						14.5,
+						3.5
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
-						6.0,
 						10.0,
-						6.8,
-						11.4
+						3.0,
+						10.5,
+						3.75
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
-						6.0,
-						10.0,
-						6.8,
-						11.4
+						10.5,
+						3.0,
+						11.0,
+						3.75
 					],
-					"texture": "#stem"
+					"texture": "#food"
 				}
 			}
 		},
@@ -396,57 +393,57 @@
 			"faces": {
 				"west": {
 					"uv": [
-						0.0,
-						0.0,
-						1.2,
-						0.4
+						7.5,
+						4.75,
+						8.0,
+						5.0
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				},
 				"east": {
 					"uv": [
-						0.0,
-						0.0,
-						1.2,
-						0.4
+						8.0,
+						4.75,
+						8.5,
+						5.0
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				},
 				"down": {
 					"uv": [
+						11.0,
 						3.0,
-						5.0,
-						5.0,
-						6.2
+						12.0,
+						3.5
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				},
 				"up": {
 					"uv": [
+						12.0,
 						3.0,
-						5.0,
-						5.0,
-						6.2
+						13.0,
+						3.5
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				},
 				"north": {
 					"uv": [
+						5.0,
+						4.75,
 						6.0,
-						10.0,
-						8.0,
-						10.4
+						5.0
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				},
 				"south": {
 					"uv": [
 						6.0,
-						10.0,
-						8.0,
-						10.4
+						4.75,
+						7.0,
+						5.0
 					],
-					"texture": "#leaf"
+					"texture": "#food"
 				}
 			}
 		}
