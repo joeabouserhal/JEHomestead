@@ -6,9 +6,10 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
-/** The mod was called JEConfections at first. Worlds from that time keep their blocks and items. */
-final class OldName {
-	private static final String OLD_ID = "jeconfections";
+/** Worlds from before the mod got its present name keep their blocks and items. */
+public final class OldName {
+	/** Saved in those worlds, so it has to stay here. */
+	public static final String OLD_ID = "jeconfections";
 
 	private OldName() {
 	}

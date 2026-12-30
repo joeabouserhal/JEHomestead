@@ -3,6 +3,7 @@ package com.jehomestead.client.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.FruitLeavesBlock;
@@ -14,6 +15,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +26,9 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -42,6 +46,10 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
 		Counters.ALL.forEach(counter -> dropSelf(counter.plain()));
 		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter)));
+		// Only the lower half drops it.
+		add(ModBlocks.FRIDGE, LootTable.lootTable().withPool(applyExplosionCondition(ModBlocks.FRIDGE, LootPool.lootPool().add(LootItem.lootTableItem(ModBlocks.FRIDGE)
+				.when(MatchBlock.blockMatches(blocks, ModBlocks.FRIDGE, StatePropertiesPredicate.Builder.properties().hasProperty(FridgeBlock.HALF, DoubleBlockHalf.LOWER)))
+				.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME))))));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()

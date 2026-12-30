@@ -59,9 +59,9 @@ public final class Counters {
 		String name = wood.name() + "_counter";
 		return new Counter(wood, planks, strippedLog, trapdoor,
 				register(name, planks, CounterBlock::new),
-				register(name + "_with_drawers", planks, properties -> new StorageCounterBlock(StorageLayout.DRAWERS,
+				register(name + "_with_drawers", planks, properties -> new CabinetBlock(StorageLayout.DRAWERS,
 						SoundEvents.BARREL_OPEN, SoundEvents.BARREL_CLOSE, properties)),
-				register(name + "_with_doors", planks, properties -> new StorageCounterBlock(StorageLayout.DOORS,
+				register(name + "_with_doors", planks, properties -> new CabinetBlock(StorageLayout.DOORS,
 						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties)));
 	}
 

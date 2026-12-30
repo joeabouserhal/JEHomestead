@@ -4,8 +4,6 @@ A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are mad
 
 There are 107 foods and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
-The mod was called JEConfections at first. Blocks and items in worlds from that time are converted when the world loads.
-
 ## Guidebook
 
 Craft a book and wheat into a Guidebook, then use it. It shows every recipe, where each vegetable and fruit tree grows and how likely it is there, and what grows in each biome. Click an ingredient to see how to get it. The book opens where you closed it.
@@ -24,7 +22,9 @@ Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Pl
 - **Counter with Drawers:** a counter and a chest. Holds 27 stacks.
 - **Counter with Doors:** a counter, a chest and a trapdoor of the same wood. Holds 27 stacks.
 
-Hoppers and comparators work with the last two. They use vanilla's own wood textures, so resource packs change them too.
+- **Fridge:** six iron ingots, two chests, and a snow block or ice in the middle. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
+
+Hoppers and comparators work with everything that has storage, and with both halves of the fridge. The counters use vanilla's own wood textures, so resource packs change them too.
 
 ## Cutting board
 
@@ -85,6 +85,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
+- The fridge is in `tools/fridge/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 

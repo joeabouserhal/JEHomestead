@@ -7,8 +7,9 @@ import java.util.Optional;
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
-import com.jehomestead.block.StorageCounterBlock;
+import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -75,6 +76,7 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
 
 		Counters.ALL.forEach(counter -> counter(generators, counter));
+		fridge(generators);
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
 		ModPlants.FRUITS.forEach(fruit -> {
 			fruitLeaves(generators, fruit);
@@ -90,6 +92,15 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLENDER)
 				.with(BlockModelGenerators.createBooleanModelDispatch(BlenderBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+	}
+
+	/** The models themselves are made in Blockbench: tools/fridge. */
+	private static void fridge(BlockModelGenerators generators) {
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FRIDGE)
+				.with(PropertyDispatch.initial(FridgeBlock.HALF, CabinetBlock.OPEN).generate((half, open) -> BlockModelGenerators.plainVariant(
+						ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE, (half == DoubleBlockHalf.LOWER ? "_bottom" : "_top") + (open ? "_open" : "")))))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		generators.itemModelOutput.accept(ModBlocks.FRIDGE_ITEM, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE)));
 	}
 
 	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */
@@ -109,7 +120,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Identifier closed = template(shape, PLANKS, COUNTERTOP).create(block, textures, generators.modelOutput);
 		Identifier open = template(shape + "_open", PLANKS, COUNTERTOP).createWithSuffix(block, "_open", textures, generators.modelOutput);
 		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-				.with(BlockModelGenerators.createBooleanModelDispatch(StorageCounterBlock.OPEN, BlockModelGenerators.plainVariant(open), BlockModelGenerators.plainVariant(closed)))
+				.with(BlockModelGenerators.createBooleanModelDispatch(CabinetBlock.OPEN, BlockModelGenerators.plainVariant(open), BlockModelGenerators.plainVariant(closed)))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 		counterItem(generators, block, closed);
 	}

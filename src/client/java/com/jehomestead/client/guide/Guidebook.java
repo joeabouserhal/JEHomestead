@@ -8,9 +8,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
+import java.util.stream.Stream;
 
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.CuttingBoardBlock;
+import com.jehomestead.block.ModBlocks;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
@@ -81,9 +83,9 @@ public final class Guidebook {
 		GuidebookPage contents = newPage();
 
 		List<Map.Entry<CraftingRecipe, ItemStack>> crafting = results(recipes, CraftingRecipe.class);
-		List<Item> counters = Counters.blocks().map(Block::asItem).toList();
+		List<Item> furniture = Stream.concat(Counters.blocks(), Stream.of(ModBlocks.FRIDGE)).map(Block::asItem).toList();
 
-		chapter(chapters, "crafting", () -> crafting(crafting.stream().filter(entry -> !counters.contains(entry.getValue().getItem())).toList()));
+		chapter(chapters, "crafting", () -> crafting(crafting.stream().filter(entry -> !furniture.contains(entry.getValue().getItem())).toList()));
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
@@ -192,25 +194,26 @@ public final class Guidebook {
 		}
 	}
 
-	/** One recipe for each kind of counter, which shows the woods in turn. */
+	/** One recipe for each kind. Those of the counters show the woods in turn. */
 	private void furniture(List<Map.Entry<CraftingRecipe, ItemStack>> recipes) {
-		Map<String, Function<Counters.Counter, Block>> kinds = new LinkedHashMap<>();
-		kinds.put("counter", Counters.Counter::plain);
-		kinds.put("counter_with_drawers", Counters.Counter::drawers);
-		kinds.put("counter_with_doors", Counters.Counter::doors);
+		Map<Component, List<Block>> kinds = new LinkedHashMap<>();
+		kinds.put(Component.translatable(KEY + "counter"), Counters.ALL.stream().map(Counters.Counter::plain).toList());
+		kinds.put(Component.translatable(KEY + "counter_with_drawers"), Counters.ALL.stream().map(Counters.Counter::drawers).toList());
+		kinds.put(Component.translatable(KEY + "counter_with_doors"), Counters.ALL.stream().map(Counters.Counter::doors).toList());
+		kinds.put(ModBlocks.FRIDGE.getName(), List.of(ModBlocks.FRIDGE));
 		GuidebookPage page = null;
 		int shown = 0;
 
-		for (Map.Entry<String, Function<Counters.Counter, Block>> kind : kinds.entrySet()) {
-			List<Item> counters = Counters.ALL.stream().map(kind.getValue()).map(Block::asItem).toList();
+		for (Map.Entry<Component, List<Block>> kind : kinds.entrySet()) {
+			List<Item> items = kind.getValue().stream().map(Block::asItem).toList();
 			List<Map.Entry<CraftingRecipe, ItemStack>> woods = recipes.stream()
-					.filter(entry -> counters.contains(entry.getValue().getItem()))
-					.sorted(Comparator.comparing(entry -> counters.indexOf(entry.getValue().getItem())))
+					.filter(entry -> items.contains(entry.getValue().getItem()))
+					.sorted(Comparator.comparing(entry -> items.indexOf(entry.getValue().getItem())))
 					.toList();
 
 			if (!woods.isEmpty()) {
 				page = shown % 2 == 0 ? newPage() : page;
-				craftingGrid(page, Component.translatable(KEY + kind.getKey()), woods, shown++ % 2 * 65);
+				craftingGrid(page, kind.getKey(), woods, shown++ % 2 * 65);
 			}
 		}
 	}

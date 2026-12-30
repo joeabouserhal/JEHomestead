@@ -1,0 +1,272 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#side_bottom",
+		"door_inside_bottom": "jehomestead:block/fridge_door_inside_bottom",
+		"door_inside_top": "jehomestead:block/fridge_door_inside_top",
+		"front_bottom": "jehomestead:block/fridge_front_bottom",
+		"metal": "minecraft:block/iron_block",
+		"side_bottom": "jehomestead:block/fridge_side_bottom",
+		"top": "jehomestead:block/fridge_top"
+	},
+	"elements": [
+		{
+			"name": "body",
+			"from": [
+				0,
+				0,
+				3.5
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#front_bottom"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						12.5,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3.5,
+						0,
+						16,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						12.5
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "seal_bottom",
+			"from": [
+				0.5,
+				2.5,
+				3
+			],
+			"to": [
+				15.5,
+				16,
+				3.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						0.5,
+						13.5
+					],
+					"texture": "#door_inside_top"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						0.5,
+						13.5
+					],
+					"texture": "#door_inside_top"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						0,
+						15.5,
+						0.5
+					],
+					"texture": "#door_inside_top"
+				}
+			}
+		},
+		{
+			"name": "door_bottom",
+			"from": [
+				0,
+				2,
+				1
+			],
+			"to": [
+				16,
+				16,
+				3
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						14
+					],
+					"texture": "#front_bottom"
+				},
+				"east": {
+					"uv": [
+						13,
+						0,
+						15,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						14
+					],
+					"texture": "#door_inside_bottom"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						13,
+						16,
+						15
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "handle_bottom",
+			"from": [
+				13,
+				12.5,
+				0
+			],
+			"to": [
+				14,
+				16,
+				1
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				}
+			}
+		}
+	]
+}

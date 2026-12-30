@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.ToIntFunction;
 
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.ModBlocks;
 import com.jehomestead.client.guide.GuidebookScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
@@ -63,7 +64,7 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_" + item.toString().split(":")[1]);
 		}
 
-		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors())) {
+		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors(), ModBlocks.FRIDGE)) {
 			show(context, book -> book.book().pageOf(counter.asItem()));
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.BLOCK.getKey(counter).getPath());
 		}

@@ -29,8 +29,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A counter with drawers or doors, which works like vanilla's barrel. */
-public class StorageCounterBlock extends BaseEntityBlock implements StorageBlock {
+/** Furniture with storage, which works like vanilla's barrel: a counter with drawers or doors. */
+public class CabinetBlock extends BaseEntityBlock implements StorageBlock {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
@@ -38,7 +38,7 @@ public class StorageCounterBlock extends BaseEntityBlock implements StorageBlock
 	private final SoundEvent openSound;
 	private final SoundEvent closeSound;
 
-	public StorageCounterBlock(StorageLayout layout, SoundEvent openSound, SoundEvent closeSound, Properties properties) {
+	public CabinetBlock(StorageLayout layout, SoundEvent openSound, SoundEvent closeSound, Properties properties) {
 		super(properties);
 		this.layout = layout;
 		this.openSound = openSound;

@@ -79,6 +79,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			sweets();
 			kitchen();
 			counters();
+			fridge();
 			drinks();
 		}
 
@@ -528,6 +529,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(counter.plain()), has(counter.plain()))
 						.save(output);
 			}
+		}
+
+		private void fridge() {
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.FRIDGE)
+					.define('I', Items.IRON_INGOT)
+					.define('C', Items.CHEST)
+					.define('S', Ingredient.of(Items.SNOW_BLOCK, Items.ICE))
+					.pattern("ICI")
+					.pattern("ISI")
+					.pattern("ICI")
+					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+					.save(output);
 		}
 
 		private void kitchen() {

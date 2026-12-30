@@ -1,0 +1,530 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#side_bottom",
+		"door_inside_bottom": "jehomestead:block/fridge_door_inside_bottom",
+		"front_bottom": "jehomestead:block/fridge_front_bottom",
+		"inside": "jehomestead:block/fridge_inside",
+		"metal": "minecraft:block/iron_block",
+		"shelf": "jehomestead:block/fridge_shelf",
+		"side_bottom": "jehomestead:block/fridge_side_bottom",
+		"top": "jehomestead:block/fridge_top"
+	},
+	"elements": [
+		{
+			"name": "base",
+			"from": [
+				0,
+				0,
+				3.5
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#front_bottom"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						12.5,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3.5,
+						14,
+						16,
+						16
+					],
+					"texture": "#side_bottom",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						12.5
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "wall_west",
+			"from": [
+				0,
+				2,
+				3.5
+			],
+			"to": [
+				1,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						12.5,
+						14
+					],
+					"texture": "#inside"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3.5,
+						0,
+						16,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "wall_east",
+			"from": [
+				15,
+				2,
+				3.5
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						12.5,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3.5,
+						0,
+						16,
+						14
+					],
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "back",
+			"from": [
+				1,
+				2,
+				15
+			],
+			"to": [
+				15,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#inside"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#side_bottom",
+					"cullface": "south"
+				}
+			}
+		},
+		{
+			"name": "floor",
+			"from": [
+				1,
+				2,
+				3.5
+			],
+			"to": [
+				15,
+				3,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						13,
+						15,
+						14
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						1,
+						3.5,
+						15,
+						15
+					],
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "shelf_1",
+			"from": [
+				1,
+				9,
+				4.5
+			],
+			"to": [
+				15,
+				9.5,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						6.5,
+						15,
+						7
+					],
+					"texture": "#shelf"
+				},
+				"up": {
+					"uv": [
+						1,
+						4.5,
+						15,
+						15
+					],
+					"texture": "#shelf"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						11.5
+					],
+					"texture": "#shelf"
+				}
+			}
+		},
+		{
+			"name": "shelf_2",
+			"from": [
+				1,
+				15,
+				4.5
+			],
+			"to": [
+				15,
+				15.5,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0.5,
+						15,
+						1
+					],
+					"texture": "#shelf"
+				},
+				"up": {
+					"uv": [
+						1,
+						4.5,
+						15,
+						15
+					],
+					"texture": "#shelf"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						11.5
+					],
+					"texture": "#shelf"
+				}
+			}
+		},
+		{
+			"name": "door_bottom",
+			"from": [
+				0,
+				2,
+				-13
+			],
+			"to": [
+				2,
+				16,
+				3
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						0,
+						15,
+						14
+					],
+					"texture": "#side_bottom"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						14
+					],
+					"texture": "#door_inside_bottom"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#side_bottom"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						14
+					],
+					"texture": "#front_bottom"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "handle_bottom",
+			"from": [
+				-1,
+				12.5,
+				-11
+			],
+			"to": [
+				0,
+				16,
+				-10
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						7.5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				}
+			}
+		}
+	]
+}

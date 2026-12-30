@@ -1,5 +1,7 @@
 package com.jehomestead.block;
 
+import java.util.stream.Stream;
+
 import com.jehomestead.JEHomestead;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -15,6 +17,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -93,8 +96,21 @@ public final class ModBlocks {
 	public static final SoundEvent BLENDER_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEHomestead.id("block.blender.blend"),
 			SoundEvent.createVariableRangeEvent(JEHomestead.id("block.blender.blend")));
 
+	private static final ResourceKey<Block> FRIDGE_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("fridge"));
+	private static final ResourceKey<Item> FRIDGE_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("fridge"));
+
+	public static final Block FRIDGE = Registry.register(BuiltInRegistries.BLOCK, FRIDGE_KEY, new FridgeBlock(BlockBehaviour.Properties.of()
+			.setId(FRIDGE_KEY)
+			.mapColor(MapColor.QUARTZ)
+			.sound(BlockSoundSets.METAL)
+			.strength(2.5F)
+			.pushReaction(PushReaction.IMMOVEABLE)));
+
+	public static final Item FRIDGE_ITEM = Registry.register(BuiltInRegistries.ITEM, FRIDGE_ITEM_KEY,
+			new DoubleHighBlockItem(FRIDGE, new Item.Properties().setId(FRIDGE_ITEM_KEY).useBlockDescriptionPrefix()));
+
 	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
-			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Counters.storageBlocks().toArray(Block[]::new)).build());
+			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.concat(Counters.storageBlocks(), Stream.of(FRIDGE)).toArray(Block[]::new)).build());
 
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
 			new ExtendedMenuType<>(StorageMenu::new, ByteBufCodecs.registry(Registries.BLOCK)));

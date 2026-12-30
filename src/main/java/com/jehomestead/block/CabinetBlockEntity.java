@@ -1,15 +1,20 @@
 package com.jehomestead.block;
 
 import java.util.List;
+import java.util.stream.IntStream;
+
+import org.jspecify.annotations.Nullable;
 
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +32,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 /** What is in a {@link StorageBlock}. It stays open while a player looks inside, like vanilla's barrel. */
-public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements ExtendedMenuProvider<Block> {
+public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<Block> {
 	private NonNullList<ItemStack> items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 	private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
 		@Override
@@ -89,6 +94,32 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 	@Override
 	public int getContainerSize() {
 		return ((StorageBlock) getBlockState().getBlock()).layout().slots();
+	}
+
+	/** Hoppers reach everything from every side. The fridge's upper half needs this to pass them on. */
+	@Override
+	public int[] getSlotsForFace(Direction side) {
+		return IntStream.range(0, getContainerSize()).toArray();
+	}
+
+	@Override
+	public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+		return true;
+	}
+
+	@Override
+	public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+		return true;
+	}
+
+	/** Comparators also read the fridge's upper half. */
+	@Override
+	public void setChanged() {
+		super.setChanged();
+
+		if (level != null && getBlockState().hasProperty(FridgeBlock.HALF)) {
+			level.updateNeighbourForOutputSignal(worldPosition.above(), getBlockState().getBlock());
+		}
 	}
 
 	@Override

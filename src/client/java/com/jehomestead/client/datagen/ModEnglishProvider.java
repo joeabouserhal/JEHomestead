@@ -29,6 +29,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModCreativeTabs.TITLE_KEY, "JEHomestead Food & Plants");
 		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
 
+		builder.add(ModBlocks.FRIDGE, "Fridge");
+
 		for (Counters.Counter counter : Counters.ALL) {
 			String wood = Arrays.stream(counter.wood().name().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
 			builder.add(counter.plain(), wood + " Counter");

@@ -2,13 +2,14 @@ package com.jehomestead.gametest;
 
 import java.util.List;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PlateBlock;
-import com.jehomestead.block.StorageCounterBlock;
+import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.StorageMenu;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -145,22 +146,23 @@ public class CounterGameTests {
 	/** Shift-clicks put things in and take them out, and every slot belongs to the right place. */
 	@GameTest
 	public void theMenuMovesItems(GameTestHelper helper) {
-		for (Block block : STORAGE) {
+		for (Block block : Stream.concat(STORAGE.stream(), Stream.of(ModBlocks.FRIDGE)).toList()) {
 			CabinetBlockEntity cabinet = place(helper, block);
+			int size = cabinet.getContainerSize();
 			ServerPlayer player = player(helper);
 			player.getInventory().setItem(0, new ItemStack(Items.APPLE, 7));
 			player.openMenu(cabinet);
 			StorageMenu menu = (StorageMenu) player.containerMenu;
-			helper.assertValueEqual(menu.slots.size(), 27 + 36, "slots");
+			helper.assertValueEqual(menu.slots.size(), size + 36, "slots");
 
 			for (Slot slot : menu.slots) {
-				boolean inside = slot.index < 27;
+				boolean inside = slot.index < size;
 				helper.assertTrue(slot.container == (inside ? cabinet : player.getInventory()), "slot " + slot.index + " belongs to the wrong container");
 				helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getLayout().width() && slot.y + 16 <= menu.getLayout().height(), "slot " + slot.index + " is outside");
 				helper.assertTrue(inside == slot.y < menu.getLayout().inventoryTop(), "slot " + slot.index + " is in the wrong part");
 			}
 
-			menu.quickMoveStack(player, 27 + 27);
+			menu.quickMoveStack(player, size + 27);
 			helper.assertValueEqual(cabinet.getItem(0).getCount(), 7, "apples moved in");
 			menu.quickMoveStack(player, 0);
 			helper.assertTrue(cabinet.isEmpty() && player.getInventory().countItem(Items.APPLE) == 7, "the apples should be back");
@@ -183,7 +185,7 @@ public class CounterGameTests {
 	}
 
 	private static boolean isOpen(GameTestHelper helper) {
-		return helper.getBlockState(COUNTER).getValue(StorageCounterBlock.OPEN);
+		return helper.getBlockState(COUNTER).getValue(CabinetBlock.OPEN);
 	}
 
 	private static int signal(GameTestHelper helper) {

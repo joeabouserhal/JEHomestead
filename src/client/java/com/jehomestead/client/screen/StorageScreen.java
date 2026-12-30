@@ -19,6 +19,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private static final Identifier CHEST = Identifier.withDefaultNamespace("textures/gui/container/generic_54.png");
 	private static final Identifier DRAWERS = JEHomestead.id("textures/gui/container/counter_with_drawers.png");
 	private static final Identifier DOORS = JEHomestead.id("textures/gui/container/counter_with_doors.png");
+	private static final Identifier FRIDGE = JEHomestead.id("textures/gui/container/fridge.png");
 	/** The upper edge of a chest's screen, and where the inventory starts in it. */
 	private static final int CHEST_EDGE = 4;
 	private static final int CHEST_INVENTORY = 126;
@@ -30,6 +31,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private static final int LIGHT_TEXT = 0xFFF4F4F4;
 
 	private final StorageLayout layout;
+	/** Which wood to draw. Not used for the fridge. */
 	private final Counters.Counter counter;
 
 	public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
@@ -59,6 +61,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 				wood(graphics, counter.planks(), 0, COUNTERTOP, imageWidth, bottom);
 				overlay(graphics, DOORS, bottom);
 			}
+			case FRIDGE -> overlay(graphics, FRIDGE, bottom);
 		}
 
 		int x = leftPos + layout.inventoryLeft();
@@ -86,7 +89,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics) {
-		graphics.text(font, title, titleLabelX, titleLabelY, isDark(counter.strippedLog()) ? LIGHT_TEXT : DARK_TEXT, false);
+		graphics.text(font, title, titleLabelX, titleLabelY, layout != StorageLayout.FRIDGE && isDark(counter.strippedLog()) ? LIGHT_TEXT : DARK_TEXT, false);
 		graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, VANILLA_TEXT, false);
 	}
 

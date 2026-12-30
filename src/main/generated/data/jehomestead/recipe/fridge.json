@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:chest",
+    "I": "minecraft:iron_ingot",
+    "S": [
+      "minecraft:snow_block",
+      "minecraft:ice"
+    ]
+  },
+  "pattern": [
+    "ICI",
+    "ISI",
+    "ICI"
+  ],
+  "result": {
+    "id": "jehomestead:fridge"
+  }
+}

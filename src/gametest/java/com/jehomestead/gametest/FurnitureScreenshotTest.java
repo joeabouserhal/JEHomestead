@@ -7,7 +7,7 @@ import java.util.function.Function;
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.Counters;
-import com.jehomestead.block.StorageCounterBlock;
+import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -41,16 +41,98 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 			server.runCommand("time set noon");
 			server.runCommand("gamemode spectator @p");
 			context.getInput().pressKey(options -> options.keyToggleGui);
+			fridges(context, world);
 			woods(context, world);
 			directions(context, world);
 			kitchen(context, world);
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			server.runCommand("gamemode survival @p");
 			useStorage(context, world);
+			useFridge(context, world);
 			screens(context, world);
 			items(context, world);
 			creativeMenus(context, world);
 		}
+	}
+
+	private static void fridges(ClientGameTestContext context, TestSingleplayerContext world) {
+		List<String> directions = List.of("south", "west", "north", "east");
+
+		for (boolean open : new boolean[] {false, true}) {
+			for (int i = 0; i < 4; i++) {
+				fridge(world, i * 2 - 2, -59, 1, directions.get(i), open);
+			}
+
+			PlateScreenshotTest.view(context, world, "2.0 -57.2 6.0 180 14", open ? "fridge_directions_open" : "fridge_directions");
+			clear(world);
+		}
+
+		world.getServer().runCommand("fill -4 -59 -3 4 -56 -3 minecraft:white_terracotta");
+		set(world, -1, -59, -2, "oak_counter_with_drawers", "south", false);
+		set(world, -2, -59, -2, "oak_counter_with_doors", "south", false);
+		set(world, 1, -59, -2, "oak_counter", "south", null);
+		set(world, 2, -59, -2, "oak_counter_with_drawers", "south", false);
+		world.getServer().runCommand("setblock 1 -58 -2 jehomestead:blender[facing=south]");
+		world.getServer().runCommand("setblock -1 -58 -2 jehomestead:plate[facing=south]{food:{id:\"jehomestead:pizza\",count:1}}");
+
+		for (boolean open : new boolean[] {false, true}) {
+			fridge(world, 0, -59, -2, "south", open);
+			PlateScreenshotTest.view(context, world, "1.6 -58.6 1.4 155 14", open ? "fridge_kitchen_open" : "fridge_kitchen");
+			PlateScreenshotTest.view(context, world, "-0.4 -58.8 0.9 200 18", open ? "fridge_close_open" : "fridge_close");
+		}
+
+		clear(world);
+	}
+
+	private static void fridge(TestSingleplayerContext world, int x, int y, int z, String facing, boolean open) {
+		for (String half : List.of("lower", "upper")) {
+			// Without updates, because the first half would not stay alone.
+			world.getServer().runCommand("setblock " + x + " " + (half.equals("lower") ? y : y + 1) + " " + z
+					+ " jehomestead:fridge[facing=" + facing + ",half=" + half + ",open=" + open + "] strict");
+		}
+	}
+
+	/** Places a fridge, opens it by its upper half, and looks at its screen without and with food. */
+	private static void useFridge(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		server.runCommand("setblock 0 -59 0 minecraft:air");
+		server.runCommand("item replace entity @p hotbar.0 with jehomestead:fridge");
+		server.runCommand("tp @p 0.5 -59 2.2 180 45");
+		context.waitTicks(10);
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		context.waitTicks(3);
+		context.takeScreenshot("fridge_in_hand");
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		checkOpen(server, false);
+		server.runCommand("tp @p 0.5 -59 2.2 180 5");
+		context.waitTicks(5);
+
+		for (boolean filled : new boolean[] {false, true}) {
+			context.getInput().pressKey(options -> options.keyUse);
+			context.waitForScreen(StorageScreen.class);
+			context.waitTicks(5);
+			checkOpen(server, true);
+
+			if (filled) {
+				for (int slot = 0; slot < 54; slot += 2) {
+					server.runCommand("item replace block 0 -59 0 container." + slot + " with " + FOODS.get(slot % FOODS.size()) + (slot % 3 == 0 ? " 1" : " 16"));
+				}
+
+				pointAtSlot(context, 22);
+				context.waitTicks(3);
+			}
+
+			context.runOnClient(minecraft -> minecraft.gui.toastManager().clear());
+			context.waitTick();
+			context.takeScreenshot(filled ? "screen_fridge" : "screen_fridge_empty");
+			context.getInput().pressKey(options -> options.keyInventory);
+			context.waitTicks(10);
+			checkOpen(server, false);
+		}
+
+		server.runCommand("fill 0 -59 0 0 -58 0 minecraft:air");
+		server.runCommand("kill @e[type=item]");
 	}
 
 	/** Three kinds above each other, closed and open. */
@@ -246,7 +328,7 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 
 	private static void checkOpen(TestServerContext server, boolean open) {
 		server.runOnServer(minecraft -> {
-			if (minecraft.overworld().getBlockState(FRONT).getValue(StorageCounterBlock.OPEN) != open) {
+			if (minecraft.overworld().getBlockState(FRONT).getValue(CabinetBlock.OPEN) != open) {
 				throw new AssertionError("The counter should be " + (open ? "open" : "closed"));
 			}
 		});

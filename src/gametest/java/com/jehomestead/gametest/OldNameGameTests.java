@@ -1,6 +1,7 @@
 package com.jehomestead.gametest;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.OldName;
 import com.mojang.serialization.JsonOps;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -9,7 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 
-/** Worlds from when the mod was called JEConfections must keep their blocks and items. */
+/** Worlds from before the mod got its present name must keep their blocks and items. */
 public class OldNameGameTests {
 	@GameTest
 	public void oldNamesStillWork(GameTestHelper helper) {
@@ -28,6 +29,6 @@ public class OldNameGameTests {
 	}
 
 	private static Identifier old(Identifier id) {
-		return Identifier.fromNamespaceAndPath("jeconfections", id.getPath());
+		return Identifier.fromNamespaceAndPath(OldName.OLD_ID, id.getPath());
 	}
 }

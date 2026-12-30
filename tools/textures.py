@@ -1361,6 +1361,8 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
+    for name, pixels in furniture.fridge_blocks().items():
+        (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     folder = ASSETS / "textures/block/plated"
     folder.mkdir(parents=True, exist_ok=True)
     for name in SURFACES:
