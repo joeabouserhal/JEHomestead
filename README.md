@@ -29,8 +29,9 @@ Hoppers and comparators work with everything that has storage, and with both hal
 
 ## Windows
 
-Six designs to put in place of glass panes: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. Put any glass pane in a stonecutter to choose a design. They drop when broken, even without Silk Touch.
+Six designs to put in place of glass panes: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. They drop when broken, even without Silk Touch.
 
+- **Glass Cutter:** an iron ingot and glass over four planks. Put any glass pane in it and choose a design, with a picture of the finished window next to it. The design stays chosen while it is open, so other colors can follow, and shift-clicking cuts the whole stack.
 - **Joining:** windows of the same design become one, in every direction and around corners. The pattern goes on, and only the outside gets a frame. The color of the glass doesn't matter, so colors can be mixed. Gothic windows have their arches at the top.
 - **Frames** are dark. Use white dye on a window to turn its whole frame white, or black dye to turn it back.
 

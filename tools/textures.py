@@ -968,6 +968,7 @@ BLOCKS = {
     "blender_base_on": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_ON),
     "blender_copper": kitchen.BLENDER_COPPER,
     "blender_jar": kitchen.BLENDER_JAR,
+    **window_art.CUTTER,
     **plants.CROPS,
     **plants.LEAVES,
     "plate": ("""
@@ -1040,10 +1041,15 @@ ARROW = """
 """
 BLENDER_SLOTS = [(30, 24), (48, 24), (66, 24), (48, 50)]
 BLENDER_RESULT, BLENDER_ARROW = (124, 37), (89, 37)
+# Two rows of three designs, and the finished window.
+CUTTER_PANE, CUTTER_RESULT, CUTTER_AREAS = (24, 34), (136, 57), [(60, 24, 48, 36), (128, 14, 32, 32)]
 
 
-def menu(slots, result, arrow):
-    """Draws a menu like vanilla's: 176x166 with the player's inventory, in the corner of a 256x256 texture."""
+def menu(slots, result, arrow=None, areas=()):
+    """Draws a menu like vanilla's: 176x166 with the player's inventory, in the corner of a 256x256 texture.
+
+    Areas are sunken like slots: x, y, width and height of what is inside.
+    """
     black, light, gray, shade = ((v, v, v, 255) for v in (0, 0xff, 0xc6, 0x55))
     slot_dark, slot_gray = (0x37, 0x37, 0x37, 255), (0x8b, 0x8b, 0x8b, 255)
     width, height = 176, 166
@@ -1053,9 +1059,9 @@ def menu(slots, result, arrow):
         for y in range(y0, y1):
             pixels[y][x0:x1] = [color] * (x1 - x0)
 
-    def slot(x, y, border=0):
+    def slot(x, y, border=0, width=16, height=16):
         """The position is where the item is drawn. The result has a wider border."""
-        x0, y0, x1, y1 = x - 1 - border, y - 1 - border, x + 17 + border, y + 17 + border
+        x0, y0, x1, y1 = x - 1 - border, y - 1 - border, x + width + 1 + border, y + height + 1 + border
         fill(x0, y0, x1, y1, slot_gray)
         fill(x0, y0, x1 - 1, y0 + 1, slot_dark)
         fill(x0, y0, x0 + 1, y1 - 1, slot_dark)
@@ -1082,12 +1088,14 @@ def menu(slots, result, arrow):
     for x, y in slots:
         slot(x, y)
     slot(*result, border=4)
+    for x, y, *size in areas:
+        slot(x, y, 0, *size)
     for row in range(3):
         for column in range(9):
             slot(8 + column * 18, 84 + row * 18)
     for column in range(9):
         slot(8 + column * 18, 142)
-    for y, line in enumerate(ARROW.split()):
+    for y, line in enumerate(ARROW.split() if arrow else ()):
         for x, char in enumerate(line):
             if char == "#":
                 pixels[arrow[1] + y][arrow[0] + x] = slot_gray
@@ -1119,6 +1127,7 @@ def main():
     atlas.parent.mkdir(parents=True, exist_ok=True)
     atlas.write_text(window_art.atlas(ASSETS.name), encoding="utf-8", newline="\n")
     gui = {"container/blender": menu(BLENDER_SLOTS, BLENDER_RESULT, BLENDER_ARROW),
+           "container/glass_cutter": menu([CUTTER_PANE], CUTTER_RESULT, areas=CUTTER_AREAS),
            "sprites/container/blender/blend_progress": filled_arrow()}
     gui |= {name: draw() for name, draw in furniture.MENUS.items()}
     for name, pixels in gui.items():

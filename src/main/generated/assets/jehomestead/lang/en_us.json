@@ -68,6 +68,7 @@
   "block.jehomestead.dark_oak_counter_with_doors": "Dark Oak Counter with Doors",
   "block.jehomestead.dark_oak_counter_with_drawers": "Dark Oak Counter with Drawers",
   "block.jehomestead.fridge": "Fridge",
+  "block.jehomestead.glass_cutter": "Glass Cutter",
   "block.jehomestead.gothic_window": "Gothic Window",
   "block.jehomestead.gray_gothic_window": "Gray Gothic Window",
   "block.jehomestead.gray_grid_window": "Gray Grid Window",
@@ -344,5 +345,6 @@
   "jehomestead.jei.any_other_mix": "Any other mix of fruit",
   "jehomestead.jei.blending": "Blending",
   "jehomestead.jei.cutting": "Cutting",
+  "jehomestead.jei.glass_cutting": "Glass Cutting",
   "subtitles.jehomestead.block.blender.blend": "Blender whirs"
 }

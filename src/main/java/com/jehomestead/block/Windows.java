@@ -2,6 +2,7 @@ package com.jehomestead.block;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 import org.jspecify.annotations.Nullable;
@@ -15,11 +16,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** Windows in every design, clear and in every color. Drops, models, names and recipes are all made from this list. */
+/** Windows in every design, clear and in every color. Drops, models, names and what a glass cutter makes all come from this list. */
 public final class Windows {
 	/** In the order of vanilla's creative tab. */
 	private static final List<DyeColor> COLORS = List.of(DyeColor.WHITE, DyeColor.LIGHT_GRAY, DyeColor.GRAY, DyeColor.BLACK, DyeColor.BROWN,
@@ -46,6 +48,15 @@ public final class Windows {
 	/** The clear one first, then every color. */
 	public static List<Window> of(WindowDesign design) {
 		return ALL.stream().filter(window -> window.design() == design).toList();
+	}
+
+	public static boolean isPane(ItemStack stack) {
+		return ALL.stream().anyMatch(window -> stack.is(window.pane().asItem()));
+	}
+
+	/** The window that a glass cutter makes from a pane. Nothing for other items. */
+	public static Optional<Window> cut(ItemStack pane, WindowDesign design) {
+		return of(design).stream().filter(window -> pane.is(window.pane().asItem())).findFirst();
 	}
 
 	static void initialize() {

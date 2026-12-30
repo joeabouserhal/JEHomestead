@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jehomestead:block/glass_cutter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jehomestead:block/glass_cutter"
+    },
+    "facing=south": {
+      "model": "jehomestead:block/glass_cutter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jehomestead:block/glass_cutter",
+      "y": 270
+    }
+  }
+}

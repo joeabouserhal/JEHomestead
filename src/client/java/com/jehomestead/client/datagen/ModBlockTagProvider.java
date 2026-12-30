@@ -21,7 +21,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
-		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD));
+		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD)).add(key(ModBlocks.GLASS_CUTTER));
 		Counters.blocks().forEach(counter -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(counter)));
 		Counters.storageBlocks().forEach(counter -> builder(BlockTags.GUARDED_BY_PIGLINS).add(key(counter)));
 		builder(BlockTags.GUARDED_BY_PIGLINS).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));

@@ -84,9 +84,10 @@ public class ModModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators generators) {
-		// The model itself is made in Blockbench: tools/plate.bbmodel
+		// The models themselves are made in Blockbench: tools/plate.bbmodel, tools/glass_cutter.bbmodel
 		generators.createNonTemplateHorizontalBlock(ModBlocks.PLATE);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.CUTTING_BOARD);
+		generators.createNonTemplateHorizontalBlock(ModBlocks.GLASS_CUTTER);
 		blender(generators);
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);

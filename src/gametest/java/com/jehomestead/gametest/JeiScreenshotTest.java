@@ -35,7 +35,8 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamemode survival @p");
 			server.runCommand("fill -4 -60 -4 4 -60 3 minecraft:oak_planks");
 			List<String> items = List.of("jehomestead:orange_juice", "jehomestead:mixed_fruit_smoothie", "jehomestead:raw_bacon", "minecraft:porkchop",
-					"minecraft:salmon", "jehomestead:carrot_sticks", "jehomestead:salmon_roll");
+					"minecraft:salmon", "jehomestead:carrot_sticks", "jehomestead:salmon_roll",
+					"jehomestead:red_rose_window", "minecraft:blue_stained_glass_pane");
 
 			for (int slot = 0; slot < items.size(); slot++) {
 				server.runCommand("item replace entity @p hotbar." + slot + " with " + items.get(slot));
@@ -50,6 +51,8 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 4, InputConstants.KEY_U, "jei_uses_of_salmon");
 			page(context, 5, InputConstants.KEY_R, "jei_carrot_sticks");
 			page(context, 6, InputConstants.KEY_R, "jei_salmon_roll");
+			page(context, 7, InputConstants.KEY_R, "jei_red_rose_window");
+			page(context, 8, InputConstants.KEY_U, "jei_uses_of_blue_pane");
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
 			counter(context, world);

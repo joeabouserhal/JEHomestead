@@ -7,6 +7,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.WindowDesign;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.recipe.BlendingRecipe;
@@ -16,6 +17,7 @@ import com.jehomestead.recipe.ModRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -30,10 +32,13 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/** Shows the cutting board and the blender in Just Enough Items. Only JEI loads this class, so the mod works without it. */
+/** Shows the cutting board, the blender and the glass cutter in Just Enough Items. Only JEI loads this class, so the mod works without it. */
 public class JeiPages implements IModPlugin {
 	static final IRecipeHolderType<CuttingRecipe> CUTTING = IRecipeHolderType.create(ModRecipes.CUTTING);
 	static final IRecipeHolderType<BlendingRecipe> BLENDING = IRecipeHolderType.create(ModRecipes.BLENDING);
+
+	/** Not from recipes: the glass cutter knows the designs by itself. */
+	static final IRecipeType<WindowDesign> GLASS_CUTTING = IRecipeType.create(JEHomestead.id("glass_cutting"), WindowDesign.class);
 
 	private static final int PLAYER_SLOTS = 36;
 
@@ -45,7 +50,7 @@ public class JeiPages implements IModPlugin {
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
-		registration.addRecipeCategories(new CuttingPage(helper), new BlendingPage(helper));
+		registration.addRecipeCategories(new CuttingPage(helper), new BlendingPage(helper), new GlassCuttingPage(helper));
 	}
 
 	@Override
@@ -56,6 +61,7 @@ public class JeiPages implements IModPlugin {
 		registration.addRecipes(BLENDING, recipes(ModRecipes.BLENDING).stream()
 				.sorted(Comparator.<RecipeHolder<BlendingRecipe>, Boolean>comparing(recipe -> recipe.value().fallback()).thenComparing(byName))
 				.toList());
+		registration.addRecipes(GLASS_CUTTING, List.of(WindowDesign.values()));
 	}
 
 	/** The server sends these, see {@link ModRecipes#initialize}. Servers without this mod don't. */
@@ -68,6 +74,7 @@ public class JeiPages implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addCraftingStation(CUTTING, ModBlocks.CUTTING_BOARD_ITEM, ModItems.KNIFE);
 		registration.addCraftingStation(BLENDING, ModBlocks.BLENDER_ITEM);
+		registration.addCraftingStation(GLASS_CUTTING, ModBlocks.GLASS_CUTTER_ITEM);
 	}
 
 	/** Lets JEI's + button put the fruit and the bottle in an open blender. */

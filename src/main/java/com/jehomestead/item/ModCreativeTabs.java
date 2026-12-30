@@ -25,7 +25,7 @@ public final class ModCreativeTabs {
 	public static final String FURNITURE_TITLE_KEY = "itemGroup.jehomestead.furniture";
 	public static final ResourceKey<CreativeModeTab> FURNITURE =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("furniture"));
-	/** Windows in every design and color. */
+	/** The glass cutter, and windows in every design and color. */
 	public static final String WINDOWS_TITLE_KEY = "itemGroup.jehomestead.windows";
 	public static final ResourceKey<CreativeModeTab> WINDOWS =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("windows"));
@@ -61,7 +61,10 @@ public final class ModCreativeTabs {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WINDOWS, FabricCreativeModeTab.builder()
 				.title(Component.translatable(WINDOWS_TITLE_KEY))
 				.icon(() -> new ItemStack(Windows.ALL.getFirst().block()))
-				.displayItems((parameters, output) -> Windows.ALL.forEach(window -> output.accept(window.block())))
+				.displayItems((parameters, output) -> {
+					output.accept(ModBlocks.GLASS_CUTTER_ITEM);
+					Windows.ALL.forEach(window -> output.accept(window.block()));
+				})
 				.build());
 	}
 }

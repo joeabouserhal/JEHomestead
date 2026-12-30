@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
 import java.util.stream.Stream;
@@ -14,7 +13,6 @@ import java.util.stream.Stream;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.ModBlocks;
-import com.jehomestead.block.WindowBlock;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
@@ -44,7 +42,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
@@ -95,7 +92,7 @@ public final class Guidebook {
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
 		chapter(chapters, "furniture", () -> furniture(crafting));
-		chapter(chapters, "windows", () -> windows(results(recipes, StonecutterRecipe.class)));
+		chapter(chapters, "windows", this::windows);
 		chapter(chapters, "vegetables", () -> ModPlants.VEGETABLES.forEach(this::vegetable));
 		chapter(chapters, "fruit", () -> ModPlants.FRUITS.forEach(this::fruit));
 		chapter(chapters, "biomes", this::biomes);
@@ -226,26 +223,17 @@ public final class Guidebook {
 	}
 
 	/** One row for each design, with the colors in turn. */
-	private void windows(List<Map.Entry<StonecutterRecipe, ItemStack>> recipes) {
-		Map<WindowDesign, List<Map.Entry<StonecutterRecipe, ItemStack>>> designs = new TreeMap<>();
-		List<Item> order = Windows.ALL.stream().map(window -> window.block().asItem()).toList();
-		recipes.stream().sorted(Comparator.comparingInt(entry -> order.indexOf(entry.getValue().getItem()))).forEach(entry -> {
-			if (Block.byItem(entry.getValue().getItem()) instanceof WindowBlock window) {
-				designs.computeIfAbsent(window.design(), key -> new ArrayList<>()).add(entry);
-			}
-		});
-
-		rows(List.copyOf(designs.values()), entries -> entries.getFirst().getValue().getItem(), (page, y, entries) -> {
-			page.slot(entries.stream().flatMap(entry -> stacks(entry.getKey().input()).stream()).toList(), 0, y);
+	private void windows() {
+		List<WindowDesign> designs = List.of(WindowDesign.values());
+		rows(designs, design -> Windows.of(design).getFirst().block().asItem(), (page, y, design) -> {
+			List<Windows.Window> windows = Windows.of(design);
+			page.slot(windows.stream().map(window -> new ItemStack(window.pane())).toList(), 0, y);
 			page.arrow(22, y + 4);
-			page.slot(entries.stream().map(Map.Entry::getValue).toList(), 40, y);
-			page.icon(new ItemStack(Items.STONECUTTER), 63, y + 1);
-			entries.forEach(entry -> remember(entry.getValue().getItem()));
+			page.slot(windows.stream().map(window -> new ItemStack(window.block())).toList(), 40, y);
+			page.icon(new ItemStack(ModBlocks.GLASS_CUTTER_ITEM), 63, y + 1);
+			windows.forEach(window -> remember(window.block().asItem()));
 		});
-
-		if (!designs.isEmpty()) {
-			paragraph(pages.getLast(), Component.translatable(KEY + "window_frames"), ((designs.size() - 1) % 4 + 1) * ROW + 4);
-		}
+		paragraph(pages.getLast(), Component.translatable(KEY + "window_frames"), ((designs.size() - 1) % 4 + 1) * ROW + 4);
 	}
 
 	/** @param recipes shown in turn, usually only one */

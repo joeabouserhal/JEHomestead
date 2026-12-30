@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "IG",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "id": "jehomestead:glass_cutter"
+  }
+}

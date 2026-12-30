@@ -129,6 +129,22 @@ public final class ModBlocks {
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
 			new ExtendedMenuType<>(StorageMenu::new, StorageMenu.Data.CODEC));
 
+	private static final ResourceKey<Block> GLASS_CUTTER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("glass_cutter"));
+	private static final ResourceKey<Item> GLASS_CUTTER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("glass_cutter"));
+
+	public static final Block GLASS_CUTTER = Registry.register(BuiltInRegistries.BLOCK, GLASS_CUTTER_KEY, new GlassCutterBlock(BlockBehaviour.Properties.of()
+			.setId(GLASS_CUTTER_KEY)
+			.mapColor(MapColor.PODZOL)
+			.sound(BlockSoundSets.WOOD)
+			.strength(2.5F)
+			.noOcclusion()));
+
+	public static final Item GLASS_CUTTER_ITEM = Registry.register(BuiltInRegistries.ITEM, GLASS_CUTTER_ITEM_KEY,
+			new BlockItem(GLASS_CUTTER, new Item.Properties().setId(GLASS_CUTTER_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final MenuType<GlassCutterMenu> GLASS_CUTTER_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("glass_cutter"),
+			new MenuType<>(GlassCutterMenu::new, FeatureFlags.VANILLA_SET));
+
 	private ModBlocks() {
 	}
 

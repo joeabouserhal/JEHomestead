@@ -9,6 +9,7 @@ import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.FreezerBlockEntity;
+import com.jehomestead.block.GlassCutterMenu;
 import com.jehomestead.block.StorageMenu;
 import com.jehomestead.client.guide.Guidebook;
 import com.jehomestead.client.guide.GuidebookScreen;
@@ -20,6 +21,7 @@ import com.jehomestead.client.render.FreezerRenderState;
 import com.jehomestead.client.render.FreezerRenderer;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.client.screen.BlenderScreen;
+import com.jehomestead.client.screen.GlassCutterScreen;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.plant.Fruit;
@@ -40,6 +42,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public class JEHomesteadClient implements ClientModInitializer {
 	private static final MenuScreens.ScreenConstructor<BlenderMenu, BlenderScreen> BLENDER_SCREEN = BlenderScreen::new;
+	private static final MenuScreens.ScreenConstructor<GlassCutterMenu, GlassCutterScreen> GLASS_CUTTER_SCREEN = GlassCutterScreen::new;
 	private static final MenuScreens.ScreenConstructor<StorageMenu, StorageScreen> STORAGE_SCREEN = StorageScreen::new;
 	/** The colors that the counters' models are tinted with: none, in the shade, and in a gap. */
 	public static final int[] COUNTER_SHADES = {0xFFFFFFFF, 0xFFB4B4B4, 0xFF6A6A6A};
@@ -55,6 +58,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		BlockEntityRendererProvider<FreezerBlockEntity, FreezerRenderState> freezer = FreezerRenderer::new;
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id("chest_freezer"), freezer);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("blender"), BLENDER_SCREEN);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("glass_cutter"), GLASS_CUTTER_SCREEN);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
 		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
 		leafColors();
