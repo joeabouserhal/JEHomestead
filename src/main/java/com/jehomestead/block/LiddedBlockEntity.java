@@ -36,7 +36,7 @@ public class LiddedBlockEntity extends ChestBlockEntity implements UpgradeableSt
 
 	@Override
 	public int getContainerSize() {
-		return block().layout(false).slots() + tier.extraSlots();
+		return tier.slots();
 	}
 
 	@Override

@@ -131,7 +131,7 @@ public class StorageUpgradeScreenshotTest implements FabricClientGameTest {
 		String picture = "upgraded_" + furniture.getFirst() + "_" + tier.getSerializedName();
 		TierChestScreenshotTest.sizes(context, picture, "");
 
-		if (context.computeOnClient(minecraft -> !((StorageScreen) minecraft.gui.screen()).extraAreas().isEmpty())) {
+		if (context.computeOnClient(minecraft -> ((StorageScreen) minecraft.gui.screen()).extraAreas().size() > 1)) {
 			TierChestScreenshotTest.scrollToEnd(context);
 			context.takeScreenshot(TestScreenshotOptions.of(picture + "_end").disableCounterPrefix());
 			int last = context.computeOnClient(minecraft -> ((StorageScreen) minecraft.gui.screen()).getMenu().getSlotCount() - 1);

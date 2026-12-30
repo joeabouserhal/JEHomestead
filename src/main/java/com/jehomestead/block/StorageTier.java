@@ -18,22 +18,25 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 
-/** How far storage is upgraded. Every tier adds as many slots as one vanilla chest has. */
+/** How far storage is upgraded. The amounts can be spread over full rows in wide and narrow windows. A block can save at most 256 slots. */
 public enum StorageTier implements StringRepresentable, TooltipProvider {
-	NONE(null),
-	IRON(Items.IRON_INGOT),
-	GOLD(Items.GOLD_INGOT),
-	DIAMOND(Items.DIAMOND),
-	NETHERITE(Items.NETHERITE_INGOT);
+	NONE(null, 27, 54),
+	IRON(Items.IRON_INGOT, 72, 108),
+	GOLD(Items.GOLD_INGOT, 108, 144),
+	DIAMOND(Items.DIAMOND, 162, 180),
+	NETHERITE(Items.NETHERITE_INGOT, 216, 252);
 
 	public static final Codec<StorageTier> CODEC = StringRepresentable.fromEnum(StorageTier::values);
 	public static final StreamCodec<ByteBuf, StorageTier> STREAM_CODEC = ByteBufCodecs.idMapper(index -> values()[index], StorageTier::ordinal);
-	private static final int SLOTS = 27;
 
 	private final Item material;
+	private final int slots;
+	private final int fridgeSlots;
 
-	StorageTier(Item material) {
+	StorageTier(Item material, int slots, int fridgeSlots) {
 		this.material = material;
+		this.slots = slots;
+		this.fridgeSlots = fridgeSlots;
 	}
 
 	/** What the upgrade is made of. */
@@ -54,8 +57,13 @@ public enum StorageTier implements StringRepresentable, TooltipProvider {
 		}
 	}
 
-	public int extraSlots() {
-		return ordinal() * SLOTS;
+	/** What one chest, freezer, counter or cabinet holds. */
+	public int slots() {
+		return slots;
+	}
+
+	public int fridgeSlots() {
+		return fridgeSlots;
 	}
 
 	@Override

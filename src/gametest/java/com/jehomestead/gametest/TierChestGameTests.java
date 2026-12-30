@@ -55,7 +55,7 @@ public class TierChestGameTests {
 			helper.assertTrue(chest.block().defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE) && chest.block().defaultBlockState().is(BlockTags.GUARDED_BY_PIGLINS),
 					"tags of " + names.get(index));
 			helper.setBlock(ONE, chest.block());
-			helper.assertValueEqual(chest(helper, ONE).getContainerSize(), 54 + index * 27, "slots of " + names.get(index));
+			helper.assertValueEqual(chest(helper, ONE).getContainerSize(), List.of(72, 108, 162, 216).get(index), "slots of " + names.get(index));
 		}
 
 		helper.succeed();
@@ -134,7 +134,7 @@ public class TierChestGameTests {
 		ServerPlayer player = player(helper);
 
 		for (Chests.Chest tier : Chests.ALL) {
-			int slots = 27 + tier.tier().extraSlots();
+			int slots = tier.tier().slots();
 			helper.setBlock(TWO, Blocks.AIR);
 			helper.setBlock(ONE, tier.block());
 			check(helper, player, tier, slots, tier.block().getName().getString());
@@ -156,13 +156,13 @@ public class TierChestGameTests {
 		StorageLayout layout = menu.getLayout();
 		helper.assertTrue(layout == StorageLayout.CHEST && menu.getTier() == tier.tier() && menu.getSlotCount() == slots, "wrong screen for " + title);
 		helper.assertValueEqual(menu.slots.size(), slots + 36, "slots of " + title);
-		helper.assertTrue(menu.getRows() * menu.getColumns() >= slots, "too few rows for " + title);
+		helper.assertValueEqual(menu.getGrid().rows() * menu.getGrid().columns(), slots, "places for slots in " + title);
 		List<String> places = new ArrayList<>();
 
 		for (Slot slot : menu.slots) {
-			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= layout.width(menu.getColumns()) && slot.y + 16 <= layout.height(menu.getRows()),
+			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getGrid().width() && slot.y + 16 <= menu.getGrid().height(menu.getGrid().rows()),
 					"slot " + slot.index + " of " + title + " is outside");
-			helper.assertTrue(slot.index < slots == slot.y < layout.inventoryTop(menu.getRows()), "slot " + slot.index + " of " + title + " is in the wrong part");
+			helper.assertTrue(slot.index < slots == slot.y < menu.getGrid().inventoryTop(menu.getGrid().rows()), "slot " + slot.index + " of " + title + " is in the wrong part");
 			places.add(slot.x + " " + slot.y);
 		}
 
@@ -197,7 +197,7 @@ public class TierChestGameTests {
 		List<ItemStack> kept = fill(chest(helper, TWO));
 		helper.getLevel().destroyBlock(helper.absolutePos(ONE), true);
 		List<ItemStack> drops = helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).toList();
-		helper.assertValueEqual(count(drops, Items.STONE), expected(135), "stone dropped");
+		helper.assertValueEqual(count(drops, Items.STONE), expected(216), "stone dropped");
 		helper.assertTrue(count(drops, block.asItem()) == 1 && drops.stream().anyMatch(stack -> stack.getHoverName().getString().equals("Ores")), "one chest should drop, with its name");
 		helper.assertValueEqual(type(helper, TWO), ChestType.SINGLE, "type of the one that is left");
 		same(helper, kept, chest(helper, TWO), "the other half");
@@ -212,19 +212,19 @@ public class TierChestGameTests {
 		helper.setBlock(ONE, Chests.of(StorageTier.NETHERITE).block());
 		LiddedBlockEntity chest = chest(helper, ONE);
 
-		for (int slot = 0; slot < 134; slot++) {
+		for (int slot = 0; slot < 215; slot++) {
 			chest.setItem(slot, new ItemStack(Items.STONE, 64));
 		}
 
 		helper.setBlock(ONE.above(), Blocks.HOPPER);
 		helper.getBlockEntity(ONE.above(), HopperBlockEntity.class).setItem(0, new ItemStack(Items.CARROT, 1));
 		helper.runAfterDelay(20, () -> {
-			helper.assertTrue(chest.getItem(134).is(Items.CARROT), "the carrot should be in the last slot");
+			helper.assertTrue(chest.getItem(215).is(Items.CARROT), "the carrot should be in the last slot");
 			helper.setBlock(ONE.above(), Blocks.AIR);
-			chest.setItem(134, new ItemStack(Items.CARROT, 64));
+			chest.setItem(215, new ItemStack(Items.CARROT, 64));
 			helper.assertValueEqual(helper.getBlockState(ONE).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(ONE), Direction.NORTH), 15, "signal when full");
 			chest.clearContent();
-			chest.setItem(134, new ItemStack(Items.CARROT));
+			chest.setItem(215, new ItemStack(Items.CARROT));
 			helper.assertValueEqual(helper.getBlockState(ONE).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(ONE), Direction.NORTH), 1, "signal with one carrot");
 			helper.setBlock(ONE.below(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
 		});

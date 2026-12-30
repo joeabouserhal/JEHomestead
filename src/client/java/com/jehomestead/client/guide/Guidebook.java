@@ -10,6 +10,7 @@ import java.util.function.Function;
 import java.util.function.IntSupplier;
 import java.util.stream.Stream;
 
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
@@ -88,6 +89,7 @@ public final class Guidebook {
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
 		chapter(chapters, "furniture", this::furniture);
+		chapter(chapters, "storage", this::storage);
 		chapter(chapters, "windows", this::windows);
 		chapter(chapters, "vegetables", () -> ModPlants.VEGETABLES.forEach(this::vegetable));
 		chapter(chapters, "fruit", () -> ModPlants.FRUITS.forEach(this::fruit));
@@ -98,7 +100,7 @@ public final class Guidebook {
 
 		for (Map.Entry<String, Integer> chapter : chapters.entrySet()) {
 			contents.link(Component.translatable(KEY + chapter.getKey()), 0, y, LINK, chapter::getValue);
-			y += 10;
+			y += GuidebookPage.LINE;
 		}
 
 		paragraph(contents, Component.translatable(KEY + "hint"), y + 4);
@@ -215,6 +217,22 @@ public final class Guidebook {
 		page = newPage();
 		paragraph(page, Component.translatable(KEY + "tableware"), 0);
 		paragraph(page, Component.translatable(KEY + "cushions"), 2 * ROW);
+	}
+
+	/** How to upgrade, and how much each chest holds. */
+	private void storage() {
+		GuidebookPage page = newPage();
+		int y = paragraph(page, Component.translatable(KEY + "storage_upgrades"), 0);
+		paragraph(page, Component.translatable(KEY + "storage_order"), y + 5);
+		namedRows(Chests.ALL, chest -> chest.block().getName(), (row, top, chest) -> {
+			row.slot(List.of(new ItemStack(chest.upgrade())), 0, top);
+			row.arrow(22, top + 4);
+			row.slot(List.of(new ItemStack(chest.block())), 40, top);
+			row.text(Component.translatable(KEY + "slots", chest.tier().slots()), 63, top + 5, GRAY);
+		});
+		page = newPage();
+		y = paragraph(page, Component.translatable(KEY + "storage_furniture"), 0);
+		paragraph(page, Component.translatable(KEY + "storage_sorting"), y + 5);
 	}
 
 	/** One row for each design, with the colors in turn. */

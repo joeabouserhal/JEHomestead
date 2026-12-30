@@ -2,6 +2,7 @@ package com.jehomestead.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
@@ -9,6 +10,7 @@ import com.jehomestead.block.Countertop;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.LiddedBlockEntity;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.StorageGrid;
 import com.jehomestead.block.StorageLayout;
 import com.jehomestead.block.StorageMenu;
 import com.jehomestead.block.StorageTier;
@@ -49,11 +51,11 @@ import net.minecraft.world.phys.Vec3;
 
 /** Upgrading storage that is already placed. Above all, nothing may get lost or doubled. */
 public class StorageUpgradeGameTests {
-	private static final BlockPos ONE = new BlockPos(3, 2, 3);
-	private static final BlockPos TWO = ONE.east();
+	static final BlockPos ONE = new BlockPos(3, 2, 3);
+	static final BlockPos TWO = ONE.east();
 
 	/** Everything that can be upgraded, turned to the east and with a stone top where there is one. */
-	private static List<BlockState> kinds() {
+	static List<BlockState> kinds() {
 		Counters.Counter oak = Counters.ALL.getFirst();
 		List<BlockState> kinds = new ArrayList<>();
 		kinds.add(Blocks.CHEST.defaultBlockState().setValue(ChestBlock.WATERLOGGED, true));
@@ -74,7 +76,7 @@ public class StorageUpgradeGameTests {
 			ItemStack named = new ItemStack(kind.getBlock());
 			named.set(DataComponents.CUSTOM_NAME, Component.literal("Ores"));
 			storage(helper, ONE).applyComponentsFromItemStack(named);
-			int size = storage(helper, ONE).getContainerSize();
+			List<Integer> sizes = kind.is(ModBlocks.FRIDGE) ? List.of(108, 144, 180, 252) : List.of(72, 108, 162, 216);
 
 			for (Chests.Chest chest : Chests.ALL) {
 				String what = kind.getBlock() + " with " + chest.tier();
@@ -82,7 +84,7 @@ public class StorageUpgradeGameTests {
 				// The fridge also takes it at its upper half.
 				BlockPos clicked = kind.is(ModBlocks.FRIDGE) && chest.tier() == StorageTier.GOLD ? ONE.above() : ONE;
 				helper.assertValueEqual(upgrade(helper, player, chest.tier(), 3, clicked), 2, "upgrades left for " + what);
-				size += 27;
+				int size = sizes.get(Chests.ALL.indexOf(chest));
 				BaseContainerBlockEntity after = storage(helper, ONE);
 				helper.assertValueEqual(after.getContainerSize(), size, "slots of " + what);
 				helper.assertTrue(((UpgradeableStorage) after).getTier() == chest.tier(), "tier of " + what);
@@ -128,7 +130,7 @@ public class StorageUpgradeGameTests {
 		}
 
 		use(helper, player, ItemStack.EMPTY, ONE, false);
-		helper.assertValueEqual(((StorageMenu) player.containerMenu).getSlotCount(), 270, "slots in the screen");
+		helper.assertValueEqual(((StorageMenu) player.containerMenu).getSlotCount(), 432, "slots in the screen");
 		player.closeContainer();
 		helper.assertValueEqual(helper.getEntities(EntityTypes.ITEM).size(), 0, "things that dropped");
 		clear(helper);
@@ -148,7 +150,7 @@ public class StorageUpgradeGameTests {
 		same(helper, two, storage(helper, TWO), "the other freezer");
 		use(helper, player, ItemStack.EMPTY, TWO, false);
 		StorageMenu menu = (StorageMenu) player.containerMenu;
-		helper.assertTrue(menu.getSlotCount() == 81 + 27 && menu.getTier() == StorageTier.GOLD && menu.getLayout() == StorageLayout.LARGE_FREEZER, "screen of both");
+		helper.assertTrue(menu.getSlotCount() == 108 + 27 && menu.getTier() == StorageTier.GOLD && menu.getLayout() == StorageLayout.LARGE_FREEZER, "screen of both");
 		player.closeContainer();
 		clear(helper);
 		player.discard();
@@ -345,19 +347,16 @@ public class StorageUpgradeGameTests {
 				String what = layout + " with " + chest.tier();
 				int slots = storage(helper, ONE).getContainerSize();
 				helper.assertTrue(menu.getSlotCount() == slots && menu.slots.size() == slots + 36 && menu.getTier() == chest.tier(), "screen of " + what);
-				helper.assertValueEqual(menu.getRows() % layout.groupSize(), 0, "rows that are left over in " + what);
+				helper.assertTrue(menu.getGrid().rows() == (layout == StorageLayout.FRIDGE ? 12 : slots == 72 ? 6 : 9), "rows in " + what);
 				List<String> places = new ArrayList<>();
 
 				for (Slot slot : menu.slots) {
-					helper.assertTrue(slot.x >= 0 && slot.x + 16 <= layout.width(menu.getColumns()) && slot.y + 16 <= layout.height(menu.getRows()), "slot " + slot.index + " of " + what);
-					helper.assertTrue(slot.index < slots == slot.y < layout.inventoryTop(menu.getRows()), "slot " + slot.index + " of " + what + " is in the wrong part");
+					helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getGrid().width() && slot.y + 16 <= menu.getGrid().height(menu.getGrid().rows()), "slot " + slot.index + " of " + what);
+					helper.assertTrue(slot.index < slots == slot.y < menu.getGrid().inventoryTop(menu.getGrid().rows()), "slot " + slot.index + " of " + what + " is in the wrong part");
 					places.add(slot.x + " " + slot.y);
 				}
 
 				helper.assertValueEqual(places.stream().distinct().count(), (long) menu.slots.size(), "places in " + what);
-				// The smallest window is 320 x 240. Two drawers, shelves or baskets or six rows must fit, with the scroll bar at the side.
-				int least = layout == StorageLayout.CHEST || layout == StorageLayout.LARGE_FREEZER ? 6 : 4;
-				helper.assertTrue(layout.width(menu.getColumns()) + 30 <= 320 && layout.height(least) <= 240, "size of " + what);
 				player.closeContainer();
 			}
 
@@ -365,6 +364,38 @@ public class StorageUpgradeGameTests {
 		}
 
 		player.discard();
+		helper.succeed();
+	}
+
+	/** Any amount of slots in any window: full rows, whole drawers, shelves and baskets, and never larger than the window. */
+	@GameTest
+	public void gridsFillEveryWindow(GameTestHelper helper) {
+		List<Integer> single = List.of(72, 108, 162, 216);
+		Map<StorageLayout, List<Integer>> sizes = Map.of(
+				StorageLayout.CHEST, List.of(72, 108, 144, 162, 216, 324, 432),
+				StorageLayout.DEEP_DRAWERS, single,
+				StorageLayout.HIGH_SHELVES, single,
+				StorageLayout.FRIDGE, List.of(108, 144, 180, 252),
+				// Joined ones can have different tiers.
+				StorageLayout.LARGE_FREEZER, List.of(72, 99, 108, 135, 144, 162, 180, 189, 216, 234, 243, 270, 288, 324, 378, 432));
+
+		for (StorageLayout layout : sizes.keySet()) {
+			for (int slots : sizes.get(layout)) {
+				for (int width = 320; width <= 1920; width += 53) {
+					for (int height = 240; height <= 1080; height += 30) {
+						StorageGrid grid = StorageGrid.of(layout, StorageTier.IRON, slots, width, height);
+						int rows = grid.visibleRows(height);
+						String what = grid + " with " + slots + " slots in " + width + " x " + height;
+						helper.assertValueEqual(grid.columns() * grid.rows(), slots, "places in " + what);
+						helper.assertTrue(grid.rows() % grid.groupSize() == 0 && rows % grid.groupSize() == 0, "whole groups in " + what);
+						helper.assertTrue(grid.width() + 30 <= width && grid.height(rows) <= height, "size of " + what);
+						helper.assertTrue(width < 480 || layout == StorageLayout.LARGE_FREEZER || layout == StorageLayout.FRIDGE || grid.columns() >= grid.rows(), "wider than tall: " + what);
+						helper.assertTrue(width < 860 || height < 380 || grid.rows() <= 12 && rows == grid.rows(), "everything should be seen without scrolling in " + what);
+					}
+				}
+			}
+		}
+
 		helper.succeed();
 	}
 
@@ -378,13 +409,13 @@ public class StorageUpgradeGameTests {
 	}
 
 	/** Uses the upgrade while sneaking, and tells how many are left. */
-	private static int upgrade(GameTestHelper helper, ServerPlayer player, StorageTier tier, int count, BlockPos pos) {
+	static int upgrade(GameTestHelper helper, ServerPlayer player, StorageTier tier, int count, BlockPos pos) {
 		ItemStack stack = new ItemStack(Chests.of(tier).upgrade(), count);
 		use(helper, player, stack, pos, true);
 		return stack.getCount();
 	}
 
-	private static void use(GameTestHelper helper, ServerPlayer player, ItemStack stack, BlockPos pos, boolean sneaking) {
+	static void use(GameTestHelper helper, ServerPlayer player, ItemStack stack, BlockPos pos, boolean sneaking) {
 		BlockPos clicked = helper.absolutePos(pos);
 		player.setShiftKeyDown(sneaking);
 		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
@@ -393,7 +424,7 @@ public class StorageUpgradeGameTests {
 		player.setShiftKeyDown(false);
 	}
 
-	private static void place(GameTestHelper helper, BlockState state) {
+	static void place(GameTestHelper helper, BlockState state) {
 		helper.setBlock(ONE, state);
 
 		if (state.is(ModBlocks.FRIDGE)) {
@@ -403,14 +434,14 @@ public class StorageUpgradeGameTests {
 		}
 	}
 
-	private static void join(GameTestHelper helper, Block block) {
+	static void join(GameTestHelper helper, Block block) {
 		// Facing north, the left half has the other one to the east.
 		helper.setBlock(ONE, block.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.LEFT));
 		helper.setBlock(TWO, block.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.RIGHT));
 		helper.setBlock(ONE, block.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.LEFT));
 	}
 
-	private static void clear(GameTestHelper helper) {
+	static void clear(GameTestHelper helper) {
 		for (BlockPos pos : List.of(ONE, TWO)) {
 			if (helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof BaseContainerBlockEntity storage) {
 				storage.clearContent();
@@ -424,7 +455,7 @@ public class StorageUpgradeGameTests {
 		helper.getEntities(EntityTypes.ITEM).forEach(ItemEntity::discard);
 	}
 
-	private static BaseContainerBlockEntity storage(GameTestHelper helper, BlockPos pos) {
+	static BaseContainerBlockEntity storage(GameTestHelper helper, BlockPos pos) {
 		return helper.getBlockEntity(pos, BaseContainerBlockEntity.class);
 	}
 
@@ -449,7 +480,7 @@ public class StorageUpgradeGameTests {
 		}
 	}
 
-	private static ServerPlayer player(GameTestHelper helper) {
+	static ServerPlayer player(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
 		player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(ONE.west(2))));

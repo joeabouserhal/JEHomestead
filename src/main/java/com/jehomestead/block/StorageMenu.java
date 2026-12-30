@@ -6,6 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.Block;
@@ -16,12 +17,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link ChestMenu} when it checks whether a container is still open.
  */
 public class StorageMenu extends ChestMenu {
+	/** The only button. */
+	public static final int SORT = 0;
 	/** What vanilla puts above the inventory besides the rows of slots. */
 	private static final int INVENTORY_GAP = 18 + 13;
 	/** Between the top of the inventory's panel and its first slot. */
 	private static final int PANEL_TOP = 18;
 
 	private final Data data;
+	private final StorageGrid grid;
 
 	/** Used on the client, where the server fills it in. */
 	public StorageMenu(int containerId, Inventory inventory, Data data) {
@@ -31,6 +35,7 @@ public class StorageMenu extends ChestMenu {
 	public StorageMenu(int containerId, Inventory inventory, Container container, Data data) {
 		// Needed by addSlot, which the constructor of ChestMenu calls.
 		this.data = data;
+		grid = StorageGrid.of(data.layout(), data.tier(), data.slots());
 		super(ModBlocks.STORAGE_MENU, containerId, inventory, container, getRowCount(data));
 	}
 
@@ -52,22 +57,28 @@ public class StorageMenu extends ChestMenu {
 		return data.slots();
 	}
 
-	public int getColumns() {
-		return StorageLayout.columns(data.slots());
+	/** In a window with enough room. The screen arranges the slots differently in a small one. */
+	public StorageGrid getGrid() {
+		return grid;
 	}
 
-	/** All of them. The screen may show less at a time. */
-	public int getRows() {
-		return data.layout().rows(data.slots());
+	/** Sorts the storage, with both halves as one. The player's inventory stays as it is. */
+	@Override
+	public boolean clickMenuButton(Player player, int button) {
+		if (button != SORT) {
+			return false;
+		}
+
+		StorageSorter.sort(getContainer());
+		return true;
 	}
 
 	@Override
 	protected Slot addSlot(Slot slot) {
-		StorageLayout layout = data.layout();
 		int index = slots.size();
 		boolean inside = index < data.slots();
-		int x = inside ? layout.firstColumn() + index % getColumns() * 18 : slot.x + layout.inventoryLeft(getColumns());
-		int y = inside ? layout.rowTop(index / getColumns()) : slot.y - getRowCount(data) * 18 - INVENTORY_GAP + layout.inventoryTop(getRows()) + PANEL_TOP;
+		int x = inside ? grid.columnLeft(index) : slot.x + grid.inventoryLeft();
+		int y = inside ? grid.rowTop(index / grid.columns()) : slot.y - getRowCount(data) * 18 - INVENTORY_GAP + grid.inventoryTop(grid.rows()) + PANEL_TOP;
 		return super.addSlot(new Slot(slot.container, slot.getContainerSlot(), x, y,
 				inside ? Slot.Section.CONTAINER : index < data.slots() + 27 ? Slot.Section.INVENTORY : Slot.Section.HOTBAR));
 	}

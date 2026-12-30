@@ -73,6 +73,15 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.BLOCK.getKey(counter).getPath());
 		}
 
+		// The chapter about storage comes right before the windows.
+		int windows = context.computeOnClient(minecraft -> book(minecraft).book().pageOf(Windows.of(WindowDesign.values()[0]).getFirst().block().asItem()));
+
+		for (int page = windows - 3; page < windows; page++) {
+			int shown = page;
+			show(context, book -> shown);
+			context.takeScreenshot("guidebook_storage_" + (page - windows + 4));
+		}
+
 		int pages = context.computeOnClient(minecraft -> book(minecraft).book().pages().size());
 
 		for (int page = pages - 17; page < pages; page++) {

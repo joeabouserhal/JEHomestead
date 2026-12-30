@@ -140,7 +140,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 
 	/** The last row of the largest chest, scrolled into view: shift-click, pick up and put down, and drag the scroll bar. */
 	private static void realInput(ClientGameTestContext context, TestServerContext server) {
-		int last = 269;
+		int last = 431;
 		server.runOnServer(minecraft -> {
 			player(minecraft).containerMenu.getSlot(last).set(new ItemStack(Items.DIAMOND, 5));
 			player(minecraft).containerMenu.getSlot(last - 1).set(ItemStack.EMPTY);
@@ -168,7 +168,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 
 		// Up to the top with the scroll bar, which must not throw anything away or pick anything up.
 		double[] bar = context.computeOnClient(minecraft -> {
-			var area = ((StorageScreen) minecraft.gui.screen()).extraAreas().getFirst();
+			var area = ((StorageScreen) minecraft.gui.screen()).extraAreas().getLast();
 			double scale = minecraft.getWindow().getGuiScale();
 			return new double[] {(area.getX() + area.getWidth() / 2.0) * scale, (area.getY() + area.getHeight() - 8) * scale, (area.getY() + 4) * scale};
 		});
@@ -202,6 +202,13 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 		context.getInput().resizeWindow(1920, 1080);
 		context.waitTicks(3);
 		context.takeScreenshot(TestScreenshotOptions.of(picture + suffix + "_full").disableCounterPrefix().withSize(1920, 1080));
+		// With small pixels everything fits.
+		context.runOnClient(minecraft -> minecraft.options.guiScale().set(2));
+		context.getInput().resizeWindow(1920, 1079);
+		context.getInput().resizeWindow(1920, 1080);
+		context.waitTicks(3);
+		context.takeScreenshot(TestScreenshotOptions.of(picture + suffix + "_small_scale").disableCounterPrefix().withSize(1920, 1080));
+		context.runOnClient(minecraft -> minecraft.options.guiScale().set(0));
 		context.getInput().resizeWindow(width, height);
 		context.waitTicks(3);
 	}

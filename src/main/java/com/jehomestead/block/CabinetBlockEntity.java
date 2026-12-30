@@ -100,7 +100,7 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 
 	@Override
 	public int getContainerSize() {
-		return layout().slots() + tier.extraSlots();
+		return layout() == StorageLayout.FRIDGE ? tier.fridgeSlots() : tier.slots();
 	}
 
 	/** Hoppers reach everything from every side. The fridge's upper half needs this to pass them on. */

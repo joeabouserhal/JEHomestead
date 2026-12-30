@@ -15,6 +15,7 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.FreezerBlock;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.StorageUpgradeItem;
@@ -43,6 +44,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
 		builder.add(TierChestBlock.LARGE_TITLE_KEY, "Large %s");
+		builder.add(StorageScreen.SORT_KEY, "Sort");
 		builder.add(StorageUpgradeItem.NEXT_KEY, "This needs the %s next");
 		builder.add(StorageUpgradeItem.FINISHED_KEY, "This has the best upgrade already");
 		builder.add(StorageUpgradeItem.PAIR_KEY, "A double chest needs two upgrades");
@@ -216,6 +218,12 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
 		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
+		builder.add("jehomestead.guidebook.storage", "Storage");
+		builder.add("jehomestead.guidebook.storage_upgrades", "Sneak and use a storage upgrade on a placed chest, fridge, freezer, wall cabinet or counter with storage.");
+		builder.add("jehomestead.guidebook.storage_order", "Iron comes first, then gold, diamond and netherite. A double chest needs two.");
+		builder.add("jehomestead.guidebook.slots", "%s slots");
+		builder.add("jehomestead.guidebook.storage_furniture", "Furniture holds as much as a chest of the same tier, and a fridge a bit more. It keeps its upgrade when it is broken, but drops what is inside.");
+		builder.add("jehomestead.guidebook.storage_sorting", "The small button at the top right sorts what is inside.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
 		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");
 		builder.add("jehomestead.guidebook.vegetables", "Vegetables");

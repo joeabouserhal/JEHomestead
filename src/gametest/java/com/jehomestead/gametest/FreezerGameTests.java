@@ -109,8 +109,8 @@ public class FreezerGameTests {
 		helper.assertValueEqual(menu.slots.size(), size + 36, "slots of " + title);
 
 		for (Slot slot : menu.slots) {
-			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= layout.width(9) && slot.y + 16 <= layout.height(size / 9), "slot " + slot.index + " is outside");
-			helper.assertTrue(slot.index < size == slot.y < layout.inventoryTop(size / 9), "slot " + slot.index + " is in the wrong part");
+			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getGrid().width() && slot.y + 16 <= menu.getGrid().height(size / 9), "slot " + slot.index + " is outside");
+			helper.assertTrue(slot.index < size == slot.y < menu.getGrid().inventoryTop(size / 9), "slot " + slot.index + " is in the wrong part");
 		}
 
 		menu.quickMoveStack(player, size + 27);

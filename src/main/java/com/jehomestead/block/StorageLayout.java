@@ -7,22 +7,19 @@ package com.jehomestead.block;
 public enum StorageLayout {
 	DRAWERS(3, 176, 19, 32, 1, 0, 1),
 	DOORS(3, 224, 22, 25, 1, 0, 1),
-	/** Two rows on each shelf. */
+	/** Two rows on each shelf, or three when it is upgraded. */
 	FRIDGE(6, 190, 17, 18, 2, 3, 5),
 	FREEZER(3, 190, 24, 18, 3, 0, 13),
 	/** Two joined freezers, with a basket each. */
 	LARGE_FREEZER(6, 190, 18, 18, 3, 4, 5),
 	CHEST(3, 190, 17, 18, 1, 0, 9),
-	/** Upgraded, with two rows in each drawer. */
+	/** Upgraded, with two or three rows in each drawer. */
 	DEEP_DRAWERS(3, 176, 18, 18, 2, 12, 2),
-	/** Upgraded, with two rows on each shelf. */
+	/** Upgraded, with two or three rows on each shelf. */
 	HIGH_SHELVES(3, 224, 22, 18, 2, 7, 6);
 
-	private static final int SLOT = 18;
-	private static final int COLUMNS = 9;
-	/** For more slots than a double chest has. */
-	private static final int WIDE_COLUMNS = 12;
-	private static final int LARGEST_NARROW = 54;
+	/** Without any upgrades. */
+	static final int COLUMNS = 9;
 	/** The size of the panel with the player's inventory. */
 	public static final int INVENTORY_WIDTH = 176;
 	public static final int INVENTORY_HEIGHT = 100;
@@ -65,48 +62,33 @@ public enum StorageLayout {
 		};
 	}
 
-	/** Rows that belong together: a drawer, a shelf or a basket. */
+	/** How many rows belong together in the picture: those of a drawer, a shelf or a basket. */
 	public int groupSize() {
 		return groupSize;
 	}
 
-	public int groupHeight() {
-		return groupSize * rowDistance + groupGap;
+	/** Upgraded furniture always has three drawers or shelves in a window with enough room. */
+	int groupSize(int allRows, StorageTier tier) {
+		return tier != StorageTier.NONE && groupSize == 2 && allRows != 6 ? 3 : groupSize;
 	}
 
-	public static int columns(int slots) {
-		return slots > LARGEST_NARROW ? WIDE_COLUMNS : COLUMNS;
+	int width() {
+		return width;
 	}
 
-	/** Always whole drawers, shelves or baskets. There may be room left in the last one. */
-	public int rows(int slots) {
-		return Math.ceilDiv(slots, columns(slots) * groupSize) * groupSize;
+	int firstRow() {
+		return firstRow;
 	}
 
-	public int width(int columns) {
-		return width + (columns - COLUMNS) * SLOT;
+	int rowDistance() {
+		return rowDistance;
 	}
 
-	/** Where items are drawn in the first column. */
-	public int firstColumn() {
-		return (width - COLUMNS * SLOT) / 2 + 1;
+	public int groupGap() {
+		return groupGap;
 	}
 
-	/** The left edge of the player's inventory, which is in the middle. */
-	public int inventoryLeft(int columns) {
-		return (width(columns) - INVENTORY_WIDTH) / 2;
-	}
-
-	/** @param rows how many are shown */
-	public int inventoryTop(int rows) {
-		return rowTop(rows - 1) + rowDistance + (rows / groupSize - (rows - 1) / groupSize) * groupGap + bottom;
-	}
-
-	public int height(int rows) {
-		return inventoryTop(rows) + INVENTORY_HEIGHT;
-	}
-
-	public int rowTop(int row) {
-		return firstRow + row * rowDistance + row / groupSize * groupGap;
+	int bottom() {
+		return bottom;
 	}
 }

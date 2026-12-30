@@ -35,6 +35,26 @@ Tables, chairs, counters, sinks, wall cabinets, wooden plates and trays come in 
 
 Hoppers and comparators work with everything that has storage, and with both halves of the fridge. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
 
+## Storage
+
+Chests come in four more tiers. They have the wood of vanilla's chest with metal edges, join into double chests, and do everything that vanilla's do.
+
+| | Slots | Double chest | Fridge of this tier |
+|---|---|---|---|
+| **Iron Chest** | 72 | 144 | 108 |
+| **Golden Chest** | 108 | 216 | 144 |
+| **Diamond Chest** | 162 | 324 | 180 |
+| **Netherite Chest** | 216 | 432 | 252 |
+
+No explosion breaks a netherite chest, and its item doesn't burn.
+
+- **Storage upgrades:** four iron ingots, gold ingots or diamonds in the corners and four planks between them. The netherite one has a netherite ingot in the middle, obsidian in the corners and four planks. A chest and the next upgrade also make the next chest in the crafting grid.
+- **Upgrading:** sneak and use an upgrade on a chest, fridge, chest freezer, wall cabinet or counter with drawers or doors that is already placed. What is inside stays there, and so do its name and direction. The tiers go in order. Furniture holds as much as a chest of the same tier, and a fridge a bit more. A double chest needs two upgrades. Joined freezers are upgraded one at a time.
+- **Upgraded furniture** looks the same from outside, and has handles and edges of metal in its screen. When it is broken, it drops what is inside but keeps its upgrade.
+- **Sorting:** the small button at the top right of these screens fills up stacks and puts similar items together. Double chests and joined freezers are sorted as one. Your inventory stays as it is.
+
+What doesn't fit in the window scrolls with the mouse wheel or the bar at the side.
+
 ## Windows
 
 Six designs to put in place of glass panes: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. They drop when broken, even without Silk Touch.
