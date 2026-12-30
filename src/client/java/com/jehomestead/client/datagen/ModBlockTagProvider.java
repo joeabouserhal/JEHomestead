@@ -2,14 +2,17 @@ package com.jehomestead.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.StorageTier;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -34,6 +37,14 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		});
 		builder(BlockTags.GUARDED_BY_PIGLINS).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER)).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
+		Chests.blocks().forEach(chest -> {
+			builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
+			builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
+			builder(ConventionalBlockTags.CHESTS).add(key(chest));
+		});
+		// These would break it no matter how much it withstands.
+		builder(BlockTags.WITHER_IMMUNE).add(key(Chests.of(StorageTier.NETHERITE).block()));
+		builder(BlockTags.DRAGON_IMMUNE).add(key(Chests.of(StorageTier.NETHERITE).block()));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(BlockTags.CROPS).add(key(vegetable.crop()));
 			builder(BlockTags.SWORD_EFFICIENT).add(key(vegetable.wild()));

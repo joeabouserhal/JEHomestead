@@ -17,6 +17,7 @@
 			"com.jehomestead.gametest.FurnitureWorkbenchGameTests",
 			"com.jehomestead.gametest.FridgeGameTests",
 			"com.jehomestead.gametest.FreezerGameTests",
+			"com.jehomestead.gametest.TierChestGameTests",
 			"com.jehomestead.gametest.SinkGameTests",
 			"com.jehomestead.gametest.WindowGameTests",
 			"com.jehomestead.gametest.OldNameGameTests",
@@ -35,7 +36,8 @@
 			"com.jehomestead.gametest.GlassCutterScreenshotTest",
 			"com.jehomestead.gametest.JeiScreenshotTest",
 			"com.jehomestead.gametest.TablewareScreenshotTest",
-			"com.jehomestead.gametest.SinkScreenshotTest"
+			"com.jehomestead.gametest.SinkScreenshotTest",
+			"com.jehomestead.gametest.TierChestScreenshotTest"
 		]
 	},
 	"depends": {

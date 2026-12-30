@@ -3,7 +3,7 @@ package com.jehomestead.gametest;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import com.jehomestead.block.FreezerBlockEntity;
+import com.jehomestead.block.LiddedBlockEntity;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageLayout;
 import com.jehomestead.block.StorageMenu;
@@ -109,8 +109,8 @@ public class FreezerGameTests {
 		helper.assertValueEqual(menu.slots.size(), size + 36, "slots of " + title);
 
 		for (Slot slot : menu.slots) {
-			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= layout.width() && slot.y + 16 <= layout.height(), "slot " + slot.index + " is outside");
-			helper.assertTrue(slot.index < size == slot.y < layout.inventoryTop(), "slot " + slot.index + " is in the wrong part");
+			helper.assertTrue(slot.x >= 0 && slot.x + 16 <= layout.width(9) && slot.y + 16 <= layout.height(size / 9), "slot " + slot.index + " is outside");
+			helper.assertTrue(slot.index < size == slot.y < layout.inventoryTop(size / 9), "slot " + slot.index + " is in the wrong part");
 		}
 
 		menu.quickMoveStack(player, size + 27);
@@ -182,8 +182,8 @@ public class FreezerGameTests {
 		helper.setBlock(ONE, ModBlocks.FREEZER.defaultBlockState().setValue(ChestBlock.TYPE, ChestType.LEFT));
 	}
 
-	private static FreezerBlockEntity freezer(GameTestHelper helper, BlockPos pos) {
-		return helper.getBlockEntity(pos, FreezerBlockEntity.class);
+	private static LiddedBlockEntity freezer(GameTestHelper helper, BlockPos pos) {
+		return helper.getBlockEntity(pos, LiddedBlockEntity.class);
 	}
 
 	private static ChestType type(GameTestHelper helper, BlockPos pos) {

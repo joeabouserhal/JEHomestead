@@ -7,7 +7,9 @@ import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.StorageTier;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.recipe.BlendingRecipe;
@@ -22,10 +24,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
@@ -77,6 +81,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			sweets();
 			kitchen();
+			storage();
 			drinks();
 		}
 
@@ -552,6 +557,30 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("S")
 					.unlockedBy(getHasName(Items.IRON_INGOT), has(ItemTags.IRON_TOOL_MATERIALS))
 					.save(output);
+		}
+
+		private void storage() {
+			for (Chests.Chest chest : Chests.ALL) {
+				Item material = chest.tier().material();
+				boolean netherite = chest.tier() == StorageTier.NETHERITE;
+				ShapedRecipeBuilder upgrade = shaped(RecipeCategory.DECORATIONS, chest.upgrade())
+						.define('M', netherite ? Items.OBSIDIAN : material)
+						.define('P', ItemTags.PLANKS)
+						.pattern("MPM");
+
+				if (netherite) {
+					upgrade.define('N', material).pattern("PNP");
+				} else {
+					upgrade.pattern("P P");
+				}
+
+				upgrade.pattern("MPM").unlockedBy(getHasName(material), has(material)).save(output);
+				shapeless(RecipeCategory.DECORATIONS, chest.block())
+						.requires(chest.previous())
+						.requires(chest.upgrade())
+						.unlockedBy(getHasName(chest.upgrade()), has(chest.upgrade()))
+						.save(output);
+			}
 		}
 
 		private void sandwich(ItemLike result, ItemLike filling) {

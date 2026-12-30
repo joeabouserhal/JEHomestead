@@ -15,6 +15,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlock;
 import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.ChairBlock;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
@@ -28,6 +29,7 @@ import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
+import com.jehomestead.client.render.ChestTrimRenderer;
 import com.jehomestead.client.render.CountertopModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
@@ -57,10 +59,12 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.special.ChestSpecialRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -123,6 +127,7 @@ public class ModModelProvider extends FabricModelProvider {
 		tableware(generators);
 		fridge(generators);
 		freezer(generators);
+		Chests.ALL.forEach(chest -> chest(generators, chest));
 		Windows.ALL.forEach(window -> window(generators, window));
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
 		ModPlants.FRUITS.forEach(fruit -> {
@@ -159,6 +164,15 @@ public class ModModelProvider extends FabricModelProvider {
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 		generators.itemModelOutput.accept(ModBlocks.FREEZER_ITEM,
 				ItemModelUtils.composite(ItemModelUtils.plainModel(body), ItemModelUtils.plainModel(body.withSuffix("_lid"))));
+	}
+
+	/** TierChestRenderer draws the block. The item is vanilla's chest with the metal on it. */
+	private static void chest(BlockModelGenerators generators, Chests.Chest chest) {
+		generators.createParticleOnlyBlock(chest.block(), Blocks.OAK_PLANKS);
+		Identifier base = ModelLocationUtils.getModelLocation(Items.CHEST);
+		ItemModel.Unbaked wood = ItemModelUtils.isXmas(ItemModelUtils.specialModel(base, new ChestSpecialRenderer.Unbaked(ChestSpecialRenderer.CHRISTMAS.single())),
+				ItemModelUtils.specialModel(base, new ChestSpecialRenderer.Unbaked(ChestSpecialRenderer.REGULAR.single())));
+		generators.itemModelOutput.accept(chest.block().asItem(), ItemModelUtils.composite(wood, ItemModelUtils.specialModel(base, new ChestTrimRenderer.Unbaked(chest.tier()))));
 	}
 
 	/** WindowModel draws the block. The item is flat, like that of vanilla's panes, with a frame around it. */
@@ -515,6 +529,7 @@ public class ModModelProvider extends FabricModelProvider {
 	public void generateItemModels(ItemModelGenerators generators) {
 		ModItems.ALL.forEach(item -> generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
 		generators.generateFlatItem(ModItems.GUIDEBOOK, ModelTemplates.FLAT_ITEM);
+		Chests.ALL.forEach(chest -> generators.generateFlatItem(chest.upgrade(), ModelTemplates.FLAT_ITEM));
 		generators.generateFlatItem(ModItems.KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}
 }

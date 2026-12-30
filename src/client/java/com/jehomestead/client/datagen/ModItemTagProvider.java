@@ -3,6 +3,7 @@ package com.jehomestead.client.datagen;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.PlateBlock;
@@ -44,6 +45,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(PlateBlock.PLATE_FOODS).add(key(Items.CAKE));
 
+		Chests.blocks().forEach(chest -> builder(ConventionalItemTags.CHESTS).add(key(chest.asItem())));
 		builder(COMMON_KNIVES).add(key(ModItems.KNIFE));
 		builder(CuttingBoardBlock.KNIVES).addTag(COMMON_KNIVES);
 		builder(ItemTags.DURABILITY_ENCHANTABLE).add(key(ModItems.KNIFE));

@@ -12,6 +12,7 @@ import pathlib
 import struct
 import zlib
 
+import chest_art
 import furniture_art as furniture
 import kitchen_art as kitchen
 import plant_art as plants
@@ -1108,6 +1109,11 @@ def main():
         file = ASSETS / f"textures/{name}.png"
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(png(pixels))
+    chest_pictures = chest_art.textures()
+    for name, pixels in chest_pictures.items():
+        file = ASSETS / f"textures/{name}.png"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(png(pixels))
     atlas = ASSETS.parent / "minecraft/atlases/blocks.json"
     atlas.parent.mkdir(parents=True, exist_ok=True)
     atlas.write_text(window_art.atlas(ASSETS.name), encoding="utf-8", newline="\n")
@@ -1121,7 +1127,7 @@ def main():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(png(pixels))
     (ASSETS / "icon.png").write_bytes(png(upscale(render("fried_egg_sandwich"), 8)))
-    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(plain_blocks) + len(window_pictures) + len(gui)} textures and the mod icon")
+    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(plain_blocks) + len(window_pictures) + len(chest_pictures) + len(gui)} textures and the mod icon")
 
 
 if __name__ == "__main__":

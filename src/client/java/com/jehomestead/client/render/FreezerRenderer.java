@@ -1,7 +1,7 @@
 package com.jehomestead.client.render;
 
 import com.jehomestead.JEHomestead;
-import com.jehomestead.block.FreezerBlockEntity;
+import com.jehomestead.block.LiddedBlockEntity;
 import com.jehomestead.block.ModBlocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.Vec3;
 
 /** Draws the lid, which swings like a chest's. The rest of the freezer is an ordinary block model. */
-public class FreezerRenderer implements BlockEntityRenderer<FreezerBlockEntity, FreezerRenderState> {
+public class FreezerRenderer implements BlockEntityRenderer<LiddedBlockEntity, FreezerRenderState> {
 	private static final Identifier LID = JEHomestead.id("chest_freezer_lid");
 	private static final float HINGE_HEIGHT = 11 / 16.0F;
 	private static final float HINGE_DEPTH = 14 / 16.0F;
@@ -42,7 +42,7 @@ public class FreezerRenderer implements BlockEntityRenderer<FreezerBlockEntity, 
 	}
 
 	@Override
-	public void extractRenderState(FreezerBlockEntity freezer, FreezerRenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
+	public void extractRenderState(LiddedBlockEntity freezer, FreezerRenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
 		BlockEntityRenderer.super.extractRenderState(freezer, state, partialTick, cameraPos, crumbling);
 		BlockState block = freezer.getBlockState();
 		ChestType type = block.getValue(ChestBlock.TYPE);

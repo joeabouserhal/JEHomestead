@@ -5,15 +5,21 @@ package com.jehomestead.block;
  * the furniture, so its rows are further apart than in a chest. Below it is the player's inventory.
  */
 public enum StorageLayout {
-	DRAWERS(3, 176, 19, 32, 1, 0, 116),
-	DOORS(3, 224, 22, 25, 1, 0, 98),
+	DRAWERS(3, 176, 19, 32, 1, 0, 1),
+	DOORS(3, 224, 22, 25, 1, 0, 1),
 	/** Two rows on each shelf. */
-	FRIDGE(6, 190, 17, 18, 2, 3, 139),
-	FREEZER(3, 190, 24, 18, 3, 0, 91),
+	FRIDGE(6, 190, 17, 18, 2, 3, 5),
+	FREEZER(3, 190, 24, 18, 3, 0, 13),
 	/** Two joined freezers, with a basket each. */
-	LARGE_FREEZER(6, 190, 18, 18, 3, 4, 139);
+	LARGE_FREEZER(6, 190, 18, 18, 3, 4, 5),
+	/** The only one with more rows than fit in a small window. */
+	CHEST(3, 190, 17, 18, 1, 0, 9);
 
-	public static final int COLUMNS = 9;
+	private static final int SLOT = 18;
+	private static final int COLUMNS = 9;
+	/** For more slots than a double chest has. */
+	private static final int WIDE_COLUMNS = 12;
+	private static final int LARGEST_NARROW = 54;
 	/** The size of the panel with the player's inventory. */
 	public static final int INVENTORY_WIDTH = 176;
 	public static final int INVENTORY_HEIGHT = 100;
@@ -24,41 +30,58 @@ public enum StorageLayout {
 	private final int rowDistance;
 	private final int groupSize;
 	private final int groupGap;
-	private final int inventoryTop;
+	private final int bottom;
 
-	StorageLayout(int rows, int width, int firstRow, int rowDistance, int groupSize, int groupGap, int inventoryTop) {
+	/**
+	 * @param rows without any upgrades
+	 * @param width with nine columns
+	 * @param bottom from below the last row to the player's inventory
+	 */
+	StorageLayout(int rows, int width, int firstRow, int rowDistance, int groupSize, int groupGap, int bottom) {
 		this.rows = rows;
 		this.width = width;
 		this.firstRow = firstRow;
 		this.rowDistance = rowDistance;
 		this.groupSize = groupSize;
 		this.groupGap = groupGap;
-		this.inventoryTop = inventoryTop;
+		this.bottom = bottom;
 	}
 
-	public int rows() {
-		return rows;
-	}
-
+	/** Without any upgrades. */
 	public int slots() {
 		return rows * COLUMNS;
 	}
 
-	public int width() {
-		return width;
+	public static int columns(int slots) {
+		return slots > LARGEST_NARROW ? WIDE_COLUMNS : COLUMNS;
 	}
 
-	public int height() {
-		return inventoryTop + INVENTORY_HEIGHT;
+	/** The last one may not be full. */
+	public static int rows(int slots) {
+		return Math.ceilDiv(slots, columns(slots));
+	}
+
+	public int width(int columns) {
+		return width + (columns - COLUMNS) * SLOT;
+	}
+
+	/** Where items are drawn in the first column. */
+	public int firstColumn() {
+		return (width - COLUMNS * SLOT) / 2 + 1;
 	}
 
 	/** The left edge of the player's inventory, which is in the middle. */
-	public int inventoryLeft() {
-		return (width - INVENTORY_WIDTH) / 2;
+	public int inventoryLeft(int columns) {
+		return (width(columns) - INVENTORY_WIDTH) / 2;
 	}
 
-	public int inventoryTop() {
-		return inventoryTop;
+	/** @param rows how many are shown */
+	public int inventoryTop(int rows) {
+		return rowTop(rows - 1) + rowDistance + (rows / groupSize - (rows - 1) / groupSize) * groupGap + bottom;
+	}
+
+	public int height(int rows) {
+		return inventoryTop(rows) + INVENTORY_HEIGHT;
 	}
 
 	public int rowTop(int row) {

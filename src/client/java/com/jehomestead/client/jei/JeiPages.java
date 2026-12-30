@@ -12,12 +12,14 @@ import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.client.screen.BlenderScreen;
+import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
 import com.jehomestead.recipe.ModRecipes;
 
 import mezz.jei.api.IModPlugin;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -30,6 +32,7 @@ import mezz.jei.api.registration.ISubtypeRegistration;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
@@ -98,10 +101,16 @@ public class JeiPages implements IModPlugin {
 				0, BlenderBlockEntity.RESULT, BlenderBlockEntity.SLOTS, PLAYER_SLOTS);
 	}
 
-	/** Clicking the arrow in the blender's menu shows all drinks. */
+	/** Clicking the arrow in the blender's menu shows all drinks. JEI's list keeps away from scroll bars. */
 	@Override
 	public void registerGuiHandlers(IGuiHandlerRegistration registration) {
 		registration.addRecipeClickArea(BlenderScreen.class, BlenderScreen.ARROW_X, BlenderScreen.ARROW_Y,
 				BlenderScreen.ARROW_WIDTH, BlenderScreen.ARROW_HEIGHT, BLENDING);
+		registration.addGuiContainerHandler(StorageScreen.class, new IGuiContainerHandler<>() {
+			@Override
+			public List<Rect2i> getGuiExtraAreas(StorageScreen screen) {
+				return screen.extraAreas();
+			}
+		});
 	}
 }

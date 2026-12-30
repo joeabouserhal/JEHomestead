@@ -124,8 +124,12 @@ public final class ModBlocks {
 	public static final Item FREEZER_ITEM = Registry.register(BuiltInRegistries.ITEM, FREEZER_ITEM_KEY,
 			new BlockItem(FREEZER, new Item.Properties().setId(FREEZER_ITEM_KEY).useBlockDescriptionPrefix()));
 
-	public static final BlockEntityType<FreezerBlockEntity> FREEZER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
-			JEHomestead.id("chest_freezer"), FabricBlockEntityTypeBuilder.create(FreezerBlockEntity::new, FREEZER).build());
+	public static final BlockEntityType<LiddedBlockEntity> FREEZER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("chest_freezer"), FabricBlockEntityTypeBuilder.create((pos, state) -> new LiddedBlockEntity(ModBlocks.FREEZER_ENTITY, pos, state), FREEZER).build());
+
+	public static final BlockEntityType<LiddedBlockEntity> CHEST_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("chest"), FabricBlockEntityTypeBuilder.create(
+					(pos, state) -> new LiddedBlockEntity(ModBlocks.CHEST_ENTITY, pos, state), Chests.blocks().toArray(Block[]::new)).build());
 
 	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.of(Counters.storageBlocks(), Counters.wallCabinets(), Stream.of(FRIDGE)).flatMap(Function.identity()).toArray(Block[]::new)).build());

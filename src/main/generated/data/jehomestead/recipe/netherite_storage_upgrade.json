@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "M": "minecraft:obsidian",
+    "N": "minecraft:netherite_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "MPM",
+    "PNP",
+    "MPM"
+  ],
+  "result": {
+    "id": "jehomestead:netherite_storage_upgrade"
+  }
+}

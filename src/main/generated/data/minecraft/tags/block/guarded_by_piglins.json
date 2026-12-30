@@ -40,6 +40,10 @@
     "jehomestead:crimson_wall_cabinet",
     "jehomestead:warped_wall_cabinet",
     "jehomestead:fridge",
-    "jehomestead:chest_freezer"
+    "jehomestead:chest_freezer",
+    "jehomestead:iron_chest",
+    "jehomestead:golden_chest",
+    "jehomestead:diamond_chest",
+    "jehomestead:netherite_chest"
   ]
 }

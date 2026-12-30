@@ -119,6 +119,10 @@
     "jehomestead:poplar_wall_cabinet",
     "jehomestead:bamboo_wall_cabinet",
     "jehomestead:crimson_wall_cabinet",
-    "jehomestead:warped_wall_cabinet"
+    "jehomestead:warped_wall_cabinet",
+    "jehomestead:iron_chest",
+    "jehomestead:golden_chest",
+    "jehomestead:diamond_chest",
+    "jehomestead:netherite_chest"
   ]
 }

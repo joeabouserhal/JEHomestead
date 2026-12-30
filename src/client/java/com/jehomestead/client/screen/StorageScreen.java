@@ -1,5 +1,7 @@
 package com.jehomestead.client.screen;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
@@ -8,13 +10,18 @@ import com.jehomestead.block.Countertop;
 import com.jehomestead.block.StorageLayout;
 import com.jehomestead.block.StorageMenu;
 
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 /** The inside of the furniture, with vanilla's own panel for the player's inventory below it. */
 public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
@@ -27,6 +34,21 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	/** The upper edge of a chest's screen, and where the inventory starts in it. */
 	private static final int CHEST_EDGE = 4;
 	private static final int CHEST_INVENTORY = 126;
+	/** What the pictures of the chests are made of, from top to bottom: the lid, one row, and the front. */
+	private static final int LID = 16;
+	private static final int ROW = 18;
+	private static final int FRONT = 8;
+	/** Where the same parts are for twelve columns, and below them a slot and the scroll bar's handle. */
+	private static final int WIDE = 64;
+	private static final int EXTRAS = 128;
+	private static final int HANDLE = 20;
+	private static final int HANDLE_WIDTH = 10;
+	private static final int HANDLE_HEIGHT = 15;
+	/** The scroll bar stands to the right of the storage. */
+	private static final int SCROLL_BAR_WIDTH = 14;
+	private static final int SCROLL_BAR_TOP = 13;
+	/** As many as in a double chest. Every window has room for them. */
+	private static final int LEAST_ROWS = 6;
 	private static final int COUNTERTOP = 15;
 	private static final int TILE = 16;
 	private static final int VANILLA_TEXT = 0xFF404040;
@@ -43,29 +65,169 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private final int titleColor;
 	/** Stone is too speckled for text without a shadow. */
 	private final boolean titleShadow;
+	private final Identifier tierTexture;
+	private final int columns;
+	private final int rows;
+	private final List<SlotWidget> slots = new ArrayList<>();
+	/** How many rows fit in the window, and which one is at the top. */
+	private int visibleRows;
+	private int firstRow;
+	private boolean scrolling;
 
 	public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title, menu.getLayout().width(), menu.getLayout().height());
+		super(menu, inventory, title, menu.getLayout().width(menu.getColumns()), menu.getLayout().height(menu.getRows()));
 		layout = menu.getLayout();
 		counter = Counters.ALL.stream().filter(entry -> Stream.concat(entry.blocks(), Stream.of(entry.wallCabinet())).anyMatch(menu.getState()::is)).findFirst().orElse(null);
 		// Cabinets on a wall have no top. They are framed with the same wood.
 		Countertop countertop = menu.getState().getValueOrElse(Countertop.PROPERTY, Countertop.WOOD);
-		top = counter == null ? null : countertop.block(counter);
+		top = counter != null ? countertop.block(counter) : layout == StorageLayout.CHEST ? Blocks.OAK_PLANKS : null;
+		tierTexture = JEHomestead.id("textures/gui/container/" + menu.getTier().getSerializedName() + "_storage.png");
+		columns = menu.getColumns();
+		rows = menu.getRows();
 		topBorder = countertop.hasBorder() ? 1 : 0;
-		boolean stone = top != null && top != counter.strippedLog();
+		boolean stone = counter != null && top != counter.strippedLog();
 		titleColor = top != null && brightness(top) < (stone ? 160 : 110) ? LIGHT_TEXT : DARK_TEXT;
 		titleShadow = stone && titleColor == LIGHT_TEXT;
-		titleLabelX = layout.inventoryLeft() + 8;
+		titleLabelX = layout == StorageLayout.CHEST ? 8 : layout.inventoryLeft(columns) + 8;
 		titleLabelY = layout == StorageLayout.LARGE_FREEZER ? 3 : 4;
-		inventoryLabelX = layout.inventoryLeft() + 8;
-		inventoryLabelY = layout.inventoryTop() + 6;
+		inventoryLabelX = layout.inventoryLeft(columns) + 8;
+	}
+
+	/** Called whenever the window changes its size. */
+	@Override
+	protected void updateSlotWidgets() {
+		visibleRows = rows;
+
+		while (visibleRows > LEAST_ROWS && layout.height(visibleRows) > height) {
+			visibleRows--;
+		}
+
+		topPos = (height - layout.height(visibleRows)) / 2;
+		inventoryLabelY = layout.inventoryTop(visibleRows) + 6;
+		slots.clear();
+		// The menu puts the inventory below all rows.
+		int hidden = layout.inventoryTop(rows) - layout.inventoryTop(visibleRows);
+
+		for (Slot slot : menu.slots) {
+			SlotWidget widget = new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft));
+
+			if (slot.index >= menu.getSlotCount()) {
+				widget.setY(widget.getY() - hidden);
+			}
+
+			slots.add(widget);
+		}
+
+		showFrom(firstRow);
+	}
+
+	/** Moves the slots of the rows that can be seen now, and leaves the others out. */
+	private void showFrom(int row) {
+		firstRow = Math.clamp(row, 0, rows - visibleRows);
+		List<SlotWidget> shown = new ArrayList<>();
+
+		for (SlotWidget widget : slots) {
+			int index = widget.slot().index;
+			int place = index / columns - firstRow;
+
+			if (index >= menu.getSlotCount()) {
+				shown.add(widget);
+			} else if (place >= 0 && place < visibleRows) {
+				widget.setY(topPos + layout.rowTop(place) - 1);
+				shown.add(widget);
+			}
+		}
+
+		setSlotWidgets(shown);
+	}
+
+	private boolean canScroll() {
+		return visibleRows < rows;
+	}
+
+	private int scrollBarBottom() {
+		return layout.inventoryTop(visibleRows) - 2;
+	}
+
+	private int scrollBarLeft() {
+		return leftPos + imageWidth + 1;
+	}
+
+	private boolean isOnScrollBar(double x, double y) {
+		return canScroll() && x >= scrollBarLeft() && x < scrollBarLeft() + SCROLL_BAR_WIDTH && y >= topPos + SCROLL_BAR_TOP && y < topPos + scrollBarBottom();
+	}
+
+	/** What is on the screen besides the storage and the inventory. JEI leaves this free. */
+	public List<Rect2i> extraAreas() {
+		return canScroll() ? List.of(new Rect2i(scrollBarLeft(), topPos + SCROLL_BAR_TOP, SCROLL_BAR_WIDTH, scrollBarBottom() - SCROLL_BAR_TOP)) : List.of();
+	}
+
+	@Override
+	public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+		if (super.mouseScrolled(x, y, scrollX, scrollY)) {
+			return true;
+		}
+
+		if (!canScroll() || scrollY == 0) {
+			return false;
+		}
+
+		showFrom(firstRow - (int) Math.signum(scrollY));
+		return true;
+	}
+
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (event.isLeftMouse() && isOnScrollBar(event.x(), event.y())) {
+			scrolling = true;
+			dragTo(event.y());
+			return true;
+		}
+
+		return super.mouseClicked(event, doubleClick);
+	}
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (scrolling) {
+			dragTo(event.y());
+			return true;
+		}
+
+		return super.mouseDragged(event, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (scrolling) {
+			scrolling = false;
+			return true;
+		}
+
+		return super.mouseReleased(event);
+	}
+
+	private void dragTo(double y) {
+		double place = (y - topPos - SCROLL_BAR_TOP - 2 - HANDLE_HEIGHT / 2.0) / handleWay();
+		showFrom((int) Math.round(Math.clamp(place, 0, 1) * (rows - visibleRows)));
+	}
+
+	/** How far the handle can move. */
+	private int handleWay() {
+		return scrollBarBottom() - SCROLL_BAR_TOP - HANDLE_HEIGHT - 4;
+	}
+
+	/** Items are only thrown away next to what is really drawn. */
+	@Override
+	protected boolean hasClickedOutside(double x, double y) {
+		return !isOnScrollBar(x, y) && (x < leftPos || y < topPos || x >= leftPos + imageWidth || y >= topPos + layout.height(visibleRows));
 	}
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
 		// The gap above the inventory is left open.
-		int bottom = layout.inventoryTop() - 2;
+		int bottom = layout.inventoryTop(visibleRows) - 2;
 
 		switch (layout) {
 			case DRAWERS -> {
@@ -81,13 +243,47 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 			case FRIDGE -> overlay(graphics, FRIDGE, bottom);
 			case FREEZER -> overlay(graphics, FREEZER, bottom);
 			case LARGE_FREEZER -> overlay(graphics, LARGE_FREEZER, bottom);
+			case CHEST -> {
+				block(graphics, top, 0, 0, 0, imageWidth, bottom);
+				chest(graphics);
+			}
 		}
 
-		int x = leftPos + layout.inventoryLeft();
-		int y = topPos + layout.inventoryTop();
+		int x = leftPos + layout.inventoryLeft(columns);
+		int y = topPos + layout.inventoryTop(visibleRows);
 		graphics.blit(GuiPipeline.TEXTURED, CHEST, x, y, 0, 0, StorageLayout.INVENTORY_WIDTH, CHEST_EDGE, 256, 256);
 		graphics.blit(GuiPipeline.TEXTURED, CHEST, x, y + CHEST_EDGE, 0, CHEST_INVENTORY,
 				StorageLayout.INVENTORY_WIDTH, StorageLayout.INVENTORY_HEIGHT - CHEST_EDGE, 256, 256);
+	}
+
+	/** The metal and the shading on the wood. */
+	private void chest(GuiGraphicsExtractor graphics) {
+		int picture = imageWidth == layout.width(9) ? 0 : WIDE;
+		int front = LID + visibleRows * ROW;
+		part(graphics, 0, 0, 0, picture, imageWidth, LID);
+
+		for (int row = 0; row < visibleRows; row++) {
+			part(graphics, 0, LID + row * ROW, 0, picture + LID, imageWidth, ROW);
+		}
+
+		part(graphics, 0, front, 0, picture + LID + ROW, imageWidth, FRONT);
+
+		// The last row may have fewer slots.
+		for (int index = firstRow * columns; index < Math.min(menu.getSlotCount(), (firstRow + visibleRows) * columns); index++) {
+			part(graphics, layout.firstColumn() - 1 + index % columns * ROW, layout.rowTop(index / columns - firstRow) - 1, 0, EXTRAS, ROW, ROW);
+		}
+
+		if (canScroll()) {
+			int left = imageWidth + 1;
+			int right = left + SCROLL_BAR_WIDTH;
+			graphics.fill(leftPos + left, topPos + SCROLL_BAR_TOP, leftPos + right, topPos + scrollBarBottom(), 0xFF1E1A16);
+			graphics.fill(leftPos + left + 1, topPos + SCROLL_BAR_TOP + 1, leftPos + right - 1, topPos + scrollBarBottom() - 1, 0xFF4A4038);
+			part(graphics, left + 2, SCROLL_BAR_TOP + 2 + handleWay() * firstRow / (rows - visibleRows), HANDLE, EXTRAS, HANDLE_WIDTH, HANDLE_HEIGHT);
+		}
+	}
+
+	private void part(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int width, int height) {
+		graphics.blit(GuiPipeline.TEXTURED, tierTexture, leftPos + x, topPos + y, u, v, width, height, 256, 256);
 	}
 
 	private void overlay(GuiGraphicsExtractor graphics, Identifier texture, int height) {

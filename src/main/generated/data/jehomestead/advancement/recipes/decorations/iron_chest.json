@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_storage_upgrade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:iron_storage_upgrade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:iron_chest"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_storage_upgrade"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:iron_chest"
+    ]
+  }
+}

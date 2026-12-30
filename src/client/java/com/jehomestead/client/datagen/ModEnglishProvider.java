@@ -7,7 +7,9 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.TierChestBlock;
 import com.jehomestead.block.Windows;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FreezerBlock;
@@ -39,6 +41,12 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
+		builder.add(TierChestBlock.LARGE_TITLE_KEY, "Large %s");
+
+		for (Chests.Chest chest : Chests.ALL) {
+			builder.add(chest.block(), words(BuiltInRegistries.BLOCK.getKey(chest.block()).getPath()));
+			builder.add(chest.upgrade(), words(BuiltInRegistries.ITEM.getKey(chest.upgrade()).getPath()));
+		}
 
 		for (Counters.Counter counter : Counters.ALL) {
 			String wood = words(counter.wood().name());

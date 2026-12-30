@@ -1,6 +1,7 @@
 package com.jehomestead.item;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Dining;
@@ -62,6 +63,8 @@ public final class ModCreativeTabs {
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
 					Counters.wallCabinets().forEach(output::accept);
+					Chests.blocks().forEach(output::accept);
+					Chests.ALL.forEach(chest -> output.accept(chest.upgrade()));
 					// Every stone once. The workbench is free in creative mode and makes all others.
 					Tableware.WOODEN.forEach(wooden -> output.accept(wooden.tray()));
 					Tableware.blocks().filter(block -> !(block instanceof TrayBlock)).forEach(output::accept);

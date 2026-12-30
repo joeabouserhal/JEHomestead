@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 import com.jehomestead.block.ChairBlock;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Cushion;
@@ -64,6 +65,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter).apply(top(counter))));
 		Windows.ALL.forEach(window -> dropSelf(window.block()));
 		add(ModBlocks.FREEZER, createNameableBlockEntityTable(ModBlocks.FREEZER));
+		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
 		// Only the lower half drops it.
 		add(ModBlocks.FRIDGE, LootTable.lootTable().withPool(applyExplosionCondition(ModBlocks.FRIDGE, LootPool.lootPool().add(LootItem.lootTableItem(ModBlocks.FRIDGE)
 				.when(MatchBlock.blockMatches(blocks, ModBlocks.FRIDGE, StatePropertiesPredicate.Builder.properties().hasProperty(FridgeBlock.HALF, DoubleBlockHalf.LOWER)))

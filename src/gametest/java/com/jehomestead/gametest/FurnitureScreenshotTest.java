@@ -18,6 +18,8 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -261,10 +263,19 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 	static void pointAtSlot(ClientGameTestContext context, int index) {
 		double[] cursor = context.computeOnClient(minecraft -> {
 			StorageScreen screen = (StorageScreen) minecraft.gui.screen();
-			var layout = screen.getMenu().getLayout();
-			var slot = screen.getMenu().slots.get(index);
 			double scale = minecraft.getWindow().getGuiScale();
-			return new double[] {((screen.width - layout.width()) / 2 + slot.x + 8) * scale, ((screen.height - layout.height()) / 2 + slot.y + 8) * scale};
+
+			for (var child : screen.children()) {
+				if (child instanceof SlotGroup group) {
+					for (SlotWidget slot : group.children()) {
+						if (slot.slot().index == index) {
+							return new double[] {(slot.getX() + 9) * scale, (slot.getY() + 9) * scale};
+						}
+					}
+				}
+			}
+
+			throw new AssertionError("Slot " + index + " is not shown");
 		});
 		context.getInput().setCursorPos(cursor[0], cursor[1]);
 	}

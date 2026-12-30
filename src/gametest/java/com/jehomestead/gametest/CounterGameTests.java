@@ -241,8 +241,8 @@ public class CounterGameTests {
 			for (Slot slot : menu.slots) {
 				boolean inside = slot.index < size;
 				helper.assertTrue(slot.container == (inside ? cabinet : player.getInventory()), "slot " + slot.index + " belongs to the wrong container");
-				helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getLayout().width() && slot.y + 16 <= menu.getLayout().height(), "slot " + slot.index + " is outside");
-				helper.assertTrue(inside == slot.y < menu.getLayout().inventoryTop(), "slot " + slot.index + " is in the wrong part");
+				helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getLayout().width(menu.getColumns()) && slot.y + 16 <= menu.getLayout().height(menu.getRows()), "slot " + slot.index + " is outside");
+				helper.assertTrue(inside == slot.y < menu.getLayout().inventoryTop(menu.getRows()), "slot " + slot.index + " is in the wrong part");
 			}
 
 			menu.quickMoveStack(player, size + 27);
