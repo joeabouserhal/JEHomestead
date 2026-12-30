@@ -2,8 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jeconfections:bell_pepper",
-    "jeconfections:onion",
-    "jeconfections:tomato",
+    [
+      "jeconfections:onion",
+      "jeconfections:onion_slices"
+    ],
+    [
+      "jeconfections:tomato",
+      "jeconfections:tomato_slices"
+    ],
     "minecraft:stick"
   ],
   "result": {

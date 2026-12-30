@@ -41,6 +41,7 @@ public final class ModFoods {
 	public static final FoodProperties ROASTED_CARROT = food(5, 0.6F);
 	public static final FoodProperties GRILLED_CACTUS = food(3, 0.4F);
 	public static final FoodProperties GRILLED_CORN = food(5, 0.6F);
+	public static final FoodProperties POPCORN = food(2, 0.2F);
 	public static final FoodProperties COOKED_RICE = food(3, 0.5F);
 	public static final FoodProperties BAKED_PEAR = food(5, 0.5F);
 
@@ -82,6 +83,7 @@ public final class ModFoods {
 	public static final FoodProperties FISH_AND_CHIPS = food(11, 0.6F);
 	public static final FoodProperties BURGER_BUN = food(3, 0.6F);
 	public static final FoodProperties BACON_AND_EGGS = food(10, 0.8F);
+	public static final FoodProperties OMELETTE = food(9, 0.7F);
 	public static final FoodProperties FULL_BREAKFAST = food(16, 0.8F);
 	public static final FoodProperties LOADED_POTATO = food(11, 0.7F);
 	public static final FoodProperties HAMBURGER = food(11, 0.8F);
@@ -102,9 +104,12 @@ public final class ModFoods {
 	public static final FoodProperties SALMON_NIGIRI = food(4, 0.5F);
 	public static final FoodProperties SALMON_RICE_BOWL = food(10, 0.7F);
 	public static final FoodProperties FRIED_RICE = food(9, 0.6F);
+	public static final FoodProperties ORANGE_CHICKEN = food(11, 0.7F);
 	public static final FoodProperties FISH_STEW = food(9, 0.6F);
 	public static final FoodProperties FISH_BURGER = food(8, 0.7F);
 	public static final FoodProperties FISH_TACOS = food(7, 0.6F);
+	public static final FoodProperties BEEF_TACOS = food(8, 0.7F);
+	public static final FoodProperties PIZZA = food(9, 0.7F);
 	public static final FoodProperties FRUIT_SALAD = food(12, 0.4F);
 	public static final FoodProperties TOMATO_SOUP = food(7, 0.6F);
 	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);
@@ -115,6 +120,7 @@ public final class ModFoods {
 	public static final FoodProperties CHERRY_PIE = food(8, 0.4F);
 	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
 	public static final FoodProperties PANCAKES = food(7, 0.5F);
+	public static final FoodProperties RICE_PUDDING = food(7, 0.5F);
 	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
 	public static final FoodProperties BANANA_BREAD = food(7, 0.5F);

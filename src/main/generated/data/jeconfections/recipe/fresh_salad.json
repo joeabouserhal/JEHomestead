@@ -2,9 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jeconfections:lettuce",
-    "jeconfections:tomato",
-    "jeconfections:cucumber",
-    "jeconfections:onion",
+    [
+      "jeconfections:tomato",
+      "jeconfections:tomato_slices"
+    ],
+    [
+      "jeconfections:cucumber",
+      "jeconfections:cucumber_slices"
+    ],
+    [
+      "jeconfections:onion",
+      "jeconfections:onion_slices"
+    ],
     "minecraft:bowl"
   ],
   "result": {

@@ -8,6 +8,7 @@ import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.guide.GuidebookPayload;
 import com.jeconfections.item.ModItems;
+import com.jeconfections.plant.ModPlants;
 
 import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -39,9 +40,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 16 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 31 meals, 9 sweets, 13 drinks,
+		// 9 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 36 meals, 9 sweets, 13 drinks,
 		// 19 cuts, plate, cutting board, knife, blender and guidebook
-		helper.assertValueEqual(count, 146L, "number of JEConfections recipes");
+		helper.assertValueEqual(count, 154L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -66,6 +67,8 @@ public class RecipeGameTests {
 		craft(helper, ModItems.BUTTERED_TOAST, 1, List.of(), ModItems.TOAST, ModItems.BUTTER);
 		craft(helper, ModItems.JAM_ON_TOAST, 3, List.of(Items.GLASS_BOTTLE),
 				ModItems.TOAST, ModItems.TOAST, ModItems.TOAST, ModItems.SWEET_BERRY_JAM);
+		craft(helper, ModItems.JAM_ON_TOAST, 3, List.of(Items.GLASS_BOTTLE), ModItems.TOAST, ModItems.TOAST, ModItems.TOAST, ModItems.PLUM_JAM);
+		craft(helper, ModItems.JAM_ON_TOAST, 3, List.of(Items.GLASS_BOTTLE), ModItems.TOAST, ModItems.TOAST, ModItems.TOAST, ModItems.NETHER_WART_JAM);
 		craft(helper, ModItems.EGG_ON_TOAST, 1, List.of(), ModItems.TOAST, ModItems.FRIED_EGG);
 
 		for (Item mushroom : MUSHROOMS) {
@@ -98,7 +101,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 146, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 154, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -113,6 +116,29 @@ public class RecipeGameTests {
 		craft(helper, ModItems.FISH_STEW, 1, List.of(), ModItems.COD_FILLET, ModItems.SALMON_SLICE, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES, ModItems.CARROT_STICKS, Items.BOWL);
 		craft(helper, ModItems.FISH_BURGER, 1, List.of(), ModItems.BURGER_BUN, ModItems.COD_FILLET, ModItems.TOMATO_SLICES, ModItems.LETTUCE);
 		craft(helper, ModItems.FISH_TACOS, 1, List.of(), ModItems.CORN, ModItems.COD_FILLET, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void slicesReplaceWholeVegetables(GameTestHelper helper) {
+		craft(helper, ModItems.HAMBURGER, 1, List.of(), ModItems.BURGER_BUN, ModItems.BEEF_PATTY, ModItems.LETTUCE, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES);
+		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER_SLICES, Items.BOWL);
+		craft(helper, ModItems.BLT_SANDWICH, 1, List.of(),
+				Items.AIR, ModItems.BREAD_SLICE, Items.AIR,
+				ModItems.LETTUCE, ModItems.BACON, ModItems.TOMATO_SLICES,
+				Items.AIR, ModItems.BREAD_SLICE, Items.AIR);
+		craft(helper, ModItems.VEGETABLE_SKEWER, 1, List.of(), ModItems.BELL_PEPPER, ModItems.ONION_SLICES, ModItems.TOMATO_SLICES, Items.STICK);
+		craft(helper, ModItems.FRESH_SALAD, 1, List.of(), ModItems.LETTUCE, ModItems.TOMATO_SLICES, ModItems.CUCUMBER, ModItems.ONION_SLICES, Items.BOWL);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void pizzaTacosAndMore(GameTestHelper helper) {
+		craft(helper, ModItems.PIZZA, 1, List.of(), Items.WHEAT, Items.WHEAT, Items.WHEAT, ModItems.TOMATO_SLICES, ModItems.CHEESE);
+		craft(helper, ModItems.OMELETTE, 1, List.of(), Items.BROWN_EGG, ModItems.CHEESE, ModItems.BELL_PEPPER);
+		craft(helper, ModItems.BEEF_TACOS, 1, List.of(), ModItems.CORN, ModItems.BEEF_PATTY, ModItems.LETTUCE, ModItems.TOMATO_SLICES);
+		craft(helper, ModItems.ORANGE_CHICKEN, 1, List.of(), ModItems.COOKED_RICE, ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.ORANGE, Items.BOWL);
+		craft(helper, ModItems.RICE_PUDDING, 1, List.of(Items.BUCKET), ModItems.COOKED_RICE, Items.MILK_BUCKET, Items.SUGAR, Items.BOWL);
 		helper.succeed();
 	}
 
@@ -190,6 +216,7 @@ public class RecipeGameTests {
 		cook(helper, ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
 		cook(helper, ModItems.CORN, ModItems.GRILLED_CORN);
+		cook(helper, ModPlants.VEGETABLES.stream().filter(vegetable -> vegetable.name().equals("corn")).findFirst().orElseThrow().seeds(), ModItems.POPCORN);
 		cook(helper, ModItems.RICE, ModItems.COOKED_RICE);
 		cook(helper, ModItems.PEAR, ModItems.BAKED_PEAR);
 		cook(helper, ModItems.RAW_BACON, ModItems.BACON);
@@ -252,6 +279,8 @@ public class RecipeGameTests {
 				Map.entry(ModItems.SALMON_RICE_BOWL, Items.BOWL),
 				Map.entry(ModItems.FRIED_RICE, Items.BOWL),
 				Map.entry(ModItems.FISH_STEW, Items.BOWL),
+				Map.entry(ModItems.ORANGE_CHICKEN, Items.BOWL),
+				Map.entry(ModItems.RICE_PUDDING, Items.BOWL),
 				Map.entry(ModItems.FRUIT_SALAD, Items.BOWL),
 				Map.entry(ModItems.MUTTON_SKEWER, Items.STICK),
 				Map.entry(ModItems.FUNGUS_SKEWER, Items.STICK),

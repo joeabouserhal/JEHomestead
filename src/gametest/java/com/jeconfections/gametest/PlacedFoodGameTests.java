@@ -44,6 +44,8 @@ public class PlacedFoodGameTests {
 			Map.entry(ModItems.SALMON_RICE_BOWL, ModBlocks.PLACED_BOWL),
 			Map.entry(ModItems.FRIED_RICE, ModBlocks.PLACED_BOWL),
 			Map.entry(ModItems.FISH_STEW, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.ORANGE_CHICKEN, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.RICE_PUDDING, ModBlocks.PLACED_BOWL),
 			Map.entry(ModItems.FRUIT_SALAD, ModBlocks.PLACED_BOWL),
 			Map.entry(ModItems.TOMATO_SOUP, ModBlocks.PLACED_BOWL),
 			Map.entry(ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR),

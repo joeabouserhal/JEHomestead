@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_corn_seeds": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:corn_seeds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jeconfections:popcorn_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_corn_seeds"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jeconfections:popcorn_from_campfire_cooking"
+    ]
+  }
+}

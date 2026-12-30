@@ -66,6 +66,7 @@ public final class ModItems {
 	public static final Item ROASTED_CARROT = registerFood("roasted_carrot", ModFoods.ROASTED_CARROT);
 	public static final Item GRILLED_CACTUS = registerFood("grilled_cactus", ModFoods.GRILLED_CACTUS);
 	public static final Item GRILLED_CORN = registerFood("grilled_corn", ModFoods.GRILLED_CORN);
+	public static final Item POPCORN = registerFood("popcorn", ModFoods.POPCORN);
 	public static final Item COOKED_RICE = registerFood("cooked_rice", ModFoods.COOKED_RICE);
 	public static final Item BAKED_PEAR = registerFood("baked_pear", ModFoods.BAKED_PEAR);
 
@@ -109,6 +110,7 @@ public final class ModItems {
 	public static final Item FISH_AND_CHIPS = registerFood("fish_and_chips", ModFoods.FISH_AND_CHIPS);
 	public static final Item BURGER_BUN = registerFood("burger_bun", ModFoods.BURGER_BUN);
 	public static final Item BACON_AND_EGGS = registerFood("bacon_and_eggs", ModFoods.BACON_AND_EGGS);
+	public static final Item OMELETTE = registerFood("omelette", ModFoods.OMELETTE);
 	public static final Item FULL_BREAKFAST = registerFood("full_breakfast", ModFoods.FULL_BREAKFAST);
 	public static final Item LOADED_POTATO = registerFood("loaded_potato", ModFoods.LOADED_POTATO);
 	public static final Item HAMBURGER = registerFood("hamburger", ModFoods.HAMBURGER);
@@ -135,9 +137,12 @@ public final class ModItems {
 	public static final Item SALMON_NIGIRI = registerFood("salmon_nigiri", ModFoods.SALMON_NIGIRI);
 	public static final Item SALMON_RICE_BOWL = registerBowl("salmon_rice_bowl", ModFoods.SALMON_RICE_BOWL);
 	public static final Item FRIED_RICE = registerBowl("fried_rice", ModFoods.FRIED_RICE);
+	public static final Item ORANGE_CHICKEN = registerBowl("orange_chicken", ModFoods.ORANGE_CHICKEN);
 	public static final Item FISH_STEW = registerBowl("fish_stew", ModFoods.FISH_STEW);
 	public static final Item FISH_BURGER = registerFood("fish_burger", ModFoods.FISH_BURGER);
 	public static final Item FISH_TACOS = registerFood("fish_tacos", ModFoods.FISH_TACOS);
+	public static final Item BEEF_TACOS = registerFood("beef_tacos", ModFoods.BEEF_TACOS);
+	public static final Item PIZZA = registerFood("pizza", ModFoods.PIZZA);
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
@@ -152,6 +157,7 @@ public final class ModItems {
 	public static final Item CHORUS_TART = register("chorus_tart", new Item.Properties()
 			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
 	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
+	public static final Item RICE_PUDDING = registerBowl("rice_pudding", ModFoods.RICE_PUDDING);
 	public static final Item HONEY_BUN = registerFood("honey_bun", ModFoods.HONEY_BUN);
 	public static final Item GLOW_BERRY_MUFFIN = register("glow_berry_muffin", new Item.Properties()
 			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));

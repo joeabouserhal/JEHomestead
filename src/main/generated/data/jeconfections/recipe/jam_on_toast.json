@@ -4,7 +4,11 @@
     "jeconfections:toast",
     "jeconfections:toast",
     "jeconfections:toast",
-    "jeconfections:sweet_berry_jam"
+    [
+      "jeconfections:sweet_berry_jam",
+      "jeconfections:plum_jam",
+      "jeconfections:nether_wart_jam"
+    ]
   ],
   "result": {
     "count": 3,

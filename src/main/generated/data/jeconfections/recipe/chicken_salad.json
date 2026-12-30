@@ -4,7 +4,10 @@
     "jeconfections:chicken_strip",
     "jeconfections:chicken_strip",
     "jeconfections:lettuce",
-    "jeconfections:cucumber",
+    [
+      "jeconfections:cucumber",
+      "jeconfections:cucumber_slices"
+    ],
     "minecraft:bowl"
   ],
   "result": {

@@ -1,6 +1,26 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_nether_wart_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:nether_wart_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plum_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:plum_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_sweet_berry_jam": {
       "conditions": {
         "items": [
@@ -21,7 +41,9 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_sweet_berry_jam"
+      "has_sweet_berry_jam",
+      "has_plum_jam",
+      "has_nether_wart_jam"
     ]
   ],
   "rewards": {

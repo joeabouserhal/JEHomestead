@@ -52,6 +52,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.HASH_BROWN, "Hash Brown");
 		builder.add(ModItems.ROASTED_CARROT, "Roasted Carrot");
 		builder.add(ModItems.GRILLED_CACTUS, "Grilled Cactus");
+		builder.add(ModItems.POPCORN, "Popcorn");
 		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
 		builder.add(ModItems.COOKED_RICE, "Cooked Rice");
 		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
@@ -90,6 +91,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.FISH_AND_CHIPS, "Fish and Chips");
 		builder.add(ModItems.BURGER_BUN, "Burger Bun");
 		builder.add(ModItems.BACON_AND_EGGS, "Bacon and Eggs");
+		builder.add(ModItems.OMELETTE, "Omelette");
 		builder.add(ModItems.FULL_BREAKFAST, "Full Breakfast");
 		builder.add(ModItems.LOADED_POTATO, "Loaded Potato");
 		builder.add(ModItems.HAMBURGER, "Hamburger");
@@ -110,9 +112,12 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.SALMON_NIGIRI, "Salmon Nigiri");
 		builder.add(ModItems.SALMON_RICE_BOWL, "Salmon Rice Bowl");
 		builder.add(ModItems.FRIED_RICE, "Fried Rice");
+		builder.add(ModItems.ORANGE_CHICKEN, "Orange Chicken");
 		builder.add(ModItems.FISH_STEW, "Fish Stew");
 		builder.add(ModItems.FISH_BURGER, "Fish Burger");
 		builder.add(ModItems.FISH_TACOS, "Fish Tacos");
+		builder.add(ModItems.BEEF_TACOS, "Beef Tacos");
+		builder.add(ModItems.PIZZA, "Pizza");
 		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
 		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
 		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");
@@ -122,6 +127,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHERRY_PIE, "Cherry Pie");
 		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
 		builder.add(ModItems.PANCAKES, "Pancakes");
+		builder.add(ModItems.RICE_PUDDING, "Rice Pudding");
 		builder.add(ModItems.HONEY_BUN, "Honey Bun");
 		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
 		builder.add(ModItems.BANANA_BREAD, "Banana Bread");

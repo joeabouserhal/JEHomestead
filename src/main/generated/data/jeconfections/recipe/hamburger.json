@@ -4,8 +4,14 @@
     "jeconfections:burger_bun",
     "jeconfections:beef_patty",
     "jeconfections:lettuce",
-    "jeconfections:tomato",
-    "jeconfections:onion"
+    [
+      "jeconfections:tomato",
+      "jeconfections:tomato_slices"
+    ],
+    [
+      "jeconfections:onion",
+      "jeconfections:onion_slices"
+    ]
   ],
   "result": {
     "id": "jeconfections:hamburger"
