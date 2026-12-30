@@ -10,6 +10,8 @@ import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -31,7 +33,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 /** What is in a {@link StorageBlock}. It stays open while a player looks inside, like vanilla's barrel. */
-public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<StorageMenu.Data> {
+public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, UpgradeableStorage, ExtendedMenuProvider<StorageMenu.Data> {
+	private StorageTier tier = StorageTier.NONE;
 	private NonNullList<ItemStack> items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 	private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
 		@Override
@@ -91,8 +94,13 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 	}
 
 	@Override
+	public StorageTier getTier() {
+		return tier;
+	}
+
+	@Override
 	public int getContainerSize() {
-		return ((StorageBlock) getBlockState().getBlock()).layout().slots();
+		return layout().slots() + tier.extraSlots();
 	}
 
 	/** Hoppers reach everything from every side. The fridge's upper half needs this to pass them on. */
@@ -147,12 +155,40 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 	}
 
 	private StorageMenu.Data data() {
-		return new StorageMenu.Data(getBlockState(), ((StorageBlock) getBlockState().getBlock()).layout(), StorageTier.NONE, getContainerSize());
+		return new StorageMenu.Data(getBlockState(), layout().upgraded(tier), tier, getContainerSize());
+	}
+
+	/** Without an upgrade. */
+	private StorageLayout layout() {
+		return ((StorageBlock) getBlockState().getBlock()).layout();
+	}
+
+	@Override
+	protected void applyImplicitComponents(DataComponentGetter components) {
+		tier = components.getOrDefault(ModBlocks.STORAGE_TIER, StorageTier.NONE);
+		setItems(NonNullList.withSize(getContainerSize(), ItemStack.EMPTY));
+		super.applyImplicitComponents(components);
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+
+		if (tier != StorageTier.NONE) {
+			components.set(ModBlocks.STORAGE_TIER, tier);
+		}
+	}
+
+	@Override
+	public void removeComponentsFromTag(ValueOutput output) {
+		super.removeComponentsFromTag(output);
+		output.discard(TIER_KEY);
 	}
 
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
+		tier = input.read(TIER_KEY, StorageTier.CODEC).orElse(StorageTier.NONE);
 		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 
 		if (!tryLoadLootTable(input)) {
@@ -163,6 +199,10 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
+
+		if (tier != StorageTier.NONE) {
+			output.store(TIER_KEY, StorageTier.CODEC, tier);
+		}
 
 		if (!trySaveLootTable(output)) {
 			ContainerHelper.saveAllItems(output, items);

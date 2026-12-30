@@ -58,7 +58,7 @@ public class StorageMenu extends ChestMenu {
 
 	/** All of them. The screen may show less at a time. */
 	public int getRows() {
-		return StorageLayout.rows(data.slots());
+		return data.layout().rows(data.slots());
 	}
 
 	@Override
@@ -82,7 +82,7 @@ public class StorageMenu extends ChestMenu {
 		public static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.composite(
 				Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, Data::state,
 				ByteBufCodecs.idMapper(index -> StorageLayout.values()[index], StorageLayout::ordinal), Data::layout,
-				ByteBufCodecs.idMapper(index -> StorageTier.values()[index], StorageTier::ordinal), Data::tier,
+				StorageTier.STREAM_CODEC, Data::tier,
 				ByteBufCodecs.VAR_INT, Data::slots,
 				Data::new);
 	}

@@ -9,6 +9,7 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.StorageLayout;
 import com.jehomestead.block.StorageMenu;
+import com.jehomestead.block.StorageTier;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -34,21 +35,16 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	/** The upper edge of a chest's screen, and where the inventory starts in it. */
 	private static final int CHEST_EDGE = 4;
 	private static final int CHEST_INVENTORY = 126;
-	/** What the pictures of the chests are made of, from top to bottom: the lid, one row, and the front. */
-	private static final int LID = 16;
-	private static final int ROW = 18;
-	private static final int FRONT = 8;
-	/** Where the same parts are for twelve columns, and below them a slot and the scroll bar's handle. */
-	private static final int WIDE = 64;
+	/** In the pictures of upgraded storage: a slot, the scroll bar's handle, and the lock or the handle of a drawer or door. */
 	private static final int EXTRAS = 128;
+	private static final int SLOT = 18;
 	private static final int HANDLE = 20;
 	private static final int HANDLE_WIDTH = 10;
 	private static final int HANDLE_HEIGHT = 15;
+	private static final int METAL = 40;
 	/** The scroll bar stands to the right of the storage. */
 	private static final int SCROLL_BAR_WIDTH = 14;
 	private static final int SCROLL_BAR_TOP = 13;
-	/** As many as in a double chest. Every window has room for them. */
-	private static final int LEAST_ROWS = 6;
 	private static final int COUNTERTOP = 15;
 	private static final int TILE = 16;
 	private static final int VANILLA_TEXT = 0xFF404040;
@@ -69,7 +65,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private final int columns;
 	private final int rows;
 	private final List<SlotWidget> slots = new ArrayList<>();
-	/** How many rows fit in the window, and which one is at the top. */
+	/** How many rows fit in the window, and which one is at the top. Always whole drawers, shelves or baskets. */
 	private int visibleRows;
 	private int firstRow;
 	private boolean scrolling;
@@ -81,16 +77,26 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 		// Cabinets on a wall have no top. They are framed with the same wood.
 		Countertop countertop = menu.getState().getValueOrElse(Countertop.PROPERTY, Countertop.WOOD);
 		top = counter != null ? countertop.block(counter) : layout == StorageLayout.CHEST ? Blocks.OAK_PLANKS : null;
-		tierTexture = JEHomestead.id("textures/gui/container/" + menu.getTier().getSerializedName() + "_storage.png");
+		tierTexture = JEHomestead.id("textures/gui/container/" + menu.getTier().getSerializedName() + "_" + pictureName(layout) + ".png");
 		columns = menu.getColumns();
 		rows = menu.getRows();
 		topBorder = countertop.hasBorder() ? 1 : 0;
 		boolean stone = counter != null && top != counter.strippedLog();
 		titleColor = top != null && brightness(top) < (stone ? 160 : 110) ? LIGHT_TEXT : DARK_TEXT;
 		titleShadow = stone && titleColor == LIGHT_TEXT;
-		titleLabelX = layout == StorageLayout.CHEST ? 8 : layout.inventoryLeft(columns) + 8;
+		titleLabelX = layout == StorageLayout.CHEST ? 8 : layout.firstColumn();
 		titleLabelY = layout == StorageLayout.LARGE_FREEZER ? 3 : 4;
 		inventoryLabelX = layout.inventoryLeft(columns) + 8;
+	}
+
+	private static String pictureName(StorageLayout layout) {
+		return switch (layout) {
+			case CHEST -> "chest";
+			case DRAWERS, DEEP_DRAWERS -> "drawers";
+			case DOORS, HIGH_SHELVES -> "shelves";
+			case FRIDGE -> "fridge";
+			case FREEZER, LARGE_FREEZER -> "freezer";
+		};
 	}
 
 	/** Called whenever the window changes its size. */
@@ -98,8 +104,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	protected void updateSlotWidgets() {
 		visibleRows = rows;
 
-		while (visibleRows > LEAST_ROWS && layout.height(visibleRows) > height) {
-			visibleRows--;
+		while (visibleRows > layout.groupSize() && layout.height(visibleRows) > height) {
+			visibleRows -= layout.groupSize();
 		}
 
 		topPos = (height - layout.height(visibleRows)) / 2;
@@ -123,7 +129,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 	/** Moves the slots of the rows that can be seen now, and leaves the others out. */
 	private void showFrom(int row) {
-		firstRow = Math.clamp(row, 0, rows - visibleRows);
+		firstRow = Math.clamp(row, 0, rows - visibleRows) / layout.groupSize() * layout.groupSize();
 		List<SlotWidget> shown = new ArrayList<>();
 
 		for (SlotWidget widget : slots) {
@@ -172,7 +178,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 			return false;
 		}
 
-		showFrom(firstRow - (int) Math.signum(scrollY));
+		showFrom(firstRow - (int) Math.signum(scrollY) * layout.groupSize());
 		return true;
 	}
 
@@ -209,7 +215,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 	private void dragTo(double y) {
 		double place = (y - topPos - SCROLL_BAR_TOP - 2 - HANDLE_HEIGHT / 2.0) / handleWay();
-		showFrom((int) Math.round(Math.clamp(place, 0, 1) * (rows - visibleRows)));
+		showFrom((int) Math.round(Math.clamp(place, 0, 1) * (rows - visibleRows) / layout.groupSize()) * layout.groupSize());
 	}
 
 	/** How far the handle can move. */
@@ -230,23 +236,29 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 		int bottom = layout.inventoryTop(visibleRows) - 2;
 
 		switch (layout) {
-			case DRAWERS -> {
+			case DRAWERS, DEEP_DRAWERS -> {
 				block(graphics, top, topBorder, 0, 0, imageWidth, COUNTERTOP);
 				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
-				overlay(graphics, DRAWERS, bottom);
 			}
-			case DOORS -> {
+			case DOORS, HIGH_SHELVES -> {
 				block(graphics, top, topBorder, 20, 0, imageWidth - 20, COUNTERTOP);
 				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
-				overlay(graphics, DOORS, bottom);
 			}
-			case FRIDGE -> overlay(graphics, FRIDGE, bottom);
-			case FREEZER -> overlay(graphics, FREEZER, bottom);
-			case LARGE_FREEZER -> overlay(graphics, LARGE_FREEZER, bottom);
-			case CHEST -> {
-				block(graphics, top, 0, 0, 0, imageWidth, bottom);
-				chest(graphics);
+			case CHEST -> block(graphics, top, 0, 0, 0, imageWidth, bottom);
+			default -> {
 			}
+		}
+
+		if (menu.getTier() != StorageTier.NONE) {
+			upgraded(graphics, bottom);
+		} else {
+			overlay(graphics, switch (layout) {
+				case DRAWERS -> DRAWERS;
+				case DOORS -> DOORS;
+				case FREEZER -> FREEZER;
+				case LARGE_FREEZER -> LARGE_FREEZER;
+				default -> FRIDGE;
+			}, bottom);
 		}
 
 		int x = leftPos + layout.inventoryLeft(columns);
@@ -256,30 +268,56 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 				StorageLayout.INVENTORY_WIDTH, StorageLayout.INVENTORY_HEIGHT - CHEST_EDGE, 256, 256);
 	}
 
-	/** The metal and the shading on the wood. */
-	private void chest(GuiGraphicsExtractor graphics) {
-		int picture = imageWidth == layout.width(9) ? 0 : WIDE;
-		int front = LID + visibleRows * ROW;
-		part(graphics, 0, 0, 0, picture, imageWidth, LID);
+	/** Puts the picture of upgraded storage together: its upper edge, a drawer, shelf or basket for each group of rows, and its lower edge. */
+	private void upgraded(GuiGraphicsExtractor graphics, int bottom) {
+		int header = layout == StorageLayout.LARGE_FREEZER ? 15 : layout.rowTop(0) - 1;
+		int group = layout.groupHeight();
+		int footer = header + visibleRows / layout.groupSize() * group;
+		strip(graphics, 0, 0, header);
 
-		for (int row = 0; row < visibleRows; row++) {
-			part(graphics, 0, LID + row * ROW, 0, picture + LID, imageWidth, ROW);
+		for (int y = header; y < footer; y += group) {
+			strip(graphics, y, header, group);
 		}
 
-		part(graphics, 0, front, 0, picture + LID + ROW, imageWidth, FRONT);
+		strip(graphics, footer, header + group, bottom - footer);
 
-		// The last row may have fewer slots.
+		// There may be fewer slots at the end.
 		for (int index = firstRow * columns; index < Math.min(menu.getSlotCount(), (firstRow + visibleRows) * columns); index++) {
-			part(graphics, layout.firstColumn() - 1 + index % columns * ROW, layout.rowTop(index / columns - firstRow) - 1, 0, EXTRAS, ROW, ROW);
+			part(graphics, layout.firstColumn() - 1 + index % columns * SLOT, layout.rowTop(index / columns - firstRow) - 1, 0, EXTRAS, SLOT, SLOT);
+		}
+
+		switch (layout) {
+			case CHEST -> part(graphics, imageWidth / 2 - 5, footer, METAL, EXTRAS, 10, 8);
+			case DEEP_DRAWERS -> {
+				for (int y = header; y < footer; y += group) {
+					part(graphics, imageWidth / 2 - 13, y + 39, METAL, EXTRAS, 26, 5);
+				}
+			}
+			case HIGH_SHELVES -> {
+				int middle = (COUNTERTOP + bottom - 16) / 2;
+				part(graphics, 2, middle, METAL, EXTRAS, 5, 16);
+				part(graphics, imageWidth - 7, middle, METAL, EXTRAS, 5, 16);
+			}
+			default -> {
+			}
 		}
 
 		if (canScroll()) {
 			int left = imageWidth + 1;
 			int right = left + SCROLL_BAR_WIDTH;
-			graphics.fill(leftPos + left, topPos + SCROLL_BAR_TOP, leftPos + right, topPos + scrollBarBottom(), 0xFF1E1A16);
-			graphics.fill(leftPos + left + 1, topPos + SCROLL_BAR_TOP + 1, leftPos + right - 1, topPos + scrollBarBottom() - 1, 0xFF4A4038);
+			graphics.fill(leftPos + left, topPos + SCROLL_BAR_TOP, leftPos + right, topPos + scrollBarBottom(), top == null ? 0xFF33383B : 0xFF1E1A16);
+			graphics.fill(leftPos + left + 1, topPos + SCROLL_BAR_TOP + 1, leftPos + right - 1, topPos + scrollBarBottom() - 1, top == null ? 0xFFA3ADB1 : 0xFF4A4038);
 			part(graphics, left + 2, SCROLL_BAR_TOP + 2 + handleWay() * firstRow / (rows - visibleRows), HANDLE, EXTRAS, HANDLE_WIDTH, HANDLE_HEIGHT);
 		}
+	}
+
+	/** A part of the picture over the whole width. It has nine columns, and the middle is repeated for more. */
+	private void strip(GuiGraphicsExtractor graphics, int y, int v, int height) {
+		int half = layout.width(9) / 2;
+		int more = imageWidth - 2 * half;
+		part(graphics, 0, y, 0, v, half, height);
+		part(graphics, half, y, half - more / 2, v, more, height);
+		part(graphics, half + more, y, half, v, half, height);
 	}
 
 	private void part(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int width, int height) {

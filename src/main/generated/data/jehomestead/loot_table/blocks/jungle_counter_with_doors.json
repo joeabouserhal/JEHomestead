@@ -1,22 +1,32 @@
 {
   "type": "minecraft:block",
-  "modifier": {
-    "type": "minecraft:copy_state",
-    "block": "jehomestead:jungle_counter_with_doors",
-    "condition": {
-      "type": "minecraft:inverted",
-      "term": {
-        "type": "minecraft:match_block",
-        "blocks": "jehomestead:jungle_counter_with_doors",
-        "state": {
-          "top": "wood"
-        }
-      }
+  "modifier": [
+    {
+      "type": "minecraft:copy_components",
+      "include": [
+        "minecraft:custom_name",
+        "jehomestead:storage_tier"
+      ],
+      "source": "block_entity"
     },
-    "properties": [
-      "top"
-    ]
-  },
+    {
+      "type": "minecraft:copy_state",
+      "block": "jehomestead:jungle_counter_with_doors",
+      "condition": {
+        "type": "minecraft:inverted",
+        "term": {
+          "type": "minecraft:match_block",
+          "blocks": "jehomestead:jungle_counter_with_doors",
+          "state": {
+            "top": "wood"
+          }
+        }
+      },
+      "properties": [
+        "top"
+      ]
+    }
+  ],
   "pools": [
     {
       "condition": {
@@ -25,13 +35,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "include": [
-              "minecraft:custom_name"
-            ],
-            "source": "block_entity"
-          },
           "name": "jehomestead:jungle_counter_with_doors"
         }
       ],

@@ -1,5 +1,13 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_components",
+    "include": [
+      "minecraft:custom_name",
+      "jehomestead:storage_tier"
+    ],
+    "source": "block_entity"
+  },
   "pools": [
     {
       "condition": {
@@ -8,13 +16,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "include": [
-              "minecraft:custom_name"
-            ],
-            "source": "block_entity"
-          },
           "name": "jehomestead:mangrove_wall_cabinet"
         }
       ],

@@ -1,5 +1,7 @@
 package com.jehomestead.block;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -52,6 +54,7 @@ public abstract class LiddedBlock extends ChestBlock {
 	/** Which screen to open, for one or for two that are joined. */
 	public abstract StorageLayout layout(boolean joined);
 
+	/** Without any upgrades from {@link UpgradeableStorage}. */
 	public abstract StorageTier tier();
 
 	/** The title for two that are joined. */
@@ -96,7 +99,13 @@ public abstract class LiddedBlock extends ChestBlock {
 		}
 
 		private StorageMenu.Data data() {
-			return new StorageMenu.Data(first.getBlockState(), block().layout(true), block().tier(), first.getContainerSize() + second.getContainerSize());
+			// Joined freezers may have different tiers. The better one is shown.
+			StorageTier tier = Collections.max(List.of(tier(first), tier(second)));
+			return new StorageMenu.Data(first.getBlockState(), block().layout(true).upgraded(tier), tier, first.getContainerSize() + second.getContainerSize());
+		}
+
+		private static StorageTier tier(ChestBlockEntity half) {
+			return ((UpgradeableStorage) half).getTier();
 		}
 	}
 }

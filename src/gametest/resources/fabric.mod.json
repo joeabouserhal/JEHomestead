@@ -18,6 +18,7 @@
 			"com.jehomestead.gametest.FridgeGameTests",
 			"com.jehomestead.gametest.FreezerGameTests",
 			"com.jehomestead.gametest.TierChestGameTests",
+			"com.jehomestead.gametest.StorageUpgradeGameTests",
 			"com.jehomestead.gametest.SinkGameTests",
 			"com.jehomestead.gametest.WindowGameTests",
 			"com.jehomestead.gametest.OldNameGameTests",
@@ -37,7 +38,8 @@
 			"com.jehomestead.gametest.JeiScreenshotTest",
 			"com.jehomestead.gametest.TablewareScreenshotTest",
 			"com.jehomestead.gametest.SinkScreenshotTest",
-			"com.jehomestead.gametest.TierChestScreenshotTest"
+			"com.jehomestead.gametest.TierChestScreenshotTest",
+			"com.jehomestead.gametest.StorageUpgradeScreenshotTest"
 		]
 	},
 	"depends": {

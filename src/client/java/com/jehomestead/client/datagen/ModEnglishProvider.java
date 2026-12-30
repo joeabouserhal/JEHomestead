@@ -17,6 +17,7 @@ import com.jehomestead.block.Furniture;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.StorageUpgradeItem;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
@@ -42,6 +43,9 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
 		builder.add(TierChestBlock.LARGE_TITLE_KEY, "Large %s");
+		builder.add(StorageUpgradeItem.NEXT_KEY, "This needs the %s next");
+		builder.add(StorageUpgradeItem.FINISHED_KEY, "This has the best upgrade already");
+		builder.add(StorageUpgradeItem.PAIR_KEY, "A double chest needs two upgrades");
 
 		for (Chests.Chest chest : Chests.ALL) {
 			builder.add(chest.block(), words(BuiltInRegistries.BLOCK.getKey(chest.block()).getPath()));

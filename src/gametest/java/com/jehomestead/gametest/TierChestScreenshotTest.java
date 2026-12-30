@@ -187,7 +187,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 		FurnitureScreenshotTest.pointAtSlot(context, 0);
 	}
 
-	private static void scrollToEnd(ClientGameTestContext context) {
+	static void scrollToEnd(ClientGameTestContext context) {
 		for (int notch = 0; notch < 30; notch++) {
 			context.getInput().scroll(-1);
 		}
@@ -195,7 +195,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(3);
 	}
 
-	private static void sizes(ClientGameTestContext context, String picture, String suffix) {
+	static void sizes(ClientGameTestContext context, String picture, String suffix) {
 		context.takeScreenshot(TestScreenshotOptions.of(picture + suffix).disableCounterPrefix());
 		int width = context.computeOnClient(minecraft -> minecraft.getWindow().getWidth());
 		int height = context.computeOnClient(minecraft -> minecraft.getWindow().getHeight());
@@ -206,7 +206,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(3);
 	}
 
-	private static void open(ClientGameTestContext context) {
+	static void open(ClientGameTestContext context) {
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(StorageScreen.class);
 		context.waitTicks(12);
@@ -219,7 +219,7 @@ public class TierChestScreenshotTest implements FabricClientGameTest {
 		return server.getPlayerList().getPlayers().getFirst();
 	}
 
-	private static void check(boolean condition, String message) {
+	static void check(boolean condition, String message) {
 		if (!condition) {
 			throw new AssertionError(message);
 		}

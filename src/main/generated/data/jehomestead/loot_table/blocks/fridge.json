@@ -18,7 +18,8 @@
           "modifier": {
             "type": "minecraft:copy_components",
             "include": [
-              "minecraft:custom_name"
+              "minecraft:custom_name",
+              "jehomestead:storage_tier"
             ],
             "source": "block_entity"
           },

@@ -12,8 +12,11 @@ public enum StorageLayout {
 	FREEZER(3, 190, 24, 18, 3, 0, 13),
 	/** Two joined freezers, with a basket each. */
 	LARGE_FREEZER(6, 190, 18, 18, 3, 4, 5),
-	/** The only one with more rows than fit in a small window. */
-	CHEST(3, 190, 17, 18, 1, 0, 9);
+	CHEST(3, 190, 17, 18, 1, 0, 9),
+	/** Upgraded, with two rows in each drawer. */
+	DEEP_DRAWERS(3, 176, 18, 18, 2, 12, 2),
+	/** Upgraded, with two rows on each shelf. */
+	HIGH_SHELVES(3, 224, 22, 18, 2, 7, 6);
 
 	private static final int SLOT = 18;
 	private static final int COLUMNS = 9;
@@ -52,13 +55,32 @@ public enum StorageLayout {
 		return rows * COLUMNS;
 	}
 
+	/** The one for more slots. Fridges, freezers and chests only get more of the same. */
+	public StorageLayout upgraded(StorageTier tier) {
+		return tier == StorageTier.NONE ? this : switch (this) {
+			case DRAWERS -> DEEP_DRAWERS;
+			case DOORS -> HIGH_SHELVES;
+			case FREEZER -> LARGE_FREEZER;
+			default -> this;
+		};
+	}
+
+	/** Rows that belong together: a drawer, a shelf or a basket. */
+	public int groupSize() {
+		return groupSize;
+	}
+
+	public int groupHeight() {
+		return groupSize * rowDistance + groupGap;
+	}
+
 	public static int columns(int slots) {
 		return slots > LARGEST_NARROW ? WIDE_COLUMNS : COLUMNS;
 	}
 
-	/** The last one may not be full. */
-	public static int rows(int slots) {
-		return Math.ceilDiv(slots, columns(slots));
+	/** Always whole drawers, shelves or baskets. There may be room left in the last one. */
+	public int rows(int slots) {
+		return Math.ceilDiv(slots, columns(slots) * groupSize) * groupSize;
 	}
 
 	public int width(int columns) {

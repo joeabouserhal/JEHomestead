@@ -1,9 +1,9 @@
-"""The upgraded chests: the metal on them, the upgrades, and their screens. Used by textures.py.
+"""The upgraded chests, the upgrades, and the screens of everything that is upgraded. Used by textures.py.
 
-The wood is always vanilla's own. The game draws it below these pictures, which
-only have the metal and see-through shading.
+The wood is always the game's own. It is drawn below these pictures, which only
+have the metal and see-through shading.
 """
-from furniture_art import HOLE, OUTLINE, Canvas, dark, light
+from furniture_art import COLD, HOLE, OUTLINE, RUBBER, RUBBER_DARK, SHADE, SHINE, SLIT, WHITE, Canvas, dark, freezer, light, solid
 
 
 def color(value):
@@ -148,61 +148,69 @@ def upgrade(metal):
     return pixels
 
 
-# Where the parts are in the picture of a screen. The same numbers are in StorageScreen.
-HEADER, ROW, FOOTER = 16, 18, 8
-WIDE = 64
+# Each picture of a screen has nine columns and one group of rows: a drawer, a shelf or a basket. The game repeats
+# the middle for more of them. Below it are the parts that it places by itself. StorageScreen has the same numbers.
 EXTRAS = 128
 
 
-def screen(metal):
-    """A look into the open chest from above: its lid at the top, then one row of slots, then the front with the lock."""
+def extras(c, metal, slot):
+    """One slot, what is dragged on the scroll bar, and a lock or a handle."""
     glint, lit, base, shade, line = METALS[metal]
-    c = Canvas()
-    for top, width in ((0, 190), (WIDE, 244)):
-        row, front, end = top + HEADER, top + HEADER + ROW, top + HEADER + ROW + FOOTER
-        c.frame(0, top, width, end, OUTLINE, OUTLINE)
-        # The inside
-        c.fill(11, top + 14, width - 11, front, dark(150))
-        c.fill(11, top + 14, width - 11, top + 15, dark(190))
-        c.fill(10, top + 14, 11, front, OUTLINE)
-        c.fill(width - 11, top + 14, width - 10, front, OUTLINE)
-        c.fill(11, front, width - 11, front + 1, OUTLINE)
-        # The walls
-        c.fill(3, top + 14, 4, front + 1, light(60))
-        c.fill(9, top + 14, 10, front + 1, dark(70))
-        c.fill(width - 10, top + 14, width - 9, front + 1, light(60))
-        c.fill(width - 4, top + 14, width - 3, front + 1, dark(70))
-        c.fill(11, front + 1, width - 11, front + 2, light(60))
-        # The lid, with room for the title
-        c.fill(3, top + 3, width - 3, top + 4, light(70))
-        c.fill(3, top + 12, width - 3, top + 13, dark(70))
-        c.fill(3, top + 13, width - 3, top + 14, OUTLINE)
-        # Metal all around
-        c.fill(1, top + 1, width - 1, top + 2, lit)
-        c.fill(1, top + 2, width - 1, top + 3, shade)
-        for x, left, right in ((1, lit, shade), (width - 3, base, shade)):
-            c.fill(x, top + 1, x + 1, end - 1, left)
-            c.fill(x + 1, top + 2, x + 2, end - 1, right)
-        c.fill(1, end - 3, width - 1, end - 2, base)
-        c.fill(1, end - 2, width - 1, end - 1, shade)
-        c.fill(1, top + 1, 3, top + 2, glint)
-        for x in (1, width - 7):
-            for y in (top + 1, end - 7):
-                corner(c, x, y, metal, right=x > 1, bottom=y > top + 1)
-        # The lock
-        middle = width // 2
-        c.fill(middle - 5, front, middle + 5, end, line)
-        c.fill(middle - 4, front + 1, middle + 4, end - 1, base)
-        c.frame(middle - 4, front + 1, middle + 4, end - 1, lit, shade)
-        c.fill(middle - 1, front + 3, middle + 1, end - 2, line)
-    # One slot, and what is dragged on the scroll bar.
-    c.fill(0, EXTRAS, 18, EXTRAS + 18, light(28))
-    c.frame(0, EXTRAS, 18, EXTRAS + 18, dark(130), light(70))
+    inside, top_left, bottom_right = slot
+    c.fill(0, EXTRAS, 18, EXTRAS + 18, inside)
+    c.frame(0, EXTRAS, 18, EXTRAS + 18, top_left, bottom_right)
     c.fill(20, EXTRAS, 30, EXTRAS + 15, line)
     c.fill(21, EXTRAS + 1, 29, EXTRAS + 14, base)
     c.frame(21, EXTRAS + 1, 29, EXTRAS + 14, lit, shade)
     for y in (5, 7, 9):
         c.fill(23, EXTRAS + y, 27, EXTRAS + y + 1, shade)
+
+
+def handle(c, metal, width, height):
+    glint, lit, base, shade, line = METALS[metal]
+    c.fill(40, EXTRAS, 40 + width, EXTRAS + height, line)
+    c.fill(41, EXTRAS + 1, 39 + width, EXTRAS + height - 1, base)
+    c.frame(41, EXTRAS + 1, 39 + width, EXTRAS + height - 1, lit, shade)
+
+
+def chest(metal):
+    """A look into the open chest from above: its lid at the top, then one row of slots, then the front."""
+    glint, lit, base, shade, line = METALS[metal]
+    c = Canvas()
+    width, front, end = 190, 34, 42
+    c.frame(0, 0, width, end, OUTLINE, OUTLINE)
+    # The inside
+    c.fill(11, 14, width - 11, front, dark(150))
+    c.fill(11, 14, width - 11, 15, dark(190))
+    c.fill(10, 14, 11, front, OUTLINE)
+    c.fill(width - 11, 14, width - 10, front, OUTLINE)
+    c.fill(11, front, width - 11, front + 1, OUTLINE)
+    # The walls
+    c.fill(3, 14, 4, front + 1, light(60))
+    c.fill(9, 14, 10, front + 1, dark(70))
+    c.fill(width - 10, 14, width - 9, front + 1, light(60))
+    c.fill(width - 4, 14, width - 3, front + 1, dark(70))
+    c.fill(11, front + 1, width - 11, front + 2, light(60))
+    # The lid, with room for the title
+    c.fill(3, 3, width - 3, 4, light(70))
+    c.fill(3, 12, width - 3, 13, dark(70))
+    c.fill(3, 13, width - 3, 14, OUTLINE)
+    # Metal all around
+    c.fill(1, 1, width - 1, 2, lit)
+    c.fill(1, 2, width - 1, 3, shade)
+    for x, left, right in ((1, lit, shade), (width - 3, base, shade)):
+        c.fill(x, 1, x + 1, end - 1, left)
+        c.fill(x + 1, 2, x + 2, end - 1, right)
+    c.fill(1, end - 3, width - 1, end - 2, base)
+    c.fill(1, end - 2, width - 1, end - 1, shade)
+    c.fill(1, 1, 3, 2, glint)
+    for x in (1, width - 7):
+        for y in (1, end - 7):
+            corner(c, x, y, metal, right=x > 1, bottom=y > 1)
+    extras(c, metal, (light(28), dark(130), light(70)))
+    # The lock, with its keyhole
+    handle(c, metal, 10, 8)
+    c.fill(44, EXTRAS + 3, 46, EXTRAS + 6, line)
     return c.pixels
 
 
@@ -220,6 +228,81 @@ def corner(c, x, y, metal, right, bottom):
     c.fill(rivet_x, rivet_y, rivet_x + 1, rivet_y + 1, line)
 
 
+def drawers(metal):
+    """The same as in furniture_art, but with two rows in each drawer."""
+    c = Canvas()
+    c.frame(0, 14, 176, 66, OUTLINE, OUTLINE)
+    c.fill(1, 15, 175, 17, dark(120))
+    c.fill(3, 16, 173, 65, OUTLINE)
+    c.fill(4, 17, 172, 53, dark(70))
+    c.fill(4, 53, 172, 64, HOLE)
+    c.frame(4, 53, 172, 64, light(90), dark(90))
+    c.countertop(0, 176)
+    extras(c, metal, (dark(55), dark(165), light(45)))
+    handle(c, metal, 26, 5)
+    return c.pixels
+
+
+def shelves(metal):
+    """The same as the doors in furniture_art, but with two rows on each shelf, and a board at the bottom."""
+    c = Canvas()
+    end = 69
+    c.frame(23, 14, 201, end, OUTLINE, OUTLINE)
+    c.fill(24, 15, 200, 64, dark(120))
+    c.fill(24, 15, 200, 18, dark(165))
+    c.fill(24, 57, 200, 60, HOLE)
+    c.fill(24, 57, 200, 58, light(80))
+    c.fill(24, 59, 200, 60, dark(90))
+    c.fill(24, 60, 200, 62, dark(165))
+    c.fill(24, 64, 200, 65, light(80))
+    c.fill(24, 67, 200, 68, dark(90))
+    for x0, x1 in ((0, 23), (201, 224)):
+        c.fill(x0, 15, x1, end, HOLE)
+        c.frame(x0, 15, x1, end, OUTLINE, OUTLINE)
+        c.frame(x0 + 1, 16, x1 - 1, end - 1, light(80), dark(90))
+        c.fill(x0 + 6, 20, x1 - 6, 65, dark(50))
+        c.frame(x0 + 6, 20, x1 - 6, 65, dark(130), light(60))
+    c.countertop(20, 204)
+    extras(c, metal, (HOLE, dark(130), light(45)))
+    handle(c, metal, 5, 16)
+    return c.pixels
+
+
+def fridge(metal):
+    """The same as in furniture_art, with a metal frame inside the seal."""
+    glint, lit, base, shade, line = METALS[metal]
+    c = Canvas()
+    end = 59
+    c.rounded(0, 0, 190, end, 4, SLIT)
+    c.rounded(1, 1, 189, end - 1, 3, SHADE)
+    c.rounded(1, 1, 188, end - 2, 3, SHINE)
+    c.rounded(2, 2, 188, end - 2, 3, WHITE)
+    c.rounded(5, 12, 185, end - 1, 4, RUBBER_DARK)
+    c.rounded(6, 13, 184, end - 2, 3, RUBBER)
+    c.fill(7, 14, 183, end - 3, shade)
+    c.fill(7, 14, 182, end - 3, lit)
+    c.fill(8, 15, 182, end - 3, shade)
+    c.fill(9, 16, 181, end - 4, COLD)
+    c.fill(8, end - 4, 182, end - 3, base)
+    c.fill(9, 52, 181, 53, SHINE)
+    c.fill(9, 53, 181, 54, solid("a9d3de"))
+    c.fill(9, 54, 181, 55, solid("9fb0b8"))
+    extras(c, metal, (solid("bccad1"), solid("8fa1aa"), SHINE))
+    return c.pixels
+
+
+def baskets(metal):
+    """The same as in furniture_art, with a metal rim on each basket."""
+    glint, lit, base, shade, line = METALS[metal]
+    c = Canvas()
+    c.pixels = freezer(1, 18, 13, 79, rim=(line, lit, shade))
+    extras(c, metal, (solid("a9cbd9"), solid("7894a1"), solid("eef8fb")))
+    return c.pixels
+
+
+SCREENS = {"chest": chest, "drawers": drawers, "shelves": shelves, "fridge": fridge, "freezer": baskets}
+
+
 def textures():
     pictures = {}
     for metal in METALS:
@@ -228,5 +311,5 @@ def textures():
         pictures[f"entity/chest/{metal}_left"] = trim(metal, "west")
         pictures[f"entity/chest/{metal}_right"] = trim(metal, "east")
         pictures[f"item/{metal}_storage_upgrade"] = upgrade(metal)
-        pictures[f"gui/container/{metal}_storage"] = screen(metal)
+        pictures |= {f"gui/container/{metal}_{name}": screen(metal) for name, screen in SCREENS.items()}
     return pictures

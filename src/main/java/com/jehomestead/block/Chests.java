@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.item.StorageUpgradeItem;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,7 +60,7 @@ public final class Chests {
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, key.identifier());
 		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, properties(itemKey, netherite).useBlockDescriptionPrefix()));
 		ResourceKey<Item> upgradeKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(tier.getSerializedName() + "_storage_upgrade"));
-		Item upgrade = Registry.register(BuiltInRegistries.ITEM, upgradeKey, new Item(properties(upgradeKey, netherite)));
+		Item upgrade = Registry.register(BuiltInRegistries.ITEM, upgradeKey, new StorageUpgradeItem(tier, properties(upgradeKey, netherite)));
 		return new Chest(tier, block, upgrade);
 	}
 

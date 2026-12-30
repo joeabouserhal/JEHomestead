@@ -490,5 +490,8 @@
   "jehomestead.jei.cutting": "Cutting",
   "jehomestead.jei.furniture": "Furniture",
   "jehomestead.jei.glass_cutting": "Glass Cutting",
+  "jehomestead.storage_upgrade.finished": "This has the best upgrade already",
+  "jehomestead.storage_upgrade.next": "This needs the %s next",
+  "jehomestead.storage_upgrade.pair": "A double chest needs two upgrades",
   "subtitles.jehomestead.block.blender.blend": "Blender whirs"
 }

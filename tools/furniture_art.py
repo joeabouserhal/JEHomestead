@@ -276,13 +276,16 @@ def freezer_blocks():
     return {f"chest_freezer_{name}": pixels for name, pixels in pictures.items()}
 
 
-def freezer(baskets, first_row, tub, bottom):
-    """A look into the freezer from above: the open lid at the top, frost along the edge, and wire baskets."""
+def freezer(baskets, first_row, tub, bottom, rim=None):
+    """A look into the freezer from above: the open lid at the top, frost along the edge, and wire baskets.
+
+    With a rim of metal, the slots are left out, because the game places them.
+    """
     c = Canvas()
     c.rounded(3, 0, 187, tub + 8, 4, SLIT)
     c.rounded(4, 1, 186, tub + 7, 3, SHINE)
     c.rounded(5, 2, 186, tub + 7, 3, WHITE)
-    if baskets == 1:
+    if tub > 13:
         c.fill(5, tub - 3, 185, tub - 2, RUBBER)
     c.rounded(0, tub - 1, 190, bottom, 4, SLIT)
     c.rounded(1, tub, 189, bottom - 1, 3, SHADE)
@@ -301,13 +304,13 @@ def freezer(baskets, first_row, tub, bottom):
         c.fill(x, top + 1, x + 1, top + 1 + (bumps[x // 2 % 17] + 1) // 2, FROST[0])
         c.fill(x, low - 1 - (bumps[(x // 2 + 6) % 17] + 1) // 2, x + 1, low - 1, FROST[0])
 
-    wire, wire_light, wire_dark = solid("8d9aa1"), solid("e4ebee"), solid("5f6b72")
+    wire_dark, wire_light, wire = rim or (solid("5f6b72"), solid("e4ebee"), solid("8d9aa1"))
     for basket in range(baskets):
         y = first_row + basket * 58
         c.fill(11, y - 3, 179, y + 55, wire_dark)
         c.fill(12, y - 2, 178, y + 54, solid("a5c6d4"))
         c.frame(12, y - 2, 178, y + 54, wire_light, wire)
-        for row in range(3):
+        for row in range(0 if rim else 3):
             c.slots(15, y + row * 18, solid("a9cbd9"), solid("7894a1"), solid("eef8fb"))
 
     return c.pixels

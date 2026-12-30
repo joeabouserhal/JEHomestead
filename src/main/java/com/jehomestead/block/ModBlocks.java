@@ -5,11 +5,13 @@ import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -171,6 +173,10 @@ public final class ModBlocks {
 	public static final MenuType<FurnitureWorkbenchMenu> FURNITURE_WORKBENCH_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("furniture_workbench"),
 			new MenuType<>(FurnitureWorkbenchMenu::new, FeatureFlags.VANILLA_SET));
 
+	/** On upgraded furniture, so that it is still upgraded when it is placed again. */
+	public static final DataComponentType<StorageTier> STORAGE_TIER = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, JEHomestead.id(UpgradeableStorage.TIER_KEY),
+			DataComponentType.<StorageTier>builder().persistent(StorageTier.CODEC).networkSynchronized(StorageTier.STREAM_CODEC).build());
+
 	private static final ResourceKey<EntityType<?>> SEAT_KEY = ResourceKey.create(Registries.ENTITY_TYPE, JEHomestead.id("seat"));
 
 	public static final EntityType<SeatEntity> SEAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEAT_KEY,
@@ -198,5 +204,6 @@ public final class ModBlocks {
 		Dining.initialize();
 		Tableware.initialize();
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
+		ItemComponentTooltipProviderRegistry.addLast(STORAGE_TIER);
 	}
 }

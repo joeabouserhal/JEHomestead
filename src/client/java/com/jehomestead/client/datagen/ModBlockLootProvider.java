@@ -61,15 +61,15 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			add(set.chair(), chair(set.chair()));
 		});
 		Counters.ALL.stream().flatMap(counter -> Stream.of(counter.plain(), counter.sink())).forEach(counter -> add(counter, createSingleItemTable(counter).apply(top(counter))));
-		Counters.wallCabinets().forEach(cabinet -> add(cabinet, createNameableBlockEntityTable(cabinet)));
-		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter).apply(top(counter))));
+		Counters.wallCabinets().forEach(cabinet -> add(cabinet, storage(cabinet)));
+		Counters.storageBlocks().forEach(counter -> add(counter, storage(counter).apply(top(counter))));
 		Windows.ALL.forEach(window -> dropSelf(window.block()));
-		add(ModBlocks.FREEZER, createNameableBlockEntityTable(ModBlocks.FREEZER));
+		add(ModBlocks.FREEZER, storage(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
 		// Only the lower half drops it.
 		add(ModBlocks.FRIDGE, LootTable.lootTable().withPool(applyExplosionCondition(ModBlocks.FRIDGE, LootPool.lootPool().add(LootItem.lootTableItem(ModBlocks.FRIDGE)
 				.when(MatchBlock.blockMatches(blocks, ModBlocks.FRIDGE, StatePropertiesPredicate.Builder.properties().hasProperty(FridgeBlock.HALF, DoubleBlockHalf.LOWER)))
-				.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME))))));
+				.apply(nameAndTier())))));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()
@@ -80,6 +80,15 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			add(fruit.leaves(), leaves(fruit));
 			dropSelf(fruit.sapling());
 		});
+	}
+
+	/** Keeps its name and its upgrade. The contents drop by themselves. */
+	private LootTable.Builder storage(Block block) {
+		return createSingleItemTable(block).apply(nameAndTier());
+	}
+
+	private static LootItemConditionalFunction.Builder<?> nameAndTier() {
+		return CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(ModBlocks.STORAGE_TIER);
 	}
 
 	/** Keeps a stone top. Counters with a wooden top stay the same as new ones, so that they stack. */
