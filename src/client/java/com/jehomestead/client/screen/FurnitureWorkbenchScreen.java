@@ -1,7 +1,7 @@
 package com.jehomestead.client.screen;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
@@ -11,7 +11,6 @@ import com.jehomestead.block.FurnitureWorkbenchMenu;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -19,7 +18,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-/** A button for each wood, each piece and each top, a picture of the piece, and what it needs. The background is drawn by tools/textures.py. */
+/** A tab for each group, a button for each wood, each piece and each style, a picture of the piece, and what it needs. The background is drawn by tools/textures.py. */
 public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureWorkbenchMenu> {
 	private static final Identifier BACKGROUND = JEHomestead.id("textures/gui/container/furniture_workbench.png");
 	private static final int WIDTH = 176;
@@ -27,8 +26,9 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	private static final int BUTTONS_X = 8;
 	private static final int WOODS_Y = 17;
 	private static final int PIECES_Y = 57;
-	private static final int TOPS_Y = 79;
+	private static final int STYLES_Y = 79;
 	private static final int COLUMNS = 7;
+	private static final int STYLE_COLUMNS = 8;
 	private static final int PICTURE_X = 132;
 	private static final int PICTURE_Y = 34;
 	private static final int PICTURE_SCALE = 2;
@@ -40,8 +40,8 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 
 	/** What the buttons show. */
 	private int shownWood;
-	private Countertop shownTop;
-	private final List<AbstractWidget> tops = new ArrayList<>();
+	private int shownPiece;
+	private int shownStyle;
 
 	public FurnitureWorkbenchScreen(FurnitureWorkbenchMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
@@ -52,36 +52,44 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	protected void init() {
 		super.init();
 		shownWood = menu.getWood();
-		shownTop = menu.getTop();
-		tops.clear();
+		shownPiece = menu.getPiece();
+		shownStyle = menu.getStyle();
+		Furniture.Piece chosen = Furniture.PIECES.get(shownPiece);
+		int tab = 0;
 
-		for (int i = 0; i < Counters.ALL.size(); i++) {
+		for (Map.Entry<String, List<Furniture.Piece>> group : Furniture.GROUPS.entrySet()) {
+			boolean open = group.getValue().contains(chosen);
+			int first = Furniture.PIECES.indexOf(group.getValue().getFirst());
+			addRenderableWidget(new TabButton(leftPos, topPos, tab++, Component.translatable("jehomestead.furniture_workbench." + group.getKey()),
+					group.getValue().getFirst().in(shownWood, 0).result().copyWithCount(1),
+					() -> choose(open ? menu.getPiece() : first, FurnitureWorkbenchMenu.PIECE_BUTTONS), () -> open));
+
+			if (open) {
+				for (int i = 0; i < group.getValue().size(); i++) {
+					int piece = first + i;
+					addRenderableWidget(RecipeButton.create(group.getValue().get(i).in(shownWood, shownStyle).result().copyWithCount(1), leftPos + BUTTONS_X, topPos + PIECES_Y, i, COLUMNS,
+							() -> choose(piece, FurnitureWorkbenchMenu.PIECE_BUTTONS), () -> menu.getPiece() == piece));
+				}
+			}
+		}
+
+		for (int i = 0; i < Counters.ALL.size() && chosen.wooden(); i++) {
 			int wood = i;
 			addRenderableWidget(RecipeButton.create(new ItemStack(Counters.ALL.get(i).planks()), leftPos + BUTTONS_X, topPos + WOODS_Y, i, COLUMNS,
-					() -> choose(wood), () -> menu.getWood() == wood));
+					() -> choose(wood, 0), () -> menu.getWood() == wood));
 		}
 
-		for (int i = 0; i < Furniture.PIECES.size(); i++) {
-			int piece = i;
-			addRenderableWidget(RecipeButton.create(Furniture.PIECES.get(i).in(shownWood, shownTop).result().copyWithCount(1), leftPos + BUTTONS_X, topPos + PIECES_Y, i, COLUMNS,
-					() -> choose(FurnitureWorkbenchMenu.PIECE_BUTTONS + piece), () -> menu.getPiece() == piece));
+		for (int i = 0; i < chosen.styles() && chosen.styles() > 1; i++) {
+			int style = i;
+			ItemStack icon = chosen.hasTops() ? new ItemStack(Countertop.values()[i].block(Counters.ALL.get(shownWood))) : chosen.in(shownWood, i).result().copyWithCount(1);
+			addRenderableWidget(RecipeButton.create(icon, leftPos + BUTTONS_X, topPos + STYLES_Y, i, STYLE_COLUMNS,
+					() -> choose(style, FurnitureWorkbenchMenu.STYLE_BUTTONS), () -> menu.getStyle() == style));
 		}
-
-		for (Countertop top : Countertop.values()) {
-			tops.add(addRenderableWidget(RecipeButton.create(new ItemStack(top.block(Counters.ALL.get(shownWood))), leftPos + BUTTONS_X, topPos + TOPS_Y, top.ordinal(), COLUMNS,
-					() -> choose(FurnitureWorkbenchMenu.TOP_BUTTONS + top.ordinal()), () -> menu.getTop() == top)));
-		}
-
-		showTops();
 	}
 
-	/** Only counters have a top to choose. */
-	private void showTops() {
-		boolean visible = Furniture.PIECES.get(menu.getPiece()).hasTops();
-		tops.forEach(button -> button.setVisible(visible));
-	}
+	private void choose(int index, int firstButton) {
+		int button = firstButton + index;
 
-	private void choose(int button) {
 		if (menu.clickMenuButton(minecraft.player, button)) {
 			minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button);
 		}
@@ -91,11 +99,9 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	protected void containerTick() {
 		super.containerTick();
 
-		if (menu.getWood() != shownWood || menu.getTop() != shownTop) {
+		if (menu.getWood() != shownWood || menu.getPiece() != shownPiece || menu.getStyle() != shownStyle) {
 			rebuildWidgets();
 		}
-
-		showTops();
 	}
 
 	@Override

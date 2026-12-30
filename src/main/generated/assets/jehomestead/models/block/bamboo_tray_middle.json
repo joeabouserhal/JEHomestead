@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_tray_middle",
+  "textures": {
+    "tray": "jehomestead:block/bamboo_tray"
+  }
+}

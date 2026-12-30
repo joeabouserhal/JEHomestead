@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,left=false,right=false": {
+      "model": "jehomestead:block/oak_tray",
+      "y": 90
+    },
+    "facing=east,left=false,right=true": {
+      "model": "jehomestead:block/oak_tray_right",
+      "y": 90
+    },
+    "facing=east,left=true,right=false": {
+      "model": "jehomestead:block/oak_tray_left",
+      "y": 90
+    },
+    "facing=east,left=true,right=true": {
+      "model": "jehomestead:block/oak_tray_middle",
+      "y": 90
+    },
+    "facing=north,left=false,right=false": {
+      "model": "jehomestead:block/oak_tray"
+    },
+    "facing=north,left=false,right=true": {
+      "model": "jehomestead:block/oak_tray_right"
+    },
+    "facing=north,left=true,right=false": {
+      "model": "jehomestead:block/oak_tray_left"
+    },
+    "facing=north,left=true,right=true": {
+      "model": "jehomestead:block/oak_tray_middle"
+    },
+    "facing=south,left=false,right=false": {
+      "model": "jehomestead:block/oak_tray",
+      "y": 180
+    },
+    "facing=south,left=false,right=true": {
+      "model": "jehomestead:block/oak_tray_right",
+      "y": 180
+    },
+    "facing=south,left=true,right=false": {
+      "model": "jehomestead:block/oak_tray_left",
+      "y": 180
+    },
+    "facing=south,left=true,right=true": {
+      "model": "jehomestead:block/oak_tray_middle",
+      "y": 180
+    },
+    "facing=west,left=false,right=false": {
+      "model": "jehomestead:block/oak_tray",
+      "y": 270
+    },
+    "facing=west,left=false,right=true": {
+      "model": "jehomestead:block/oak_tray_right",
+      "y": 270
+    },
+    "facing=west,left=true,right=false": {
+      "model": "jehomestead:block/oak_tray_left",
+      "y": 270
+    },
+    "facing=west,left=true,right=true": {
+      "model": "jehomestead:block/oak_tray_middle",
+      "y": 270
+    }
+  }
+}

@@ -23,6 +23,8 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TableBlock;
+import com.jehomestead.block.Tableware;
+import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.client.render.CountertopModel;
@@ -56,6 +58,7 @@ import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -85,6 +88,8 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot PLANKS = TextureSlot.create("planks");
 	private static final TextureSlot COUNTERTOP = TextureSlot.create("top");
 	private static final TextureSlot WOOL = TextureSlot.create("wool");
+	private static final TextureSlot PLATE = TextureSlot.create("plate");
+	private static final TextureSlot TRAY = TextureSlot.create("tray");
 
 	private static ModelTemplate template(String name, TextureSlot... slots) {
 		return new ModelTemplate(Optional.of(JEHomestead.id("block/template_" + name)), Optional.empty(), slots);
@@ -96,8 +101,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators generators) {
-		// The models themselves are made in Blockbench: tools/plate.bbmodel, tools/glass_cutter.bbmodel
-		generators.createNonTemplateHorizontalBlock(ModBlocks.PLATE);
+		// The models themselves are made in Blockbench: tools/tableware, tools/glass_cutter.bbmodel
 		generators.createNonTemplateHorizontalBlock(ModBlocks.CUTTING_BOARD);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.GLASS_CUTTER);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.FURNITURE_WORKBENCH);
@@ -111,6 +115,7 @@ public class ModModelProvider extends FabricModelProvider {
 						new Material(stoneTexture(top))), generators.modelOutput)));
 		Counters.ALL.forEach(counter -> counter(generators, counter, stoneTops));
 		dining(generators);
+		tableware(generators);
 		fridge(generators);
 		freezer(generators);
 		Windows.ALL.forEach(window -> window(generators, window));
@@ -266,6 +271,32 @@ public class ModModelProvider extends FabricModelProvider {
 					.create(JEHomestead.id("block/" + set.counter().wood().name() + "_" + name), textures, generators.modelOutput);
 			table(generators, set.table(), models);
 			chair(generators, set.chair(), models, cushions);
+		}
+	}
+
+	/** The shapes are made in Blockbench: tools/tableware. The light on plates always comes from the same side, so they are never turned. */
+	private static void tableware(BlockModelGenerators generators) {
+		Tableware.blocks().filter(block -> !(block instanceof TrayBlock)).forEach(plate -> {
+			boolean square = BuiltInRegistries.BLOCK.getKey(plate).getPath().startsWith("square_");
+			Identifier model = template(square ? "square_plate" : "plate", PLATE).create(plate,
+					new TextureMapping().put(PLATE, TextureMapping.getBlockTexture(plate)), generators.modelOutput);
+			generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(plate, BlockModelGenerators.plainVariant(model)));
+			generators.registerSimpleItemModel(plate, model);
+		});
+
+		for (Tableware.Wooden wooden : Tableware.WOODEN) {
+			Block tray = wooden.tray();
+			TextureMapping textures = new TextureMapping().put(TRAY, TextureMapping.getBlockTexture(tray));
+			Function<String, Identifier> models = suffix -> template("tray" + suffix, TRAY).createWithSuffix(tray, suffix, textures, generators.modelOutput);
+			Identifier single = models.apply("");
+			Identifier left = models.apply("_left");
+			Identifier right = models.apply("_right");
+			Identifier middle = models.apply("_middle");
+			generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(tray)
+					.with(PropertyDispatch.initial(TrayBlock.LEFT, TrayBlock.RIGHT).generate((joinsLeft, joinsRight) ->
+							BlockModelGenerators.plainVariant(joinsLeft ? joinsRight ? middle : left : joinsRight ? right : single)))
+					.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+			generators.registerSimpleItemModel(tray, single);
 		}
 	}
 

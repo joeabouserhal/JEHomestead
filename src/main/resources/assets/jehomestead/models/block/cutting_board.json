@@ -1,4 +1,6 @@
 {
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
 		"particle": "jehomestead:block/cutting_board",
@@ -17,17 +19,17 @@
 				1,
 				13
 			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
 			"faces": {
 				"north": {
-					"uv": [
-						2,
-						15,
-						14,
-						16
-					],
-					"texture": "#board"
-				},
-				"south": {
 					"uv": [
 						2,
 						15,
@@ -41,6 +43,15 @@
 						3,
 						15,
 						13,
+						16
+					],
+					"texture": "#board"
+				},
+				"south": {
+					"uv": [
+						2,
+						15,
+						14,
 						16
 					],
 					"texture": "#board"
@@ -87,6 +98,15 @@
 				1,
 				7
 			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
 			"faces": {
 				"north": {
 					"uv": [
@@ -139,6 +159,15 @@
 				1,
 				10
 			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
 			"faces": {
 				"north": {
 					"uv": [
@@ -191,6 +220,15 @@
 				1,
 				10
 			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
 			"faces": {
 				"north": {
 					"uv": [
@@ -201,20 +239,20 @@
 					],
 					"texture": "#board"
 				},
-				"south": {
-					"uv": [
-						15,
-						15,
-						16,
-						16
-					],
-					"texture": "#board"
-				},
 				"east": {
 					"uv": [
 						6,
 						15,
 						10,
+						16
+					],
+					"texture": "#board"
+				},
+				"south": {
+					"uv": [
+						15,
+						15,
+						16,
 						16
 					],
 					"texture": "#board"

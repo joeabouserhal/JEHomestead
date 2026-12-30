@@ -32,7 +32,8 @@
 			"com.jehomestead.gametest.CountertopScreenshotTest",
 			"com.jehomestead.gametest.WindowScreenshotTest",
 			"com.jehomestead.gametest.GlassCutterScreenshotTest",
-			"com.jehomestead.gametest.JeiScreenshotTest"
+			"com.jehomestead.gametest.JeiScreenshotTest",
+			"com.jehomestead.gametest.TablewareScreenshotTest"
 		]
 	},
 	"depends": {

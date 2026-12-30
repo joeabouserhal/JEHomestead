@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_plate",
+  "textures": {
+    "plate": "jehomestead:block/lime_rimmed_plate"
+  }
+}

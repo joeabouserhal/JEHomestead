@@ -25,7 +25,7 @@ public class PlateBlock extends FoodHolderBlock {
 	public static final TagKey<Item> PLATE_FOODS = TagKey.create(Registries.ITEM, JEHomestead.id("plate_foods"));
 
 	public PlateBlock(Properties properties) {
-		super(Block.box(1, 0, 1, 15, 2, 15), properties);
+		super(Block.box(1, 0, 1, 15, 1.5, 15), properties);
 	}
 
 	/** Anything edible, except what comes in its own bowl or jar. */

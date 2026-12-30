@@ -1,19 +1,24 @@
 package com.jehomestead.block;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 
-/** Everything that the furniture workbench makes. Its screen, the guidebook and JEI are all made from this list. */
+/** Everything that the furniture workbench makes. Its screen, the guidebook and JEI are all made from these lists. */
 public final class Furniture {
-	public static final List<Piece> PIECES = List.of(
+	private static final List<Piece> LARGE = List.of(
 			wooden("table", (counter, set) -> new Make(set.table(), 1, List.of(cost(3, counter.planks())))),
 			wooden("chair", (counter, set) -> new Make(set.chair(), 1, List.of(cost(2, counter.planks())))),
 			counter("counter", 2, 2, counter -> new Make(counter.plain(), 4, List.of(cost(4, counter.planks())))),
@@ -24,27 +29,50 @@ public final class Furniture {
 					List.of(cost(6, Items.IRON_INGOT), cost(2, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
 			new Piece("chest_freezer", List.of(new Make(ModBlocks.FREEZER_ITEM, 1,
 					List.of(cost(4, Items.IRON_INGOT), cost(1, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))));
+	private static final List<Piece> TABLEWARE = List.of(
+			colored("plate", Tableware.RIMMED),
+			colored("glazed_plate", Tableware.GLAZED),
+			new Piece("stoneware_plate", Tableware.STONEWARE.stream().map(plate -> new Make(plate, 2,
+					List.of(cost(1, Tableware.STONEWARE.indexOf(plate) < 2 ? Items.TERRACOTTA : Items.POLISHED_DEEPSLATE)))).toList()),
+			tableware("wooden_plate", wooden -> new Make(wooden.plate(), 2, List.of(cost(1, wooden.counter().planks())))),
+			tableware("tray", wooden -> new Make(wooden.tray(), 1, List.of(cost(1, wooden.counter().planks())))));
+	/** Each group has its own tab on the workbench. */
+	public static final Map<String, List<Piece>> GROUPS = new LinkedHashMap<>();
+	public static final List<Piece> PIECES = Stream.concat(LARGE.stream(), TABLEWARE.stream()).toList();
+
+	static {
+		GROUPS.put("furniture", LARGE);
+		GROUPS.put("tableware", TABLEWARE);
+	}
 
 	/**
-	 * @param makes one for each wood, in the order of {@link Counters#ALL}, or only one
+	 * @param wooden whether there is one for each wood, in the order of {@link Counters#ALL}. If not, there is one for each style.
 	 * @param stoneTops for counters: every stone on the first wood, then on the next one
 	 */
-	public record Piece(String name, List<Make> makes, List<Make> stoneTops) {
+	public record Piece(String name, boolean wooden, List<Make> makes, List<Make> stoneTops) {
 		Piece(String name, List<Make> makes) {
-			this(name, makes, List.of());
+			this(name, false, makes, List.of());
 		}
 
-		public Make in(int wood, Countertop top) {
-			if (top != Countertop.WOOD && hasTops()) {
-				return stoneTops.get(wood * (Countertop.values().length - 1) + top.ordinal() - 1);
+		/** How many there are to choose from in one wood: the tops of counters, or the colors of plates. */
+		public int styles() {
+			return hasTops() ? Countertop.values().length : wooden ? 1 : makes.size();
+		}
+
+		/** @param style the last one if there are not that many */
+		public Make in(int wood, int style) {
+			int shown = Math.min(style, styles() - 1);
+
+			if (hasTops() && shown > 0) {
+				return stoneTops.get(wood * (styles() - 1) + shown - 1);
 			}
 
-			return makes.get(makes.size() == 1 ? 0 : wood);
+			return makes.get(wooden ? wood : shown);
 		}
 
 		/** The same counter with a stone top, or nothing for other furniture. */
 		public Stream<Piece> withStoneTop() {
-			return hasTops() ? Stream.of(new Piece(name + "_with_stone_top", stoneTops)) : Stream.empty();
+			return hasTops() ? Stream.of(new Piece(name + "_with_stone_top", true, stoneTops, List.of())) : Stream.empty();
 		}
 
 		public boolean hasTops() {
@@ -115,12 +143,22 @@ public final class Furniture {
 	}
 
 	private static Piece wooden(String name, BiFunction<Counters.Counter, Dining.Set, Make> make) {
-		return new Piece(name, Dining.ALL.stream().map(set -> make.apply(set.counter(), set)).toList());
+		return new Piece(name, true, Dining.ALL.stream().map(set -> make.apply(set.counter(), set)).toList(), List.of());
+	}
+
+	private static Piece tableware(String name, Function<Tableware.Wooden, Make> make) {
+		return new Piece(name, true, Tableware.WOODEN.stream().map(make).toList(), List.of());
+	}
+
+	/** @param plates in the order of the dyes, but white comes last, and needs only bone meal */
+	private static Piece colored(String name, List<Block> plates) {
+		return new Piece(name, IntStream.range(0, plates.size()).mapToObj(color -> new Make(plates.get(color), 2,
+				List.of(cost(3, Items.BRICK), cost(1, plates.get(color) == ModBlocks.PLATE ? Items.BONE_MEAL : Items.DYE.pick(DyeColor.values()[color + 1]))))).toList());
 	}
 
 	/** Its top costs stripped logs, if any, or stone. */
 	private static Piece counter(String name, int logs, int stones, Function<Counters.Counter, Make> make) {
-		return new Piece(name,
+		return new Piece(name, true,
 				Counters.ALL.stream().map(counter -> logs == 0 ? make.apply(counter) : make.apply(counter).with(Countertop.WOOD, cost(logs, counter.strippedLog()))).toList(),
 				Counters.ALL.stream().flatMap(counter -> Countertop.stones().map(top -> make.apply(counter).with(top, cost(stones, top.stone())))).toList());
 	}

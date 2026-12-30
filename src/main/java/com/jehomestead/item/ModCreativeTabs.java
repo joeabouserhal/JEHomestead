@@ -5,6 +5,8 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Tableware;
+import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
 
@@ -55,12 +57,13 @@ public final class ModCreativeTabs {
 					output.accept(ModItems.KNIFE);
 					output.accept(ModBlocks.CUTTING_BOARD_ITEM);
 					output.accept(ModBlocks.BLENDER_ITEM);
-					output.accept(ModBlocks.PLATE_ITEM);
 					output.accept(ModBlocks.FRIDGE_ITEM);
 					output.accept(ModBlocks.FREEZER_ITEM);
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
 					// Every stone once. The workbench is free in creative mode and makes all others.
+					Tableware.WOODEN.forEach(wooden -> output.accept(wooden.tray()));
+					Tableware.blocks().filter(block -> !(block instanceof TrayBlock)).forEach(output::accept);
 					Countertop.stones().forEach(top -> output.accept(top.on(new ItemStack(Counters.ALL.getFirst().plain()))));
 				})
 				.build());

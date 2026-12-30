@@ -16,6 +16,7 @@ import furniture_art as furniture
 import kitchen_art as kitchen
 import plant_art as plants
 import shading
+import tableware_art as tableware
 import window_art
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -937,8 +938,6 @@ for drink, (light, *liquid) in (kitchen.JUICES | kitchen.SMOOTHIES).items():
                       {**JAR, **kitchen.CORK, "L": light, **dict(zip("lmsp", liquid))})
 
 
-# Blocks. The plate is seen from above; row 0 is the side of the rim and row 15
-# the side of the foot, both used by the model in tools/plate.bbmodel.
 # These are made from the pictures above.
 SPRITES["mutton_chops_and_corn"] = (overlay(SPRITES["grilled_corn"][0], kitchen.SMALL_CHOP),
                                     {**SPRITES["grilled_corn"][1], **kitchen.SMALL_CHOP_COLORS})
@@ -963,7 +962,7 @@ SPRITES["chicken_salad"] = (SPRITES["fresh_salad"][0], {**SPRITES["fresh_salad"]
                                                         "W": "#e6bea4", "w": "#c4713e"})
 
 BLOCKS = {
-    "cutting_board": kitchen.BOARD,
+    "cutting_board": tableware.BOARD,
     "blender_base": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_OFF),
     "blender_base_on": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_ON),
     "blender_copper": kitchen.BLENDER_COPPER,
@@ -972,24 +971,6 @@ BLOCKS = {
     "furniture_workbench_top": furniture.WORKBENCH_TOP,
     **plants.CROPS,
     **plants.LEAVES,
-    "plate": ("""
-.ssssssssssssss.
-...hhhhhhhhhh...
-..hwwwwwwwwwwm..
-.hwsmmmmmmmmmwm.
-.hwmmwwwwwwwwwm.
-.hwmwwmmmmwwwwm.
-.hwmwmwwwwhwwwm.
-.hwmwmwwwwhwwwm.
-.hwmwmwwwwhwwwm.
-.hwmwmwwwwhwwwm.
-.hwmwwhhhhwwwwm.
-.hwmwwwwwwwwwwm.
-.hwmwwwwwwwwwwm.
-..mwwwwwwwwwwm..
-...mmmmmmmmmm...
-.dddddddddddddd.
-""", {"h": "#f6f1e6", "w": "#e7e0d1", "m": "#d0c7b5", "s": "#b7ac98", "d": "#978c78"}),
 }
 
 
@@ -1043,7 +1024,7 @@ ARROW = """
 BLENDER_SLOTS = [(30, 24), (48, 24), (66, 24), (48, 50)]
 BLENDER_RESULT, BLENDER_ARROW = (124, 37), (89, 37)
 # The furniture workbench: woods, pieces, tops and a picture. The buttons are drawn by FurnitureWorkbenchScreen.
-WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (140, 88), 232, [(8, 17, 112, 36), (8, 57, 112, 18), (8, 79, 112, 36), (128, 30, 40, 40)]
+WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (145, 88), 232, [(8, 17, 112, 36), (8, 57, 112, 18), (8, 79, 128, 36), (128, 30, 40, 40)]
 # Two rows of three designs, and the finished window.
 CUTTER_PANE, CUTTER_RESULT, CUTTER_AREAS = (24, 34), (136, 57), [(60, 24, 48, 36), (128, 14, 32, 32)]
 
@@ -1119,7 +1100,8 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    for name, pixels in (furniture.fridge_blocks() | furniture.freezer_blocks()).items():
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | tableware.textures()
+    for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()
     for name, pixels in window_pictures.items():
@@ -1139,7 +1121,7 @@ def main():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(png(pixels))
     (ASSETS / "icon.png").write_bytes(png(upscale(render("fried_egg_sandwich"), 8)))
-    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(window_pictures) + len(gui)} textures and the mod icon")
+    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(plain_blocks) + len(window_pictures) + len(gui)} textures and the mod icon")
 
 
 if __name__ == "__main__":

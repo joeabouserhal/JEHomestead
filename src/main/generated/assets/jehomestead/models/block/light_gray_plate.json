@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_plate",
+  "textures": {
+    "plate": "jehomestead:block/light_gray_plate"
+  }
+}

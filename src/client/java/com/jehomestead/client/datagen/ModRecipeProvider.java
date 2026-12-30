@@ -505,13 +505,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		}
 
 		private void kitchen() {
-			shaped(RecipeCategory.DECORATIONS, ModBlocks.PLATE_ITEM, 2)
-					.define('M', Items.BONE_MEAL)
-					.define('B', Items.BRICK)
-					.pattern(" M ")
-					.pattern("BBB")
-					.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
-					.save(output);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.CUTTING_BOARD_ITEM)
 					.define('S', ItemTags.WOODEN_SLABS)
 					.pattern("SSS")

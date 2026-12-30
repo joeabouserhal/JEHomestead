@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Tableware;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
@@ -40,6 +41,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -79,7 +81,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 		served.put("food", food);
 		AdvancementHolder serve = save(output, "serve_food", goal(cut, "serve_food", ModBlocks.PLATE.asItem(), AdvancementType.TASK)
 				.addCriterion("served", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
-						LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blocks, ModBlocks.PLATE).hasNbt(served)),
+						LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blocks, Tableware.blocks().toArray(Block[]::new)).hasNbt(served)),
 						ItemPredicate.Builder.item())));
 		save(output, "full_breakfast", goal(serve, "full_breakfast", ModItems.FULL_BREAKFAST, AdvancementType.GOAL)
 				.addCriterion("crafted", crafted(registries, ModItems.FULL_BREAKFAST)));

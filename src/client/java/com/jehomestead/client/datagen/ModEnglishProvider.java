@@ -12,6 +12,7 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FreezerBlock;
 import com.jehomestead.block.Furniture;
+import com.jehomestead.block.Tableware;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -22,6 +23,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class ModEnglishProvider extends FabricLanguageProvider {
 	public ModEnglishProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -194,6 +196,9 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.blending", "Blender");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
 		builder.add("jehomestead.guidebook.countertops", "All counters can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
+		builder.add("jehomestead.furniture_workbench.furniture", "Furniture");
+		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
+		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
 		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");
@@ -209,7 +214,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 
 		advancement(builder, "root", "JEHomestead", "Find a wild vegetable or its seeds");
 		advancement(builder, "cut_food", "Chop Chop", "Cut food with a knife on a cutting board");
-		advancement(builder, "serve_food", "Dinner Is Served", "Put food on a plate");
+		advancement(builder, "serve_food", "Dinner Is Served", "Put food on a plate or tray");
 		advancement(builder, "full_breakfast", "Rise and Dine", "Make a full breakfast");
 		advancement(builder, "plant_rice", "Rice to Meet You", "Plant rice on dirt under one block of water");
 		advancement(builder, "sushi", "That's How I Roll", "Make any kind of sushi");
@@ -217,7 +222,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange and a banana");
 
 		builder.add(ModItems.KNIFE, "Knife");
-		builder.add(ModBlocks.PLATE, "Plate");
+		Tableware.blocks().forEach(block -> builder.add(block, words(BuiltInRegistries.BLOCK.getKey(block).getPath())));
 		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
 		builder.add(ModBlocks.BLENDER, "Blender");
 		builder.add(ModBlocks.GLASS_CUTTER, "Glass Cutter");

@@ -191,6 +191,7 @@ public final class ModBlocks {
 	public static void initialize() {
 		Windows.initialize();
 		Dining.initialize();
+		Tableware.initialize();
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
 	}
 }

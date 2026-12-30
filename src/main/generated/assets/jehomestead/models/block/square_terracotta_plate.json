@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_square_plate",
+  "textures": {
+    "plate": "jehomestead:block/square_terracotta_plate"
+  }
+}

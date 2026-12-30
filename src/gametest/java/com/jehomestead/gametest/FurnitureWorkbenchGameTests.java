@@ -28,7 +28,7 @@ public class FurnitureWorkbenchGameTests {
 	private static final BlockPos BENCH = new BlockPos(2, 2, 2);
 	private static final int RESULT = FurnitureWorkbenchMenu.RESULT;
 	private static final int PIECES = FurnitureWorkbenchMenu.PIECE_BUTTONS;
-	private static final int TOPS = FurnitureWorkbenchMenu.TOP_BUTTONS;
+	private static final int STYLES = FurnitureWorkbenchMenu.STYLE_BUTTONS;
 	private static final int STONES = 13;
 
 	/** Every piece in every wood, with exactly what it costs. */
@@ -42,14 +42,15 @@ public class FurnitureWorkbenchGameTests {
 		int made = 0;
 
 		for (int piece = 0; piece < Furniture.PIECES.size(); piece++) {
+			boolean inEveryWood = Furniture.PIECES.get(piece).wooden();
 			List<Furniture.Make> wooden = Furniture.PIECES.get(piece).makes();
 			List<Furniture.Make> makes = Stream.concat(wooden.stream(), Furniture.PIECES.get(piece).stoneTops().stream()).toList();
 			menu.clickMenuButton(player, PIECES + piece);
 
 			for (int choice = 0; choice < makes.size(); choice++) {
 				boolean stone = choice >= wooden.size();
-				menu.clickMenuButton(player, stone ? (choice - wooden.size()) / STONES : choice);
-				menu.clickMenuButton(player, TOPS + (stone ? (choice - wooden.size()) % STONES + 1 : 0));
+				menu.clickMenuButton(player, stone ? (choice - wooden.size()) / STONES : inEveryWood ? choice : 0);
+				menu.clickMenuButton(player, STYLES + (stone ? (choice - wooden.size()) % STONES + 1 : inEveryWood ? 0 : choice));
 				Furniture.Make make = makes.get(choice);
 				helper.assertTrue(stone == (make.top() != Countertop.WOOD) && Countertop.of(make.result()) == make.top(), "top of " + make);
 				helper.assertTrue(menu.getMake() == make, "the chosen piece should be " + make);
@@ -72,7 +73,7 @@ public class FurnitureWorkbenchGameTests {
 			}
 		}
 
-		helper.assertValueEqual(made, 5 * 13 + 2 + 3 * 13 * 13, "pieces in all woods, and counters with all stones");
+		helper.assertValueEqual(made, 5 * 13 + 2 + 3 * 13 * 13 + 16 + 15 + 4 + 2 * 13, "pieces in all woods, counters with all stones, and all tableware");
 		player.discard();
 		helper.succeed();
 	}
@@ -87,8 +88,8 @@ public class FurnitureWorkbenchGameTests {
 		FurnitureWorkbenchMenu menu = menu(helper, player);
 		helper.assertTrue(menu.stillValid(player), "the menu should stay open");
 		helper.assertValueEqual(menu.getWood(), 2, "starts with the wood in the inventory");
-		helper.assertTrue(!menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, 13) && !menu.clickMenuButton(player, PIECES + 7)
-				&& !menu.clickMenuButton(player, TOPS + 14), "buttons that don't exist");
+		helper.assertTrue(!menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, 13) && !menu.clickMenuButton(player, PIECES + 12)
+				&& !menu.clickMenuButton(player, STYLES + 1), "buttons that don't exist");
 
 		// 17 planks from two stacks make 5 tables, and 2 are left.
 		menu.broadcastChanges();
@@ -134,7 +135,7 @@ public class FurnitureWorkbenchGameTests {
 		Inventory inventory = player.getInventory();
 		FurnitureWorkbenchMenu menu = menu(helper, player);
 		menu.clickMenuButton(player, PIECES + 3);
-		menu.clickMenuButton(player, TOPS + Countertop.GRANITE.ordinal());
+		menu.clickMenuButton(player, STYLES + Countertop.GRANITE.ordinal());
 		menu.clicked(RESULT, 0, ContainerInput.QUICK_MOVE, player);
 		Item drawers = Counters.ALL.getFirst().drawers().asItem();
 		helper.assertValueEqual(inventory.countItem(drawers), 1, "drawers from one shift-click, and not a full inventory");

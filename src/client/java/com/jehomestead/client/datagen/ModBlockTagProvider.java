@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Tableware;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -24,6 +25,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD)).add(key(ModBlocks.GLASS_CUTTER)).add(key(ModBlocks.FURNITURE_WORKBENCH));
 		Dining.blocks().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
+		Tableware.wooden().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Counters.blocks().forEach(counter -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(counter)));
 		Counters.storageBlocks().forEach(counter -> builder(BlockTags.GUARDED_BY_PIGLINS).add(key(counter)));
 		builder(BlockTags.GUARDED_BY_PIGLINS).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));

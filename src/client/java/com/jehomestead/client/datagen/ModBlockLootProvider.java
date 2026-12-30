@@ -9,6 +9,7 @@ import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Tableware;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.FruitLeavesBlock;
@@ -47,7 +48,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 
 	@Override
 	public void generate() {
-		dropSelf(ModBlocks.PLATE);
+		Tableware.blocks().forEach(this::dropSelf);
 		dropSelf(ModBlocks.CUTTING_BOARD);
 		dropSelf(ModBlocks.GLASS_CUTTER);
 		dropSelf(ModBlocks.FURNITURE_WORKBENCH);

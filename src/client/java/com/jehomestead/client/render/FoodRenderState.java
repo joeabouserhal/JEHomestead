@@ -9,4 +9,6 @@ public class FoodRenderState extends BlockEntityRenderState {
 	/** Whether the food has its own 3D model, rather than being shown as its flat sprite. */
 	public boolean hasModel;
 	public Direction facing = Direction.NORTH;
+	/** How much higher than on a plate it is. */
+	public float raised;
 }

@@ -162,7 +162,7 @@ public class CountertopScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void top(ClientGameTestContext context, Countertop top) {
-		DiningScreenshotTest.click(context, 8 + top.ordinal() % 7 * 16 + 8, 79 + top.ordinal() / 7 * 18 + 9);
+		DiningScreenshotTest.click(context, 8 + top.ordinal() % 8 * 16 + 8, 79 + top.ordinal() / 8 * 18 + 9);
 	}
 
 	private static void screens(ClientGameTestContext context, TestSingleplayerContext world) {

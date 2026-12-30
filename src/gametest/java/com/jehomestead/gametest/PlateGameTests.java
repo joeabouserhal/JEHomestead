@@ -6,11 +6,14 @@ import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PlacedFoodBlock;
 import com.jehomestead.block.PlateBlock;
+import com.jehomestead.block.Tableware;
+import com.jehomestead.block.TrayBlock;
 import com.jehomestead.item.ModItems;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -20,9 +23,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class PlateGameTests {
 	private static final BlockPos FLOOR = new BlockPos(3, 1, 3);
@@ -65,6 +73,85 @@ public class PlateGameTests {
 				.toList();
 		helper.assertTrue(missing.isEmpty(), "no 3D model for " + missing);
 		helper.succeed();
+	}
+
+	/** Every plate and tray serves food and drops itself with it, also after saving. */
+	@GameTest
+	public void allTablewareHoldsFood(GameTestHelper helper) {
+		helper.setBlock(FLOOR, Blocks.STONE);
+		List<Block> all = Tableware.blocks().toList();
+		helper.assertValueEqual(all.size(), 16 + 15 + 4 + 2 * 13, "plates and trays");
+
+		for (Block block : all) {
+			helper.setBlock(PLATE, block);
+			FoodBlockEntity holder = (FoodBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(PLATE));
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SALMON_NIGIRI));
+			helper.useBlock(PLATE, player);
+			helper.assertTrue(holder != null && holder.getFood().is(ModItems.SALMON_NIGIRI), block + " should hold nigiri");
+			assertReloaded(helper, holder, ModItems.SALMON_NIGIRI);
+			helper.getLevel().destroyBlock(helper.absolutePos(PLATE), true);
+			assertDropped(helper, block.asItem(), ModItems.SALMON_NIGIRI);
+			helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds()).forEach(ItemEntity::discard);
+		}
+
+		helper.succeed();
+	}
+
+	/** Side by side, also when they face opposite ways, but not in front of each other, in another wood, or placed while sneaking. */
+	@GameTest
+	public void traysJoin(GameTestHelper helper) {
+		Block oak = Tableware.WOODEN.getFirst().tray();
+		Block birch = Tableware.WOODEN.get(2).tray();
+
+		for (int x = 1; x <= 5; x++) {
+			for (int z = 1; z <= 5; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+			}
+		}
+
+		place(helper, oak, 1, 2, Direction.NORTH, false);
+		place(helper, oak, 2, 2, Direction.SOUTH, false);
+		place(helper, oak, 3, 2, Direction.NORTH, false);
+		assertJoined(helper, 1, 2, false, true);
+		assertJoined(helper, 2, 2, true, true);
+		assertJoined(helper, 3, 2, true, false);
+		place(helper, birch, 4, 2, Direction.NORTH, false);
+		place(helper, oak, 2, 3, Direction.NORTH, false);
+		place(helper, oak, 3, 3, Direction.NORTH, true);
+		place(helper, oak, 4, 3, Direction.EAST, false);
+		assertJoined(helper, 3, 2, true, false);
+		assertJoined(helper, 4, 2, false, false);
+		assertJoined(helper, 2, 3, false, false);
+		assertJoined(helper, 3, 3, false, false);
+		assertJoined(helper, 4, 3, false, false);
+
+		// The food stays where it is when the tray next to it is gone.
+		((FoodBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(new BlockPos(3, 2, 2)))).setFood(new ItemStack(ModItems.SALMON_ROLL));
+		helper.setBlock(new BlockPos(2, 2, 2), Blocks.AIR);
+		assertJoined(helper, 1, 2, false, false);
+		assertJoined(helper, 3, 2, false, false);
+		helper.assertTrue(((FoodBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(new BlockPos(3, 2, 2)))).getFood().is(ModItems.SALMON_ROLL), "the roll should stay");
+		helper.succeed();
+	}
+
+	private static void place(GameTestHelper helper, Block tray, int x, int z, Direction looking, boolean sneaking) {
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		player.setYRot(looking.toYRot());
+		player.setShiftKeyDown(sneaking);
+		ItemStack stack = new ItemStack(tray);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		BlockPos floor = helper.absolutePos(new BlockPos(x, 1, z));
+		stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false)));
+		helper.assertBlockPresent(tray, new BlockPos(x, 2, z));
+	}
+
+	/** @param west whether it goes on to the west and to the east, whichever way it faces */
+	private static void assertJoined(GameTestHelper helper, int x, int z, boolean west, boolean east) {
+		BlockState state = helper.getBlockState(new BlockPos(x, 2, z));
+		boolean turned = state.getValue(TrayBlock.FACING) == Direction.SOUTH;
+		helper.assertTrue(state.getValue(turned ? TrayBlock.RIGHT : TrayBlock.LEFT) == west && state.getValue(turned ? TrayBlock.LEFT : TrayBlock.RIGHT) == east,
+				"tray at " + x + ", " + z + " is " + state);
 	}
 
 	@GameTest

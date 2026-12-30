@@ -2,6 +2,7 @@ package com.jehomestead.client.render;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.FoodHolderBlock;
+import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.FoodBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -66,6 +67,7 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 	public void extractRenderState(FoodBlockEntity plate, FoodRenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
 		BlockEntityRenderer.super.extractRenderState(plate, state, partialTick, cameraPos, crumbling);
 		state.facing = plate.getBlockState().getValue(FoodHolderBlock.FACING);
+		state.raised = plate.getBlockState().getBlock() instanceof TrayBlock ? TrayBlock.RAISED / 16.0F : 0;
 
 		extractFood(itemModelResolver, state, plate.getFood(), folder, plate, 0);
 	}
@@ -92,6 +94,7 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		}
 
 		poseStack.pushPose();
+		poseStack.translate(0.0F, state.raised, 0.0F);
 
 		if (state.hasModel) {
 			// Item models are drawn around their center, so this puts them exactly in the block's space.

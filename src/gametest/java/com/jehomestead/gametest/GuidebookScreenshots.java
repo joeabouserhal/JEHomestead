@@ -7,6 +7,7 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Tableware;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.guide.GuidebookScreen;
@@ -99,12 +100,12 @@ final class GuidebookScreenshots {
 		context.runOnClient(minecraft -> Furniture.PIECES.stream().flatMap(piece -> piece.makes().stream()).forEach(make ->
 				check(book(minecraft).book().pageOf(make.item().asItem()) > 0, make + " has no page")));
 
-		for (Item item : List.of(Dining.ALL.getFirst().table().asItem(), ModBlocks.FRIDGE_ITEM, ModBlocks.FURNITURE_WORKBENCH_ITEM)) {
+		for (Item item : List.of(Dining.ALL.getFirst().table().asItem(), Tableware.WOODEN.getFirst().tray().asItem(), ModBlocks.FRIDGE_ITEM, ModBlocks.FURNITURE_WORKBENCH_ITEM)) {
 			show(context, book -> book.book().pageOf(item));
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.ITEM.getKey(item).getPath());
 		}
 
-		show(context, book -> book.book().pageOf(ModBlocks.FRIDGE_ITEM) + 1);
+		show(context, book -> book.book().pageOf(Tableware.WOODEN.getFirst().tray().asItem()) + 1);
 		context.takeScreenshot("guidebook_countertops");
 
 		context.setScreen(() -> null);

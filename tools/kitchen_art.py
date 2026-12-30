@@ -456,26 +456,6 @@ KNIFE = ("""
 ................
 """, {"a": "#444444", "b": "#ffffff", "c": "#181818", "d": "#bebebe", "e": "#d8d8d8", "h": "#493615", "j": "#896727", "k": "#281e0b"})
 
-# Seen from above, with its sides in the bottom row. The gap in the handle is a real hole.
-BOARD = ("""
-................
-................
-................
-..dddddddddddd..
-..dwwxwwwwwxwd..
-..dwwwwwxwwwwd..
-..dxwwwwwwwyxdxd
-..dwwywwwwywwd.x
-..dwwwywwywwwd.x
-..dwxwwwwwwwwdxd
-..dwwwwyxwwwwd..
-..dwwwwwwwxwwd..
-..dddddddddddd..
-................
-................
-eeeeeeeeeeeeeeee
-""", {"w": "#c8a567", "x": "#b8945f", "y": "#a5824d", "d": "#967441", "e": "#ac8950"})
-
 # The blender's foot: its top in columns 0-9, below that its side, and its front around the button.
 # Columns 10-15 have the button and the blades.
 BLENDER_BASE = """

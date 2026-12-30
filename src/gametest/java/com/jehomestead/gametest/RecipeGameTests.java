@@ -42,7 +42,7 @@ public class RecipeGameTests {
 				.count();
 		// 9 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 36 meals, 9 sweets, 13 drinks,
 		// 19 cuts, plate, cutting board, knife, blender, glass cutter, furniture workbench and guidebook
-		helper.assertValueEqual(count, 156L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 155L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -101,7 +101,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 156, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 155, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -184,13 +184,6 @@ public class RecipeGameTests {
 				Items.COCOA_BEANS, Items.COCOA_BEANS, Items.COCOA_BEANS, Items.SUGAR, Items.MILK_BUCKET);
 		craft(helper, ModItems.MELON_POPSICLE, 1, List.of(), Items.MELON_SLICE, Items.MELON_SLICE, Items.SNOWBALL, Items.STICK);
 		craft(helper, ModItems.MELON_POPSICLE, 1, List.of(), Items.MELON_SLICE, Items.MELON_SLICE, Items.ICE_BALL, Items.STICK);
-		helper.succeed();
-	}
-
-	@GameTest
-	public void plate(GameTestHelper helper) {
-		craft(helper, ModBlocks.PLATE_ITEM, 2, List.of(),
-				Items.AIR, Items.BONE_MEAL, Items.AIR, Items.BRICK, Items.BRICK, Items.BRICK);
 		helper.succeed();
 	}
 
