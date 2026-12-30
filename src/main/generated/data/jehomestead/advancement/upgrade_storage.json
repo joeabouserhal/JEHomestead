@@ -1,0 +1,47 @@
+{
+  "parent": "jehomestead:sit_down",
+  "criteria": {
+    "upgraded": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {}
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": [
+                  "jehomestead:iron_storage_upgrade",
+                  "jehomestead:gold_storage_upgrade",
+                  "jehomestead:diamond_storage_upgrade",
+                  "jehomestead:netherite_storage_upgrade"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.upgrade_storage.description"
+    },
+    "icon": {
+      "id": "jehomestead:iron_storage_upgrade"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.upgrade_storage.title"
+    }
+  },
+  "requirements": [
+    [
+      "upgraded"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

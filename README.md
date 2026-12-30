@@ -12,7 +12,7 @@ It is written from the world's recipes and biome tags, so it also shows what dat
 
 ## Advancements
 
-A small tab with eight goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
+A small tab with eleven goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
 
 ## Furniture
 
@@ -109,6 +109,7 @@ To add a plant, add it to the list in `ModPlants.java`, then add its name, biome
 
 - **Farmers** buy tomatoes, onions, corn, bell peppers and rice. Some sell seeds of one vegetable (level 2) or a fruit sapling (level 4).
 - **Butchers** buy raw bacon, beef patties and mutton chops, and sell bacon, hamburgers and full breakfasts.
+- **Wandering traders** sometimes sell seeds for an emerald or a fruit sapling for five, which also brings the plants to worlds that are already explored.
 - **Chests** in village houses, butchers' and fishers' huts, shipwrecks and jungle temples have a 60 % chance of one extra stack of food or seeds.
 
 Data packs can change the trades with vanilla's `villager_trade` tags, and the chests with the loot tables in `jehomestead:chests/`.

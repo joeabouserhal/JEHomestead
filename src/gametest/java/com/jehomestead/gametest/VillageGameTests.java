@@ -22,8 +22,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.feline.Ocelot;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -58,6 +61,48 @@ public class VillageGameTests {
 		assertTrades(helper, VillagerProfession.BUTCHER, 3, Set.of(ModItems.RAW_BEEF_PATTY), Set.of());
 		assertTrades(helper, VillagerProfession.BUTCHER, 4, Set.of(ModItems.RAW_MUTTON_CHOP), Set.of(ModItems.HAMBURGER));
 		assertTrades(helper, VillagerProfession.BUTCHER, 5, Set.of(), Set.of(ModItems.FULL_BREAKFAST));
+		helper.succeed();
+	}
+
+	/** Every seed and sapling at vanilla's prices, and still mostly vanilla's own trades. */
+	@GameTest
+	public void wanderingTradersSellSeedsAndSaplings(GameTestHelper helper) {
+		Set<Item> seeds = ModPlants.VEGETABLES.stream().map(vegetable -> vegetable.seeds()).collect(Collectors.toSet());
+		Set<Item> expected = ModPlants.FRUITS.stream().map(fruit -> fruit.sapling().asItem()).collect(Collectors.toSet());
+		expected.addAll(seeds);
+		Set<Item> found = new HashSet<>();
+		int traders = 400;
+		int withOurs = 0;
+
+		for (int i = 0; i < traders; i++) {
+			List<MerchantOffer> offers = new WanderingTrader(EntityTypes.WANDERING_TRADER, helper.getLevel()).getOffers();
+			List<MerchantOffer> ours = offers.stream().filter(offer -> isOurs(offer.getResult().getItem())).toList();
+			helper.assertTrue(offers.size() == 9, "a trader has " + offers.size() + " trades");
+			withOurs += ours.isEmpty() ? 0 : 1;
+
+			for (MerchantOffer offer : ours) {
+				Item item = offer.getResult().getItem();
+				found.add(item);
+				helper.assertTrue(offer.getBaseCostA().is(Items.EMERALD) && offer.getBaseCostA().getCount() == (seeds.contains(item) ? 1 : 5), "price of " + item);
+			}
+		}
+
+		helper.assertValueEqual(found, expected, "sold by wandering traders");
+		helper.assertTrue(withOurs > traders * 0.4 && withOurs < traders * 0.7, withOurs + " of " + traders + " traders sell plants of this mod");
+		helper.succeed();
+	}
+
+	/** They like the pieces as much as the whole fish. */
+	@GameTest
+	public void catsEatRawFishPieces(GameTestHelper helper) {
+		Cat cat = helper.spawnWithNoFreeWill(EntityTypes.CAT, BlockPos.ZERO.above());
+		Ocelot ocelot = helper.spawnWithNoFreeWill(EntityTypes.OCELOT, BlockPos.ZERO.above());
+
+		for (Item item : List.of(Items.COD, ModItems.RAW_COD_FILLET, ModItems.RAW_SALMON_SLICE)) {
+			helper.assertTrue(cat.isFood(new ItemStack(item)) && ocelot.isFood(new ItemStack(item)), "cats and ocelots should eat " + item);
+		}
+
+		helper.assertTrue(!cat.isFood(new ItemStack(ModItems.COD_FILLET)), "cats don't eat cooked fish");
 		helper.succeed();
 	}
 

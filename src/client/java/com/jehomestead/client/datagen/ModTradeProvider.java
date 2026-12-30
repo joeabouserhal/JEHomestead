@@ -29,8 +29,8 @@ import net.minecraft.world.level.storage.loot.functions.SetItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
 /**
- * What farmers and butchers trade. A villager picks two trades for each level, so there are
- * never more of these than vanilla's own at the first three levels.
+ * What farmers, butchers and wandering traders trade. A villager picks two trades for each level, so there are
+ * never more of these than vanilla's own at the first three levels. A wandering trader picks five of about 90.
  */
 public class ModTradeProvider extends FabricDynamicRegistryProvider {
 	private static final float REPUTATION_DISCOUNT = 0.05F;
@@ -57,6 +57,10 @@ public class ModTradeProvider extends FabricDynamicRegistryProvider {
 		buys("butcher/4/raw_mutton_chop", VillagerTradeTags.BUTCHER_LEVEL_4, ModItems.RAW_MUTTON_CHOP, 12, 30);
 		sells("butcher/4/emerald_hamburger", VillagerTradeTags.BUTCHER_LEVEL_4, 1, ModItems.HAMBURGER, 3, 15);
 		sells("butcher/5/emerald_full_breakfast", VillagerTradeTags.BUTCHER_LEVEL_5, 1, ModItems.FULL_BREAKFAST, 2, 30);
+
+		// The same prices as for vanilla's seeds and saplings.
+		ModPlants.VEGETABLES.forEach(vegetable -> wandering(vegetable.seeds(), 1, 12));
+		ModPlants.FRUITS.forEach(fruit -> wandering(fruit.sapling().asItem(), 5, 8));
 	}
 
 	public ModTradeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -78,6 +82,11 @@ public class ModTradeProvider extends FabricDynamicRegistryProvider {
 
 	private static VillagerTrade.Builder sells(String name, TagKey<VillagerTrade> level, int emeralds, Item item, int count, int xp) {
 		return add(name, level, VillagerTrade.builder(new TradeCost(Items.EMERALD, emeralds), new ItemStackTemplate(item, count), 12, xp, REPUTATION_DISCOUNT));
+	}
+
+	private static void wandering(Item item, int emeralds, int maxUses) {
+		add("wandering_trader/emerald_" + item.builtInRegistryHolder().key().identifier().getPath(), VillagerTradeTags.WANDERING_TRADER_COMMON,
+				VillagerTrade.builder(new TradeCost(Items.EMERALD, emeralds), new ItemStackTemplate(item), maxUses, 1, REPUTATION_DISCOUNT));
 	}
 
 	private static VillagerTrade.Builder add(String name, TagKey<VillagerTrade> level, VillagerTrade.Builder trade) {

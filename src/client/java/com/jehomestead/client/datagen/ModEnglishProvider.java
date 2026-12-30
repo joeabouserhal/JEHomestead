@@ -230,8 +230,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.fruit", "Fruit Trees");
 		builder.add("jehomestead.guidebook.biomes", "Biomes");
 		builder.add("jehomestead.guidebook.hint", "Click words and items to turn to their page.");
-		builder.add("jehomestead.guidebook.vegetable", "Wild plants drop seeds for farmland. Farmers may sell seeds too.");
-		builder.add("jehomestead.guidebook.water_vegetable", "Grows at the water's edge. Plant seeds on dirt under one block of water. Farmers may sell seeds too.");
+		builder.add("jehomestead.guidebook.vegetable", "Wild plants drop seeds for farmland. Farmers and wandering traders may sell seeds.");
+		builder.add("jehomestead.guidebook.water_vegetable", "Grows at the water's edge. Plant seeds on dirt under one block of water. Farmers and wandering traders may sell seeds.");
 		builder.add("jehomestead.guidebook.fruit_tree", "Found among %s. Pick ripe fruit by hand. It grows back.");
 		builder.add("jehomestead.guidebook.chunks", "1 in %s chunks");
 		builder.add("jehomestead.guidebook.trees", "1 in %s trees");
@@ -244,6 +244,9 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		advancement(builder, "sushi", "That's How I Roll", "Make any kind of sushi");
 		advancement(builder, "blend_drink", "Smooth Operator", "Make a drink in a blender");
 		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange and a banana");
+		advancement(builder, "sit_down", "Take a Seat", "Sit down on a chair");
+		advancement(builder, "cut_window", "Window of Opportunity", "Cut a window at a glass cutter");
+		advancement(builder, "upgrade_storage", "Room for More", "Use a storage upgrade on a placed chest or other storage");
 
 		builder.add(ModItems.KNIFE, "Knife");
 		Tableware.blocks().forEach(block -> builder.add(block, words(BuiltInRegistries.BLOCK.getKey(block).getPath())));

@@ -4,8 +4,12 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.Chests;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.StorageTier;
+import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
@@ -22,6 +26,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -33,7 +39,8 @@ import net.minecraft.world.phys.Vec3;
 /** Reaches every goal with a real player, checks what does not count, and takes pictures of the tab. */
 final class AdvancementScreenshots {
 	private static final BlockPos POS = new BlockPos(0, -59, 0);
-	private static final List<String> GOALS = List.of("root", "cut_food", "serve_food", "full_breakfast", "plant_rice", "sushi", "blend_drink", "all_fruits");
+	private static final List<String> GOALS = List.of("root", "cut_food", "serve_food", "full_breakfast", "plant_rice", "sushi", "blend_drink", "all_fruits",
+			"sit_down", "cut_window", "upgrade_storage");
 
 	private AdvancementScreenshots() {
 	}
@@ -84,6 +91,21 @@ final class AdvancementScreenshots {
 		step(context, world, "blend_drink", player -> give(player, ModItems.SWEET_BERRY_JAM), player -> give(player, ModItems.MELON_JUICE));
 		step(context, world, "all_fruits", player -> ModPlants.FRUITS.stream().skip(1).forEach(fruit -> eat(player, fruit.food())),
 				player -> eat(player, ModPlants.FRUITS.getFirst().food()));
+
+		step(context, world, "sit_down", player -> {
+			Pig pig = new Pig(EntityTypes.PIG, player.level());
+			player.startRiding(pig);
+			player.stopRiding();
+			player.level().setBlockAndUpdate(POS, Dining.ALL.getFirst().chair().defaultBlockState());
+		}, player -> use(player, ItemStack.EMPTY, ItemStack.EMPTY));
+		run(context, world, player -> {
+			player.stopRiding();
+			player.level().setBlockAndUpdate(POS, Blocks.CHEST.defaultBlockState());
+		});
+		step(context, world, "cut_window", player -> give(player, Items.GLASS_PANE), player -> give(player, Windows.ALL.getLast().block().asItem()));
+		// Gold is refused, because iron comes first.
+		step(context, world, "upgrade_storage", player -> sneakUse(player, StorageTier.GOLD), player -> sneakUse(player, StorageTier.IRON));
+		run(context, world, player -> player.level().setBlockAndUpdate(POS, Blocks.AIR.defaultBlockState()));
 
 		open(context, "advancements_done");
 		world.getServer().runCommand("clear @p");
@@ -143,6 +165,12 @@ final class AdvancementScreenshots {
 		player.gameMode.useItemOn(player, player.level(), mainHand, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(POS), Direction.UP, POS, false));
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+	}
+
+	private static void sneakUse(ServerPlayer player, StorageTier tier) {
+		player.setShiftKeyDown(true);
+		use(player, new ItemStack(Chests.of(tier).upgrade()), ItemStack.EMPTY);
+		player.setShiftKeyDown(false);
 	}
 
 	private static void craft(ServerPlayer player, String recipe) {

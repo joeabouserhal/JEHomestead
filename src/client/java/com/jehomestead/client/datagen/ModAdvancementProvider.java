@@ -7,9 +7,13 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.Chests;
 import com.jehomestead.block.CuttingBoardBlock;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
@@ -25,11 +29,13 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.ConsumeItemTrigger;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.ItemUsedOnLocationTrigger;
 import net.minecraft.advancements.triggers.RecipeCraftedTrigger;
+import net.minecraft.advancements.triggers.StartRidingTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
@@ -99,6 +105,17 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 		Advancement.Builder fruits = goal(blend, "all_fruits", ModItems.ORANGE, AdvancementType.GOAL);
 		ModPlants.FRUITS.forEach(fruit -> fruits.addCriterion(fruit.name(), ConsumeItemTrigger.TriggerInstance.usedItem(items, fruit.food())));
 		save(output, "all_fruits", fruits);
+
+		AdvancementHolder sit = save(output, "sit_down", goal(root, "sit_down", Dining.ALL.getFirst().chair().asItem(), AdvancementType.TASK)
+				.addCriterion("sat", StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity()
+						.vehicle(EntityPredicate.Builder.entity().of(registries.lookupOrThrow(Registries.ENTITY_TYPE), ModBlocks.SEAT)))));
+		ItemLike[] windows = Windows.ALL.stream().map(Windows.Window::block).toArray(ItemLike[]::new);
+		save(output, "cut_window", goal(sit, "cut_window", Windows.of(WindowDesign.ROSE).getFirst().block().asItem(), AdvancementType.TASK)
+				.addCriterion("window", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, windows))));
+		// An upgrade that is refused doesn't count as used.
+		save(output, "upgrade_storage", goal(sit, "upgrade_storage", Chests.ALL.getFirst().upgrade(), AdvancementType.TASK)
+				.addCriterion("upgraded", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(LocationPredicate.Builder.location(),
+						ItemPredicate.Builder.item().of(items, Chests.ALL.stream().map(Chests.Chest::upgrade).toArray(ItemLike[]::new)))));
 	}
 
 	private static boolean isDrink(Item item) {

@@ -60,6 +60,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
 		builder(ConventionalItemTags.RAW_FISH_FOODS).add(key(ModItems.RAW_COD_FILLET)).add(key(ModItems.RAW_SALMON_SLICE));
 		builder(ConventionalItemTags.COOKED_FISH_FOODS).add(key(ModItems.COD_FILLET)).add(key(ModItems.SALMON_SLICE));
+		List.of(ItemTags.CAT_FOOD, ItemTags.OCELOT_FOOD).forEach(food -> builder(food).add(key(ModItems.RAW_COD_FILLET)).add(key(ModItems.RAW_SALMON_SLICE)));
 		CUT_VEGETABLES.forEach(cut -> builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(cut)));
 
 		ModPlants.VEGETABLES.forEach(vegetable -> {
