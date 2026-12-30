@@ -5,6 +5,8 @@ import java.util.function.ToIntFunction;
 
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.jehomestead.client.guide.GuidebookScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
@@ -84,6 +86,22 @@ final class GuidebookScreenshots {
 		check(reopened == pages - 1, "the book should open on page " + (pages - 1) + ", not " + reopened);
 		click(context, 40, 20);
 		check(context.computeOnClient(minecraft -> book(minecraft).page()) == 0, "Contents should turn to the first page");
+		context.setScreen(() -> null);
+	}
+
+	/** The chapter about windows. */
+	static void windows(ClientGameTestContext context, TestSingleplayerContext world) {
+		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
+		context.waitTicks(10);
+		open(context);
+		context.runOnClient(minecraft -> Windows.ALL.forEach(window ->
+				check(book(minecraft).book().pageOf(window.block().asItem()) > 0, window.block() + " has no page")));
+
+		for (WindowDesign design : List.of(WindowDesign.GRID, WindowDesign.ROSE)) {
+			show(context, book -> book.book().pageOf(Windows.of(design).getFirst().block().asItem()));
+			context.takeScreenshot("guidebook_windows_" + design.getSerializedName());
+		}
+
 		context.setScreen(() -> null);
 	}
 

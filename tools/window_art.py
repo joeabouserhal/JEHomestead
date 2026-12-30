@@ -1,0 +1,207 @@
+"""The windows' patterns, frames and palettes. Used by textures.py.
+
+A pattern is a tile that goes on in the next block. The game itself makes a texture
+for every glass and frame from it and the palettes: see atlases/blocks.json.
+
+# +  lead, and lead that catches the light
+a s  glass, and the short streaks on it
+b c  thicker glass, for shading
+g G R r Y  leaves and roses, always in the same colors
+"""
+import json
+
+KEYS = "#+asbcgGRrY"
+
+PATTERNS = {
+    "grid": """
++####+####+####+
+#asaaaa##aaaaaa#
+#saaaaa#+aaaaaa#
+#aaaaaa+#aaaaaa#
+#aaaaas##aaaaaa#
++aaaasa##aaaaaa+
+#aaaaaa##aaaaaa#
+###+####+####+##
+##+####+####+###
+#aaaaaa##aasaaa#
++aaaaaa##asaaaa+
+#aaaaaa##aaaaaa#
+#aaaaaa#+aaaaaa#
+#aaaaaa+#aaaaas#
+#aaaaaa##aaaaaa#
++####+####+####+
+""",
+    "lattice": """
++aaaaaa##aaaaaa+
+b#aaaa#bb+aaaa+b
+bb#aa#bbbb#aa+bb
+bbb##bbbbbb#+bbb
+bbb##bbbbbb+#bbb
+bb#aa+bbbb+aa#bb
+b#aaaa#bb+aaaa+b
+#aaaaaa#+aaaaaa#
+#aaaaaa+#aaaaaa#
+b+aaaa+bb#aaaa#b
+bb#aa+bbbb+aa#bb
+bbb#+bbbbbb##bbb
+bbb+#bbbbbb##bbb
+bb+aa#bbbb#aa#bb
+b+aaaa+bb#aaaa#b
++aaaaaa##aaaaaa+
+""",
+    "gothic": """
++aaaaaa##aaaaaa+
+#aaaaaa##aaaaaa#
+#aaaaaa#+aaaaaa#
+#aaaasa+#aaaaaa#
+#aaasaa##aaaaaa#
++aasaaa##aaaaaa+
+#aaaaaa##aaaaaa#
+#aaaaaa#+aaaaaa#
+#aaaaaa+#aaaaaa#
+#aaaaaa##aaaaaa#
++aaaaaa##aaaaaa+
+#aaaaaa##aaaaaa#
+#aaaaaa#+aaaaaa#
+#aaaaaa+#aaaaaa#
+#aaaaaa##aaaaaa#
++aaaaaa##aaaaaa+
+""",
+    "scalloped": """
+cccaaab##baaaccc
+cccaabb##bbaaccc
+ccaaabb#+bbaaacc
+aaaabb#+##bbaaaa
+aaabbb+aa#bbbaaa
+abbbb+aaaa+bbbba
+bbb#+aaaaaa##bbb
+###+aaaaaaaa#+##
+#baaaccccccaaab#
+#bbaaccccccaabb#
++bbaaaccccaaabb+
+##bbaaaaaaaabb+#
+a#bbbaaaaaabbb#a
+aa+bbbbaabbbb#aa
+aaa##bbbbbb+#aaa
+aaaa#+####+#aaaa
+""",
+    "star": """
++#aaaaaaaaaaaa#+
+#aaaaaa##aaaaaa#
+aaaaaa#bb#aaaaaa
+aaa####+####+aaa
+aaa##bbbbbb+#aaa
+aaa#bbbccbbb#aaa
+aa##bbccccbb##aa
+a#b+bccccccb#b#a
+a#b#bccccccb+b#a
+aa##bbccccbb##aa
+aaa#bbbccbbb#aaa
+aaa#+bbbbbb##aaa
+aaa+####+####aaa
+aaaaaa#bb#aaaaaa
+#aaaaaa##aaaaaa#
++#aaaaaaaaaaaa#+
+""",
+    "rose": """
+aaaaaa#gg#aaaaaa
+aaaaaaa#g+aaaaaa
+aaaa##a#g#aaaaaa
+aaa#gG#+g#a#+aaa
+aaa#gGG####Gg#aa
+aaaa#GG#RR+Gg#aa
+aaaaa##RRrr##aaa
+aaaa#RR#RR#rr+aa
+aaaa#Rr+YY#Rr#aa
+aaaa#rr#YY#rr#aa
+aaaaa+#RRrr##aaa
+aaaaaa##rr##aaaa
+aaaaaaa#+##aaaaa
+aaaaaaaa#g#aaaaa
+aaaaaaaa#g#aaaaa
+aaaaaaa#gg+aaaaa
+""",
+    "gothic_top": """
++####+####+####+
+####+####+####+#
+###+####+####+##
+##+####cc###+###
+#+####cccc#+####
++##bb+#cc#+bb##+
+##bbbb###+bbbb+#
+##bbbb##+#bbbb##
+#aaaaaa+#aaaaaa#
+#aaaaaa##aaaaaa#
++aaaaaa##aaaaaa+
+#aaaasa##aaaaaa#
+#aaasaa#+aaaaaa#
+#aasaaa+#aaaaaa#
+#aaaaaa##aaaaaa#
++aaaaaa##aaaaaa+
+""",
+}
+
+# The same colors as vanilla's stained glass, which has only three strengths: 102 for the pane, 155 for the streaks and 163 for the edge.
+STAINED = {
+    "white": (255, 255, 255), "light_gray": (153, 153, 153), "gray": (76, 76, 76), "black": (25, 25, 25),
+    "brown": (102, 76, 51), "red": (153, 51, 51), "orange": (216, 127, 51), "yellow": (229, 229, 51),
+    "lime": (127, 204, 25), "green": (102, 127, 51), "cyan": (76, 127, 153), "light_blue": (102, 153, 216),
+    "blue": (51, 76, 178), "purple": (127, 63, 178), "magenta": (178, 76, 216), "pink": (242, 127, 165),
+}
+PANE, STREAK, EDGE = 102, 155, 163
+# Vanilla's clear glass, but hardly visible where it isn't lit.
+CLEAR = (208, 234, 233)
+
+LEAD = {"": ((42, 42, 48, 255), (51, 51, 58, 255)), "_white_frame": ((218, 218, 214, 255), (229, 229, 225, 255))}
+ROSES = [(74, 143, 40, 255), (43, 112, 42, 255), (224, 64, 72, 255), (176, 34, 58, 255), (255, 213, 74, 255)]
+# Lit edge, middle, shaded edge and grain.
+FRAMES = {"": ((56, 56, 64), (50, 50, 57), (45, 45, 51), (54, 54, 61)),
+          "_white": ((236, 236, 232), (229, 229, 225), (221, 221, 217), (234, 234, 230))}
+
+
+def glass(name):
+    """The pane, streaks, thicker glass, and the thickest."""
+    if name == "clear":
+        return [(*CLEAR, 10), (*CLEAR, 130), (*CLEAR, 85), (*CLEAR, 50)]
+    return [(*STAINED[name], alpha) for alpha in (PANE, STREAK, STREAK, EDGE)]
+
+
+def key_color(key):
+    """What stands for a character in the patterns and in the palettes' key."""
+    shade = 20 + 20 * KEYS.index(key)
+    return shade, shade, shade, 255
+
+
+def frame(light, middle, dark, grain):
+    """Runs along the frame without seams. Every side shows the part that is at the same place in the block."""
+    rows = [[grain if (x * 5 + y * 3) % 11 == 0 else middle for x in range(16)] for y in range(16)]
+    rows[0], rows[15] = [light] * 16, [dark] * 16
+    return [[(*color, 255) for color in row] for row in rows]
+
+
+def item_frame():
+    light, _, dark, _ = FRAMES[""]
+    edge = [(*light, 255)] + [(0, 0, 0, 0)] * 14 + [(*dark, 255)]
+    return [[(*light, 255)] * 16] + [edge] * 14 + [[(*dark, 255)] * 16]
+
+
+def textures():
+    """All pictures, by their path in the folder of textures."""
+    pictures = {f"window/{name}": [[key_color(key) for key in row] for row in pattern.split()] for name, pattern in PATTERNS.items()}
+    pictures |= {f"block/window_frame{suffix}": frame(*colors) for suffix, colors in FRAMES.items()}
+    pictures["block/window_item_frame"] = item_frame()
+    pictures["palettes/window/key"] = [[key_color(key) for key in KEYS]]
+    for name in ("clear", *STAINED):
+        for suffix, lead in LEAD.items():
+            pictures[f"palettes/window/{name}{suffix}"] = [[*lead, *glass(name), *ROSES]]
+    return pictures
+
+
+def atlas(mod):
+    """Tells the game to color all patterns with all palettes."""
+    return json.dumps({"sources": [{
+        "type": "minecraft:paletted_permutations",
+        "textures": [f"{mod}:window/{name}" for name in PATTERNS],
+        "palette_key": f"{mod}:window/key",
+        "permutations": {name + suffix: f"{mod}:window/{name}{suffix}" for name in ("clear", *STAINED) for suffix in LEAD},
+    }]}, indent=2) + "\n"

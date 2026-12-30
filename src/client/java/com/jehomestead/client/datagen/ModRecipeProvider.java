@@ -9,6 +9,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.recipe.BlendingRecipe;
@@ -23,6 +24,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -80,6 +82,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			kitchen();
 			counters();
 			coldStorage();
+			windows();
 			drinks();
 		}
 
@@ -550,6 +553,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("ICI")
 					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
 					.save(output);
+		}
+
+		/** A stonecutter shows all designs of a pane to choose from. */
+		private void windows() {
+			for (Windows.Window window : Windows.ALL) {
+				SingleItemRecipeBuilder.stonecutting(Ingredient.of(window.pane()), RecipeCategory.DECORATIONS, window.block(), 1)
+						.unlockedBy(getHasName(window.pane()), has(window.pane()))
+						.save(output);
+			}
 		}
 
 		private void kitchen() {

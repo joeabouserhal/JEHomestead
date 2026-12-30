@@ -27,6 +27,13 @@ Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Pl
 
 Hoppers and comparators work with everything that has storage, and with both halves of the fridge. The counters use vanilla's own wood textures, so resource packs change them too.
 
+## Windows
+
+Six designs to put in place of glass panes: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. Put any glass pane in a stonecutter to choose a design. They drop when broken, even without Silk Touch.
+
+- **Joining:** windows of the same design become one, in every direction and around corners. The pattern goes on, and only the outside gets a frame. The color of the glass doesn't matter, so colors can be mixed. Gothic windows have their arches at the top.
+- **Frames** are dark. Use white dye on a window to turn its whole frame white, or black dye to turn it back.
+
 ## Cutting board
 
 Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pieces pop out. Together, they are worth about as much as the whole food. An empty hand takes the food back.
@@ -88,6 +95,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - Redraw the textures: `python tools/textures.py`
+- The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)
 - Rebuild the 3D foods and their textures: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 
 The plate model is `tools/plate.bbmodel`. After editing it in Blockbench, export it as a Java block model to `src/main/resources/assets/jehomestead/models/block/plate.json`.

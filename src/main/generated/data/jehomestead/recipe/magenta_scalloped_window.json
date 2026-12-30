@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:magenta_stained_glass_pane",
+  "result": {
+    "id": "jehomestead:magenta_scalloped_window"
+  }
+}

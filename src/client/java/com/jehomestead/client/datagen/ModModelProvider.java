@@ -2,6 +2,7 @@ package com.jehomestead.client.datagen;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -14,7 +15,9 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.CabinetBlock;
+import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
+import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.FruitLeavesBlock;
@@ -28,6 +31,7 @@ import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
@@ -38,6 +42,7 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
@@ -90,6 +95,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Counters.ALL.forEach(counter -> counter(generators, counter));
 		fridge(generators);
 		freezer(generators);
+		Windows.ALL.forEach(window -> window(generators, window));
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
 		ModPlants.FRUITS.forEach(fruit -> {
 			fruitLeaves(generators, fruit);
@@ -125,6 +131,25 @@ public class ModModelProvider extends FabricModelProvider {
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 		generators.itemModelOutput.accept(ModBlocks.FREEZER_ITEM,
 				ItemModelUtils.composite(ItemModelUtils.plainModel(body), ItemModelUtils.plainModel(body.withSuffix("_lid"))));
+	}
+
+	/** WindowModel draws the block. The item is flat, like that of vanilla's panes, with a frame around it. */
+	private static void window(BlockModelGenerators generators, Windows.Window window) {
+		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
+			@Override
+			public Block block() {
+				return window.block();
+			}
+
+			@Override
+			public BlockStateModelDispatcher create() {
+				return new BlockStateModelDispatcher(Optional.of(new BlockStateModelDispatcher.SimpleModelSelectors(
+						Map.of("", new WindowModel.Unbaked(window.design(), window.glass())))), Optional.empty());
+			}
+		});
+		generators.itemModelOutput.accept(window.block().asItem(), ItemModelUtils.plainModel(ModelTemplates.TWO_LAYERED_ITEM.create(
+				window.block().asItem(), TextureMapping.layered(WindowModel.Unbaked.pattern(window.design(), true, window.glass(), false),
+						new Material(JEHomestead.id("block/window_item_frame"))), generators.modelOutput)));
 	}
 
 	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */

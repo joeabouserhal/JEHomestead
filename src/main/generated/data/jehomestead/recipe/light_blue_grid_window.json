@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:light_blue_stained_glass_pane",
+  "result": {
+    "id": "jehomestead:light_blue_grid_window"
+  }
+}

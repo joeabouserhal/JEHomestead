@@ -289,14 +289,14 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 	}
 
 	/** Every item of the mod is in one of the two menus, and only once. */
-	private static void creativeMenus(ClientGameTestContext context, TestSingleplayerContext world) {
+	static void creativeMenus(ClientGameTestContext context, TestSingleplayerContext world) {
 		world.getServer().runCommand("gamemode creative @p");
 		context.waitTicks(10);
 		context.getInput().pressKey(options -> options.keyInventory);
 		context.waitForScreen(CreativeModeInventoryScreen.class);
 		List<Item> shown = new ArrayList<>();
 
-		for (ResourceKey<CreativeModeTab> key : List.of(ModCreativeTabs.FOODS, ModCreativeTabs.FURNITURE)) {
+		for (ResourceKey<CreativeModeTab> key : List.of(ModCreativeTabs.FOODS, ModCreativeTabs.FURNITURE, ModCreativeTabs.WINDOWS)) {
 			context.runOnClient(minecraft -> {
 				CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(key);
 				CreativeModeInventoryScreen screen = (CreativeModeInventoryScreen) minecraft.gui.screen();

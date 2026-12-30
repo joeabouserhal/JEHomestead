@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "jehomestead:window",
+      "design": "star",
+      "glass": "magenta"
+    }
+  }
+}

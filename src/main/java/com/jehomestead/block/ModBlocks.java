@@ -147,6 +147,7 @@ public final class ModBlocks {
 
 	/** Loads this class, which registers everything above, and lets players place bowls and jars. */
 	public static void initialize() {
+		Windows.initialize();
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
 	}
 }

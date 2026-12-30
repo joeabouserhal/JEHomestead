@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "jehomestead:window",
+      "design": "scalloped",
+      "glass": "pink"
+    }
+  }
+}

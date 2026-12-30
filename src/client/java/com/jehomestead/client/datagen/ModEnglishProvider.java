@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
 
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Windows;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.FreezerBlock;
 import com.jehomestead.item.ModCreativeTabs;
@@ -29,16 +30,21 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 	public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder builder) {
 		builder.add(ModCreativeTabs.TITLE_KEY, "JEHomestead Food & Plants");
 		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
+		builder.add(ModCreativeTabs.WINDOWS_TITLE_KEY, "JEHomestead Windows");
 
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
 
 		for (Counters.Counter counter : Counters.ALL) {
-			String wood = Arrays.stream(counter.wood().name().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
+			String wood = words(counter.wood().name());
 			builder.add(counter.plain(), wood + " Counter");
 			builder.add(counter.drawers(), wood + " Counter with Drawers");
 			builder.add(counter.doors(), wood + " Counter with Doors");
+		}
+
+		for (Windows.Window window : Windows.ALL) {
+			builder.add(window.block(), words((window.color() == null ? "" : window.glass() + "_") + window.design().getSerializedName()) + " Window");
 		}
 
 		builder.add(ModItems.TOMATO, "Tomato");
@@ -176,6 +182,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.counter", "Counter");
 		builder.add("jehomestead.guidebook.counter_with_drawers", "Counter with Drawers");
 		builder.add("jehomestead.guidebook.counter_with_doors", "Counter with Doors");
+		builder.add("jehomestead.guidebook.windows", "Windows");
+		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");
 		builder.add("jehomestead.guidebook.vegetables", "Vegetables");
 		builder.add("jehomestead.guidebook.fruit", "Fruit Trees");
 		builder.add("jehomestead.guidebook.biomes", "Biomes");
@@ -219,6 +227,11 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		fruit(builder, "plum", "Plum");
 		fruit(builder, "orange", "Orange");
 		fruit(builder, "banana", "Banana");
+	}
+
+	/** @param name in lower case, with underscores */
+	private static String words(String name) {
+		return Arrays.stream(name.split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
 	}
 
 	private static void advancement(TranslationBuilder builder, String name, String title, String description) {

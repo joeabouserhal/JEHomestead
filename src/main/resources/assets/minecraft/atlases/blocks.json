@@ -1,0 +1,53 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "jehomestead:window/grid",
+        "jehomestead:window/lattice",
+        "jehomestead:window/gothic",
+        "jehomestead:window/scalloped",
+        "jehomestead:window/star",
+        "jehomestead:window/rose",
+        "jehomestead:window/gothic_top"
+      ],
+      "palette_key": "jehomestead:window/key",
+      "permutations": {
+        "clear": "jehomestead:window/clear",
+        "clear_white_frame": "jehomestead:window/clear_white_frame",
+        "white": "jehomestead:window/white",
+        "white_white_frame": "jehomestead:window/white_white_frame",
+        "light_gray": "jehomestead:window/light_gray",
+        "light_gray_white_frame": "jehomestead:window/light_gray_white_frame",
+        "gray": "jehomestead:window/gray",
+        "gray_white_frame": "jehomestead:window/gray_white_frame",
+        "black": "jehomestead:window/black",
+        "black_white_frame": "jehomestead:window/black_white_frame",
+        "brown": "jehomestead:window/brown",
+        "brown_white_frame": "jehomestead:window/brown_white_frame",
+        "red": "jehomestead:window/red",
+        "red_white_frame": "jehomestead:window/red_white_frame",
+        "orange": "jehomestead:window/orange",
+        "orange_white_frame": "jehomestead:window/orange_white_frame",
+        "yellow": "jehomestead:window/yellow",
+        "yellow_white_frame": "jehomestead:window/yellow_white_frame",
+        "lime": "jehomestead:window/lime",
+        "lime_white_frame": "jehomestead:window/lime_white_frame",
+        "green": "jehomestead:window/green",
+        "green_white_frame": "jehomestead:window/green_white_frame",
+        "cyan": "jehomestead:window/cyan",
+        "cyan_white_frame": "jehomestead:window/cyan_white_frame",
+        "light_blue": "jehomestead:window/light_blue",
+        "light_blue_white_frame": "jehomestead:window/light_blue_white_frame",
+        "blue": "jehomestead:window/blue",
+        "blue_white_frame": "jehomestead:window/blue_white_frame",
+        "purple": "jehomestead:window/purple",
+        "purple_white_frame": "jehomestead:window/purple_white_frame",
+        "magenta": "jehomestead:window/magenta",
+        "magenta_white_frame": "jehomestead:window/magenta_white_frame",
+        "pink": "jehomestead:window/pink",
+        "pink_white_frame": "jehomestead:window/pink_white_frame"
+      }
+    }
+  ]
+}

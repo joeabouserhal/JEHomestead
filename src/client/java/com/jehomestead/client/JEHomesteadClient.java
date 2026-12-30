@@ -18,6 +18,7 @@ import com.jehomestead.client.render.FoodRenderState;
 import com.jehomestead.client.render.FoodRenderer;
 import com.jehomestead.client.render.FreezerRenderState;
 import com.jehomestead.client.render.FreezerRenderer;
+import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.guide.GuidebookPayload;
@@ -26,6 +27,7 @@ import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.api.ClientModInitializer;
 
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
@@ -56,6 +58,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
 		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
 		leafColors();
+		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));
 	}

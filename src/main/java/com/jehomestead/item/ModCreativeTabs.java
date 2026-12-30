@@ -3,6 +3,7 @@ package com.jehomestead.item;
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -24,6 +25,10 @@ public final class ModCreativeTabs {
 	public static final String FURNITURE_TITLE_KEY = "itemGroup.jehomestead.furniture";
 	public static final ResourceKey<CreativeModeTab> FURNITURE =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("furniture"));
+	/** Windows in every design and color. */
+	public static final String WINDOWS_TITLE_KEY = "itemGroup.jehomestead.windows";
+	public static final ResourceKey<CreativeModeTab> WINDOWS =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("windows"));
 
 	private ModCreativeTabs() {
 	}
@@ -52,6 +57,11 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.FREEZER_ITEM);
 					Counters.blocks().forEach(output::accept);
 				})
+				.build());
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WINDOWS, FabricCreativeModeTab.builder()
+				.title(Component.translatable(WINDOWS_TITLE_KEY))
+				.icon(() -> new ItemStack(Windows.ALL.getFirst().block()))
+				.displayItems((parameters, output) -> Windows.ALL.forEach(window -> output.accept(window.block())))
 				.build());
 	}
 }
