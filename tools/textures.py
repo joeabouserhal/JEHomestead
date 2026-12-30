@@ -13,6 +13,7 @@ import random
 import struct
 import zlib
 
+import kitchen_art as kitchen
 import plant_art as plants
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -489,6 +490,9 @@ def sandwich(light, middle, dark, crumb=SOFT_CRUMB, crust=CRUST):
 
 
 SPRITES = {
+    **kitchen.MEATS,
+    **kitchen.DISHES,
+    "knife": kitchen.KNIFE,
     **plants.PRODUCE,
     "bread_slice": (SLICE, {**CRUST, **SOFT_CRUMB}),
     "toast": (SLICE, {**CRUST, **TOASTED_CRUMB}),
@@ -820,7 +824,16 @@ KkkkkkkqqqQ.....
 
 # Blocks. The plate is seen from above; row 0 is the side of the rim and row 15
 # the side of the foot, both used by the model in tools/plate.bbmodel.
+# These are made from the pictures above.
+SPRITES["mutton_chops_and_corn"] = (overlay(SPRITES["grilled_corn"][0], kitchen.SMALL_CHOP),
+                                    {**SPRITES["grilled_corn"][1], **kitchen.SMALL_CHOP_COLORS})
+SPRITES["rabbit_and_carrots"] = (overlay(plants.mirror(SPRITES["roasted_carrot"][0]), kitchen.LEG_ON_TOP),
+                                 {**SPRITES["roasted_carrot"][1], **kitchen.LEG_ON_TOP_COLORS})
+SPRITES["chicken_salad"] = (SPRITES["fresh_salad"][0], {**SPRITES["fresh_salad"][1], "R": "#f0d3bf", "r": "#d28e62", "k": "#a95f32",
+                                                        "W": "#e6bea4", "w": "#c4713e"})
+
 BLOCKS = {
+    "cutting_board": kitchen.BOARD,
     **plants.CROPS,
     **plants.LEAVES,
     "plate": ("""
@@ -1027,6 +1040,14 @@ SURFACES = {
     "banana_bread": (PATCHES, "8a531f:3 a4682c:6 b87c3a:3"),
     "banana_bread_inside": (SPECKLE, "c89c52:3 deb770:6 eccb8c:3"),
     "bacon": (GRAIN, "8f3a22:4 b85a3c:4 e0a08a:2"),
+    "bacon_fat": (GRAIN, "cc8a62:3 e0a57c:5 eab48c:3"),
+    "raw_bacon": (GRAIN, "d95c5c:3 ef7070:6 ff8c8c:2"),
+    "raw_bacon_fat": (GRAIN, "ffadad:3 ffc6c6:6 ffdada:2"),
+    "beef_patty": (SPECKLE, "5b3224:3 6f3e2c:5 84503b:3"),
+    "raw_beef_patty": (SPECKLE, "b92a23:3 d63a31:5 e8786a:3"),
+    "bun": (PATCHES, "c0823a:3 d79c4e:6 e8b468:3"),
+    "bun_inside": (SPECKLE, "e8cd8e:3 f1dcab:6 f9ebc8:3"),
+    "sesame": (SPECKLE, "f3e2b0:3 fbf0cf:4"),
     "tomato_soup": (PATCHES, "c23a1c:3 d84c28:6 e8663c:3"),
 
     "bowl": (GRAIN, "45320d:2 533909:4 714f0f:5"),

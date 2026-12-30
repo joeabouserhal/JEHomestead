@@ -55,7 +55,7 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 					"bowl minecraft:rabbit_stew", "bowl minecraft:beetroot_soup", "jar jeconfections:sweet_berry_jam",
 					"bowl jeconfections:pumpkin_soup", "bowl jeconfections:garden_salad", "jar jeconfections:nether_wart_jam",
 					"bowl jeconfections:fresh_salad", "bowl jeconfections:tomato_soup", "bowl jeconfections:fruit_salad",
-					"jar jeconfections:orange_juice", "jar jeconfections:plum_jam");
+					"jar jeconfections:orange_juice", "jar jeconfections:plum_jam", "bowl jeconfections:chicken_salad");
 
 			for (int i = 0; i < placed.size(); i++) {
 				String[] food = placed.get(i).split(" ");

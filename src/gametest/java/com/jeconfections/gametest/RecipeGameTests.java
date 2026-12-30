@@ -34,8 +34,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 8 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 13 meals, 10 sweets and drinks, 1 plate
-		helper.assertValueEqual(count, 69L, "number of JEConfections recipes");
+		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 10 sweets and drinks,
+		// 10 cuts, plate, cutting board and knife
+		helper.assertValueEqual(count, 106L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -70,6 +71,21 @@ public class RecipeGameTests {
 	}
 
 	@GameTest
+	public void mealsFromCuts(GameTestHelper helper) {
+		craft(helper, ModItems.BURGER_BUN, 2, List.of(), Items.BREAD, ModItems.BUTTER);
+		craft(helper, ModItems.BACON_AND_EGGS, 1, List.of(), ModItems.BACON, ModItems.BACON, ModItems.FRIED_EGG);
+		craft(helper, ModItems.FULL_BREAKFAST, 1, List.of(), ModItems.BACON, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.HASH_BROWN);
+		craft(helper, ModItems.LOADED_POTATO, 1, List.of(), Items.BAKED_POTATO, ModItems.BACON, ModItems.CHEESE);
+		craft(helper, ModItems.HAMBURGER, 1, List.of(), ModItems.BURGER_BUN, ModItems.BEEF_PATTY, ModItems.LETTUCE, ModItems.TOMATO, ModItems.ONION);
+		craft(helper, ModItems.BACON_CHEESEBURGER, 1, List.of(), ModItems.BURGER_BUN, ModItems.BEEF_PATTY, ModItems.BACON, ModItems.CHEESE);
+		craft(helper, ModItems.CHICKEN_AND_FRIES, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.FRIES);
+		craft(helper, ModItems.MUTTON_CHOPS_AND_CORN, 1, List.of(), ModItems.MUTTON_CHOP, ModItems.MUTTON_CHOP, ModItems.GRILLED_CORN);
+		craft(helper, ModItems.RABBIT_AND_CARROTS, 1, List.of(), ModItems.RABBIT_LEG, ModItems.ROASTED_CARROT);
+		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
+		helper.succeed();
+	}
+
+	@GameTest
 	public void meals(GameTestHelper helper) {
 		craft(helper, ModItems.FISH_AND_CHIPS, 1, List.of(), Items.COOKED_COD, ModItems.FRIES);
 		craft(helper, ModItems.KELP_ROLL, 2, List.of(), Items.DRIED_KELP, Items.DRIED_KELP, Items.SALMON, Items.CARROT);
@@ -79,7 +95,7 @@ public class RecipeGameTests {
 		craft(helper, ModItems.GARDEN_SALAD, 1, List.of(), Items.CARROT, Items.BEETROOT, Items.BEETROOT, Items.DANDELION, Items.BOWL);
 		craft(helper, ModItems.BLT_SANDWICH, 1, List.of(),
 				Items.AIR, ModItems.BREAD_SLICE, Items.AIR,
-				ModItems.LETTUCE, Items.COOKED_PORKCHOP, ModItems.TOMATO,
+				ModItems.LETTUCE, ModItems.BACON, ModItems.TOMATO,
 				Items.AIR, ModItems.BREAD_SLICE, Items.AIR);
 		craft(helper, ModItems.STUFFED_PEPPER, 1, List.of(), ModItems.BELL_PEPPER, Items.COOKED_BEEF, ModItems.CHEESE);
 		craft(helper, ModItems.VEGETABLE_SKEWER, 1, List.of(), ModItems.BELL_PEPPER, ModItems.ONION, ModItems.TOMATO, Items.STICK);
@@ -145,6 +161,11 @@ public class RecipeGameTests {
 		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
 		cook(helper, ModItems.CORN, ModItems.GRILLED_CORN);
 		cook(helper, ModItems.PEAR, ModItems.BAKED_PEAR);
+		cook(helper, ModItems.RAW_BACON, ModItems.BACON);
+		cook(helper, ModItems.RAW_BEEF_PATTY, ModItems.BEEF_PATTY);
+		cook(helper, ModItems.RAW_CHICKEN_STRIP, ModItems.CHICKEN_STRIP);
+		cook(helper, ModItems.RAW_MUTTON_CHOP, ModItems.MUTTON_CHOP);
+		cook(helper, ModItems.RAW_RABBIT_LEG, ModItems.RABBIT_LEG);
 		cookAt(helper, RecipeType.SMELTING, Items.CACTUS, Items.DYE.pick(DyeColor.GREEN), 200);
 		cookAt(helper, RecipeType.SMOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 200);
 		cookAt(helper, RecipeType.CAMPFIRE_COOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 600);
@@ -182,6 +203,7 @@ public class RecipeGameTests {
 				Map.entry(ModItems.TOMATO_SOUP, Items.BOWL),
 				Map.entry(ModItems.GARDEN_SALAD, Items.BOWL),
 				Map.entry(ModItems.FRESH_SALAD, Items.BOWL),
+				Map.entry(ModItems.CHICKEN_SALAD, Items.BOWL),
 				Map.entry(ModItems.FRUIT_SALAD, Items.BOWL),
 				Map.entry(ModItems.MUTTON_SKEWER, Items.STICK),
 				Map.entry(ModItems.FUNGUS_SKEWER, Items.STICK),
@@ -208,9 +230,17 @@ public class RecipeGameTests {
 				ModItems.FUNGUS_SKEWER, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200),
 				ModItems.CHORUS_TART, new MobEffectInstance(MobEffects.SLOW_FALLING, 200));
 
+		// Raw chicken only sometimes causes hunger, so it can't be checked by eating it.
+		helper.assertValueEqual(new ItemStack(ModItems.RAW_CHICKEN_STRIP).get(DataComponents.CONSUMABLE),
+				new ItemStack(Items.CHICKEN).get(DataComponents.CONSUMABLE), "effects of raw chicken strips");
+
 		for (Item food : ModItems.ALL) {
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 			ItemStack stack = new ItemStack(food);
+
+			if (food == ModItems.RAW_CHICKEN_STRIP) {
+				continue;
+			}
 
 			if (stack.has(DataComponents.CONSUMABLE)) {
 				stack.finishUsingItem(helper.getLevel(), player);

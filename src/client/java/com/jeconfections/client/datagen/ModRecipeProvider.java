@@ -2,8 +2,10 @@ package com.jeconfections.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
+import com.jeconfections.recipe.CuttingRecipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -11,11 +13,14 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -52,6 +57,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		@Override
 		public void buildRecipes() {
 			ingredients();
+			cuts();
 			cooked();
 			toasts();
 			sandwich(ModItems.FRIED_EGG_SANDWICH, ModItems.FRIED_EGG);
@@ -61,8 +67,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			sandwich(ModItems.CHEESE_SANDWICH, ModItems.CHEESE);
 			sandwich(ModItems.FISH_SANDWICH, Items.COOKED_COD);
 			meals();
+			mealsFromCuts();
 			sweets();
-			plate();
+			kitchen();
 		}
 
 		private void ingredients() {
@@ -113,6 +120,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 		}
 
+		private void cuts() {
+			cut(Items.PORKCHOP, ModItems.RAW_BACON, 3);
+			cut(Items.COOKED_PORKCHOP, ModItems.BACON, 3);
+			cut(Items.BEEF, ModItems.RAW_BEEF_PATTY, 2);
+			cut(Items.COOKED_BEEF, ModItems.BEEF_PATTY, 2);
+			cut(Items.CHICKEN, ModItems.RAW_CHICKEN_STRIP, 3);
+			cut(Items.COOKED_CHICKEN, ModItems.CHICKEN_STRIP, 3);
+			cut(Items.MUTTON, ModItems.RAW_MUTTON_CHOP, 2);
+			cut(Items.COOKED_MUTTON, ModItems.MUTTON_CHOP, 2);
+			cut(Items.RABBIT, ModItems.RAW_RABBIT_LEG, 2);
+			cut(Items.COOKED_RABBIT, ModItems.RABBIT_LEG, 2);
+		}
+
 		private void cooked() {
 			cook(tag(ItemTags.EGGS), "has_egg", has(ItemTags.EGGS), ModItems.FRIED_EGG);
 			cook(ModItems.BREAD_SLICE, ModItems.TOAST);
@@ -122,6 +142,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(Items.CARROT, ModItems.ROASTED_CARROT);
 			cook(ModItems.CORN, ModItems.GRILLED_CORN);
 			cook(ModItems.PEAR, ModItems.BAKED_PEAR);
+			cook(ModItems.RAW_BACON, ModItems.BACON);
+			cook(ModItems.RAW_BEEF_PATTY, ModItems.BEEF_PATTY);
+			cook(ModItems.RAW_CHICKEN_STRIP, ModItems.CHICKEN_STRIP);
+			cook(ModItems.RAW_MUTTON_CHOP, ModItems.MUTTON_CHOP);
+			cook(ModItems.RAW_RABBIT_LEG, ModItems.RABBIT_LEG);
 			// No furnace recipe: vanilla furnaces turn cactus into green dye.
 			cookOverFire(Ingredient.of(Items.CACTUS), getHasName(Items.CACTUS), has(Items.CACTUS), ModItems.GRILLED_CACTUS);
 		}
@@ -147,6 +172,69 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.BUTTER)
 					.requires(tag(ItemTags.MUSHROOMS))
 					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
+					.save(output);
+		}
+
+		private void mealsFromCuts() {
+			shapeless(RecipeCategory.FOOD, ModItems.BURGER_BUN, 2)
+					.requires(Items.BREAD)
+					.requires(ModItems.BUTTER)
+					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BACON_AND_EGGS)
+					.requires(ModItems.BACON, 2)
+					.requires(ModItems.FRIED_EGG)
+					.unlockedBy(getHasName(ModItems.BACON), has(ModItems.BACON))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FULL_BREAKFAST)
+					.requires(ModItems.BACON)
+					.requires(ModItems.FRIED_EGG)
+					.requires(ModItems.TOAST)
+					.requires(ModItems.HASH_BROWN)
+					.unlockedBy(getHasName(ModItems.BACON), has(ModItems.BACON))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.LOADED_POTATO)
+					.requires(Items.BAKED_POTATO)
+					.requires(ModItems.BACON)
+					.requires(ModItems.CHEESE)
+					.unlockedBy(getHasName(Items.BAKED_POTATO), has(Items.BAKED_POTATO))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.HAMBURGER)
+					.requires(ModItems.BURGER_BUN)
+					.requires(ModItems.BEEF_PATTY)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.TOMATO)
+					.requires(ModItems.ONION)
+					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BACON_CHEESEBURGER)
+					.requires(ModItems.BURGER_BUN)
+					.requires(ModItems.BEEF_PATTY)
+					.requires(ModItems.BACON)
+					.requires(ModItems.CHEESE)
+					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_AND_FRIES)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(ModItems.FRIES)
+					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.MUTTON_CHOPS_AND_CORN)
+					.requires(ModItems.MUTTON_CHOP, 2)
+					.requires(ModItems.GRILLED_CORN)
+					.unlockedBy(getHasName(ModItems.MUTTON_CHOP), has(ModItems.MUTTON_CHOP))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.RABBIT_AND_CARROTS)
+					.requires(ModItems.RABBIT_LEG)
+					.requires(ModItems.ROASTED_CARROT)
+					.unlockedBy(getHasName(ModItems.RABBIT_LEG), has(ModItems.RABBIT_LEG))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_SALAD)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.CUCUMBER)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
 					.save(output);
 		}
 
@@ -197,7 +285,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			shaped(RecipeCategory.FOOD, ModItems.BLT_SANDWICH)
 					.define('B', ModItems.BREAD_SLICE)
 					.define('L', ModItems.LETTUCE)
-					.define('P', Items.COOKED_PORKCHOP)
+					.define('P', ModItems.BACON)
 					.define('T', ModItems.TOMATO)
 					.pattern(" B ")
 					.pattern("LPT")
@@ -305,13 +393,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 		}
 
-		private void plate() {
+		private void kitchen() {
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.PLATE_ITEM, 2)
 					.define('M', Items.BONE_MEAL)
 					.define('B', Items.BRICK)
 					.pattern(" M ")
 					.pattern("BBB")
 					.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+					.save(output);
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.CUTTING_BOARD_ITEM)
+					.define('S', ItemTags.WOODEN_SLABS)
+					.pattern("SSS")
+					.unlockedBy(getHasName(ModItems.KNIFE), has(ModItems.KNIFE))
+					.unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
+					.save(output);
+			shaped(RecipeCategory.TOOLS, ModItems.KNIFE)
+					.define('I', ItemTags.IRON_TOOL_MATERIALS)
+					.define('S', Items.STICK)
+					.pattern("I")
+					.pattern("S")
+					.unlockedBy(getHasName(Items.IRON_INGOT), has(ItemTags.IRON_TOOL_MATERIALS))
 					.save(output);
 		}
 
@@ -324,6 +425,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("B")
 					.unlockedBy(getHasName(ModItems.BREAD_SLICE), has(ModItems.BREAD_SLICE))
 					.save(output);
+		}
+
+		/** Special recipes aren't in the recipe book, so nothing has to unlock them. */
+		private void cut(ItemLike input, ItemLike piece, int count) {
+			output.accept(ResourceKey.create(Registries.RECIPE, JEConfections.id(getItemName(piece) + "_from_cutting")),
+					new CuttingRecipe(new Recipe.CommonInfo(false), Ingredient.of(input), new ItemStackTemplate(piece.asItem(), count)), null);
 		}
 
 		private void cook(ItemLike input, ItemLike result) {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:baked_potato",
+    "jeconfections:bacon",
+    "jeconfections:cheese"
+  ],
+  "result": {
+    "id": "jeconfections:loaded_potato"
+  }
+}

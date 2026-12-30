@@ -43,12 +43,24 @@ public final class ModFoods {
 	public static final FoodProperties GRILLED_CORN = food(5, 0.6F);
 	public static final FoodProperties BAKED_PEAR = food(5, 0.5F);
 
+	// Cuts of meat. All pieces together are worth about as much as the whole meat.
+	public static final FoodProperties RAW_BACON = food(1, 0.3F);
+	public static final FoodProperties BACON = food(3, 0.8F);
+	public static final FoodProperties RAW_BEEF_PATTY = food(2, 0.3F);
+	public static final FoodProperties BEEF_PATTY = food(4, 0.8F);
+	public static final FoodProperties RAW_CHICKEN_STRIP = food(1, 0.3F);
+	public static final FoodProperties CHICKEN_STRIP = food(2, 0.6F);
+	public static final FoodProperties RAW_MUTTON_CHOP = food(1, 0.3F);
+	public static final FoodProperties MUTTON_CHOP = food(3, 0.8F);
+	public static final FoodProperties RAW_RABBIT_LEG = food(1, 0.3F);
+	public static final FoodProperties RABBIT_LEG = food(3, 0.6F);
+
 	// Assembled
 	public static final FoodProperties FRIED_EGG_SANDWICH = food(8, 0.6F);
 	public static final FoodProperties CHICKEN_SANDWICH = food(10, 0.7F);
 	public static final FoodProperties STEAK_SANDWICH = food(12, 0.8F);
 	public static final FoodProperties PORK_SANDWICH = food(12, 0.8F);
-	public static final FoodProperties BLT_SANDWICH = food(14, 0.8F);
+	public static final FoodProperties BLT_SANDWICH = food(13, 0.8F);
 	public static final FoodProperties CHEESE_SANDWICH = food(7, 0.6F);
 	public static final FoodProperties EGG_ON_TOAST = food(7, 0.6F);
 	public static final FoodProperties BUTTERED_TOAST = food(5, 0.6F);
@@ -57,6 +69,15 @@ public final class ModFoods {
 	public static final FoodProperties MUSHROOMS_ON_TOAST = food(6, 0.6F);
 	public static final FoodProperties FISH_SANDWICH = food(9, 0.6F);
 	public static final FoodProperties FISH_AND_CHIPS = food(11, 0.6F);
+	public static final FoodProperties BURGER_BUN = food(3, 0.6F);
+	public static final FoodProperties BACON_AND_EGGS = food(10, 0.8F);
+	public static final FoodProperties FULL_BREAKFAST = food(16, 0.8F);
+	public static final FoodProperties LOADED_POTATO = food(11, 0.7F);
+	public static final FoodProperties HAMBURGER = food(11, 0.8F);
+	public static final FoodProperties BACON_CHEESEBURGER = food(13, 0.8F);
+	public static final FoodProperties CHICKEN_AND_FRIES = food(10, 0.6F);
+	public static final FoodProperties MUTTON_CHOPS_AND_CORN = food(11, 0.8F);
+	public static final FoodProperties RABBIT_AND_CARROTS = food(8, 0.6F);
 	public static final FoodProperties KELP_ROLL = food(4, 0.5F);
 	public static final FoodProperties MUTTON_SKEWER = food(9, 0.7F);
 	public static final FoodProperties FUNGUS_SKEWER = food(4, 0.6F);
@@ -64,6 +85,7 @@ public final class ModFoods {
 	public static final FoodProperties STUFFED_PEPPER = food(12, 0.8F);
 	public static final FoodProperties GARDEN_SALAD = food(5, 0.6F);
 	public static final FoodProperties FRESH_SALAD = food(6, 0.6F);
+	public static final FoodProperties CHICKEN_SALAD = food(7, 0.6F);
 	public static final FoodProperties FRUIT_SALAD = food(12, 0.4F);
 	public static final FoodProperties TOMATO_SOUP = food(7, 0.6F);
 	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);

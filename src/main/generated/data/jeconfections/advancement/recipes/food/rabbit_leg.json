@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_rabbit_leg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:raw_rabbit_leg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jeconfections:rabbit_leg"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_rabbit_leg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jeconfections:rabbit_leg"
+    ]
+  }
+}

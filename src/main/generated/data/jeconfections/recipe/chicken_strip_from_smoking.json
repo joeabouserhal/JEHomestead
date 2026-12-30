@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "jeconfections:raw_chicken_strip",
+  "result": {
+    "id": "jeconfections:chicken_strip"
+  }
+}

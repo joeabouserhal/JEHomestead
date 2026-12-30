@@ -47,6 +47,24 @@ public final class ModBlocks {
 			JEConfections.id("placed_food"), FabricBlockEntityTypeBuilder.create(
 					(pos, state) -> new FoodBlockEntity(ModBlocks.PLACED_FOOD_ENTITY, pos, state), PLACED_BOWL, PLACED_JAR).build());
 
+	private static final ResourceKey<Block> CUTTING_BOARD_KEY = ResourceKey.create(Registries.BLOCK, JEConfections.id("cutting_board"));
+	private static final ResourceKey<Item> CUTTING_BOARD_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEConfections.id("cutting_board"));
+
+	public static final Block CUTTING_BOARD = Registry.register(BuiltInRegistries.BLOCK, CUTTING_BOARD_KEY, new CuttingBoardBlock(BlockBehaviour.Properties.of()
+			.setId(CUTTING_BOARD_KEY)
+			.mapColor(MapColor.WOOD)
+			.sound(BlockSoundSets.WOOD)
+			.strength(0.5F)
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED)));
+
+	public static final Item CUTTING_BOARD_ITEM = Registry.register(BuiltInRegistries.ITEM, CUTTING_BOARD_ITEM_KEY,
+			new BlockItem(CUTTING_BOARD, new Item.Properties().setId(CUTTING_BOARD_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<FoodBlockEntity> CUTTING_BOARD_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEConfections.id("cutting_board"), FabricBlockEntityTypeBuilder.create(
+					(pos, state) -> new FoodBlockEntity(ModBlocks.CUTTING_BOARD_ENTITY, pos, state), CUTTING_BOARD).build());
+
 	private ModBlocks() {
 	}
 

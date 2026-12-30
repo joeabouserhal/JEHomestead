@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "jeconfections:raw_rabbit_leg",
+  "result": {
+    "id": "jeconfections:rabbit_leg"
+  }
+}

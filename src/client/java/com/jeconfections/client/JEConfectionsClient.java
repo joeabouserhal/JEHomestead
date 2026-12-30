@@ -21,12 +21,17 @@ import net.minecraft.world.level.block.Blocks;
 public class JEConfectionsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		// Renderers are looked up by the id of their block entity type.
-		BlockEntityRendererProvider<FoodBlockEntity, FoodRenderState> plateRenderer = context -> new FoodRenderer(context, "plated", 1);
-		BlockEntityRendererProvider<FoodBlockEntity, FoodRenderState> placedRenderer = context -> new FoodRenderer(context, "placed", 0);
-		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id("plate"), plateRenderer);
-		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id("placed_food"), placedRenderer);
+		foodRenderer("plate", "plated", 1);
+		// The board is as high as the plate's hollow, so the same models fit on both.
+		foodRenderer("cutting_board", "plated", 1);
+		foodRenderer("placed_food", "placed", 0);
 		leafColors();
+	}
+
+	/** Renderers are looked up by the id of their block entity type. */
+	private static void foodRenderer(String blockEntity, String folder, float surface) {
+		BlockEntityRendererProvider<FoodBlockEntity, FoodRenderState> renderer = context -> new FoodRenderer(context, folder, surface);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id(blockEntity), renderer);
 	}
 
 	/** The same colors as the vanilla leaves that the fruit grows on. Cherry leaves have none. */

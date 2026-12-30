@@ -11,6 +11,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -63,6 +64,19 @@ public final class ModItems {
 	public static final Item GRILLED_CORN = registerFood("grilled_corn", ModFoods.GRILLED_CORN);
 	public static final Item BAKED_PEAR = registerFood("baked_pear", ModFoods.BAKED_PEAR);
 
+	// Cuts of meat, made on a cutting board
+	public static final Item RAW_BACON = registerFood("raw_bacon", ModFoods.RAW_BACON);
+	public static final Item BACON = registerFood("bacon", ModFoods.BACON);
+	public static final Item RAW_BEEF_PATTY = registerFood("raw_beef_patty", ModFoods.RAW_BEEF_PATTY);
+	public static final Item BEEF_PATTY = registerFood("beef_patty", ModFoods.BEEF_PATTY);
+	public static final Item RAW_CHICKEN_STRIP = register("raw_chicken_strip", new Item.Properties()
+			.food(ModFoods.RAW_CHICKEN_STRIP, Consumables.CHICKEN));
+	public static final Item CHICKEN_STRIP = registerFood("chicken_strip", ModFoods.CHICKEN_STRIP);
+	public static final Item RAW_MUTTON_CHOP = registerFood("raw_mutton_chop", ModFoods.RAW_MUTTON_CHOP);
+	public static final Item MUTTON_CHOP = registerFood("mutton_chop", ModFoods.MUTTON_CHOP);
+	public static final Item RAW_RABBIT_LEG = registerFood("raw_rabbit_leg", ModFoods.RAW_RABBIT_LEG);
+	public static final Item RABBIT_LEG = registerFood("rabbit_leg", ModFoods.RABBIT_LEG);
+
 	// Assembled
 	public static final Item BUTTERED_TOAST = registerFood("buttered_toast", ModFoods.BUTTERED_TOAST);
 	public static final Item JAM_ON_TOAST = registerFood("jam_on_toast", ModFoods.JAM_ON_TOAST);
@@ -78,6 +92,15 @@ public final class ModItems {
 	public static final Item MUSHROOMS_ON_TOAST = registerFood("mushrooms_on_toast", ModFoods.MUSHROOMS_ON_TOAST);
 	public static final Item FISH_SANDWICH = registerFood("fish_sandwich", ModFoods.FISH_SANDWICH);
 	public static final Item FISH_AND_CHIPS = registerFood("fish_and_chips", ModFoods.FISH_AND_CHIPS);
+	public static final Item BURGER_BUN = registerFood("burger_bun", ModFoods.BURGER_BUN);
+	public static final Item BACON_AND_EGGS = registerFood("bacon_and_eggs", ModFoods.BACON_AND_EGGS);
+	public static final Item FULL_BREAKFAST = registerFood("full_breakfast", ModFoods.FULL_BREAKFAST);
+	public static final Item LOADED_POTATO = registerFood("loaded_potato", ModFoods.LOADED_POTATO);
+	public static final Item HAMBURGER = registerFood("hamburger", ModFoods.HAMBURGER);
+	public static final Item BACON_CHEESEBURGER = registerFood("bacon_cheeseburger", ModFoods.BACON_CHEESEBURGER);
+	public static final Item CHICKEN_AND_FRIES = registerFood("chicken_and_fries", ModFoods.CHICKEN_AND_FRIES);
+	public static final Item MUTTON_CHOPS_AND_CORN = registerFood("mutton_chops_and_corn", ModFoods.MUTTON_CHOPS_AND_CORN);
+	public static final Item RABBIT_AND_CARROTS = registerFood("rabbit_and_carrots", ModFoods.RABBIT_AND_CARROTS);
 	public static final Item KELP_ROLL = registerFood("kelp_roll", ModFoods.KELP_ROLL);
 	public static final Item MUTTON_SKEWER = register("mutton_skewer", new Item.Properties()
 			.food(ModFoods.MUTTON_SKEWER)
@@ -91,6 +114,7 @@ public final class ModItems {
 	public static final Item STUFFED_PEPPER = registerFood("stuffed_pepper", ModFoods.STUFFED_PEPPER);
 	public static final Item GARDEN_SALAD = registerBowl("garden_salad", ModFoods.GARDEN_SALAD);
 	public static final Item FRESH_SALAD = registerBowl("fresh_salad", ModFoods.FRESH_SALAD);
+	public static final Item CHICKEN_SALAD = registerBowl("chicken_salad", ModFoods.CHICKEN_SALAD);
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
@@ -119,6 +143,12 @@ public final class ModItems {
 			.craftRemainder(Items.GLASS_BOTTLE)
 			.usingConvertsTo(Items.GLASS_BOTTLE)
 			.stacksTo(16));
+
+	/** Cuts food on a cutting board. */
+	public static final Item KNIFE = create("knife", new Item.Properties()
+			.durability(250)
+			.enchantable(14)
+			.repairable(ItemTags.IRON_TOOL_MATERIALS));
 
 	private ModItems() {
 	}
@@ -159,9 +189,13 @@ public final class ModItems {
 	}
 
 	private static Item register(String name, Item.Properties properties) {
-		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, JEConfections.id(name));
-		Item item = Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key)));
+		Item item = create(name, properties);
 		REGISTERED.add(item);
 		return item;
+	}
+
+	private static Item create(String name, Item.Properties properties) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, JEConfections.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key)));
 	}
 }

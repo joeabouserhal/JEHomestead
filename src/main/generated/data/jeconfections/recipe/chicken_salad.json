@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:chicken_strip",
+    "jeconfections:chicken_strip",
+    "jeconfections:lettuce",
+    "jeconfections:cucumber",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jeconfections:chicken_salad"
+  }
+}

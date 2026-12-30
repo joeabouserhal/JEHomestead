@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:burger_bun",
+    "jeconfections:beef_patty",
+    "jeconfections:bacon",
+    "jeconfections:cheese"
+  ],
+  "result": {
+    "id": "jeconfections:bacon_cheeseburger"
+  }
+}

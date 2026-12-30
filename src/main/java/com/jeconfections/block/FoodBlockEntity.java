@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Remembers the food on a plate, or in a bowl or jar, and tells clients when it changes. */
+/** Remembers the food on a plate or cutting board, or in a bowl or jar, and tells clients when it changes. */
 public class FoodBlockEntity extends BlockEntity {
 	private static final String FOOD_KEY = "food";
 

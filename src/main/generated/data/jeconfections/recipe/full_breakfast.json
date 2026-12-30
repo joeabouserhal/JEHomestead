@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:bacon",
+    "jeconfections:fried_egg",
+    "jeconfections:toast",
+    "jeconfections:hash_brown"
+  ],
+  "result": {
+    "id": "jeconfections:full_breakfast"
+  }
+}

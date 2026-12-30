@@ -1,0 +1,9 @@
+{
+  "type": "jeconfections:cutting",
+  "ingredient": "minecraft:chicken",
+  "result": {
+    "count": 3,
+    "id": "jeconfections:raw_chicken_strip"
+  },
+  "show_notification": false
+}

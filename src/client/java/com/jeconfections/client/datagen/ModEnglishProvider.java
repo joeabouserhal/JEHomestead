@@ -54,6 +54,17 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
 		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
 
+		builder.add(ModItems.RAW_BACON, "Raw Bacon");
+		builder.add(ModItems.BACON, "Bacon");
+		builder.add(ModItems.RAW_BEEF_PATTY, "Raw Beef Patty");
+		builder.add(ModItems.BEEF_PATTY, "Beef Patty");
+		builder.add(ModItems.RAW_CHICKEN_STRIP, "Raw Chicken Strip");
+		builder.add(ModItems.CHICKEN_STRIP, "Chicken Strip");
+		builder.add(ModItems.RAW_MUTTON_CHOP, "Raw Mutton Chop");
+		builder.add(ModItems.MUTTON_CHOP, "Mutton Chop");
+		builder.add(ModItems.RAW_RABBIT_LEG, "Raw Rabbit Leg");
+		builder.add(ModItems.RABBIT_LEG, "Rabbit Leg");
+
 		builder.add(ModItems.BUTTERED_TOAST, "Buttered Toast");
 		builder.add(ModItems.JAM_ON_TOAST, "Jam on Toast");
 		builder.add(ModItems.EGG_ON_TOAST, "Egg on Toast");
@@ -67,6 +78,15 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.MUSHROOMS_ON_TOAST, "Mushrooms on Toast");
 		builder.add(ModItems.FISH_SANDWICH, "Fish Sandwich");
 		builder.add(ModItems.FISH_AND_CHIPS, "Fish and Chips");
+		builder.add(ModItems.BURGER_BUN, "Burger Bun");
+		builder.add(ModItems.BACON_AND_EGGS, "Bacon and Eggs");
+		builder.add(ModItems.FULL_BREAKFAST, "Full Breakfast");
+		builder.add(ModItems.LOADED_POTATO, "Loaded Potato");
+		builder.add(ModItems.HAMBURGER, "Hamburger");
+		builder.add(ModItems.BACON_CHEESEBURGER, "Bacon Cheeseburger");
+		builder.add(ModItems.CHICKEN_AND_FRIES, "Chicken and Fries");
+		builder.add(ModItems.MUTTON_CHOPS_AND_CORN, "Mutton Chops and Corn");
+		builder.add(ModItems.RABBIT_AND_CARROTS, "Rabbit and Carrots");
 		builder.add(ModItems.KELP_ROLL, "Kelp Roll");
 		builder.add(ModItems.MUTTON_SKEWER, "Mutton Skewer");
 		builder.add(ModItems.FUNGUS_SKEWER, "Fungus Skewer");
@@ -74,6 +94,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.STUFFED_PEPPER, "Stuffed Pepper");
 		builder.add(ModItems.GARDEN_SALAD, "Garden Salad");
 		builder.add(ModItems.FRESH_SALAD, "Fresh Salad");
+		builder.add(ModItems.CHICKEN_SALAD, "Chicken Salad");
 		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
 		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
 		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");
@@ -90,7 +111,9 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
 
+		builder.add(ModItems.KNIFE, "Knife");
 		builder.add(ModBlocks.PLATE, "Plate");
+		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");
 		builder.add(ModBlocks.PLACED_JAR, "Jar of Food");
 

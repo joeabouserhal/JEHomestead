@@ -4,6 +4,7 @@ import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModCreativeTabs;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.ModPlants;
+import com.jeconfections.recipe.ModRecipes;
 import com.jeconfections.worldgen.ModWorldGen;
 
 import net.fabricmc.api.ModInitializer;
@@ -21,6 +22,7 @@ public class JEConfections implements ModInitializer {
 	public void onInitialize() {
 		ModItems.initialize();
 		ModBlocks.initialize();
+		ModRecipes.initialize();
 		ModPlants.initialize();
 		ModWorldGen.initialize();
 		ModCreativeTabs.initialize();

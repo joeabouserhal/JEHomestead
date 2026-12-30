@@ -2,7 +2,13 @@
 
 A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 51 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 71 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+
+## Cutting board
+
+Put meat on a cutting board, then use a knife on it. The pieces pop out: porkchops give bacon, beef gives patties, chicken gives strips, mutton gives chops and rabbits give legs. Raw meat gives raw pieces and cooked meat gives cooked ones. Together, the pieces are worth about as much as the whole meat. An empty hand takes the meat back.
+
+Data packs can add more with recipes of the type `jeconfections:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jeconfections:knives` or `c:tools/knife` can cut.
 
 ## Plants
 
@@ -20,8 +26,8 @@ To add a plant, add it to the list in `ModPlants.java`, then add its name, biome
 - Build: `./gradlew build` (jar goes to `build/libs/`)
 - Run a dev client: `./gradlew runClient`
 - Regenerate recipes, models and translations: `./gradlew runDatagen`
-- Test the recipes, plates and plants: `./gradlew runGameTest`
-- Photograph served plates and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
+- Test the recipes, blocks and plants: `./gradlew runGameTest`
+- Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 

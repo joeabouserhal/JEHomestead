@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:mutton_chop",
+    "jeconfections:mutton_chop",
+    "jeconfections:grilled_corn"
+  ],
+  "result": {
+    "id": "jeconfections:mutton_chops_and_corn"
+  }
+}

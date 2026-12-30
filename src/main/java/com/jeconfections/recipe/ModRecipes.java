@@ -1,0 +1,36 @@
+package com.jeconfections.recipe;
+
+import com.jeconfections.JEConfections;
+
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleItemRecipe;
+
+public final class ModRecipes {
+	public static final RecipeType<CuttingRecipe> CUTTING = type("cutting");
+	public static final RecipeSerializer<CuttingRecipe> CUTTING_SERIALIZER = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
+			JEConfections.id("cutting"), new RecipeSerializer<>(
+					SingleItemRecipe.simpleMapCodec(CuttingRecipe::new), SingleItemRecipe.simpleStreamCodec(CuttingRecipe::new)));
+
+	private ModRecipes() {
+	}
+
+	/** Loads this class, which registers everything above, and sends the recipes to clients. */
+	public static void initialize() {
+		RecipeSynchronization.synchronizeRecipeSerializer(CUTTING_SERIALIZER);
+	}
+
+	private static <T extends Recipe<?>> RecipeType<T> type(String name) {
+		return Registry.register(BuiltInRegistries.RECIPE_TYPE, JEConfections.id(name), new RecipeType<T>() {
+			@Override
+			public String toString() {
+				return name;
+			}
+		});
+	}
+}

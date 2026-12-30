@@ -1,7 +1,9 @@
 package com.jeconfections.client.datagen;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.jeconfections.block.CuttingBoardBlock;
 import com.jeconfections.block.PlateBlock;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.ModPlants;
@@ -12,12 +14,22 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+	/** Shared between mods, so that they can use each other's knives. */
+	private static final TagKey<Item> COMMON_KNIVES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/knife"));
+	private static final List<Item> RAW_CUTS = List.of(ModItems.RAW_BACON, ModItems.RAW_BEEF_PATTY, ModItems.RAW_CHICKEN_STRIP,
+			ModItems.RAW_MUTTON_CHOP, ModItems.RAW_RABBIT_LEG);
+	private static final List<Item> COOKED_CUTS = List.of(ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP,
+			ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG);
+
 	public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
@@ -25,6 +37,18 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(PlateBlock.PLATE_FOODS).add(key(Items.CAKE));
+
+		builder(COMMON_KNIVES).add(key(ModItems.KNIFE));
+		builder(CuttingBoardBlock.KNIVES).addTag(COMMON_KNIVES);
+		builder(ItemTags.DURABILITY_ENCHANTABLE).add(key(ModItems.KNIFE));
+		RAW_CUTS.forEach(cut -> {
+			builder(ItemTags.MEAT).add(key(cut));
+			builder(ConventionalItemTags.RAW_MEAT_FOODS).add(key(cut));
+		});
+		COOKED_CUTS.forEach(cut -> {
+			builder(ItemTags.MEAT).add(key(cut));
+			builder(ConventionalItemTags.COOKED_MEAT_FOODS).add(key(cut));
+		});
 
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(key(vegetable.seeds()));

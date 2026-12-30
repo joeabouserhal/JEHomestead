@@ -34,6 +34,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	@Override
 	public void generate() {
 		dropSelf(ModBlocks.PLATE);
+		dropSelf(ModBlocks.CUTTING_BOARD);
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()

@@ -2,6 +2,7 @@ package com.jeconfections.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jeconfections.block.ModBlocks;
 import com.jeconfections.plant.ModPlants;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -19,6 +20,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
+		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(BlockTags.CROPS).add(key(vegetable.crop()));
 			builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));

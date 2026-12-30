@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chicken_strip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:chicken_strip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jeconfections:chicken_and_fries"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chicken_strip"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jeconfections:chicken_and_fries"
+    ]
+  }
+}
