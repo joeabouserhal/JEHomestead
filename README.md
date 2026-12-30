@@ -52,6 +52,14 @@ Data packs can change where plants grow with the biome tags `jeconfections:grows
 
 To add a plant, add it to the list in `ModPlants.java`, then add its name, biomes and textures (`tools/plant_art.py`).
 
+## Villages and chests
+
+- **Farmers** buy tomatoes, onions, corn, bell peppers and rice. Some sell seeds of one vegetable (level 2) or a fruit sapling (level 4).
+- **Butchers** buy raw bacon, beef patties and mutton chops, and sell bacon, hamburgers and full breakfasts.
+- **Chests** in village houses, butchers' and fishers' huts, shipwrecks and jungle temples have a 60 % chance of one extra stack of food or seeds.
+
+Data packs can change the trades with vanilla's `villager_trade` tags, and the chests with the loot tables in `jeconfections:chests/`.
+
 ## Development
 
 - Build: `./gradlew build` (jar goes to `build/libs/`)

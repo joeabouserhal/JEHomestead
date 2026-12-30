@@ -14,6 +14,9 @@ public class JEConfectionsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModBiomeTagProvider::new);
 		pack.addProvider(ModWorldGenProvider::new);
 		pack.addProvider(ModBlockLootProvider::new);
+		pack.addProvider(ModChestLootProvider::new);
+		pack.addProvider(ModTradeProvider::new);
+		pack.addProvider(ModTradeProvider.Tags::new);
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModEnglishProvider::new);
 	}
@@ -21,5 +24,6 @@ public class JEConfectionsDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void buildRegistry(RegistrySetBuilder registries) {
 		ModWorldGenProvider.build(registries);
+		ModTradeProvider.build(registries);
 	}
 }
