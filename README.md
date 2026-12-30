@@ -25,7 +25,9 @@ Hoppers put fruit in from above and bottles in from the sides, and take drinks o
 
 Data packs can add drinks with recipes of the type `jeconfections:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jeconfections:blendable` fit in the fruit slots.
 
-The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`.
+## Just Enough Items
+
+With JEI installed, the cutting board and the blender have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
 
 ## Plants
 
@@ -45,6 +47,7 @@ To add a plant, add it to the list in `ModPlants.java`, then add its name, biome
 - Regenerate recipes, models and translations: `./gradlew runDatagen`
 - Test the recipes, blocks and plants: `./gradlew runGameTest`
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
+- The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 

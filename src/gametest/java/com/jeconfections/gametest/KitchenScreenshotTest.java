@@ -163,8 +163,8 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 		});
 	}
 
-	/** Clicks a position in the open menu with the mouse. */
-	private static void clickMenu(ClientGameTestContext context, int x, int y, int button) {
+	/** Moves the mouse to a position in the open menu, which is as large as the inventory. */
+	static void point(ClientGameTestContext context, int x, int y) {
 		double[] cursor = context.computeOnClient(minecraft -> {
 			double scale = minecraft.getWindow().getGuiScale();
 			int left = (minecraft.getWindow().getGuiScaledWidth() - 176) / 2;
@@ -172,6 +172,10 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 			return new double[] {(left + x) * scale, (top + y) * scale};
 		});
 		context.getInput().setCursorPos(cursor[0], cursor[1]);
+	}
+
+	private static void clickMenu(ClientGameTestContext context, int x, int y, int button) {
+		point(context, x, y);
 		context.waitTick();
 		context.getInput().pressMouse(button);
 		context.waitTicks(3);

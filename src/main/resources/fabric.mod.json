@@ -18,6 +18,9 @@
 		"client": [
 			"com.jeconfections.client.JEConfectionsClient"
 		],
+		"jei_mod_plugin": [
+			"com.jeconfections.client.jei.JeiPages"
+		],
 		"fabric-datagen": [
 			"com.jeconfections.client.datagen.JEConfectionsDataGenerator"
 		]

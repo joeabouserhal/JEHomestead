@@ -130,5 +130,8 @@
   "item.jeconfections.tropical_smoothie": "Tropical Smoothie",
   "item.jeconfections.vegetable_skewer": "Vegetable Skewer",
   "itemGroup.jeconfections.foods": "JEConfections",
+  "jeconfections.jei.any_other_mix": "Any other mix of fruit",
+  "jeconfections.jei.blending": "Blending",
+  "jeconfections.jei.cutting": "Cutting",
   "subtitles.jeconfections.block.blender.blend": "Blender whirs"
 }

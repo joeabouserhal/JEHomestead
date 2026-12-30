@@ -27,6 +27,7 @@ public final class ModRecipes {
 	/** Loads this class, which registers everything above, and sends the recipes to clients. */
 	public static void initialize() {
 		RecipeSynchronization.synchronizeRecipeSerializer(CUTTING_SERIALIZER);
+		RecipeSynchronization.synchronizeRecipeSerializer(BLENDING_SERIALIZER);
 	}
 
 	private static <T extends Recipe<?>> RecipeType<T> type(String name) {

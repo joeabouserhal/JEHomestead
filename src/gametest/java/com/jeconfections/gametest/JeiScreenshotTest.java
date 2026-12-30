@@ -1,0 +1,101 @@
+package com.jeconfections.gametest;
+
+import java.util.List;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
+import com.jeconfections.block.BlenderBlockEntity;
+import com.jeconfections.client.screen.BlenderScreen;
+import com.jeconfections.item.ModItems;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
+
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.core.BlockPos;
+
+/** Opens the pages in Just Enough Items. JEI is not part of the usual test run, so this only does something when it is added. */
+public class JeiScreenshotTest implements FabricClientGameTest {
+	private static final BlockPos BLENDER = new BlockPos(0, -59, 0);
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		if (!FabricLoader.getInstance().isModLoaded("jei")) {
+			return;
+		}
+
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			TestServerContext server = world.getServer();
+			server.runCommand("gamerule send_command_feedback false");
+			server.runCommand("gamemode survival @p");
+			server.runCommand("fill -4 -60 -4 4 -60 3 minecraft:oak_planks");
+			List<String> items = List.of("jeconfections:orange_juice", "jeconfections:mixed_fruit_smoothie", "jeconfections:raw_bacon", "minecraft:porkchop");
+
+			for (int slot = 0; slot < items.size(); slot++) {
+				server.runCommand("item replace entity @p hotbar." + slot + " with " + items.get(slot));
+			}
+
+			world.getConnection().waitForChunksRender();
+			context.waitTicks(40);
+			page(context, 0, InputConstants.KEY_R, "jei_orange_juice");
+			page(context, 1, InputConstants.KEY_R, "jei_mixed_fruit_smoothie");
+			page(context, 2, InputConstants.KEY_R, "jei_raw_bacon");
+			page(context, 3, InputConstants.KEY_U, "jei_uses_of_porkchop");
+			fillFromPage(context, world);
+		}
+	}
+
+	/** Points at an item in the inventory and presses JEI's key for its recipes or uses. */
+	private static void page(ClientGameTestContext context, int hotbarSlot, int key, String name) {
+		context.getInput().pressKey(options -> options.keyInventory);
+		context.waitForScreen(InventoryScreen.class);
+		KitchenScreenshotTest.point(context, 16 + hotbarSlot * 18, 150);
+		context.waitTicks(3);
+		context.getInput().pressKey(key);
+		context.waitTicks(10);
+		context.takeScreenshot(name);
+		context.setScreen(() -> null);
+		context.waitTicks(5);
+	}
+
+	/** Opens a blender, clicks its arrow to see the drinks, and clicks the + of the Orchard Smoothie. */
+	private static void fillFromPage(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		server.runCommand("clear @p");
+		server.runCommand("tp @p 0.5 -59 1.7 180 55");
+		server.runCommand("setblock 0 -59 0 jeconfections:blender");
+		server.runCommand("give @p minecraft:apple 5");
+		server.runCommand("give @p jeconfections:pear 2");
+		server.runCommand("give @p jeconfections:plum 2");
+		server.runCommand("give @p minecraft:glass_bottle 3");
+		context.waitTicks(20);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(BlenderScreen.class);
+		context.takeScreenshot("jei_blender_menu");
+		KitchenScreenshotTest.point(context, 101, 45);
+		context.waitTick();
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(10);
+		context.takeScreenshot("jei_all_drinks");
+		// JEI lists the two drinks that this fruit is enough for first, so the smoothie is the second one.
+		KitchenScreenshotTest.point(context, 162, 175);
+		context.waitTick();
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitForScreen(BlenderScreen.class);
+		context.waitTicks(20);
+		context.takeScreenshot("jei_filled_blender");
+		context.waitTicks(BlenderBlockEntity.BLENDING_TIME);
+		context.takeScreenshot("jei_finished_smoothie");
+
+		server.runOnServer(minecraft -> {
+			BlenderBlockEntity blender = (BlenderBlockEntity) minecraft.overworld().getBlockEntity(BLENDER);
+
+			if (!blender.getItem(BlenderBlockEntity.RESULT).is(ModItems.ORCHARD_SMOOTHIE)) {
+				throw new AssertionError("Expected an orchard smoothie, got " + blender.getItem(BlenderBlockEntity.RESULT));
+			}
+		});
+	}
+}

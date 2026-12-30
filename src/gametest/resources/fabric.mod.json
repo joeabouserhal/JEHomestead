@@ -16,7 +16,8 @@
 		"fabric-client-gametest": [
 			"com.jeconfections.gametest.PlateScreenshotTest",
 			"com.jeconfections.gametest.PlantScreenshotTest",
-			"com.jeconfections.gametest.KitchenScreenshotTest"
+			"com.jeconfections.gametest.KitchenScreenshotTest",
+			"com.jeconfections.gametest.JeiScreenshotTest"
 		]
 	},
 	"depends": {

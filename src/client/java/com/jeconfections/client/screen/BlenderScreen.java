@@ -14,8 +14,11 @@ import net.minecraft.world.entity.player.Inventory;
 public class BlenderScreen extends AbstractContainerScreen<BlenderMenu> {
 	private static final Identifier BACKGROUND = JEConfections.id("textures/gui/container/blender.png");
 	private static final Identifier PROGRESS = JEConfections.id("container/blender/blend_progress");
-	private static final int ARROW_WIDTH = 24;
-	private static final int ARROW_HEIGHT = 16;
+	/** Where the arrow is in the menu. */
+	public static final int ARROW_X = 89;
+	public static final int ARROW_Y = 37;
+	public static final int ARROW_WIDTH = 24;
+	public static final int ARROW_HEIGHT = 16;
 
 	public BlenderScreen(BlenderMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -34,7 +37,7 @@ public class BlenderScreen extends AbstractContainerScreen<BlenderMenu> {
 		int filled = Mth.ceil(menu.getProgress() * ARROW_WIDTH);
 
 		if (filled > 0) {
-			graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, leftPos + 89, topPos + 37, filled, ARROW_HEIGHT);
+			graphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, leftPos + ARROW_X, topPos + ARROW_Y, filled, ARROW_HEIGHT);
 		}
 	}
 }
