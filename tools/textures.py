@@ -834,6 +834,10 @@ SPRITES["chicken_salad"] = (SPRITES["fresh_salad"][0], {**SPRITES["fresh_salad"]
 
 BLOCKS = {
     "cutting_board": kitchen.BOARD,
+    "blender_base": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_OFF),
+    "blender_base_on": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_ON),
+    "blender_copper": kitchen.BLENDER_COPPER,
+    "blender_jar": kitchen.BLENDER_JAR,
     **plants.CROPS,
     **plants.LEAVES,
     "plate": ("""
@@ -1123,6 +1127,89 @@ def upscale(pixels, factor):
     return [[p for p in row for _ in range(factor)] for row in pixels for _ in range(factor)]
 
 
+# The arrow of the blender's menu, in the shape that vanilla's menus use.
+ARROW = """
+...............#........
+...............##.......
+...............###......
+...............####.....
+...............#####....
+...............######...
+.######################.
+.#######################
+.######################.
+.######################.
+...............######...
+...............#####....
+...............####.....
+...............###......
+...............##.......
+...............#........
+"""
+BLENDER_SLOTS = [(30, 24), (48, 24), (66, 24), (48, 50)]
+BLENDER_RESULT, BLENDER_ARROW = (124, 37), (89, 37)
+
+
+def menu(slots, result, arrow):
+    """Draws a menu like vanilla's: 176x166 with the player's inventory, in the corner of a 256x256 texture."""
+    black, light, gray, shade = ((v, v, v, 255) for v in (0, 0xff, 0xc6, 0x55))
+    slot_dark, slot_gray = (0x37, 0x37, 0x37, 255), (0x8b, 0x8b, 0x8b, 255)
+    width, height = 176, 166
+    pixels = [[(0, 0, 0, 0)] * 256 for _ in range(256)]
+
+    def fill(x0, y0, x1, y1, color):
+        for y in range(y0, y1):
+            pixels[y][x0:x1] = [color] * (x1 - x0)
+
+    def slot(x, y, border=0):
+        """The position is where the item is drawn. The result has a wider border."""
+        x0, y0, x1, y1 = x - 1 - border, y - 1 - border, x + 17 + border, y + 17 + border
+        fill(x0, y0, x1, y1, slot_gray)
+        fill(x0, y0, x1 - 1, y0 + 1, slot_dark)
+        fill(x0, y0, x0 + 1, y1 - 1, slot_dark)
+        fill(x0 + 1, y1 - 1, x1, y1, light)
+        fill(x1 - 1, y0 + 1, x1, y1, light)
+
+    fill(0, 0, width, height, black)
+    fill(1, 1, width - 1, height - 1, gray)
+    fill(1, 1, width - 3, 3, light)
+    fill(1, 1, 3, height - 3, light)
+    fill(3, height - 3, width - 1, height - 1, shade)
+    fill(width - 3, 3, width - 1, height - 1, shade)
+    pixels[3][3] = light
+    pixels[height - 4][width - 4] = shade
+    # Rounded corners.
+    for x, y, color in ((0, 0, None), (1, 0, None), (0, 1, None), (1, 1, black),
+                        (width - 1, 0, None), (width - 2, 0, None), (width - 3, 0, None), (width - 1, 1, None), (width - 1, 2, None),
+                        (width - 2, 1, None), (width - 3, 1, black), (width - 2, 2, black), (width - 3, 2, gray),
+                        (0, height - 1, None), (1, height - 1, None), (2, height - 1, None), (0, height - 2, None), (0, height - 3, None),
+                        (1, height - 2, None), (1, height - 3, black), (2, height - 2, black), (2, height - 3, gray),
+                        (width - 1, height - 1, None), (width - 2, height - 1, None), (width - 1, height - 2, None), (width - 2, height - 2, black)):
+        pixels[y][x] = color or (0, 0, 0, 0)
+
+    for x, y in slots:
+        slot(x, y)
+    slot(*result, border=4)
+    for row in range(3):
+        for column in range(9):
+            slot(8 + column * 18, 84 + row * 18)
+    for column in range(9):
+        slot(8 + column * 18, 142)
+    for y, line in enumerate(ARROW.split()):
+        for x, char in enumerate(line):
+            if char == "#":
+                pixels[arrow[1] + y][arrow[0] + x] = slot_gray
+    return pixels
+
+
+def filled_arrow():
+    """White, with a shadow along its lower edge."""
+    grid = ARROW.split()
+    inside = lambda x, y: 0 <= y < len(grid) and 0 <= x < len(grid[0]) and grid[y][x] == "#"
+    return [[(0, 0, 0, 0) if not inside(x, y) else (255, 255, 255, 255) if inside(x, y + 1) else (0x68, 0x68, 0x68, 255)
+             for x in range(len(grid[0]))] for y in range(len(grid))]
+
+
 def main():
     for kind, sprites in (("item", SPRITES), ("block", BLOCKS)):
         folder = ASSETS / "textures" / kind
@@ -1133,8 +1220,14 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     for name in SURFACES:
         (folder / f"{name}.png").write_bytes(png(surface(name)))
+    gui = {"container/blender": menu(BLENDER_SLOTS, BLENDER_RESULT, BLENDER_ARROW),
+           "sprites/container/blender/blend_progress": filled_arrow()}
+    for name, pixels in gui.items():
+        file = ASSETS / f"textures/gui/{name}.png"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(png(pixels))
     (ASSETS / "icon.png").write_bytes(png(upscale(render("fried_egg_sandwich"), 8)))
-    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(SURFACES)} textures and the mod icon")
+    print(f"Wrote {len(SPRITES) + len(BLOCKS) + len(SURFACES) + len(gui)} textures and the mod icon")
 
 
 if __name__ == "__main__":

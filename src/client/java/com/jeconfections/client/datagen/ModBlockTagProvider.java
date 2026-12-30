@@ -21,6 +21,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD));
+		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(BlockTags.CROPS).add(key(vegetable.crop()));
 			builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));

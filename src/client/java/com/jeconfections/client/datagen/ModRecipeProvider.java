@@ -1,10 +1,12 @@
 package com.jeconfections.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
+import com.jeconfections.recipe.BlendingRecipe;
 import com.jeconfections.recipe.CuttingRecipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -70,6 +72,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			sweets();
 			kitchen();
+			drinks();
 		}
 
 		private void ingredients() {
@@ -386,11 +389,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(Items.SUGAR)
 					.unlockedBy(getHasName(ModItems.BANANA), has(ModItems.BANANA))
 					.save(output);
-			shapeless(RecipeCategory.FOOD, ModItems.ORANGE_JUICE)
-					.requires(ModItems.ORANGE, 3)
-					.requires(Items.GLASS_BOTTLE)
-					.unlockedBy(getHasName(ModItems.ORANGE), has(ModItems.ORANGE))
-					.save(output);
 		}
 
 		private void kitchen() {
@@ -406,6 +404,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("SSS")
 					.unlockedBy(getHasName(ModItems.KNIFE), has(ModItems.KNIFE))
 					.unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
+					.save(output);
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.BLENDER_ITEM)
+					.define('G', Items.GLASS)
+					.define('I', Items.IRON_INGOT)
+					.define('C', Items.COPPER_INGOT)
+					.define('R', Items.REDSTONE)
+					.pattern("GIG")
+					.pattern("G G")
+					.pattern("CRC")
+					.unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
 					.save(output);
 			shaped(RecipeCategory.TOOLS, ModItems.KNIFE)
 					.define('I', ItemTags.IRON_TOOL_MATERIALS)
@@ -431,6 +439,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		private void cut(ItemLike input, ItemLike piece, int count) {
 			output.accept(ResourceKey.create(Registries.RECIPE, JEConfections.id(getItemName(piece) + "_from_cutting")),
 					new CuttingRecipe(new Recipe.CommonInfo(false), Ingredient.of(input), new ItemStackTemplate(piece.asItem(), count)), null);
+		}
+
+		private void drinks() {
+			blend(ModItems.ORANGE_JUICE, ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE);
+		}
+
+		private void blend(ItemLike drink, ItemLike... fruit) {
+			output.accept(ResourceKey.create(Registries.RECIPE, JEConfections.id(getItemName(drink))),
+					new BlendingRecipe(Stream.of(fruit).map(Ingredient::of).toList(), new ItemStackTemplate(drink.asItem()), false), null);
 		}
 
 		private void cook(ItemLike input, ItemLike result) {

@@ -114,6 +114,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.KNIFE, "Knife");
 		builder.add(ModBlocks.PLATE, "Plate");
 		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
+		builder.add(ModBlocks.BLENDER, "Blender");
+		builder.add("subtitles.jeconfections.block.blender.blend", "Blender whirs");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");
 		builder.add(ModBlocks.PLACED_JAR, "Jar of Food");
 

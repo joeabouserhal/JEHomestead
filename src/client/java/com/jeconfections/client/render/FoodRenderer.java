@@ -21,6 +21,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -51,7 +52,7 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		itemModelResolver = context.itemModelResolver();
 	}
 
-	private Identifier modelId(Item item) {
+	private static Identifier modelId(String folder, Item item) {
 		Identifier id = BuiltInRegistries.ITEM.getKey(item);
 		return JEConfections.id(folder + "/" + id.getNamespace() + "/" + id.getPath());
 	}
@@ -66,8 +67,12 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		BlockEntityRenderer.super.extractRenderState(plate, state, partialTick, cameraPos, crumbling);
 		state.facing = plate.getBlockState().getValue(FoodHolderBlock.FACING);
 
-		ItemStack shown = plate.getFood();
-		Identifier model = modelId(shown.getItem());
+		extractFood(itemModelResolver, state, plate.getFood(), folder, plate, 0);
+	}
+
+	/** Finds the 3D model of a food, or else its sprite. */
+	static void extractFood(ItemModelResolver resolver, FoodRenderState state, ItemStack shown, String folder, BlockEntity holder, int slot) {
+		Identifier model = modelId(folder, shown.getItem());
 		state.hasModel = !shown.isEmpty()
 				&& !(Minecraft.getInstance().getModelManager().getItemModel(model) instanceof MissingItemModel);
 
@@ -76,8 +81,8 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 			shown.set(DataComponents.ITEM_MODEL, model);
 		}
 
-		itemModelResolver.updateForTopItem(state.food, shown, state.hasModel ? ItemDisplayContext.NONE : ItemDisplayContext.FIXED,
-				plate.getLevel(), null, (int) plate.getBlockPos().asLong());
+		resolver.updateForTopItem(state.food, shown, state.hasModel ? ItemDisplayContext.NONE : ItemDisplayContext.FIXED,
+				holder.getLevel(), null, (int) holder.getBlockPos().asLong() + slot);
 	}
 
 	@Override

@@ -17,6 +17,10 @@ public final class ModRecipes {
 			JEConfections.id("cutting"), new RecipeSerializer<>(
 					SingleItemRecipe.simpleMapCodec(CuttingRecipe::new), SingleItemRecipe.simpleStreamCodec(CuttingRecipe::new)));
 
+	public static final RecipeType<BlendingRecipe> BLENDING = type("blending");
+	public static final RecipeSerializer<BlendingRecipe> BLENDING_SERIALIZER = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
+			JEConfections.id("blending"), new RecipeSerializer<>(BlendingRecipe.MAP_CODEC, BlendingRecipe.STREAM_CODEC));
+
 	private ModRecipes() {
 	}
 

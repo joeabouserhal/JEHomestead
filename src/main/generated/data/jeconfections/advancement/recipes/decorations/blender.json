@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_orange": {
+    "has_redstone": {
       "conditions": {
         "items": [
           {
-            "items": "jeconfections:orange"
+            "items": "minecraft:redstone"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "jeconfections:orange_juice"
+        "recipes": "jeconfections:blender"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_orange"
+      "has_redstone"
     ]
   ],
   "rewards": {
     "recipes": [
-      "jeconfections:orange_juice"
+      "jeconfections:blender"
     ]
   }
 }

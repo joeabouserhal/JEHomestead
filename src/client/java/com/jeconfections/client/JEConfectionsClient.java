@@ -3,9 +3,14 @@ package com.jeconfections.client;
 import java.util.List;
 
 import com.jeconfections.JEConfections;
+import com.jeconfections.block.BlenderBlockEntity;
+import com.jeconfections.block.BlenderMenu;
 import com.jeconfections.block.FoodBlockEntity;
+import com.jeconfections.client.render.BlenderRenderState;
+import com.jeconfections.client.render.BlenderRenderer;
 import com.jeconfections.client.render.FoodRenderState;
 import com.jeconfections.client.render.FoodRenderer;
+import com.jeconfections.client.screen.BlenderScreen;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.ModPlants;
 
@@ -14,17 +19,23 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.world.level.block.Blocks;
 
 public class JEConfectionsClient implements ClientModInitializer {
+	private static final MenuScreens.ScreenConstructor<BlenderMenu, BlenderScreen> BLENDER_SCREEN = BlenderScreen::new;
+
 	@Override
 	public void onInitializeClient() {
 		foodRenderer("plate", "plated", 1);
 		// The board is as high as the plate's hollow, so the same models fit on both.
 		foodRenderer("cutting_board", "plated", 1);
 		foodRenderer("placed_food", "placed", 0);
+		BlockEntityRendererProvider<BlenderBlockEntity, BlenderRenderState> blender = BlenderRenderer::new;
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id("blender"), blender);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEConfections.id("blender"), BLENDER_SCREEN);
 		leafColors();
 	}
 

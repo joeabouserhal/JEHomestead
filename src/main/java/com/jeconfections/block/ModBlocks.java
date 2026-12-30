@@ -9,6 +9,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -64,6 +67,29 @@ public final class ModBlocks {
 	public static final BlockEntityType<FoodBlockEntity> CUTTING_BOARD_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			JEConfections.id("cutting_board"), FabricBlockEntityTypeBuilder.create(
 					(pos, state) -> new FoodBlockEntity(ModBlocks.CUTTING_BOARD_ENTITY, pos, state), CUTTING_BOARD).build());
+
+	private static final ResourceKey<Block> BLENDER_KEY = ResourceKey.create(Registries.BLOCK, JEConfections.id("blender"));
+	private static final ResourceKey<Item> BLENDER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEConfections.id("blender"));
+
+	public static final Block BLENDER = Registry.register(BuiltInRegistries.BLOCK, BLENDER_KEY, new BlenderBlock(BlockBehaviour.Properties.of()
+			.setId(BLENDER_KEY)
+			.mapColor(MapColor.STONE)
+			.sound(BlockSoundSets.COPPER)
+			.strength(1.5F)
+			.noOcclusion()));
+
+	public static final Item BLENDER_ITEM = Registry.register(BuiltInRegistries.ITEM, BLENDER_ITEM_KEY,
+			new BlockItem(BLENDER, new Item.Properties().setId(BLENDER_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<BlenderBlockEntity> BLENDER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEConfections.id("blender"), FabricBlockEntityTypeBuilder.create(BlenderBlockEntity::new, BLENDER).build());
+
+	public static final MenuType<BlenderMenu> BLENDER_MENU = Registry.register(BuiltInRegistries.MENU, JEConfections.id("blender"),
+			new MenuType<>(BlenderMenu::new, FeatureFlags.VANILLA_SET));
+
+	/** Vanilla's beehive sound, played faster: see sounds.json. */
+	public static final SoundEvent BLENDER_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEConfections.id("block.blender.blend"),
+			SoundEvent.createVariableRangeEvent(JEConfections.id("block.blender.blend")));
 
 	private ModBlocks() {
 	}

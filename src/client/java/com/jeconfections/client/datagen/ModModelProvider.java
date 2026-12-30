@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.jeconfections.JEConfections;
+import com.jeconfections.block.BlenderBlock;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
@@ -39,6 +40,7 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot BOTTOM = TextureSlot.create("lower");
 	private static final TextureSlot TOP = TextureSlot.create("upper");
 	private static final TextureSlot OVERLAY = TextureSlot.create("overlay");
+	private static final TextureSlot BLENDER_BASE = TextureSlot.create("base");
 	private static final ModelTemplate TALL_CROP = template("tall_crop", BOTTOM, TOP);
 	private static final ModelTemplate TALL_CROSS = template("tall_cross", BOTTOM, TOP);
 	private static final ModelTemplate FRUIT_LEAVES = template("fruit_leaves", TextureSlot.ALL, OVERLAY);
@@ -57,6 +59,7 @@ public class ModModelProvider extends FabricModelProvider {
 		// The model itself is made in Blockbench: tools/plate.bbmodel
 		generators.createNonTemplateHorizontalBlock(ModBlocks.PLATE);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.CUTTING_BOARD);
+		blender(generators);
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
@@ -66,6 +69,16 @@ public class ModModelProvider extends FabricModelProvider {
 			fruitLeaves(generators, fruit);
 			fruitSapling(generators, fruit);
 		});
+	}
+
+	/** The model itself is made in Blockbench: tools/blender.bbmodel. While it runs, its button lights up. */
+	private static void blender(BlockModelGenerators generators) {
+		Identifier off = ModelLocationUtils.getModelLocation(ModBlocks.BLENDER);
+		Identifier on = new ModelTemplate(Optional.of(off), Optional.empty(), BLENDER_BASE).createWithSuffix(ModBlocks.BLENDER, "_on",
+				new TextureMapping().put(BLENDER_BASE, TextureMapping.getBlockTexture(ModBlocks.BLENDER, "_base_on")), generators.modelOutput);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLENDER)
+				.with(BlockModelGenerators.createBooleanModelDispatch(BlenderBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 
 	/** Four pictures for eight ages, like vanilla's carrots. The wild plant looks like the ripe crop. */

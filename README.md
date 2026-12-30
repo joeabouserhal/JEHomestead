@@ -10,6 +10,16 @@ Put meat on a cutting board, then use a knife on it. The pieces pop out: porkcho
 
 Data packs can add more with recipes of the type `jeconfections:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jeconfections:knives` or `c:tools/knife` can cut.
 
+## Blender
+
+Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. For now it makes Orange Juice, from three oranges. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
+
+Hoppers put fruit in from above and bottles in from the sides, and take drinks out below. Comparators show how full it is.
+
+Data packs can add drinks with recipes of the type `jeconfections:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jeconfections:blendable` fit in the fruit slots.
+
+The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`.
+
 ## Plants
 
 These appear only in newly generated land.

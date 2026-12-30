@@ -4,6 +4,7 @@
   "block.jeconfections.banana_leaves": "Banana Leaves",
   "block.jeconfections.banana_sapling": "Banana Sapling",
   "block.jeconfections.bell_pepper_crop": "Bell Peppers",
+  "block.jeconfections.blender": "Blender",
   "block.jeconfections.corn_crop": "Corn",
   "block.jeconfections.cucumber_crop": "Cucumbers",
   "block.jeconfections.cutting_board": "Cutting Board",
@@ -116,5 +117,6 @@
   "item.jeconfections.tomato_seeds": "Tomato Seeds",
   "item.jeconfections.tomato_soup": "Tomato Soup",
   "item.jeconfections.vegetable_skewer": "Vegetable Skewer",
-  "itemGroup.jeconfections.foods": "JEConfections"
+  "itemGroup.jeconfections.foods": "JEConfections",
+  "subtitles.jeconfections.block.blender.blend": "Blender whirs"
 }

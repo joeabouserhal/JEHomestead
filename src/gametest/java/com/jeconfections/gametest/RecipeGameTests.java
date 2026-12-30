@@ -34,9 +34,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 10 sweets and drinks,
-		// 10 cuts, plate, cutting board and knife
-		helper.assertValueEqual(count, 106L, "number of JEConfections recipes");
+		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 1 drink,
+		// 10 cuts, plate, cutting board, knife and blender
+		helper.assertValueEqual(count, 107L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -116,7 +116,6 @@ public class RecipeGameTests {
 		craft(helper, ModItems.APPLE_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.APPLE, Items.APPLE, Items.SUGAR);
 		craft(helper, ModItems.CHERRY_PIE, 1, List.of(), ModItems.PIE_CRUST, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES, Items.SUGAR);
 		craft(helper, ModItems.BANANA_BREAD, 2, List.of(), ModItems.BANANA, ModItems.BANANA, Items.WHEAT, Items.WHEAT, Items.BLUE_EGG, Items.SUGAR);
-		craft(helper, ModItems.ORANGE_JUICE, 1, List.of(), ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE, Items.GLASS_BOTTLE);
 		craft(helper, ModItems.CHORUS_TART, 1, List.of(),
 				ModItems.PIE_CRUST, Items.POPPED_CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT, Items.SUGAR);
 		craft(helper, ModItems.PANCAKES, 2, List.of(Items.BUCKET, Items.GLASS_BOTTLE),

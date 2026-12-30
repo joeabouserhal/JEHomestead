@@ -10,7 +10,8 @@
 			"com.jeconfections.gametest.PlateGameTests",
 			"com.jeconfections.gametest.PlacedFoodGameTests",
 			"com.jeconfections.gametest.PlantGameTests",
-			"com.jeconfections.gametest.CuttingBoardGameTests"
+			"com.jeconfections.gametest.CuttingBoardGameTests",
+			"com.jeconfections.gametest.BlenderGameTests"
 		],
 		"fabric-client-gametest": [
 			"com.jeconfections.gametest.PlateScreenshotTest",

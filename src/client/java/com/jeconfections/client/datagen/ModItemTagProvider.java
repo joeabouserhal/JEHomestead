@@ -3,6 +3,7 @@ package com.jeconfections.client.datagen;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import com.jeconfections.block.BlenderBlockEntity;
 import com.jeconfections.block.CuttingBoardBlock;
 import com.jeconfections.block.PlateBlock;
 import com.jeconfections.item.ModItems;
@@ -69,6 +70,8 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				builder(ConventionalItemTags.FRUIT_FOODS).add(key(fruit.food()));
 			}
 		});
+		ModPlants.FRUITS.forEach(fruit -> builder(BlenderBlockEntity.BLENDABLE).add(key(fruit.food())));
+		builder(BlenderBlockEntity.BLENDABLE).add(key(Items.MELON_SLICE)).add(key(Items.SWEET_BERRIES)).add(key(Items.GLOW_BERRIES));
 		builder(ConventionalItemTags.JUICE_DRINKS).add(key(ModItems.ORANGE_JUICE));
 	}
 

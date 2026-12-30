@@ -35,6 +35,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	public void generate() {
 		dropSelf(ModBlocks.PLATE);
 		dropSelf(ModBlocks.CUTTING_BOARD);
+		// Keeps a name given on an anvil. The contents drop by themselves.
+		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()
