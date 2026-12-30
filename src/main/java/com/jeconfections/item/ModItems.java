@@ -36,6 +36,8 @@ public final class ModItems {
 	public static final Item CORN = registerProduce("corn", ModFoods.CORN);
 	public static final Item BELL_PEPPER = registerProduce("bell_pepper", ModFoods.BELL_PEPPER);
 	public static final Item CUCUMBER = registerProduce("cucumber", ModFoods.CUCUMBER);
+	/** Has to be cooked before it can be eaten. */
+	public static final Item RICE = register("rice", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item PEAR = registerProduce("pear", ModFoods.PEAR);
 	public static final Item CHERRIES = registerProduce("cherries", ModFoods.CHERRIES);
 	public static final Item PLUM = registerProduce("plum", ModFoods.PLUM);
@@ -62,6 +64,7 @@ public final class ModItems {
 	public static final Item ROASTED_CARROT = registerFood("roasted_carrot", ModFoods.ROASTED_CARROT);
 	public static final Item GRILLED_CACTUS = registerFood("grilled_cactus", ModFoods.GRILLED_CACTUS);
 	public static final Item GRILLED_CORN = registerFood("grilled_corn", ModFoods.GRILLED_CORN);
+	public static final Item COOKED_RICE = registerFood("cooked_rice", ModFoods.COOKED_RICE);
 	public static final Item BAKED_PEAR = registerFood("baked_pear", ModFoods.BAKED_PEAR);
 
 	// Cuts of meat, made on a cutting board

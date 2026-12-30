@@ -35,7 +35,7 @@ public class PlateGameTests {
 				.filter(item -> new ItemStack(item).has(DataComponents.FOOD) && new ItemStack(item).has(DataComponents.CONSUMABLE) || item == Items.CAKE)
 				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item))
 				.toList();
-		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || item == ModItems.BUTTER || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEConfections item without a bowl or jar should be plate food");
+		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || RecipeGameTests.NOT_EDIBLE.contains(item) || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEConfections item without a bowl or jar should be plate food");
 		long vanilla = foods.stream().filter(item -> !ModItems.ALL.contains(item)).count();
 		helper.assertTrue(vanilla > 30, "vanilla foods are missing, found only " + vanilla);
 
@@ -81,7 +81,7 @@ public class PlateGameTests {
 
 	@GameTest
 	public void rejectsThingsThatAreNotFood(GameTestHelper helper) {
-		for (Item item : List.of(Items.STICK, Items.STONE, Items.DIAMOND, ModBlocks.PLATE_ITEM, ModItems.BUTTER, Items.MILK_BUCKET,
+		for (Item item : List.of(Items.STICK, Items.STONE, Items.DIAMOND, ModBlocks.PLATE_ITEM, ModItems.BUTTER, ModItems.RICE, Items.MILK_BUCKET,
 				Items.COD_BUCKET, Items.SALMON_BUCKET, Items.TROPICAL_FISH_BUCKET, Items.PUFFERFISH_BUCKET)) {
 			helper.assertFalse(PlateBlock.canHold(new ItemStack(item)), item + " should not go on a plate");
 		}

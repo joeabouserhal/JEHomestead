@@ -147,6 +147,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 			cook(Items.CARROT, ModItems.ROASTED_CARROT);
 			cook(ModItems.CORN, ModItems.GRILLED_CORN);
+			cook(ModItems.RICE, ModItems.COOKED_RICE);
 			cook(ModItems.PEAR, ModItems.BAKED_PEAR);
 			cook(ModItems.RAW_BACON, ModItems.BACON);
 			cook(ModItems.RAW_BEEF_PATTY, ModItems.BEEF_PATTY);

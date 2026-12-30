@@ -61,7 +61,11 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			builder(ItemTags.PARROT_FOOD).add(key(vegetable.seeds()));
 			builder(ConventionalItemTags.SEEDS).add(key(vegetable.seeds()));
 			builder(ConventionalItemTags.CROPS).add(key(vegetable.food()));
-			builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(vegetable.food()));
+
+			// Rice can't be eaten raw.
+			if (vegetable.food() != ModItems.RICE) {
+				builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(vegetable.food()));
+			}
 		});
 		builder(ItemTags.PIG_FOOD).add(key(ModItems.TOMATO)).add(key(ModItems.LETTUCE)).add(key(ModItems.CORN)).add(key(ModItems.CUCUMBER));
 		builder(ItemTags.RABBIT_FOOD).add(key(ModItems.LETTUCE));

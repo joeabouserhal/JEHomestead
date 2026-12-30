@@ -28,15 +28,16 @@ import net.minecraft.world.entity.player.Player;
 
 public class RecipeGameTests {
 	private static final List<Item> MUSHROOMS = List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.SHELF_MUSHROOM);
+	static final List<Item> NOT_EDIBLE = List.of(ModItems.BUTTER, ModItems.RICE);
 
 	@GameTest
 	public void everyRecipeLoads(GameTestHelper helper) {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
+		// 9 ingredients, 14 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
 		// 10 cuts, plate, cutting board, knife and blender
-		helper.assertValueEqual(count, 119L, "number of JEConfections recipes");
+		helper.assertValueEqual(count, 122L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -159,6 +160,7 @@ public class RecipeGameTests {
 		cook(helper, ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
 		cook(helper, ModItems.CORN, ModItems.GRILLED_CORN);
+		cook(helper, ModItems.RICE, ModItems.COOKED_RICE);
 		cook(helper, ModItems.PEAR, ModItems.BAKED_PEAR);
 		cook(helper, ModItems.RAW_BACON, ModItems.BACON);
 		cook(helper, ModItems.RAW_BEEF_PATTY, ModItems.BEEF_PATTY);
@@ -172,10 +174,10 @@ public class RecipeGameTests {
 	}
 
 	@GameTest
-	public void everythingButButterIsEdible(GameTestHelper helper) {
+	public void onlyButterAndRawRiceAreInedible(GameTestHelper helper) {
 		for (Item item : ModItems.ALL) {
 			boolean edible = new ItemStack(item).has(DataComponents.FOOD);
-			helper.assertTrue(edible != (item == ModItems.BUTTER), "unexpected edibility for " + item);
+			helper.assertTrue(edible != NOT_EDIBLE.contains(item), "unexpected edibility for " + item);
 		}
 
 		helper.succeed();
@@ -222,7 +224,7 @@ public class RecipeGameTests {
 				Map.entry(ModItems.MELON_POPSICLE, Items.STICK));
 
 		for (Item food : ModItems.ALL) {
-			if (food != ModItems.BUTTER) {
+			if (!NOT_EDIBLE.contains(food)) {
 				ItemStack rest = new ItemStack(food).finishUsingItem(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL));
 				helper.assertTrue(rest.is(left.getOrDefault(food, Items.AIR)), "eating " + food + " left " + rest);
 			}

@@ -485,6 +485,18 @@ def roasted_carrot(m):
             m.box("char", 0.5, 0.1, width, x, y)
 
 
+@food("jeconfections", "cooked_rice")
+def cooked_rice(m):
+    with m.at(yaw=18):
+        m.box("rice", 7, 1.1, 5.4)
+        m.box("rice", 5.4, 1.1, 7)
+        m.box("rice", 5.2, 0.9, 5, y=1.1)
+        m.box("rice", 3.2, 0.5, 2.9, x=-0.2, y=2)
+        # A few loose grains around it
+        for x, z, yaw in ((-3.9, 2.9, 30), (3.7, 3, -40), (3.9, -2.7, 65), (-3.3, -3.4, 10)):
+            m.box("rice", 0.9, 0.45, 0.5, x, 0, z, yaw=yaw)
+
+
 @food("minecraft", "carrot")
 def carrot(m):
     root(m, "carrot", "leaf")

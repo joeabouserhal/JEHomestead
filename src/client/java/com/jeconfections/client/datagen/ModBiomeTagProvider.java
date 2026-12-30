@@ -41,7 +41,10 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 		vegetable("cucumber", List.of(Biomes.SWAMP),
 				List.of(Biomes.FLOWER_FOREST, Biomes.PLAINS),
 				List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP));
-		builder(ModPlants.VEGETABLES.stream().filter(entry -> entry.name().equals("cucumber")).findFirst().orElseThrow().biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
+		vegetable("rice", List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), JUNGLES,
+				List.of(Biomes.PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST));
+		builder(vegetable("cucumber").biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
+		builder(vegetable("rice").biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
 
 		fruit("apple", List.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.MEADOW),
 				List.of(Biomes.DARK_FOREST, Biomes.SWAMP, Biomes.RIVER, Biomes.WOODED_BADLANDS,
@@ -57,11 +60,15 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 	}
 
 	private void vegetable(String name, List<ResourceKey<Biome>> common, List<ResourceKey<Biome>> uncommon, List<ResourceKey<Biome>> rare) {
-		Vegetable vegetable = ModPlants.VEGETABLES.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+		Vegetable vegetable = vegetable(name);
 		builder(vegetable.biomes(Rarity.RIVERBANK));
 		common.forEach(builder(vegetable.biomes(Rarity.COMMON))::add);
 		uncommon.forEach(builder(vegetable.biomes(Rarity.UNCOMMON))::add);
 		rare.forEach(builder(vegetable.biomes(Rarity.RARE))::add);
+	}
+
+	private static Vegetable vegetable(String name) {
+		return ModPlants.VEGETABLES.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
 	}
 
 	private void fruit(String name, List<ResourceKey<Biome>> common, List<ResourceKey<Biome>> uncommon) {

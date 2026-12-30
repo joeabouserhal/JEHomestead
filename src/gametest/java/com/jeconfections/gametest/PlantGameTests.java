@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
 import com.jeconfections.plant.ModPlants;
@@ -320,7 +321,7 @@ public class PlantGameTests {
 
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
 			Vegetable.Rarity.ALL.stream()
-					.filter(rarity -> rarity != Vegetable.Rarity.RIVERBANK || vegetable.name().equals("cucumber"))
+					.filter(rarity -> rarity != Vegetable.Rarity.RIVERBANK || vegetable.food() == ModItems.CUCUMBER || vegetable.food() == ModItems.RICE)
 					.forEach(rarity -> assertUsed(helper, vegetable.biomes(rarity)));
 		}
 

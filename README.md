@@ -2,7 +2,7 @@
 
 A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 83 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 85 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Cutting board
 
@@ -33,10 +33,10 @@ With JEI installed, the cutting board and the blender have their own recipe page
 
 These appear only in newly generated land.
 
-- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers and cucumbers grow wild in small patches. A patch grows in about 1 in 24 chunks where a vegetable is at home, 1 in 80 in similar biomes and 1 in 300 elsewhere. Wild plants drop seeds for farmland.
+- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers and rice grow wild in small patches. A patch grows in about 1 in 24 chunks where a vegetable is at home, 1 in 80 in similar biomes and 1 in 300 elsewhere. Wild plants drop seeds for farmland. Rice is at home in swamps and mangrove swamps and on riverbanks, and has to be cooked before it can be eaten.
 - **Fruit:** about 1 in 10 oaks, birches, cherry trees, dark oaks, acacias and jungle trees bear apples, pears, cherries, plums, oranges or bananas (1 in 25 outside their usual biomes). Use ripe leaves to pick 1 or 2 fruits. They ripen again in about 20 minutes, as long as the leaves are near a log. Fruit leaves drop saplings that always grow a tree with fruit.
 
-Data packs can change where plants grow with the biome tags `jeconfections:grows_<plant>_common`, `_uncommon` and `_rare` (and `grows_cucumber_riverbank`).
+Data packs can change where plants grow with the biome tags `jeconfections:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`).
 
 To add a plant, add it to the list in `ModPlants.java`, then add its name, biomes and textures (`tools/plant_art.py`).
 

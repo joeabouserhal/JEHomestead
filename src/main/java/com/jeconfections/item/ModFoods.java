@@ -41,6 +41,7 @@ public final class ModFoods {
 	public static final FoodProperties ROASTED_CARROT = food(5, 0.6F);
 	public static final FoodProperties GRILLED_CACTUS = food(3, 0.4F);
 	public static final FoodProperties GRILLED_CORN = food(5, 0.6F);
+	public static final FoodProperties COOKED_RICE = food(3, 0.5F);
 	public static final FoodProperties BAKED_PEAR = food(5, 0.5F);
 
 	// Cuts of meat. All pieces together are worth about as much as the whole meat.

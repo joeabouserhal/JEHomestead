@@ -29,6 +29,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CORN, "Corn");
 		builder.add(ModItems.BELL_PEPPER, "Bell Pepper");
 		builder.add(ModItems.CUCUMBER, "Cucumber");
+		builder.add(ModItems.RICE, "Rice");
 		builder.add(ModItems.PEAR, "Pear");
 		builder.add(ModItems.CHERRIES, "Cherries");
 		builder.add(ModItems.PLUM, "Plum");
@@ -52,6 +53,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.ROASTED_CARROT, "Roasted Carrot");
 		builder.add(ModItems.GRILLED_CACTUS, "Grilled Cactus");
 		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
+		builder.add(ModItems.COOKED_RICE, "Cooked Rice");
 		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
 
 		builder.add(ModItems.RAW_BACON, "Raw Bacon");
@@ -140,6 +142,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		vegetable(builder, "corn", "Corn Kernels", "Corn");
 		vegetable(builder, "bell_pepper", "Bell Pepper Seeds", "Bell Peppers");
 		vegetable(builder, "cucumber", "Cucumber Seeds", "Cucumbers");
+		vegetable(builder, "rice", "Rice Seeds", "Rice Plants");
 		fruit(builder, "apple", "Apple");
 		fruit(builder, "pear", "Pear");
 		fruit(builder, "sweet_cherry", "Sweet Cherry");

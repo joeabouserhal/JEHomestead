@@ -38,7 +38,8 @@ public final class ModPlants {
 			vegetable("onion", ModItems.ONION),
 			vegetable("corn", ModItems.CORN),
 			vegetable("bell_pepper", ModItems.BELL_PEPPER),
-			vegetable("cucumber", ModItems.CUCUMBER));
+			vegetable("cucumber", ModItems.CUCUMBER),
+			vegetable("rice", ModItems.RICE));
 
 	/** Vanilla's own apples get a tree too. */
 	public static final List<Fruit> FRUITS = List.of(

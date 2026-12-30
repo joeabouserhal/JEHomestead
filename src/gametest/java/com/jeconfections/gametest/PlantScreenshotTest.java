@@ -31,14 +31,14 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 
 			for (int i = 0; i < ModPlants.VEGETABLES.size(); i++) {
 				for (int stage = 0; stage < AGES.length; stage++) {
-					set(server, i * 2 - 8, -60, stage - 4, id(ModPlants.VEGETABLES.get(i).crop()) + "[age=" + AGES[stage] + "]");
+					set(server, i * 2 - 9, -60, stage - 4, id(ModPlants.VEGETABLES.get(i).crop()) + "[age=" + AGES[stage] + "]");
 				}
 			}
 
 			for (int stage = 0; stage < AGES.length; stage++) {
-				set(server, 4, -60, stage - 4, "minecraft:carrots[age=" + AGES[stage] + "]");
-				set(server, 6, -60, stage - 4, "minecraft:wheat[age=" + AGES[stage] + "]");
-				set(server, 8, -60, stage - 4, "minecraft:beetroots[age=" + stage + "]");
+				set(server, 5, -60, stage - 4, "minecraft:carrots[age=" + AGES[stage] + "]");
+				set(server, 7, -60, stage - 4, "minecraft:wheat[age=" + AGES[stage] + "]");
+				set(server, 9, -60, stage - 4, "minecraft:beetroots[age=" + stage + "]");
 			}
 
 			PlateScreenshotTest.view(context, world, "-4.5 -58.1 1.3 180 45", "crops_1");
@@ -47,13 +47,13 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			// Wild plants among vanilla's flowers and grass.
 			server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:grass_block");
 			server.runCommand("fill -9 -60 -5 9 -59 0 minecraft:air");
-			String[] vanilla = {"short_grass", "poppy", "fern", "sweet_berry_bush[age=3]", "short_grass", "oxeye_daisy"};
+			String[] vanilla = {"short_grass", "poppy", "fern", "sweet_berry_bush[age=3]", "short_grass", "oxeye_daisy", "azure_bluet"};
 
 			for (int i = 0; i < ModPlants.VEGETABLES.size(); i++) {
 				Vegetable vegetable = ModPlants.VEGETABLES.get(i);
-				set(server, i * 2 - 5, -60, -2, id(vegetable.wild()));
-				set(server, i * 2 - 4, -60, -3, id(vegetable.wild()));
-				set(server, i * 2 - 5, -60, -4, "minecraft:" + vanilla[i]);
+				set(server, i * 2 - 6, -60, -2, id(vegetable.wild()));
+				set(server, i * 2 - 5, -60, -3, id(vegetable.wild()));
+				set(server, i * 2 - 6, -60, -4, "minecraft:" + vanilla[i]);
 			}
 
 			server.runCommand("kill @e[type=item]");

@@ -45,6 +45,7 @@ ONION = {"o": "#7d4a12", "p": "#552f08", "l": "#f6cf86", "m": "#dc9a3e", "s": "#
 CORN = {"o": "#9a6a14", "l": "#ffe978", "m": "#f7c93a", "s": "#dda024", "g": "#7cc24a", "b": "#55a02d", "c": "#2b702a", "d": "#1f5220"}
 BELL_PEPPER = {"o": "#a8640f", "p": "#6f3d08", "l": "#fff0a0", "m": "#ffd23c", "s": "#f3ac22", "d": "#d4861a", "g": "#55ab2d", "c": "#2b702a", "b": "#4a8f28"}
 CUCUMBER = {"o": "#1f4a1c", "p": "#153413", "l": "#86c05a", "m": "#4f9138", "s": "#3d7a2e", "d": "#2d6124", "w": "#a9d27c"}
+RICE = {"o": "#a08a56", "p": "#756338", "w": "#fffdf0", "l": "#f8efd2", "m": "#e8d9ac", "s": "#c9b57e"}
 PEAR = {"o": "#6c7d1c", "p": "#47540f", "l": "#eef59a", "m": "#c5d646", "s": "#a5ba34", "d": "#839726", "t": "#752802", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 CHERRIES = {"o": "#7d0f20", "p": "#45060f", "l": "#ff8790", "m": "#d11f33", "s": "#a91328", "t": "#4a8f28", "T": "#2b702a", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 PLUM = {"o": "#3c1746", "p": "#270c30", "l": "#b57bc9", "m": "#7d3b94", "s": "#662c7c", "d": "#4f2063", "x": "#4f2063", "t": "#542409", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
@@ -313,12 +314,31 @@ PRODUCE = {
 .....ppsspp.....
 .......pp.......
 """, BANANA),
+    "rice": ("""
+................
+................
+................
+.......oo.......
+.....oolmoo.....
+....olmlwlmo....
+...olwlmslwmo...
+..omlslwlmslso..
+..olmwlslmwlmo..
+.olslmlwmlslwso.
+.omlwslmlwmlmso.
+.osmlmwslmslmsp.
+..psmslmsmmssp..
+...ppsssspspp...
+.....ppppp......
+................
+""", RICE),
     "tomato_seeds": (SMALL_SEEDS, {"a": "#f4dda4", "b": "#cf9d5c", "c": "#935f34"}),
     "lettuce_seeds": (LONG_SEEDS, {"a": "#9a8562", "b": "#4c3e2a"}),
     "onion_seeds": (mirror(SMALL_SEEDS), {"a": "#5a5a63", "b": "#33333a", "c": "#17171b"}),
     "corn_seeds": (BIG_SEEDS, {"o": "#9a6a14", "p": "#6b470c", "l": "#ffe978", "m": "#f7c93a", "s": "#dda024"}),
     "bell_pepper_seeds": (mirror(BIG_SEEDS), {"o": "#c2a05c", "p": "#8d6f38", "l": "#fdf5d0", "m": "#f0dfa6", "s": "#dcc27e"}),
     "cucumber_seeds": (mirror(LONG_SEEDS), {"a": "#f1f3da", "b": "#b9c08d"}),
+    "rice_seeds": (LONG_SEEDS, {"a": "#ecd48a", "b": "#a9863a"}),
 }
 
 # --- Blocks: crops. The wild plants use the last stage. ---
@@ -329,6 +349,7 @@ ON_ONION = {**LEAF, "O": "#dc9a3e", "o": "#9c5f1b", "L": "#f6cf86"}
 ON_CORN = {**LEAF, "t": "#d9b45a", "Y": "#f7c93a", "l": "#dda024"}
 ON_PEPPER = {**LEAF, "Y": "#ffd23c", "y": "#eda31f", "k": "#b8710f", "w": "#f3f0e0"}
 ON_CUCUMBER = {**LEAF, "U": "#a9d27c", "u": "#6fae45", "v": "#1c4a22", "y": "#f2d43a"}
+ON_RICE = {**LEAF, "G": "#f3e3a4", "g": "#dcc070", "h": "#a98a3e"}
 
 CORN_FOOT = """
 .a..b...a..b..a.
@@ -350,6 +371,51 @@ CORN_FOOT = """
 """
 
 CROPS = {
+    "rice_crop_stage0": (low("""
+...a...a....a...
+...b..ab....b...
+..ab...b...ab...
+...c...c....c...
+"""), LEAF),
+    "rice_crop_stage1": (low("""
+..a...a....a....
+..b.a.b..a.b..a.
+..b.b.ba.b.b.ab.
+.ab.b.b..ba..b..
+..b.ba.b.b.a.b..
+..cb.c.cb..b.c..
+...c.c.c...c.c..
+"""), LEAF),
+    "rice_crop_stage2": (low("""
+....a.....a.....
+.a..b..a..b..a..
+.b..b..b..ba.b.a
+.ba.b.ab.ab..b.b
+..b.ba.b..b.ab.b
+..b.b..ba.b..bab
+.ab.b.ab..ba.b.b
+..bab..b.ab..bb.
+...bb.bb..b.ab..
+...cb.bc..cbbc..
+...c..cc..c..c..
+"""), LEAF),
+    "rice_crop_stage3": (low("""
+....gG.......g..
+...gGh..gG..gGg.
+...Ggb.gGh..Ggh.
+..gGhb.Ggb..gG..
+..Gg.b.gGb.agh..
+a.gh.b.Gh.bb.h.a
+b.h.ab.gh.b.b..b
+ba..b..h.ab.b.ab
+.b.ab.a..b..ba.b
+.ba.b.ab..b.ab.b
+..b.ba.ba.b.b.ab
+..bab..b.bb.bab.
+...bb.ab..bab.b.
+...cb.bc..cb.bc.
+...c..cc..c..c..
+"""), ON_RICE),
     "tomato_crop_stage0": (low("""
 ....a......a....
 .a..ba..a..b..a.

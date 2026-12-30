@@ -89,9 +89,10 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 	}
 
 	private static void patches(BootstrapContext<PlacedFeature> context, Vegetable vegetable, Holder<Feature> plant) {
-		BlockPredicate openGrass = BlockPredicate.allOf(
+		BlockPredicate openGround = BlockPredicate.allOf(
 				BlockPredicate.anyOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Blocks.SHORT_GRASS, Blocks.FERN)),
-				BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK));
+				// The ground of mangrove swamps is mud.
+				BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.MUD));
 
 		for (Vegetable.Rarity rarity : Vegetable.Rarity.ALL) {
 			context.register(vegetable.patch(rarity), new PlacedFeature(plant, List.of(
@@ -104,7 +105,7 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 					OffsetPlacement.ofTriangle(5, 0),
 					// Each plant finds its own ground, so patches also grow on slopes and along the water.
 					HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-					BlockPredicateFilter.forPredicate(openGrass))));
+					BlockPredicateFilter.forPredicate(openGround))));
 		}
 	}
 
