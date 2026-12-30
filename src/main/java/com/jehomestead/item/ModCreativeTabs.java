@@ -2,6 +2,7 @@ package com.jehomestead.item;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Windows;
@@ -59,6 +60,8 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.FREEZER_ITEM);
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
+					// Every stone once. The workbench is free in creative mode and makes all others.
+					Countertop.stones().forEach(top -> output.accept(top.on(new ItemStack(Counters.ALL.getFirst().plain()))));
 				})
 				.build());
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WINDOWS, FabricCreativeModeTab.builder()

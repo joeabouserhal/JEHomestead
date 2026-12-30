@@ -18,10 +18,10 @@ import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** One piece, with all woods in turn. */
+/** One piece, with all woods in turn, and all stones if it is a counter with a stone top. */
 class FurniturePage extends AbstractRecipeCategory<Furniture.Piece> {
 	FurniturePage(IGuiHelper helper) {
-		super(JeiPages.FURNITURE, Component.translatable("jehomestead.jei.furniture"), helper.createDrawableItemLike(ModBlocks.FURNITURE_WORKBENCH_ITEM), 118, 26);
+		super(JeiPages.FURNITURE, Component.translatable("jehomestead.jei.furniture"), helper.createDrawableItemLike(ModBlocks.FURNITURE_WORKBENCH_ITEM), 136, 26);
 	}
 
 	@Override
@@ -29,7 +29,7 @@ class FurniturePage extends AbstractRecipeCategory<Furniture.Piece> {
 		List<Furniture.Make> makes = piece.makes();
 		Stream<IRecipeSlotBuilder> costs = IntStream.range(0, makes.getFirst().costs().size()).mapToObj(cost -> builder.addInputSlot(1 + cost * 18, 5)
 				.setStandardSlotBackground().addItemStacks(makes.stream().flatMap(make -> make.costs().get(cost).stacks().stream()).toList()));
-		IRecipeSlotBuilder result = builder.addOutputSlot(97, 5).setOutputSlotBackground().addItemStacks(makes.stream().map(Furniture.Make::result).toList());
+		IRecipeSlotBuilder result = builder.addOutputSlot(115, 5).setOutputSlotBackground().addItemStacks(makes.stream().map(Furniture.Make::result).toList());
 		IIngredientAcceptor<?>[] slots = Stream.concat(costs, Stream.of(result)).toArray(IIngredientAcceptor[]::new);
 
 		// Only slots with one entry for each wood can be linked.
@@ -40,6 +40,6 @@ class FurniturePage extends AbstractRecipeCategory<Furniture.Piece> {
 
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, Furniture.Piece piece, IFocusGroup focuses) {
-		builder.addRecipeArrow().setPosition(62, 5);
+		builder.addRecipeArrow().setPosition(80, 5);
 	}
 }

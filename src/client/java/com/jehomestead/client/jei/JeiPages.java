@@ -2,10 +2,12 @@ package com.jehomestead.client.jei;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.BlenderMenu;
+import com.jehomestead.block.Counters;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.WindowDesign;
@@ -24,9 +26,11 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -49,6 +53,12 @@ public class JeiPages implements IModPlugin {
 		return JEHomestead.id("pages");
 	}
 
+	/** Counters with other tops are the same item. */
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		Counters.blocks().forEach(counter -> registration.registerFromDataComponentTypes(counter.asItem(), DataComponents.BLOCK_STATE));
+	}
+
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
@@ -64,7 +74,7 @@ public class JeiPages implements IModPlugin {
 				.sorted(Comparator.<RecipeHolder<BlendingRecipe>, Boolean>comparing(recipe -> recipe.value().fallback()).thenComparing(byName))
 				.toList());
 		registration.addRecipes(GLASS_CUTTING, List.of(WindowDesign.values()));
-		registration.addRecipes(FURNITURE, Furniture.PIECES);
+		registration.addRecipes(FURNITURE, Furniture.PIECES.stream().flatMap(piece -> Stream.concat(Stream.of(piece), piece.withStoneTop())).toList());
 	}
 
 	/** The server sends these, see {@link ModRecipes#initialize}. Servers without this mod don't. */

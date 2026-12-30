@@ -104,6 +104,9 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.ITEM.getKey(item).getPath());
 		}
 
+		show(context, book -> book.book().pageOf(ModBlocks.FRIDGE_ITEM) + 1);
+		context.takeScreenshot("guidebook_countertops");
+
 		context.setScreen(() -> null);
 	}
 

@@ -29,6 +29,7 @@
 			"com.jehomestead.gametest.DiningScreenshotTest",
 			"com.jehomestead.gametest.FreezerScreenshotTest",
 			"com.jehomestead.gametest.BendScreenshotTest",
+			"com.jehomestead.gametest.CountertopScreenshotTest",
 			"com.jehomestead.gametest.WindowScreenshotTest",
 			"com.jehomestead.gametest.GlassCutterScreenshotTest",
 			"com.jehomestead.gametest.JeiScreenshotTest"

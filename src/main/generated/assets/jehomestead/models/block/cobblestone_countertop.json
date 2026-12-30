@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_stone_countertop",
+  "textures": {
+    "top": "minecraft:block/cobblestone"
+  }
+}

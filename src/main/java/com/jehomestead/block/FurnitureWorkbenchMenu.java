@@ -12,11 +12,12 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** The player chooses a wood and a piece. Taking the result pays for it from the player's inventory. */
+/** The player chooses a wood, a piece and, for counters, the top. Taking the result pays for it from the player's inventory. */
 public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 	public static final int RESULT = 0;
-	/** Buttons below this number are woods, the others are pieces. */
+	/** Buttons below this number are woods, then come the pieces, and then the tops. */
 	public static final int PIECE_BUTTONS = 100;
+	public static final int TOP_BUTTONS = 200;
 	private static final int INVENTORY_START = 1;
 	private static final int HOTBAR_START = INVENTORY_START + 27;
 	private static final int END = HOTBAR_START + 9;
@@ -26,6 +27,7 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 	private final ResultContainer results = new ResultContainer();
 	private final DataSlot wood = DataSlot.standalone();
 	private final DataSlot piece = DataSlot.standalone();
+	private final DataSlot top = DataSlot.standalone();
 	private long lastSoundTime;
 
 	/** Used on the client, where the server fills it in. */
@@ -42,7 +44,8 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 		addSlot(new ResultSlot());
 		addDataSlot(wood);
 		addDataSlot(piece);
-		addStandardInventorySlots(inventory, 8, 120);
+		addDataSlot(top);
+		addStandardInventorySlots(inventory, 8, 150);
 		update();
 	}
 
@@ -54,17 +57,26 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 		return Math.clamp(piece.get(), 0, Furniture.PIECES.size() - 1);
 	}
 
+	public Countertop getTop() {
+		return Countertop.values()[Math.clamp(top.get(), 0, Countertop.values().length - 1)];
+	}
+
 	/** The chosen piece in the chosen wood. */
 	public Furniture.Make getMake() {
-		return Furniture.PIECES.get(getPiece()).in(getWood());
+		return Furniture.PIECES.get(getPiece()).in(getWood(), getTop());
 	}
 
 	@Override
 	public boolean clickMenuButton(Player player, int button) {
-		DataSlot choice = button < PIECE_BUTTONS ? wood : piece;
-		int index = button < PIECE_BUTTONS ? button : button - PIECE_BUTTONS;
+		if (button >= TOP_BUTTONS) {
+			return choose(top, button - TOP_BUTTONS, Countertop.values().length);
+		}
 
-		if (index < 0 || index >= (choice == wood ? Counters.ALL.size() : Furniture.PIECES.size()) || index == choice.get()) {
+		return button >= PIECE_BUTTONS ? choose(piece, button - PIECE_BUTTONS, Furniture.PIECES.size()) : choose(wood, button, Counters.ALL.size());
+	}
+
+	private boolean choose(DataSlot choice, int index, int size) {
+		if (index < 0 || index >= size || index == choice.get()) {
 			return false;
 		}
 
@@ -94,7 +106,7 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 		return target.container != results && super.canTakeItemForPickAll(carried, target);
 	}
 
-	/** Shift-clicking the result repeats this until something runs out. */
+	/** Shift-clicking the result repeats this until something runs out. In creative mode nothing does, so there it runs once. */
 	@Override
 	public ItemStack quickMoveStack(Player player, int index) {
 		Slot slot = slots.get(index);
@@ -117,6 +129,10 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 			slot.onTake(player, before);
 			// Only a part of it may have fit in.
 			player.drop(stack, false, Prediction.PREDICTED);
+
+			if (player.hasInfiniteMaterials()) {
+				return ItemStack.EMPTY;
+			}
 		} else if (stack.isEmpty()) {
 			slot.setByPlayer(ItemStack.EMPTY);
 		} else {
@@ -128,7 +144,7 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 
 	private class ResultSlot extends Slot {
 		ResultSlot() {
-			super(results, 0, 140, 74, Section.RESULT);
+			super(results, 0, 140, 88, Section.RESULT);
 		}
 
 		@Override

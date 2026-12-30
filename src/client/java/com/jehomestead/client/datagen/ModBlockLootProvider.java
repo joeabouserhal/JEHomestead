@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
@@ -30,7 +31,9 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -54,8 +57,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			dropSelf(set.table());
 			add(set.chair(), chair(set.chair()));
 		});
-		Counters.ALL.forEach(counter -> dropSelf(counter.plain()));
-		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter)));
+		Counters.ALL.forEach(counter -> add(counter.plain(), createSingleItemTable(counter.plain()).apply(top(counter.plain()))));
+		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter).apply(top(counter))));
 		Windows.ALL.forEach(window -> dropSelf(window.block()));
 		add(ModBlocks.FREEZER, createNameableBlockEntityTable(ModBlocks.FREEZER));
 		// Only the lower half drops it.
@@ -72,6 +75,12 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			add(fruit.leaves(), leaves(fruit));
 			dropSelf(fruit.sapling());
 		});
+	}
+
+	/** Keeps a stone top. Counters with a wooden top stay the same as new ones, so that they stack. */
+	private LootItemConditionalFunction.Builder<?> top(Block counter) {
+		return CopyBlockState.copyState(counter).copy(Countertop.PROPERTY).when(MatchBlock.blockMatches(blocks, counter,
+				StatePropertiesPredicate.Builder.properties().hasProperty(Countertop.PROPERTY, Countertop.WOOD)).invert());
 	}
 
 	/** Drops the wool of its cushion too. */

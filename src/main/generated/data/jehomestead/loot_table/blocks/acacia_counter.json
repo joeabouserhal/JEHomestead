@@ -1,5 +1,22 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:acacia_counter",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:acacia_counter",
+        "state": {
+          "top": "wood"
+        }
+      }
+    },
+    "properties": [
+      "top"
+    ]
+  },
   "pools": [
     {
       "condition": {

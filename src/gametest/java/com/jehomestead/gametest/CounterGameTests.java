@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PlateBlock;
 import com.jehomestead.block.CabinetBlock;
@@ -21,12 +22,15 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
@@ -34,6 +38,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class CounterGameTests {
@@ -58,7 +63,6 @@ public class CounterGameTests {
 		helper.succeed();
 	}
 
-	/** The top is flat, so plates can stand on it whichever way the counter faces. */
 	/** Bends in all directions, whichever way the corner piece faces, with every kind of counter. */
 	@GameTest
 	public void topsRunAroundBends(GameTestHelper helper) {
@@ -103,6 +107,42 @@ public class CounterGameTests {
 
 	private static void checkShape(GameTestHelper helper, StairsShape shape, String when) {
 		helper.assertValueEqual(helper.getBlockState(COUNTER).getValue(CounterBlock.SHAPE), shape, "shape " + when);
+	}
+
+	/** A stone top stays when the counter is placed, opened, picked and broken, and counters with wooden tops still stack with new ones. */
+	@GameTest
+	public void keepsItsTop(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		BlockPos pos = helper.absolutePos(COUNTER);
+		helper.setBlock(COUNTER.below(), Blocks.STONE);
+
+		for (Block block : Counters.ALL.get(3).blocks().toList()) {
+			for (Countertop top : Countertop.values()) {
+				ItemStack stack = top.on(new ItemStack(block));
+				((BlockItem) stack.getItem()).place(new BlockPlaceContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, stack.copy(),
+						new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)));
+				helper.assertTrue(helper.getBlockState(COUNTER).is(block) && helper.getBlockState(COUNTER).getValue(Countertop.PROPERTY) == top, "placed " + top);
+
+				if (helper.getLevel().getBlockEntity(pos) instanceof CabinetBlockEntity cabinet) {
+					player.openMenu(cabinet);
+					helper.assertTrue(isOpen(helper) && ((StorageMenu) player.containerMenu).getState().getValue(Countertop.PROPERTY) == top, "opened " + top);
+					player.closeContainer();
+				}
+
+				helper.setBlock(COUNTER.north(), block.defaultBlockState());
+				BlockState state = helper.getBlockState(COUNTER);
+				helper.assertTrue(state.getValue(Countertop.PROPERTY) == top, "next to another counter " + top);
+				helper.assertTrue(ItemStack.matches(state.getCloneItemStack(helper.getLevel(), pos, false), stack), "picked " + top);
+				List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), pos, helper.getLevel().getBlockEntity(pos), null, ItemStack.EMPTY);
+				helper.assertTrue(drops.size() == 1 && ItemStack.matches(drops.getFirst(), stack), top + " drops " + drops);
+				helper.assertTrue(state.isFaceSturdy(helper.getLevel(), pos, Direction.UP), "the top should be solid");
+				helper.setBlock(COUNTER.north(), Blocks.AIR);
+				helper.setBlock(COUNTER, Blocks.AIR);
+			}
+		}
+
+		player.discard();
+		helper.succeed();
 	}
 
 	@GameTest

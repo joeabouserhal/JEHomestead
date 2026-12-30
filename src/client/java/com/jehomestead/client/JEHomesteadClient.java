@@ -21,6 +21,7 @@ import com.jehomestead.client.render.FoodRenderState;
 import com.jehomestead.client.render.FoodRenderer;
 import com.jehomestead.client.render.FreezerRenderState;
 import com.jehomestead.client.render.FreezerRenderer;
+import com.jehomestead.client.render.CountertopModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.FurnitureWorkbenchScreen;
@@ -71,6 +72,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
 		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
 		leafColors();
+		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));

@@ -7,6 +7,7 @@ import java.util.function.Function;
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
@@ -311,7 +312,8 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 
 		List<Item> all = BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(JEHomestead.MOD_ID)).toList();
 
-		if (shown.size() != all.size() || !shown.containsAll(all)) {
+		// One counter comes with every stone too.
+		if (shown.size() != all.size() + Countertop.stones().count() || !shown.containsAll(all)) {
 			throw new AssertionError("The creative menus show " + shown.size() + " of " + all.size() + " items");
 		}
 

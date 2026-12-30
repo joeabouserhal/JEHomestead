@@ -2,13 +2,13 @@ package com.jehomestead.client.screen;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.StorageLayout;
 import com.jehomestead.block.StorageMenu;
 
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,13 +35,22 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private final StorageLayout layout;
 	/** Which wood to draw. Not used for the fridge and the freezer. */
 	private final Counters.Counter counter;
+	private final Block top;
+	/** How much to leave out on the left and right of the top's texture, so that no border shows between its tiles. */
+	private final int topBorder;
 	private final int titleColor;
+	/** Stone is too speckled for text without a shadow. */
+	private final boolean titleShadow;
 
 	public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, menu.getLayout().width(), menu.getLayout().height());
 		layout = menu.getLayout();
-		counter = Counters.ALL.stream().filter(entry -> entry.blocks().anyMatch(block -> block == menu.getBlock())).findFirst().orElse(null);
-		titleColor = counter != null && isDark(counter.strippedLog()) ? LIGHT_TEXT : DARK_TEXT;
+		counter = Counters.ALL.stream().filter(entry -> entry.blocks().anyMatch(menu.getState()::is)).findFirst().orElse(null);
+		top = counter == null ? null : menu.getState().getValue(Countertop.PROPERTY).block(counter);
+		topBorder = counter != null && menu.getState().getValue(Countertop.PROPERTY).hasBorder() ? 1 : 0;
+		boolean stone = top != null && top != counter.strippedLog();
+		titleColor = top != null && brightness(top) < (stone ? 160 : 110) ? LIGHT_TEXT : DARK_TEXT;
+		titleShadow = stone && titleColor == LIGHT_TEXT;
 		titleLabelX = layout.inventoryLeft() + 8;
 		titleLabelY = layout == StorageLayout.LARGE_FREEZER ? 3 : 4;
 		inventoryLabelX = layout.inventoryLeft() + 8;
@@ -56,13 +65,13 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 		switch (layout) {
 			case DRAWERS -> {
-				wood(graphics, counter.strippedLog(), 0, 0, imageWidth, COUNTERTOP);
-				wood(graphics, counter.planks(), 0, COUNTERTOP, imageWidth, bottom);
+				block(graphics, top, topBorder, 0, 0, imageWidth, COUNTERTOP);
+				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
 				overlay(graphics, DRAWERS, bottom);
 			}
 			case DOORS -> {
-				wood(graphics, counter.strippedLog(), 20, 0, imageWidth - 20, COUNTERTOP);
-				wood(graphics, counter.planks(), 0, COUNTERTOP, imageWidth, bottom);
+				block(graphics, top, topBorder, 20, 0, imageWidth - 20, COUNTERTOP);
+				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
 				overlay(graphics, DOORS, bottom);
 			}
 			case FRIDGE -> overlay(graphics, FRIDGE, bottom);
@@ -82,26 +91,26 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	}
 
 	/** Covers a part of the screen with a block's own texture, so that resource packs change it too. */
-	private void wood(GuiGraphicsExtractor graphics, Block block, int left, int top, int right, int bottom) {
-		Identifier texture = BuiltInRegistries.BLOCK.getKey(block).withPath(name -> "textures/block/" + name + ".png");
+	private void block(GuiGraphicsExtractor graphics, Block block, int border, int left, int top, int right, int bottom) {
+		Identifier texture = Identifier.withDefaultNamespace("textures/block/" + Countertop.texture(block) + ".png");
 
 		for (int y = top; y < bottom; y += TILE) {
-			for (int x = left; x < right; x += TILE) {
-				graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, 0, 0,
-						Math.min(TILE, right - x), Math.min(TILE, bottom - y), TILE, TILE);
+			for (int x = left; x < right; x += TILE - 2 * border) {
+				graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, border, 0,
+						Math.min(TILE - 2 * border, right - x), Math.min(TILE, bottom - y), TILE, TILE);
 			}
 		}
 	}
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics) {
-		graphics.text(font, title, titleLabelX, titleLabelY, titleColor, false);
+		graphics.text(font, title, titleLabelX, titleLabelY, titleColor, titleShadow);
 		graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, VANILLA_TEXT, false);
 	}
 
 	/** Judged by the color on maps. */
-	private static boolean isDark(Block block) {
+	private static double brightness(Block block) {
 		int color = block.defaultMapColor().col;
-		return (color >> 16 & 0xFF) * 0.3 + (color >> 8 & 0xFF) * 0.59 + (color & 0xFF) * 0.11 < 110;
+		return (color >> 16 & 0xFF) * 0.3 + (color >> 8 & 0xFF) * 0.59 + (color & 0xFF) * 0.11;
 	}
 }

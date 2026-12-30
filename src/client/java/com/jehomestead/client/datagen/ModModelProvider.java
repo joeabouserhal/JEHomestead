@@ -5,6 +5,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -16,6 +17,7 @@ import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
@@ -23,6 +25,7 @@ import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TableBlock;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
+import com.jehomestead.client.render.CountertopModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -49,6 +52,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
+import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
@@ -102,7 +106,10 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
 
-		Counters.ALL.forEach(counter -> counter(generators, counter));
+		Map<Countertop, Identifier> stoneTops = Countertop.stones().collect(Collectors.toMap(Function.identity(), top -> template("stone_countertop", COUNTERTOP)
+				.create(JEHomestead.id("block/" + top.getSerializedName() + "_countertop"), new TextureMapping().put(COUNTERTOP,
+						new Material(stoneTexture(top))), generators.modelOutput)));
+		Counters.ALL.forEach(counter -> counter(generators, counter, stoneTops));
 		dining(generators);
 		fridge(generators);
 		freezer(generators);
@@ -163,8 +170,12 @@ public class ModModelProvider extends FabricModelProvider {
 						new Material(JEHomestead.id("block/window_item_frame"))), generators.modelOutput)));
 	}
 
+	private static Identifier stoneTexture(Countertop top) {
+		return Identifier.withDefaultNamespace("block/" + Countertop.texture(top.block(Counters.ALL.getFirst())));
+	}
+
 	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */
-	private static void counter(BlockModelGenerators generators, Counters.Counter counter) {
+	private static void counter(BlockModelGenerators generators, Counters.Counter counter, Map<Countertop, Identifier> stoneTops) {
 		TextureMapping textures = new TextureMapping()
 				.put(PLANKS, TextureMapping.getBlockTexture(counter.planks()))
 				.put(COUNTERTOP, TextureMapping.getBlockTexture(counter.strippedLog()));
@@ -174,7 +185,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Identifier topCorner = models.apply("countertop_corner");
 		Identifier plain = models.apply("counter");
 		Identifier corner = models.apply("counter_corner");
-		counter(generators, counter.plain(), top, topCorner, (parts, facing) -> {
+		counter(generators, counter.plain(), top, topCorner, stoneTops, (parts, facing) -> {
 			parts.with(straight(facing), turned(plain, facing));
 
 			for (StairsShape shape : List.of(StairsShape.OUTER_LEFT, StairsShape.OUTER_RIGHT)) {
@@ -190,7 +201,7 @@ public class ModModelProvider extends FabricModelProvider {
 			String front = block == counter.drawers() ? "counter_drawers" : "counter_doors";
 			Identifier closed = models.apply(front);
 			Identifier open = models.apply(front + "_open");
-			counter(generators, block, top, topCorner, (parts, facing) -> parts
+			counter(generators, block, top, topCorner, stoneTops, (parts, facing) -> parts
 					.with(straight(facing), turned(cabinet, facing))
 					.with(at(facing, StairsShape.OUTER_LEFT), turned(left, facing))
 					.with(at(facing, StairsShape.OUTER_RIGHT), turned(right, facing))
@@ -199,8 +210,8 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 	}
 
-	/** The top is a model of its own, because it runs around bends. */
-	private static void counter(BlockModelGenerators generators, Block block, Identifier top, Identifier topCorner,
+	/** The top is a model of its own, because it runs around bends. Stone lies the same way everywhere, so its model is never turned. CountertopModel draws stones with a border. */
+	private static void counter(BlockModelGenerators generators, Block block, Identifier top, Identifier topCorner, Map<Countertop, Identifier> stoneTops,
 			BiConsumer<MultiPartGenerator, Direction> body, Identifier... itemBody) {
 		MultiPartGenerator parts = MultiPartGenerator.multiPart(block);
 
@@ -208,13 +219,30 @@ public class ModModelProvider extends FabricModelProvider {
 			body.accept(parts, facing);
 
 			for (StairsShape shape : StairsShape.values()) {
-				parts.with(at(facing, shape), turned(shape == StairsShape.STRAIGHT ? top : topCorner, CounterBlock.cornerDirection(facing, shape)));
+				parts.with(at(facing, shape).term(Countertop.PROPERTY, Countertop.WOOD), turned(shape == StairsShape.STRAIGHT ? top : topCorner, CounterBlock.cornerDirection(facing, shape)));
 			}
 		}
 
-		generators.blockStateOutput.accept(parts);
+		Countertop.stones().filter(stone -> !stone.hasBorder())
+				.forEach(stone -> parts.with(BlockModelGenerators.condition(Countertop.PROPERTY, stone), BlockModelGenerators.plainVariant(stoneTops.get(stone))));
+		Stream<Selector> joined = Countertop.stones().filter(Countertop::hasBorder).map(stone -> new Selector(
+				Optional.of(BlockModelGenerators.condition(Countertop.PROPERTY, stone).build()), new CountertopModel.Unbaked(stoneTexture(stone))));
+		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
+			@Override
+			public Block block() {
+				return block;
+			}
+
+			@Override
+			public BlockStateModelDispatcher create() {
+				return new BlockStateModelDispatcher(Optional.empty(), Optional.of(new BlockStateModelDispatcher.MultiPartDefinition(
+						Stream.concat(parts.create().multiPart().orElseThrow().selectors().stream(), joined).toList())));
+			}
+		});
+		ItemModel.Unbaked itemTop = ItemModelUtils.selectBlockItemProperty(Countertop.PROPERTY, tinted(top),
+				Countertop.stones().collect(Collectors.toMap(Function.identity(), stone -> tinted(stoneTops.get(stone)), (a, b) -> a, TreeMap::new)));
 		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(
-				Stream.concat(Stream.of(itemBody), Stream.of(top)).map(ModModelProvider::tinted).toArray(ItemModel.Unbaked[]::new)));
+				Stream.concat(Stream.of(itemBody).map(ModModelProvider::tinted), Stream.of(itemTop)).toArray(ItemModel.Unbaked[]::new)));
 	}
 
 	/** The shapes are made in Blockbench: tools/furniture. These use vanilla's own textures too. */

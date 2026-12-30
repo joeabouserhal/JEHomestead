@@ -1,6 +1,7 @@
 package com.jehomestead.block;
 
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -21,6 +22,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 
 /** Kitchen counters in every wood. Drops, models, names, tags and recipes are all made from this list. */
 public final class Counters {
+	public static final String TOP_KEY = "jehomestead.countertop";
 	/** In the order of vanilla's creative tab. */
 	public static final List<Counter> ALL = List.of(
 			counter(WoodType.OAK, Blocks.OAK_PLANKS, Blocks.STRIPPED_OAK_LOG, Blocks.OAK_TRAPDOOR),
@@ -58,15 +60,20 @@ public final class Counters {
 	private static Counter counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor) {
 		String name = wood.name() + "_counter";
 		return new Counter(wood, planks, strippedLog, trapdoor,
-				register(name, planks, CounterBlock::new),
+				register(name, planks, CounterBlock::new, CounterItem::new),
 				register(name + "_with_drawers", planks, properties -> new StorageCounterBlock(StorageLayout.DRAWERS,
-						SoundEvents.BARREL_OPEN, SoundEvents.BARREL_CLOSE, properties)),
+						SoundEvents.BARREL_OPEN, SoundEvents.BARREL_CLOSE, properties), CounterItem::new),
 				register(name + "_with_doors", planks, properties -> new StorageCounterBlock(StorageLayout.DOORS,
-						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties)));
+						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties), CounterItem::new));
 	}
 
 	/** As hard as the planks, and burns like them, if they do. */
 	static <T extends Block> T register(String name, Block planks, Function<BlockBehaviour.Properties, T> factory) {
+		return register(name, planks, factory, BlockItem::new);
+	}
+
+	private static <T extends Block> T register(String name, Block planks, Function<BlockBehaviour.Properties, T> factory,
+			BiFunction<Block, Item.Properties, Item> item) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
 		T block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.ofFullCopy(planks).setId(key)));
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(name));
@@ -76,7 +83,7 @@ public final class Counters {
 			properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 		}
 
-		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, properties));
+		Registry.register(BuiltInRegistries.ITEM, itemKey, item.apply(block, properties));
 		return block;
 	}
 }

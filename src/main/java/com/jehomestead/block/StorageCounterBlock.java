@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -20,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class StorageCounterBlock extends CabinetBlock {
 	public StorageCounterBlock(StorageLayout layout, SoundEvent openSound, SoundEvent closeSound, Properties properties) {
 		super(layout, openSound, closeSound, properties);
-		registerDefaultState(defaultBlockState().setValue(CounterBlock.SHAPE, StairsShape.STRAIGHT));
+		registerDefaultState(defaultBlockState().setValue(CounterBlock.SHAPE, StairsShape.STRAIGHT).setValue(Countertop.PROPERTY, Countertop.WOOD));
 	}
 
 	@Override
@@ -45,8 +46,13 @@ public class StorageCounterBlock extends CabinetBlock {
 	}
 
 	@Override
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+		return Countertop.pick(state);
+	}
+
+	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(CounterBlock.SHAPE);
+		builder.add(CounterBlock.SHAPE, Countertop.PROPERTY);
 	}
 }

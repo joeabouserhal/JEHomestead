@@ -210,17 +210,17 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		shoot(context, 5, -20, "workbench_menu_table");
 
 		for (int piece = 1; piece < 7; piece++) {
-			click(context, 8 + piece * 16 + 8, 60 + 9);
+			click(context, 8 + piece * 16 + 8, 57 + 9);
 			shoot(context, 5, -20, "workbench_menu_" + piece);
 		}
 
 		// The missing trapdoor, and then drawers in cherry, for which the planks are too few.
-		click(context, 8 + 4 * 16 + 8, 60 + 9);
-		shoot(context, 8 + 88, 94, "workbench_menu_tooltip");
-		click(context, 8 + 3 * 16 + 8, 60 + 9);
+		click(context, 8 + 4 * 16 + 8, 57 + 9);
+		shoot(context, 8 + 88, 127, "workbench_menu_tooltip");
+		click(context, 8 + 3 * 16 + 8, 57 + 9);
 		quickMove(context, FurnitureWorkbenchMenu.RESULT);
-		shoot(context, 148, 82, "workbench_menu_made");
-		click(context, 8 + 8, 18 + 18 + 9);
+		shoot(context, 148, 96, "workbench_menu_made");
+		click(context, 8 + 8, 17 + 18 + 9);
 		shoot(context, 5, -20, "workbench_menu_cherry");
 		context.setScreen(() -> null);
 		context.waitTicks(5);
@@ -232,20 +232,20 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		server.runCommand("setblock 0 -59 0 minecraft:air");
 	}
 
-	private static void click(ClientGameTestContext context, int x, int y) {
+	static void click(ClientGameTestContext context, int x, int y) {
 		point(context, x, y);
 		context.waitTick();
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(4);
 	}
 
-	private static void quickMove(ClientGameTestContext context, int slot) {
+	static void quickMove(ClientGameTestContext context, int slot) {
 		context.runOnClient(minecraft -> minecraft.gameMode.handleContainerInput(
 				minecraft.player.containerMenu.containerId, slot, 0, ContainerInput.QUICK_MOVE, minecraft.player));
 		context.waitTicks(4);
 	}
 
-	private static void shoot(ClientGameTestContext context, int x, int y, String name) {
+	static void shoot(ClientGameTestContext context, int x, int y, String name) {
 		point(context, x, y);
 		context.waitTicks(3);
 		context.runOnClient(minecraft -> minecraft.gui.toastManager().clear());
@@ -253,9 +253,9 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		context.takeScreenshot(name);
 	}
 
-	/** The menu is 36 pixels higher than most. */
+	/** The menu is 66 pixels higher than most. */
 	private static void point(ClientGameTestContext context, int x, int y) {
-		KitchenScreenshotTest.point(context, x, y - 18);
+		KitchenScreenshotTest.point(context, x, y - 33);
 	}
 
 	private static void clear(TestSingleplayerContext world) {

@@ -51,7 +51,8 @@
       },
       "when": {
         "facing": "north",
-        "shape": "straight"
+        "shape": "straight",
+        "top": "wood"
       }
     },
     {
@@ -61,7 +62,8 @@
       },
       "when": {
         "facing": "north",
-        "shape": "inner_left"
+        "shape": "inner_left",
+        "top": "wood"
       }
     },
     {
@@ -71,7 +73,8 @@
       },
       "when": {
         "facing": "north",
-        "shape": "inner_right"
+        "shape": "inner_right",
+        "top": "wood"
       }
     },
     {
@@ -80,7 +83,8 @@
       },
       "when": {
         "facing": "north",
-        "shape": "outer_left"
+        "shape": "outer_left",
+        "top": "wood"
       }
     },
     {
@@ -90,7 +94,8 @@
       },
       "when": {
         "facing": "north",
-        "shape": "outer_right"
+        "shape": "outer_right",
+        "top": "wood"
       }
     },
     {
@@ -150,7 +155,8 @@
       },
       "when": {
         "facing": "east",
-        "shape": "straight"
+        "shape": "straight",
+        "top": "wood"
       }
     },
     {
@@ -160,7 +166,8 @@
       },
       "when": {
         "facing": "east",
-        "shape": "inner_left"
+        "shape": "inner_left",
+        "top": "wood"
       }
     },
     {
@@ -169,7 +176,8 @@
       },
       "when": {
         "facing": "east",
-        "shape": "inner_right"
+        "shape": "inner_right",
+        "top": "wood"
       }
     },
     {
@@ -179,7 +187,8 @@
       },
       "when": {
         "facing": "east",
-        "shape": "outer_left"
+        "shape": "outer_left",
+        "top": "wood"
       }
     },
     {
@@ -189,7 +198,8 @@
       },
       "when": {
         "facing": "east",
-        "shape": "outer_right"
+        "shape": "outer_right",
+        "top": "wood"
       }
     },
     {
@@ -249,7 +259,8 @@
       },
       "when": {
         "facing": "south",
-        "shape": "straight"
+        "shape": "straight",
+        "top": "wood"
       }
     },
     {
@@ -258,7 +269,8 @@
       },
       "when": {
         "facing": "south",
-        "shape": "inner_left"
+        "shape": "inner_left",
+        "top": "wood"
       }
     },
     {
@@ -268,7 +280,8 @@
       },
       "when": {
         "facing": "south",
-        "shape": "inner_right"
+        "shape": "inner_right",
+        "top": "wood"
       }
     },
     {
@@ -278,7 +291,8 @@
       },
       "when": {
         "facing": "south",
-        "shape": "outer_left"
+        "shape": "outer_left",
+        "top": "wood"
       }
     },
     {
@@ -288,7 +302,8 @@
       },
       "when": {
         "facing": "south",
-        "shape": "outer_right"
+        "shape": "outer_right",
+        "top": "wood"
       }
     },
     {
@@ -348,7 +363,8 @@
       },
       "when": {
         "facing": "west",
-        "shape": "straight"
+        "shape": "straight",
+        "top": "wood"
       }
     },
     {
@@ -358,7 +374,8 @@
       },
       "when": {
         "facing": "west",
-        "shape": "inner_left"
+        "shape": "inner_left",
+        "top": "wood"
       }
     },
     {
@@ -368,7 +385,8 @@
       },
       "when": {
         "facing": "west",
-        "shape": "inner_right"
+        "shape": "inner_right",
+        "top": "wood"
       }
     },
     {
@@ -378,7 +396,8 @@
       },
       "when": {
         "facing": "west",
-        "shape": "outer_left"
+        "shape": "outer_left",
+        "top": "wood"
       }
     },
     {
@@ -387,7 +406,117 @@
       },
       "when": {
         "facing": "west",
-        "shape": "outer_right"
+        "shape": "outer_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/stone_countertop"
+      },
+      "when": {
+        "top": "stone"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cobblestone_countertop"
+      },
+      "when": {
+        "top": "cobblestone"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/stone_bricks_countertop"
+      },
+      "when": {
+        "top": "stone_bricks"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/bricks_countertop"
+      },
+      "when": {
+        "top": "bricks"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/granite_countertop"
+      },
+      "when": {
+        "top": "granite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/diorite_countertop"
+      },
+      "when": {
+        "top": "diorite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/andesite_countertop"
+      },
+      "when": {
+        "top": "andesite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/smooth_quartz_countertop"
+      },
+      "when": {
+        "top": "smooth_quartz"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "texture": "minecraft:block/smooth_stone"
+      },
+      "when": {
+        "top": "smooth_stone"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "texture": "minecraft:block/polished_granite"
+      },
+      "when": {
+        "top": "polished_granite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "texture": "minecraft:block/polished_diorite"
+      },
+      "when": {
+        "top": "polished_diorite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "texture": "minecraft:block/polished_andesite"
+      },
+      "when": {
+        "top": "polished_andesite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "texture": "minecraft:block/polished_deepslate"
+      },
+      "when": {
+        "top": "polished_deepslate"
       }
     }
   ]

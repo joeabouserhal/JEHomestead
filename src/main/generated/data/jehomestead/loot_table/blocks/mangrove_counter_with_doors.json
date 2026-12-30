@@ -1,5 +1,22 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:mangrove_counter_with_doors",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:mangrove_counter_with_doors",
+        "state": {
+          "top": "wood"
+        }
+      }
+    },
+    "properties": [
+      "top"
+    ]
+  },
   "pools": [
     {
       "condition": {

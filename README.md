@@ -16,13 +16,14 @@ A small tab with eight goals leads through the mod. The first one, finding a wil
 
 ## Furniture
 
-All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). Choose a wood and a piece: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). Choose a wood, a piece and, for counters, the top: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
 
 Tables, chairs and counters come in all 13 vanilla woods. Plates, cutting boards and blenders stand on tables and counters.
 
 - **Table:** three planks. Tables of the same wood join in every direction, with legs only at the outer corners.
 - **Chair:** two planks. Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it. Chairs side by side join into a bench: sneak while placing to keep them apart. Use wool on a chair for a cushion in its color, and shears to take it off.
 - **Counter:** four planks and two stripped logs make four. Where a row goes around a corner, they join by themselves, like stairs.
+- **Stone tops:** all three counters can have a top of stone instead: stone, cobblestone, smooth stone, stone bricks, bricks, granite, diorite and andesite (also polished), polished deepslate or smooth quartz. It costs two of these for four plain counters, in place of the logs, and one more for a counter with drawers or doors. Counters with the same stone join into one top, whatever their wood.
 - **Counter with Drawers:** four planks and a chest. Holds 27 stacks.
 - **Counter with Doors:** four planks, a chest and a trapdoor of the same wood. Holds 27 stacks.
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.

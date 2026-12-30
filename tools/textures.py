@@ -1042,8 +1042,8 @@ ARROW = """
 """
 BLENDER_SLOTS = [(30, 24), (48, 24), (66, 24), (48, 50)]
 BLENDER_RESULT, BLENDER_ARROW = (124, 37), (89, 37)
-# The furniture workbench: woods, pieces and a picture. The buttons are drawn by FurnitureWorkbenchScreen.
-WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (140, 74), 202, [(8, 18, 112, 36), (8, 60, 112, 18), (128, 18, 40, 40)]
+# The furniture workbench: woods, pieces, tops and a picture. The buttons are drawn by FurnitureWorkbenchScreen.
+WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (140, 88), 232, [(8, 17, 112, 36), (8, 57, 112, 18), (8, 79, 112, 36), (128, 30, 40, 40)]
 # Two rows of three designs, and the finished window.
 CUTTER_PANE, CUTTER_RESULT, CUTTER_AREAS = (24, 34), (136, 57), [(60, 24, 48, 36), (128, 14, 32, 32)]
 

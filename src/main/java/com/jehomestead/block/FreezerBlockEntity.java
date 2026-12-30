@@ -32,6 +32,6 @@ public class FreezerBlockEntity extends ChestBlockEntity implements ExtendedMenu
 	}
 
 	private StorageMenu.Data data() {
-		return new StorageMenu.Data(getBlockState().getBlock(), StorageLayout.FREEZER);
+		return new StorageMenu.Data(getBlockState(), StorageLayout.FREEZER);
 	}
 }

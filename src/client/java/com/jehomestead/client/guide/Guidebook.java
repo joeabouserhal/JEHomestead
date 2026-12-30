@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
+import java.util.stream.Stream;
 
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Furniture;
@@ -192,9 +193,9 @@ public final class Guidebook {
 		}
 	}
 
-	/** One row for each piece, with the woods in turn. */
+	/** One row for each piece, with the woods in turn, and one counter with a stone top for all of them. */
 	private void furniture() {
-		List<Furniture.Piece> pieces = Furniture.PIECES;
+		List<Furniture.Piece> pieces = Stream.concat(Furniture.PIECES.stream(), Furniture.PIECES.stream().flatMap(Furniture.Piece::withStoneTop).limit(1)).toList();
 		namedRows(pieces, piece -> Component.translatable(piece.translationKey()), (page, y, piece) -> {
 			for (int i = 0; i < piece.makes().getFirst().costs().size(); i++) {
 				int cost = i;
@@ -206,7 +207,9 @@ public final class Guidebook {
 			page.icon(new ItemStack(ModBlocks.FURNITURE_WORKBENCH_ITEM), 100, y + 1);
 			piece.makes().forEach(make -> remember(make.item().asItem()));
 		});
-		paragraph(pages.getLast(), Component.translatable(KEY + "cushions"), ((pieces.size() - 1) % 4 + 1) * ROW + 2);
+		GuidebookPage page = newPage();
+		paragraph(page, Component.translatable(KEY + "countertops"), 0);
+		paragraph(page, Component.translatable(KEY + "cushions"), 2 * ROW);
 	}
 
 	/** One row for each design, with the colors in turn. */

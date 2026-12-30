@@ -147,7 +147,7 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 	}
 
 	private StorageMenu.Data data() {
-		return new StorageMenu.Data(getBlockState().getBlock(), ((StorageBlock) getBlockState().getBlock()).layout());
+		return new StorageMenu.Data(getBlockState(), ((StorageBlock) getBlockState().getBlock()).layout());
 	}
 
 	@Override

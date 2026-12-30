@@ -1,6 +1,5 @@
 package com.jehomestead.block;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -10,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A chest's menu with the slots in other places. Vanilla only counts players with a
@@ -39,8 +39,8 @@ public class StorageMenu extends ChestMenu {
 	}
 
 	/** The furniture that this belongs to. */
-	public Block getBlock() {
-		return data.block();
+	public BlockState getState() {
+		return data.state();
 	}
 
 	@Override
@@ -56,9 +56,9 @@ public class StorageMenu extends ChestMenu {
 	}
 
 	/** Tells the client which furniture to draw. */
-	public record Data(Block block, StorageLayout layout) {
+	public record Data(BlockState state, StorageLayout layout) {
 		public static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.composite(
-				ByteBufCodecs.registry(Registries.BLOCK), Data::block,
+				Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, Data::state,
 				ByteBufCodecs.idMapper(index -> StorageLayout.values()[index], StorageLayout::ordinal), Data::layout,
 				Data::new);
 	}

@@ -94,7 +94,7 @@ public class FreezerBlock extends ChestBlock {
 		}
 
 		private StorageMenu.Data data() {
-			return new StorageMenu.Data(first.getBlockState().getBlock(), StorageLayout.LARGE_FREEZER);
+			return new StorageMenu.Data(first.getBlockState(), StorageLayout.LARGE_FREEZER);
 		}
 	}
 }

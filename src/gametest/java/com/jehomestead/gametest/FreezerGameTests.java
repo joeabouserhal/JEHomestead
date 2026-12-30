@@ -105,7 +105,7 @@ public class FreezerGameTests {
 		helper.assertTrue(player.containerMenu instanceof StorageMenu, title + " should open");
 		StorageMenu menu = (StorageMenu) player.containerMenu;
 		int size = layout.slots();
-		helper.assertTrue(menu.getLayout() == layout && menu.getBlock() == ModBlocks.FREEZER, "wrong screen for " + title);
+		helper.assertTrue(menu.getLayout() == layout && menu.getState().getBlock() == ModBlocks.FREEZER, "wrong screen for " + title);
 		helper.assertValueEqual(menu.slots.size(), size + 36, "slots of " + title);
 
 		for (Slot slot : menu.slots) {

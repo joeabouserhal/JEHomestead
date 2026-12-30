@@ -21,22 +21,302 @@
         ]
       },
       {
-        "type": "minecraft:model",
-        "model": "jehomestead:block/jungle_countertop",
-        "tints": [
+        "type": "minecraft:select",
+        "block_state_property": "top",
+        "cases": [
           {
-            "type": "minecraft:constant",
-            "value": -1
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/stone_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "stone"
           },
           {
-            "type": "minecraft:constant",
-            "value": -4934476
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/cobblestone_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "cobblestone"
           },
           {
-            "type": "minecraft:constant",
-            "value": -9803158
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/smooth_stone_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "smooth_stone"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/stone_bricks_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "stone_bricks"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/bricks_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "bricks"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/granite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "granite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_granite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_granite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/diorite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "diorite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_diorite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_diorite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/andesite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "andesite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_andesite_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_andesite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_deepslate_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_deepslate"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/smooth_quartz_countertop",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "smooth_quartz"
           }
-        ]
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/jungle_countertop",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -4934476
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -9803158
+            }
+          ]
+        },
+        "property": "minecraft:block_state"
       }
     ]
   }

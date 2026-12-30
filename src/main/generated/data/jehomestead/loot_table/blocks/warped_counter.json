@@ -1,5 +1,22 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:warped_counter",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:warped_counter",
+        "state": {
+          "top": "wood"
+        }
+      }
+    },
+    "properties": [
+      "top"
+    ]
+  },
   "pools": [
     {
       "condition": {

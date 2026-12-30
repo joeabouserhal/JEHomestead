@@ -45,6 +45,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(counter.doors(), wood + " Counter with Doors");
 		}
 
+		builder.add(Counters.TOP_KEY, "Top: %s");
+
 		for (Dining.Set set : Dining.ALL) {
 			String wood = words(set.counter().wood().name());
 			builder.add(set.table(), wood + " Table");
@@ -52,6 +54,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		}
 
 		Furniture.PIECES.forEach(piece -> builder.add(piece.translationKey(), words(piece.name()).replace("With", "with")));
+		builder.add("jehomestead.furniture.counter_with_stone_top", "Counter with Stone Top");
 		builder.add(ModBlocks.SEAT, "Seat");
 
 		for (Windows.Window window : Windows.ALL) {
@@ -190,6 +193,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
 		builder.add("jehomestead.guidebook.blending", "Blender");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
+		builder.add("jehomestead.guidebook.countertops", "All counters can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
 		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");

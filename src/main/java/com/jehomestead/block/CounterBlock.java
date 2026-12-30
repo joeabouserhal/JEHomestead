@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -37,7 +38,8 @@ public class CounterBlock extends HorizontalDirectionalBlock {
 
 	public CounterBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SHAPE, StairsShape.STRAIGHT));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SHAPE, StairsShape.STRAIGHT)
+				.setValue(Countertop.PROPERTY, Countertop.WOOD));
 	}
 
 	@Override
@@ -128,7 +130,12 @@ public class CounterBlock extends HorizontalDirectionalBlock {
 	}
 
 	@Override
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+		return Countertop.pick(state);
+	}
+
+	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, SHAPE);
+		builder.add(FACING, SHAPE, Countertop.PROPERTY);
 	}
 }
