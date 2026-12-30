@@ -1,0 +1,46 @@
+{
+  "parent": "jeconfections:root",
+  "criteria": {
+    "cut": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "jeconfections:cutting_board"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "#jeconfections:knives"
+              }
+            }
+          ]
+        }
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jeconfections.cut_food.description"
+    },
+    "icon": {
+      "id": "jeconfections:knife"
+    },
+    "title": {
+      "translate": "advancements.jeconfections.cut_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "cut"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

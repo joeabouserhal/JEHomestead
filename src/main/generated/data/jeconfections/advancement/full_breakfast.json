@@ -1,0 +1,29 @@
+{
+  "parent": "jeconfections:serve_food",
+  "criteria": {
+    "crafted": {
+      "conditions": {
+        "recipes": "jeconfections:full_breakfast"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jeconfections.full_breakfast.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "jeconfections:full_breakfast"
+    },
+    "title": {
+      "translate": "advancements.jeconfections.full_breakfast.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

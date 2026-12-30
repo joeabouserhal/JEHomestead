@@ -158,6 +158,15 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jeconfections.guidebook.chunks", "1 in %s chunks");
 		builder.add("jeconfections.guidebook.trees", "1 in %s trees");
 
+		advancement(builder, "root", "JEConfections", "Find a wild vegetable or its seeds");
+		advancement(builder, "cut_food", "Chop Chop", "Cut food with a knife on a cutting board");
+		advancement(builder, "serve_food", "Dinner Is Served", "Put food on a plate");
+		advancement(builder, "full_breakfast", "Rise and Dine", "Make a full breakfast");
+		advancement(builder, "plant_rice", "Rice to Meet You", "Plant rice on dirt under one block of water");
+		advancement(builder, "sushi", "That's How I Roll", "Make any kind of sushi");
+		advancement(builder, "blend_drink", "Smooth Operator", "Make a drink in a blender");
+		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange and a banana");
+
 		builder.add(ModItems.KNIFE, "Knife");
 		builder.add(ModBlocks.PLATE, "Plate");
 		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
@@ -182,6 +191,11 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		fruit(builder, "plum", "Plum");
 		fruit(builder, "orange", "Orange");
 		fruit(builder, "banana", "Banana");
+	}
+
+	private static void advancement(TranslationBuilder builder, String name, String title, String description) {
+		builder.add("advancements.jeconfections." + name + ".title", title);
+		builder.add("advancements.jeconfections." + name + ".description", description);
 	}
 
 	private static void vegetable(TranslationBuilder builder, String name, String seeds, String plants) {

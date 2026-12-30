@@ -5,12 +5,14 @@ import java.util.Map;
 import com.jeconfections.JEConfections;
 import com.jeconfections.recipe.CuttingRecipe;
 
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -67,7 +69,17 @@ public class CuttingBoardBlock extends FoodHolderBlock {
 		if (hand == InteractionHand.MAIN_HAND && CuttingRecipe.find(level, stack).isPresent()) {
 			// Holding more meat: cut with a knife in the other hand, and never take a bite of the raw meat by accident.
 			ItemStack other = player.getOffhandItem();
-			return other.is(KNIVES) ? cut(board, other, level, pos, player, InteractionHand.OFF_HAND) : InteractionResult.CONSUME;
+
+			if (!other.is(KNIVES)) {
+				return InteractionResult.CONSUME;
+			}
+
+			// The game only counts the meat as used, but the advancement for cutting looks for the knife.
+			if (player instanceof ServerPlayer serverPlayer) {
+				CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, other);
+			}
+
+			return cut(board, other, level, pos, player, InteractionHand.OFF_HAND);
 		}
 
 		return super.useItemOn(stack, state, level, pos, player, hand, hit);

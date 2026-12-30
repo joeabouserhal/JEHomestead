@@ -67,6 +67,7 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 			blendOranges(context, world);
 			TradeScreenshots.take(context, world);
 			GuidebookScreenshots.take(context, world);
+			AdvancementScreenshots.take(context, world);
 		}
 	}
 

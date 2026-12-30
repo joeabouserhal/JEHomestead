@@ -1,0 +1,49 @@
+{
+  "parent": "jeconfections:plant_rice",
+  "criteria": {
+    "garden_roll": {
+      "conditions": {
+        "recipes": "jeconfections:garden_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "kelp_roll": {
+      "conditions": {
+        "recipes": "jeconfections:kelp_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "salmon_nigiri": {
+      "conditions": {
+        "recipes": "jeconfections:salmon_nigiri"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "salmon_roll": {
+      "conditions": {
+        "recipes": "jeconfections:salmon_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jeconfections.sushi.description"
+    },
+    "icon": {
+      "id": "jeconfections:salmon_nigiri"
+    },
+    "title": {
+      "translate": "advancements.jeconfections.sushi.title"
+    }
+  },
+  "requirements": [
+    [
+      "salmon_roll",
+      "garden_roll",
+      "kelp_roll",
+      "salmon_nigiri"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

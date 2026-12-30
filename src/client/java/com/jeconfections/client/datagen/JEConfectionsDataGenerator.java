@@ -15,6 +15,8 @@ public class JEConfectionsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModWorldGenProvider::new);
 		pack.addProvider(ModBlockLootProvider::new);
 		pack.addProvider(ModChestLootProvider::new);
+		pack.addProvider(ModAdvancementProvider::new);
+		pack.addProvider(ModAdvancementProvider.Rewards::new);
 		pack.addProvider(ModTradeProvider::new);
 		pack.addProvider(ModTradeProvider.Tags::new);
 		pack.addProvider(ModModelProvider::new);

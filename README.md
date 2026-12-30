@@ -10,6 +10,10 @@ Craft a book and wheat into a Guidebook, then use it. It shows every recipe, whe
 
 It is written from the world's recipes and biome tags, so it also shows what data packs change.
 
+## Advancements
+
+A small tab with eight goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
+
 ## Cutting board
 
 Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pieces pop out. Together, they are worth about as much as the whole food. An empty hand takes the food back.
