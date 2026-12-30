@@ -3,8 +3,10 @@ package com.jeconfections.item;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 
 import com.jeconfections.JEConfections;
+import com.jeconfections.guide.GuidebookItem;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -181,6 +183,9 @@ public final class ModItems {
 			.enchantable(14)
 			.repairable(ItemTags.IRON_TOOL_MATERIALS));
 
+	/** Lists every recipe and where each plant grows. */
+	public static final Item GUIDEBOOK = create("guidebook", GuidebookItem::new, new Item.Properties().stacksTo(1));
+
 	private ModItems() {
 	}
 
@@ -234,7 +239,11 @@ public final class ModItems {
 	}
 
 	private static Item create(String name, Item.Properties properties) {
+		return create(name, Item::new, properties);
+	}
+
+	private static Item create(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, JEConfections.id(name));
-		return Registry.register(BuiltInRegistries.ITEM, key, new Item(properties.setId(key)));
+		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 	}
 }

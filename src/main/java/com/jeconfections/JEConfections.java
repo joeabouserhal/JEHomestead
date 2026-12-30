@@ -1,6 +1,7 @@
 package com.jeconfections;
 
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.guide.GuidebookPayload;
 import com.jeconfections.item.ModCreativeTabs;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.ModPlants;
@@ -26,6 +27,7 @@ public class JEConfections implements ModInitializer {
 		ModPlants.initialize();
 		ModWorldGen.initialize();
 		ModCreativeTabs.initialize();
+		GuidebookPayload.initialize();
 	}
 
 	public static Identifier id(String path) {

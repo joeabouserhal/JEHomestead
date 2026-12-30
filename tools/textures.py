@@ -547,6 +547,7 @@ SPRITES = {
     **kitchen.MEATS,
     **kitchen.DISHES,
     "knife": kitchen.KNIFE,
+    "guidebook": kitchen.GUIDEBOOK,
     **plants.PRODUCE,
     "bread_slice": (SLICE, {**CRUST, **SOFT_CRUMB}),
     "toast": (SLICE, {**CRUST, **TOASTED_CRUMB}),

@@ -44,8 +44,6 @@ import net.minecraft.world.level.levelgen.placement.RarityFilter;
 public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 	/** Some tries hit water, trees or an earlier plant, which leaves about 3 to 8 plants. */
 	private static final int TRIES_PER_PATCH = 8;
-	private static final float COMMON_FRUIT_CHANCE = 0.1F;
-	private static final float UNCOMMON_FRUIT_CHANCE = 0.04F;
 
 	public ModWorldGenProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
@@ -78,7 +76,7 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 		List<FruitTreesFeature.Entry> trees = ModPlants.FRUITS.stream()
 				.map(fruit -> new FruitTreesFeature.Entry(ModWorldGen.tree(fruit), fruit.commonBiomes(), fruit.uncommonBiomes()))
 				.toList();
-		context.register(ModWorldGen.FRUIT_TREES, new FruitTreesFeature(trees, COMMON_FRUIT_CHANCE, UNCOMMON_FRUIT_CHANCE));
+		context.register(ModWorldGen.FRUIT_TREES, new FruitTreesFeature(trees, 1F / Fruit.COMMON_TREES, 1F / Fruit.UNCOMMON_TREES));
 	}
 
 	private static void placedFeatures(BootstrapContext<PlacedFeature> context) {

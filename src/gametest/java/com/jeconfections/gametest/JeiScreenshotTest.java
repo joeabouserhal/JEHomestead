@@ -49,6 +49,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 5, InputConstants.KEY_R, "jei_carrot_sticks");
 			page(context, 6, InputConstants.KEY_R, "jei_salmon_roll");
 			fillFromPage(context, world);
+			GuidebookScreenshots.take(context, world);
 		}
 	}
 

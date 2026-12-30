@@ -12,6 +12,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 /** A fruit, the log, leaves and sapling of the vanilla tree it grows on, the leaves that bear it and the sapling that grows such a tree. */
 public record Fruit(String name, Item food, Block log, Block treeLeaves, FruitLeavesBlock leaves, Block treeSapling, Block sapling) {
+	/** One in this many trees has fruit in {@link #commonBiomes()}. */
+	public static final int COMMON_TREES = 10;
+	/** One in this many trees has fruit in {@link #uncommonBiomes()}. */
+	public static final int UNCOMMON_TREES = 25;
+
 	/** The biomes where about 1 in 10 of these trees has fruit. Data packs can change this tag. */
 	public TagKey<Biome> commonBiomes() {
 		return TagKey.create(Registries.BIOME, JEConfections.id("grows_" + name + "_common"));

@@ -6,16 +6,20 @@ import com.jeconfections.JEConfections;
 import com.jeconfections.block.BlenderBlockEntity;
 import com.jeconfections.block.BlenderMenu;
 import com.jeconfections.block.FoodBlockEntity;
+import com.jeconfections.client.guide.Guidebook;
+import com.jeconfections.client.guide.GuidebookScreen;
 import com.jeconfections.client.render.BlenderRenderState;
 import com.jeconfections.client.render.BlenderRenderer;
 import com.jeconfections.client.render.FoodRenderState;
 import com.jeconfections.client.render.FoodRenderer;
 import com.jeconfections.client.screen.BlenderScreen;
+import com.jeconfections.guide.GuidebookPayload;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.ModPlants;
 
 import net.fabricmc.api.ClientModInitializer;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -37,6 +41,8 @@ public class JEConfectionsClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id("blender"), blender);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEConfections.id("blender"), BLENDER_SCREEN);
 		leafColors();
+		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
+				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));
 	}
 
 	/** Renderers are looked up by the id of their block entity type. */

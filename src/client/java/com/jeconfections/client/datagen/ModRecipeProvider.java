@@ -491,6 +491,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("CRC")
 					.unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
 					.save(output);
+			shapeless(RecipeCategory.MISC, ModItems.GUIDEBOOK)
+					.requires(Items.BOOK)
+					.requires(Items.WHEAT)
+					.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+					.save(output);
 			shaped(RecipeCategory.TOOLS, ModItems.KNIFE)
 					.define('I', ItemTags.IRON_TOOL_MATERIALS)
 					.define('S', Items.STICK)

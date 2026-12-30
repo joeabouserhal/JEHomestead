@@ -141,6 +141,22 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.ORCHARD_SMOOTHIE, "Orchard Smoothie");
 		builder.add(ModItems.MIXED_FRUIT_SMOOTHIE, "Mixed Fruit Smoothie");
 
+		builder.add(ModItems.GUIDEBOOK, "Guidebook");
+		builder.add("jeconfections.guidebook.title", "JEConfections Guide");
+		builder.add("jeconfections.guidebook.contents", "Contents");
+		builder.add("jeconfections.guidebook.crafting", "Crafting");
+		builder.add("jeconfections.guidebook.cooking", "Cooking");
+		builder.add("jeconfections.guidebook.cutting", "Cutting Board");
+		builder.add("jeconfections.guidebook.blending", "Blender");
+		builder.add("jeconfections.guidebook.vegetables", "Vegetables");
+		builder.add("jeconfections.guidebook.fruit", "Fruit Trees");
+		builder.add("jeconfections.guidebook.biomes", "Biomes");
+		builder.add("jeconfections.guidebook.hint", "Click words and items to turn to their page.");
+		builder.add("jeconfections.guidebook.vegetable", "Wild plants drop seeds for farmland.");
+		builder.add("jeconfections.guidebook.fruit_tree", "Found among %s. Pick ripe fruit by hand. It grows back.");
+		builder.add("jeconfections.guidebook.chunks", "1 in %s chunks");
+		builder.add("jeconfections.guidebook.trees", "1 in %s trees");
+
 		builder.add(ModItems.KNIFE, "Knife");
 		builder.add(ModBlocks.PLATE, "Plate");
 		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");

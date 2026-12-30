@@ -27,6 +27,7 @@ public final class ModCreativeTabs {
 				.title(Component.translatable(TITLE_KEY))
 				.icon(() -> new ItemStack(ModItems.FRIED_EGG_SANDWICH))
 				.displayItems((parameters, output) -> {
+					output.accept(ModItems.GUIDEBOOK);
 					ModItems.ALL.forEach(output::accept);
 					output.accept(ModBlocks.PLATE_ITEM);
 					output.accept(ModBlocks.CUTTING_BOARD_ITEM);

@@ -4,6 +4,12 @@ A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingred
 
 There are 101 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, sushi, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
+## Guidebook
+
+Craft a book and wheat into a Guidebook, then use it. It shows every recipe, where each vegetable and fruit tree grows and how likely it is there, and what grows in each biome. Click an ingredient to see how to get it. The book opens where you closed it.
+
+It is written from the world's recipes and biome tags, so it also shows what data packs change.
+
 ## Cutting board
 
 Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pieces pop out. Together, they are worth about as much as the whole food. An empty hand takes the food back.

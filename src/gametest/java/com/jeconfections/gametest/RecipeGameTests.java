@@ -6,12 +6,15 @@ import java.util.Map;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.guide.GuidebookPayload;
 import com.jeconfections.item.ModItems;
 
+import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
@@ -21,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
@@ -36,8 +40,8 @@ public class RecipeGameTests {
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
 		// 9 ingredients, 16 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 31 meals, 9 sweets, 13 drinks,
-		// 19 cuts, plate, cutting board, knife and blender
-		helper.assertValueEqual(count, 145L, "number of JEConfections recipes");
+		// 19 cuts, plate, cutting board, knife, blender and guidebook
+		helper.assertValueEqual(count, 146L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -83,6 +87,19 @@ public class RecipeGameTests {
 		craft(helper, ModItems.MUTTON_CHOPS_AND_CORN, 1, List.of(), ModItems.MUTTON_CHOP, ModItems.MUTTON_CHOP, ModItems.GRILLED_CORN);
 		craft(helper, ModItems.RABBIT_AND_CARROTS, 1, List.of(), ModItems.RABBIT_LEG, ModItems.ROASTED_CARROT);
 		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
+		helper.succeed();
+	}
+
+	/** The guidebook gets every recipe, and they survive the trip to the client. */
+	@GameTest
+	public void guidebookHasEveryRecipe(GameTestHelper helper) {
+		craft(helper, ModItems.GUIDEBOOK, 1, List.of(), Items.BOOK, Items.WHEAT);
+		GuidebookPayload sent = GuidebookPayload.of(helper.getLevel());
+		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+		GuidebookPayload.CODEC.encode(buffer, sent);
+		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
+		helper.assertValueEqual(received.size(), 146, "recipes in the guidebook");
+		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
 
