@@ -45,7 +45,7 @@ With JEI installed, the cutting board and the blender have their own recipe page
 
 These appear only in newly generated land.
 
-- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers and rice grow wild in small patches. A patch grows in about 1 in 24 chunks where a vegetable is at home, 1 in 80 in similar biomes and 1 in 300 elsewhere. Wild plants drop seeds for farmland. Rice is at home in swamps and mangrove swamps and on riverbanks, and has to be cooked before it can be eaten.
+- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers and rice grow wild in small patches. A patch grows in about 1 in 24 chunks where a vegetable is at home, 1 in 80 in similar biomes and 1 in 300 elsewhere. Wild plants drop seeds for farmland. Rice grows in shallow water at the edge of swamps, mangrove swamps and rivers. Plant its seeds on dirt under exactly one block of water. It has to be cooked before it can be eaten.
 - **Fruit:** about 1 in 10 oaks, birches, cherry trees, dark oaks, acacias and jungle trees bear apples, pears, cherries, plums, oranges or bananas (1 in 25 outside their usual biomes). Use ripe leaves to pick 1 or 2 fruits. They ripen again in about 20 minutes, as long as the leaves are near a log. Fruit leaves drop saplings that always grow a tree with fruit.
 
 Data packs can change where plants grow with the biome tags `jeconfections:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`).

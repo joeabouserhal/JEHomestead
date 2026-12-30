@@ -1,6 +1,10 @@
 {
   "type": "minecraft:simple_block",
   "to_place": {
-    "id": "jeconfections:wild_rice"
+    "id": "jeconfections:wild_rice",
+    "properties": {
+      "half": "lower",
+      "waterlogged": "true"
+    }
   }
 }

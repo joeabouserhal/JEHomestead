@@ -42,7 +42,7 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 				List.of(Biomes.FLOWER_FOREST, Biomes.PLAINS),
 				List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP));
 		vegetable("rice", List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), JUNGLES,
-				List.of(Biomes.PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST));
+				List.of(Biomes.PLAINS, Biomes.FOREST));
 		builder(vegetable("cucumber").biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
 		builder(vegetable("rice").biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
 

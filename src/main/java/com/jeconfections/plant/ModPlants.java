@@ -39,7 +39,7 @@ public final class ModPlants {
 			vegetable("corn", ModItems.CORN),
 			vegetable("bell_pepper", ModItems.BELL_PEPPER),
 			vegetable("cucumber", ModItems.CUCUMBER),
-			vegetable("rice", ModItems.RICE));
+			rice());
 
 	/** Vanilla's own apples get a tree too. */
 	public static final List<Fruit> FRUITS = List.of(
@@ -56,13 +56,23 @@ public final class ModPlants {
 	/** Loads this class, which registers every plant above, and lets them burn like vanilla's. */
 	public static void initialize() {
 		FlammableBlockRegistry flammable = FlammableBlockRegistry.getDefaultInstance();
-		VEGETABLES.forEach(vegetable -> flammable.add(vegetable.wild(), 60, 100));
+		VEGETABLES.stream().filter(vegetable -> !vegetable.growsInWater()).forEach(vegetable -> flammable.add(vegetable.wild(), 60, 100));
 		FRUITS.forEach(fruit -> flammable.add(fruit.leaves(), 30, 60));
 	}
 
 	private static Vegetable vegetable(String name, Item food) {
 		Block crop = block(name + "_crop", VegetableCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
 		Block wild = block("wild_" + name, properties -> new WildPlantBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).ignitedByLava());
+		return vegetable(name, food, crop, wild);
+	}
+
+	private static Vegetable rice() {
+		Block crop = block("rice_crop", RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
+		Block wild = block("wild_rice", properties -> new WildRiceBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
+		return vegetable("rice", ModItems.RICE, crop, wild);
+	}
+
+	private static Vegetable vegetable(String name, Item food, Block crop, Block wild) {
 		Item seeds = item(name + "_seeds", crop, new Item.Properties()
 				.useItemDescriptionPrefix()
 				.compostable(ContextIntProviders.COMPOSTABLE_LOW));

@@ -9,9 +9,11 @@ import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
 import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.RiceBlock;
 import com.jeconfections.plant.Vegetable;
 import com.jeconfections.worldgen.ModWorldGen;
 
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
@@ -22,6 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -37,38 +40,44 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.material.Fluids;
 
 /** Crops, wild plants, fruit leaves and fruit saplings. */
 public class PlantGameTests {
 	private static final BlockPos GROUND = new BlockPos(3, 1, 3);
 	private static final BlockPos PLANT = GROUND.above();
 	private static final int TRIES = 60;
+	private static final Vegetable RICE = ModPlants.VEGETABLES.stream().filter(Vegetable::growsInWater).findFirst().orElseThrow();
 
 	@GameTest(skyAccess = true)
 	public void seedsGrowIntoRipeCrops(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(PLANT);
-		helper.setBlock(GROUND, Blocks.FARMLAND);
 
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
-			helper.setBlock(PLANT, Blocks.AIR);
-			helper.placeAt(helper.makeMockPlayer(GameType.SURVIVAL), new ItemStack(vegetable.seeds()), GROUND, Direction.UP);
+			Block soil = vegetable.growsInWater() ? Blocks.DIRT : Blocks.FARMLAND;
+			prepare(helper, vegetable, soil);
+			plant(helper, vegetable);
 			helper.assertBlockPresent(vegetable.crop(), PLANT);
-			CropBlock crop = (CropBlock) vegetable.crop();
-			helper.assertTrue(crop.isValidBonemealTarget(level, pos, level.getBlockState(pos), BonemealSource.INTERACTION), vegetable.name() + " takes no bone meal");
+			helper.assertTrue(((BonemealableBlock) vegetable.crop()).isValidBonemealTarget(level, pos, level.getBlockState(pos), BonemealSource.INTERACTION),
+					vegetable.name() + " takes no bone meal");
+			int ticks = 0;
 
-			for (int tick = 0; tick < 2000 && !crop.isMaxAge(level.getBlockState(pos)); tick++) {
+			while (level.getBlockState(pos).isRandomlyTicking() && ticks++ < 2000) {
 				level.getBlockState(pos).randomTick(level, pos, level.getRandom());
 			}
 
-			helper.assertTrue(crop.isMaxAge(level.getBlockState(pos)), vegetable.name() + " did not ripen");
-			helper.assertTrue(level.getBlockState(pos.below()).is(Blocks.FARMLAND), vegetable.name() + " does not keep farmland");
+			helper.assertBlockProperty(PLANT, CropBlock.AGE, CropBlock.MAX_AGE);
+			helper.assertBlockPresent(soil, GROUND);
 		}
 
 		helper.succeed();
@@ -77,16 +86,17 @@ public class PlantGameTests {
 	@GameTest
 	public void cropsDropVegetablesOnlyWhenRipe(GameTestHelper helper) {
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
-			CropBlock crop = (CropBlock) vegetable.crop();
+			BlockState crop = vegetable.crop().defaultBlockState();
 
 			for (int age = 0; age < CropBlock.MAX_AGE; age++) {
-				BlockState state = crop.getStateForAge(age);
+				BlockState state = crop.setValue(CropBlock.AGE, age);
 				assertDrops(helper, state, vegetable.food(), 0, 0);
 				assertDrops(helper, state, vegetable.seeds(), 1, 1);
 			}
 
-			assertDrops(helper, crop.getStateForAge(CropBlock.MAX_AGE), vegetable.food(), 1, 2);
-			assertDrops(helper, crop.getStateForAge(CropBlock.MAX_AGE), vegetable.seeds(), 1, 4);
+			BlockState ripe = crop.setValue(CropBlock.AGE, CropBlock.MAX_AGE);
+			assertDrops(helper, ripe, vegetable.food(), 1, 2);
+			assertDrops(helper, ripe, vegetable.seeds(), 1, 4);
 		}
 
 		helper.succeed();
@@ -95,17 +105,133 @@ public class PlantGameTests {
 	@GameTest
 	public void wildPlantsDropSeedsAndNeedSoil(GameTestHelper helper) {
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
-			BlockState wild = vegetable.wild().defaultBlockState();
+			BlockState wild = vegetable.wild() instanceof RiceBlock rice ? rice.inWater() : vegetable.wild().defaultBlockState();
 			assertDrops(helper, wild, vegetable.food(), 1, 2);
 			assertDrops(helper, wild, vegetable.seeds(), 1, 2);
 
-			helper.setBlock(GROUND, Blocks.GRASS_BLOCK);
-			helper.setBlock(PLANT, wild);
+			prepare(helper, vegetable, Blocks.GRASS_BLOCK);
+
+			if (vegetable.growsInWater()) {
+				DoublePlantBlock.placeAt(helper.getLevel(), wild, helper.absolutePos(PLANT), Block.UPDATE_ALL);
+			} else {
+				helper.setBlock(PLANT, wild);
+			}
+
 			helper.assertBlockPresent(vegetable.wild(), PLANT);
 			helper.setBlock(GROUND, Blocks.STONE);
+			helper.assertBlockPresent(vegetable.growsInWater() ? Blocks.WATER : Blocks.AIR, PLANT);
+			helper.assertBlockPresent(Blocks.AIR, PLANT.above());
+		}
+
+		helper.killAllEntities();
+		helper.succeed();
+	}
+
+	/** One block of water, no more and no less, with dirt below. */
+	@GameTest(skyAccess = true)
+	public void riceNeedsOneBlockOfWater(GameTestHelper helper) {
+		for (Block soil : List.of(Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.MUD)) {
+			prepare(helper, RICE, soil);
+			plant(helper, RICE);
+			helper.assertBlockPresent(RICE.crop(), PLANT);
+			helper.assertBlockPresent(Blocks.AIR, PLANT.above());
+		}
+
+		for (Block soil : List.of(Blocks.SAND, Blocks.GRAVEL, Blocks.STONE)) {
+			prepare(helper, RICE, soil);
+			plant(helper, RICE);
+			helper.assertBlockPresent(Blocks.WATER, PLANT);
+		}
+
+		// Too dry
+		for (Block soil : List.of(Blocks.DIRT, Blocks.FARMLAND)) {
+			prepare(helper, RICE, soil);
+			helper.setBlock(PLANT, Blocks.AIR);
+			plant(helper, RICE);
 			helper.assertBlockPresent(Blocks.AIR, PLANT);
 		}
 
+		// Too deep
+		prepare(helper, RICE, Blocks.DIRT);
+		helper.setBlock(PLANT.above(), Blocks.WATER);
+		plant(helper, RICE);
+		helper.assertBlockPresent(Blocks.WATER, PLANT);
+
+		// The other vegetables do not grow in water.
+		for (Vegetable vegetable : ModPlants.VEGETABLES) {
+			if (!vegetable.growsInWater()) {
+				prepare(helper, RICE, Blocks.DIRT);
+				plant(helper, vegetable);
+				helper.assertBlockPresent(Blocks.WATER, PLANT);
+			}
+		}
+
+		helper.succeed();
+	}
+
+	/** Bone meal works on both halves, and the plant is never half grown. */
+	@GameTest(skyAccess = true)
+	public void riceGrowsOutOfTheWater(GameTestHelper helper) {
+		for (int round = 0; round < 10; round++) {
+			prepare(helper, RICE, Blocks.DIRT);
+			plant(helper, RICE);
+			int uses = 0;
+
+			while (helper.getBlockState(PLANT).getValue(CropBlock.AGE) < CropBlock.MAX_AGE) {
+				Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE_MEAL, 2));
+				helper.useBlock(uses % 2 == 0 ? PLANT : PLANT.above(), player);
+				helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "bone meal left");
+				helper.assertTrue(++uses <= 4, "rice needs too much bone meal");
+				BlockState lower = helper.getBlockState(PLANT);
+				BlockState upper = helper.getBlockState(PLANT.above());
+				helper.assertTrue(upper.is(RICE.crop()) && upper.getValue(RiceBlock.HALF) == DoubleBlockHalf.UPPER, "no upper half: " + upper);
+				helper.assertValueEqual(upper.getValue(CropBlock.AGE), lower.getValue(CropBlock.AGE), "age of the upper half");
+				helper.assertTrue(lower.getFluidState().isSourceOfType(Fluids.WATER) && upper.getFluidState().isEmpty(), "water in " + lower + " and " + upper);
+			}
+		}
+
+		// Nothing may be in the way.
+		prepare(helper, RICE, Blocks.DIRT);
+		plant(helper, RICE);
+		helper.setBlock(PLANT.above(), Blocks.TORCH);
+		helper.assertFalse(((BonemealableBlock) RICE.crop()).isValidBonemealTarget(helper.getLevel(), helper.absolutePos(PLANT), helper.getBlockState(PLANT), BonemealSource.INTERACTION),
+				"rice grows into other blocks");
+		helper.succeed();
+	}
+
+	/** Whichever half is broken, all of it goes, it drops once and the water stays. */
+	@GameTest(skyAccess = true)
+	public void breakingRiceLeavesTheWater(GameTestHelper helper) {
+		ServerPlayer player = FakePlayer.get(helper.getLevel());
+
+		for (BlockState state : List.of(((RiceBlock) RICE.crop()).inWater().setValue(CropBlock.AGE, CropBlock.MAX_AGE), ((RiceBlock) RICE.wild()).inWater())) {
+			for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+				player.setGameMode(mode);
+
+				for (BlockPos half : List.of(PLANT, PLANT.above())) {
+					prepare(helper, RICE, Blocks.DIRT);
+					helper.killAllEntities();
+					DoublePlantBlock.placeAt(helper.getLevel(), state, helper.absolutePos(PLANT), Block.UPDATE_ALL);
+					helper.assertBlockPresent(state.getBlock(), PLANT.above());
+					player.gameMode.destroyBlock(helper.absolutePos(half));
+					helper.assertBlockPresent(Blocks.WATER, PLANT);
+					helper.assertBlockPresent(Blocks.AIR, PLANT.above());
+					int food = helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).filter(stack -> stack.is(ModItems.RICE)).mapToInt(ItemStack::getCount).sum();
+					helper.assertTrue(mode == GameType.CREATIVE ? food == 0 : food == 1 || food == 2, "breaking " + half + " of " + state + " dropped " + food + " rice");
+				}
+			}
+		}
+
+		// A bucket takes the water, and with it the plant.
+		prepare(helper, RICE, Blocks.DIRT);
+		DoublePlantBlock.placeAt(helper.getLevel(), ((RiceBlock) RICE.wild()).inWater(), helper.absolutePos(PLANT), Block.UPDATE_ALL);
+		BlockPos pos = helper.absolutePos(PLANT);
+		ItemStack bucket = ((RiceBlock) RICE.wild()).pickupBlock(null, helper.getLevel(), pos, helper.getBlockState(PLANT));
+		helper.assertTrue(bucket.is(Items.WATER_BUCKET), "the bucket is " + bucket);
+		helper.assertBlockPresent(Blocks.AIR, PLANT);
+		helper.assertBlockPresent(Blocks.AIR, PLANT.above());
+		helper.killAllEntities();
 		helper.succeed();
 	}
 
@@ -342,6 +468,22 @@ public class PlantGameTests {
 		}
 
 		helper.succeed();
+	}
+
+	/** The soil with a clear space above, or for rice with one block of water between stones. */
+	private static void prepare(GameTestHelper helper, Vegetable vegetable, Block soil) {
+		helper.setBlock(PLANT.above(), Blocks.AIR);
+		helper.setBlock(PLANT, Blocks.AIR);
+		helper.setBlock(GROUND, soil);
+
+		if (vegetable.growsInWater()) {
+			Direction.Plane.HORIZONTAL.forEach(side -> helper.setBlock(PLANT.relative(side), Blocks.STONE));
+			helper.setBlock(PLANT, Blocks.WATER);
+		}
+	}
+
+	private static void plant(GameTestHelper helper, Vegetable vegetable) {
+		helper.placeAt(helper.makeMockPlayer(GameType.SURVIVAL), new ItemStack(vegetable.seeds()), GROUND, Direction.UP);
 	}
 
 	private static BlockState nearLog(Fruit fruit, int age) {

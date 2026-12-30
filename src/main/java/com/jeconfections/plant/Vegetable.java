@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-/** A vegetable: the food, its seeds, the crop on farmland and the plant found in the wild. */
+/** A vegetable: the food, its seeds, the crop and the plant found in the wild. */
 public record Vegetable(String name, Item food, Item seeds, Block crop, Block wild) {
 	/** How often a patch grows in a chunk. */
 	public enum Rarity {
@@ -36,6 +36,11 @@ public record Vegetable(String name, Item food, Item seeds, Block crop, Block wi
 		public int chunksPerPatch() {
 			return chunksPerPatch;
 		}
+	}
+
+	/** Whether it is planted under water instead of on farmland. */
+	public boolean growsInWater() {
+		return crop instanceof RiceBlock;
 	}
 
 	/** The biomes where it grows this often. Data packs can change these tags. */

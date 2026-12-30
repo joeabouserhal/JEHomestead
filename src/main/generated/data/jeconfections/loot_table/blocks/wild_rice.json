@@ -5,6 +5,13 @@
   },
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "jeconfections:wild_rice",
+        "state": {
+          "half": "lower"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -22,6 +29,13 @@
       "rolls": 1
     },
     {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "jeconfections:wild_rice",
+        "state": {
+          "half": "lower"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",

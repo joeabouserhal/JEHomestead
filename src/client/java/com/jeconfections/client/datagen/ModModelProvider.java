@@ -10,6 +10,7 @@ import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
 import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.RiceBlock;
 import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -29,6 +30,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModModelProvider extends FabricModelProvider {
 	private static final int[] STAGES = {0, 0, 1, 1, 2, 2, 2, 3};
@@ -86,6 +88,11 @@ public class ModModelProvider extends FabricModelProvider {
 		Block crop = vegetable.crop();
 		Block wild = vegetable.wild();
 
+		if (vegetable.growsInWater()) {
+			rice(generators, crop, wild);
+			return;
+		}
+
 		if (crop != CORN.crop()) {
 			generators.createCropBlock(crop, CropBlock.AGE, STAGES);
 			generators.createCrossBlock(wild, BlockModelGenerators.PlantType.NOT_TINTED,
@@ -103,6 +110,27 @@ public class ModModelProvider extends FabricModelProvider {
 				.generate(age -> BlockModelGenerators.plainVariant(models.get(STAGES[age])))));
 		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(wild,
 				BlockModelGenerators.plainVariant(TALL_CROSS.create(wild, tall(crop, "_stage3"), generators.modelOutput))));
+	}
+
+	/** Below the water all stages but the first look the same. The leaves and grains are in the block above. */
+	private static void rice(BlockModelGenerators generators, Block crop, Block wild) {
+		Material stems = TextureMapping.getBlockTexture(crop, "_bottom");
+		Material ripe = TextureMapping.getBlockTexture(crop, "_stage3_top");
+		Identifier sprout = waterCrop(generators, crop, "_stage0");
+		Identifier lower = waterCrop(generators, crop, "_bottom");
+		List<Identifier> upper = List.of(sprout, waterCrop(generators, crop, "_stage1_top"), waterCrop(generators, crop, "_stage2_top"), waterCrop(generators, crop, "_stage3_top"));
+		generators.registerSimpleFlatItemModel(crop.asItem());
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(crop).with(PropertyDispatch.initial(CropBlock.AGE, RiceBlock.HALF)
+				.generate((age, half) -> BlockModelGenerators.plainVariant(
+						half == DoubleBlockHalf.UPPER ? upper.get(STAGES[age]) : STAGES[age] == 0 ? sprout : lower))));
+		generators.createDoubleBlock(wild,
+				BlockModelGenerators.plainVariant(ModelTemplates.CROSS.createWithSuffix(wild, "_top", TextureMapping.cross(ripe), generators.modelOutput)),
+				BlockModelGenerators.plainVariant(ModelTemplates.CROSS.createWithSuffix(wild, "_bottom", TextureMapping.cross(stems), generators.modelOutput)));
+	}
+
+	/** Four planes like vanilla's crops, but not sunk into farmland. */
+	private static Identifier waterCrop(BlockModelGenerators generators, Block crop, String suffix) {
+		return ModelTemplates.SEAGRASS.createWithSuffix(crop, suffix, TextureMapping.defaultTexture(TextureMapping.getBlockTexture(crop, suffix)), generators.modelOutput);
 	}
 
 	private static TextureMapping tall(Block crop, String stage) {

@@ -61,11 +61,15 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		CUT_VEGETABLES.forEach(cut -> builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(cut)));
 
 		ModPlants.VEGETABLES.forEach(vegetable -> {
-			builder(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(key(vegetable.seeds()));
 			builder(ItemTags.CHICKEN_FOOD).add(key(vegetable.seeds()));
 			builder(ItemTags.PARROT_FOOD).add(key(vegetable.seeds()));
 			builder(ConventionalItemTags.SEEDS).add(key(vegetable.seeds()));
 			builder(ConventionalItemTags.CROPS).add(key(vegetable.food()));
+
+			// Villagers only plant on farmland.
+			if (!vegetable.growsInWater()) {
+				builder(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(key(vegetable.seeds()));
+			}
 
 			// Rice can't be eaten raw.
 			if (vegetable.food() != ModItems.RICE) {

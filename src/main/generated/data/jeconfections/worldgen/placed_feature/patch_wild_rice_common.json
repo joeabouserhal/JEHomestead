@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 24
+      "chance": 8
     },
     {
       "type": "minecraft:in_square"
@@ -17,7 +17,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 8
+      "count": 32
     },
     {
       "type": "minecraft:offset",
@@ -45,36 +45,98 @@
       "heightmap": "MOTION_BLOCKING_NO_LEAVES"
     },
     {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": -1,
+      "z": 0
+    },
+    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:all_of",
         "predicates": [
           {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:water",
+              "minecraft:seagrass"
+            ]
+          },
+          {
             "type": "minecraft:any_of",
             "predicates": [
               {
                 "type": "minecraft:matching_block_tag",
-                "tag": "minecraft:air"
+                "offset": [
+                  0,
+                  0,
+                  -1
+                ],
+                "tag": "minecraft:supports_vegetation"
               },
               {
-                "type": "minecraft:matching_blocks",
-                "blocks": [
-                  "minecraft:short_grass",
-                  "minecraft:fern"
-                ]
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  0,
+                  -2
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  1,
+                  0,
+                  0
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  0,
+                  1
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  0,
+                  2
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  -1,
+                  0,
+                  0
+                ],
+                "tag": "minecraft:supports_vegetation"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  -2,
+                  0,
+                  0
+                ],
+                "tag": "minecraft:supports_vegetation"
               }
-            ]
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": [
-              "minecraft:grass_block",
-              "minecraft:mud"
-            ],
-            "offset": [
-              0,
-              -1,
-              0
             ]
           }
         ]

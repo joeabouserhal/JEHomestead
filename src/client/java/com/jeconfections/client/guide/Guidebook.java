@@ -285,7 +285,7 @@ public final class Guidebook {
 			grows(vegetable.food(), vegetable.biomes(rarity), patches(rarity), 1F / shownChunks(rarity));
 		}
 
-		plant(vegetable.food(), Component.translatable(KEY + "vegetable"));
+		plant(vegetable.food(), Component.translatable(KEY + (vegetable.growsInWater() ? "water_vegetable" : "vegetable")));
 		remember(vegetable.seeds());
 	}
 

@@ -1,10 +1,13 @@
 package com.jeconfections.client.datagen;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.RiceBlock;
 import com.jeconfections.plant.Vegetable;
 import com.jeconfections.worldgen.FruitTreesFeature;
 import com.jeconfections.worldgen.GrownFruitTreeFeature;
@@ -17,10 +20,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BlockStateProviders;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.TreeFeatures;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -39,11 +44,14 @@ import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 
 public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 	/** Some tries hit water, trees or an earlier plant, which leaves about 3 to 8 plants. */
 	private static final int TRIES_PER_PATCH = 8;
+	/** The strip of shallow water along a shore is narrow. Leaves about 3 to 5 plants. */
+	private static final int TRIES_PER_WATER_PATCH = 32;
 
 	public ModWorldGenProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
@@ -63,7 +71,8 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 
 	private static void features(BootstrapContext<Feature> context) {
 		ModPlants.VEGETABLES.forEach(vegetable ->
-				context.register(vegetable.feature(), new SimpleBlockFeature(BlockStateProvider.of(vegetable.wild()))));
+				context.register(vegetable.feature(), new SimpleBlockFeature(BlockStateProvider.of(
+						vegetable.wild() instanceof RiceBlock rice ? rice.inWater() : vegetable.wild().defaultBlockState()))));
 
 		HolderGetter<Feature> vanilla = context.lookup(Registries.FEATURE);
 		tree(context, "apple", vanilla.getOrThrow(TreeFeatures.OAK));
@@ -87,24 +96,53 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 	}
 
 	private static void patches(BootstrapContext<PlacedFeature> context, Vegetable vegetable, Holder<Feature> plant) {
-		BlockPredicate openGround = BlockPredicate.allOf(
-				BlockPredicate.anyOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Blocks.SHORT_GRASS, Blocks.FERN)),
-				// The ground of mangrove swamps is mud.
-				BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.MUD));
+		// The heightmap is the first block above the ground or the water.
+		List<PlacementModifier> spot = vegetable.growsInWater()
+				? List.of(OffsetPlacement.of(Direction.DOWN), BlockPredicateFilter.forPredicate(waterEdge()))
+				: List.of(BlockPredicateFilter.forPredicate(openGround()));
 
 		for (Vegetable.Rarity rarity : Vegetable.Rarity.ALL) {
-			context.register(vegetable.patch(rarity), new PlacedFeature(plant, List.of(
-					RarityFilter.onAverageOnceEvery(rarity.chunksPerPatch()),
+			List<PlacementModifier> placement = new ArrayList<>(List.of(
+					RarityFilter.onAverageOnceEvery(vegetable.growsInWater() ? chunksPerWaterPatch(rarity) : rarity.chunksPerPatch()),
 					InSquarePlacement.spread(),
 					// Looks through leaves, or patches would hardly ever grow in jungles and taigas.
 					HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
 					BiomeFilter.biome(),
-					CountPlacement.of(TRIES_PER_PATCH),
+					CountPlacement.of(vegetable.growsInWater() ? TRIES_PER_WATER_PATCH : TRIES_PER_PATCH),
 					OffsetPlacement.ofTriangle(5, 0),
 					// Each plant finds its own ground, so patches also grow on slopes and along the water.
-					HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-					BlockPredicateFilter.forPredicate(openGround))));
+					HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES)));
+			placement.addAll(spot);
+			context.register(vegetable.patch(rarity), new PlacedFeature(plant, placement));
 		}
+	}
+
+	/**
+	 * Most patches miss the shore: about 2 of 3 in swamps, 6 of 7 at rivers and 9 of 10 elsewhere.
+	 * Trying that much more often leaves as many as the rarity promises.
+	 */
+	private static int chunksPerWaterPatch(Vegetable.Rarity rarity) {
+		return switch (rarity) {
+			case RIVERBANK -> 3;
+			case COMMON, UNCOMMON -> 8;
+			case RARE -> 30;
+		};
+	}
+
+	private static BlockPredicate openGround() {
+		return BlockPredicate.allOf(
+				BlockPredicate.anyOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Blocks.SHORT_GRASS, Blocks.FERN)),
+				// The ground of mangrove swamps is mud.
+				BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.MUD));
+	}
+
+	/** Open water no more than two blocks from the shore. The plant itself checks that it is one block deep, with dirt below. */
+	private static BlockPredicate waterEdge() {
+		List<BlockPredicate> shore = Direction.Plane.HORIZONTAL.stream()
+				.flatMap(direction -> Stream.of(1, 2).map(distance ->
+						BlockPredicate.matchesTag(Vec3i.ZERO.relative(direction, distance), BlockTags.SUPPORTS_VEGETATION)))
+				.toList();
+		return BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER, Blocks.SEAGRASS), BlockPredicate.anyOf(shore));
 	}
 
 	private static void tree(BootstrapContext<Feature> context, String name, Holder<Feature> grown) {

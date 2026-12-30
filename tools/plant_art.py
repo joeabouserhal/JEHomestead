@@ -414,23 +414,50 @@ CORN_FOOT = """
 ...d.d....d.d...
 """
 
+# The part of the rice that stands in the water, below every stage but the first
+RICE_FOOT = """
+...c..cc..c..c..
+...b..bc..b..c..
+...b.ab...b..b..
+.a.b.b.b..ba.b.a
+.b.ba..b.ab..b.b
+..bb...ba.b..bb.
+...b..ab..b.ab..
+...ba.b..ab.b...
+....b.b.a.bb..a.
+.a..bab.b.b..ab.
+.ba.bb.ab.b.a.b.
+..b..b.b..bab.b.
+..cb.b.b.cb.cb..
+...c.cbc..c.c...
+...c..cc..c.c...
+....c..c..cc....
+"""
+
 CROPS = {
     "rice_crop_stage0": (low("""
-...a...a....a...
-...b..ab....b...
-..ab...b...ab...
-...c...c....c...
+...a.......a....
+...b..a....b....
+..ab..b..a.b..a.
+...b.ab..b.ba.b.
+...b.b.a.b.b..b.
+.a.ba..b.ba..ab.
+.ba.b..b.b...b..
+..b.ba.b.bc.cb..
+..cb.b.c..c.c...
+...c.c.c..c.c...
 """), LEAF),
-    "rice_crop_stage1": (low("""
+    "rice_crop_bottom": (RICE_FOOT, LEAF),
+    "rice_crop_stage1_top": (low("""
 ..a...a....a....
 ..b.a.b..a.b..a.
 ..b.b.ba.b.b.ab.
-.ab.b.b..ba..b..
-..b.ba.b.b.a.b..
-..cb.c.cb..b.c..
-...c.c.c...c.c..
+.ab.b.bb..ba.b..
+..b.bab.b.b..b..
+..cb.bc..cb.bc..
+...c..cc..c..c..
 """), LEAF),
-    "rice_crop_stage2": (low("""
+    "rice_crop_stage2_top": (low("""
 ....a.....a.....
 .a..b..a..b..a..
 .b..b..b..ba.b.a
@@ -443,7 +470,7 @@ CROPS = {
 ...cb.bc..cbbc..
 ...c..cc..c..c..
 """), LEAF),
-    "rice_crop_stage3": (low("""
+    "rice_crop_stage3_top": (low("""
 ....gG.......g..
 ...gGh..gG..gGg.
 ...Ggb.gGh..Ggh.

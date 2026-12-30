@@ -6,6 +6,7 @@ import com.jeconfections.block.ModBlocks;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
 import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.RiceBlock;
 import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -40,8 +42,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()
-					.withPool(LootPool.lootPool().add(oneOrTwo(vegetable.food())))
-					.withPool(LootPool.lootPool().add(oneOrTwo(vegetable.seeds())))));
+					.withPool(pool(vegetable.wild()).add(oneOrTwo(vegetable.food())))
+					.withPool(pool(vegetable.wild()).add(oneOrTwo(vegetable.seeds())))));
 		});
 		ModPlants.FRUITS.forEach(fruit -> {
 			add(fruit.leaves(), leaves(fruit));
@@ -53,12 +55,19 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	private LootTable.Builder crop(Vegetable vegetable) {
 		LootItemCondition.Builder ripe = has(vegetable.crop(), CropBlock.AGE, CropBlock.MAX_AGE);
 		return applyExplosionDecay(vegetable.crop(), LootTable.lootTable()
-				.withPool(LootPool.lootPool()
+				.withPool(pool(vegetable.crop())
 						.add(oneOrTwo(vegetable.food()).when(ripe).otherwise(LootItem.lootTableItem(vegetable.seeds()))))
-				.withPool(LootPool.lootPool()
+				.withPool(pool(vegetable.crop())
 						.when(ripe)
 						.add(LootItem.lootTableItem(vegetable.seeds())
 								.apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
+	}
+
+	/** Of a plant that is two blocks tall, only the lower half drops something. */
+	private LootPool.Builder pool(Block plant) {
+		LootPool.Builder pool = LootPool.lootPool();
+		return plant instanceof RiceBlock ? pool.when(MatchBlock.blockMatches(blocks, plant,
+				StatePropertiesPredicate.Builder.properties().hasProperty(RiceBlock.HALF, DoubleBlockHalf.LOWER))) : pool;
 	}
 
 	/** The same as vanilla's leaves, and ripe fruit falls out no matter how they are broken. */

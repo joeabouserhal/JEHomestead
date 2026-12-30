@@ -153,6 +153,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jeconfections.guidebook.biomes", "Biomes");
 		builder.add("jeconfections.guidebook.hint", "Click words and items to turn to their page.");
 		builder.add("jeconfections.guidebook.vegetable", "Wild plants drop seeds for farmland.");
+		builder.add("jeconfections.guidebook.water_vegetable", "Grows at the water's edge. Plant seeds on dirt under one block of water.");
 		builder.add("jeconfections.guidebook.fruit_tree", "Found among %s. Pick ripe fruit by hand. It grows back.");
 		builder.add("jeconfections.guidebook.chunks", "1 in %s chunks");
 		builder.add("jeconfections.guidebook.trees", "1 in %s trees");

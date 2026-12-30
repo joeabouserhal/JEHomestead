@@ -5,6 +5,13 @@
   },
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "jeconfections:rice_crop",
+        "state": {
+          "half": "lower"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -39,11 +46,23 @@
     },
     {
       "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "jeconfections:rice_crop",
-        "state": {
-          "age": "7"
-        }
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_block",
+            "blocks": "jeconfections:rice_crop",
+            "state": {
+              "half": "lower"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "jeconfections:rice_crop",
+            "state": {
+              "age": "7"
+            }
+          }
+        ]
       },
       "entries": [
         {

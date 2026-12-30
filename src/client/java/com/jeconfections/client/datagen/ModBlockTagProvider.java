@@ -24,10 +24,13 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(BlockTags.CROPS).add(key(vegetable.crop()));
-			builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
 			builder(BlockTags.SWORD_EFFICIENT).add(key(vegetable.wild()));
 			// Like flowers and grass, these may not get in the way of a growing tree.
 			builder(BlockTags.REPLACEABLE_BY_TREES).add(key(vegetable.wild()));
+
+			if (!vegetable.growsInWater()) {
+				builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
+			}
 		});
 		ModPlants.FRUITS.forEach(fruit -> {
 			builder(BlockTags.LEAVES).add(key(fruit.leaves()));

@@ -1,7 +1,6 @@
 {
   "values": [
     "minecraft:plains",
-    "minecraft:forest",
-    "minecraft:flower_forest"
+    "minecraft:forest"
   ]
 }

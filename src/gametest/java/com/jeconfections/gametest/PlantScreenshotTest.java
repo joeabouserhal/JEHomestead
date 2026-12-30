@@ -1,5 +1,7 @@
 package com.jeconfections.gametest;
 
+import java.util.List;
+
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.ModPlants;
 import com.jeconfections.plant.Vegetable;
@@ -29,9 +31,11 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			// One row for each vegetable, youngest at the back. Carrots, wheat and beetroots are vanilla's.
 			server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:farmland[moisture=7]");
 
-			for (int i = 0; i < ModPlants.VEGETABLES.size(); i++) {
+			List<Vegetable> vegetables = ModPlants.VEGETABLES.stream().filter(vegetable -> !vegetable.growsInWater()).toList();
+
+			for (int i = 0; i < vegetables.size(); i++) {
 				for (int stage = 0; stage < AGES.length; stage++) {
-					set(server, i * 2 - 9, -60, stage - 4, id(ModPlants.VEGETABLES.get(i).crop()) + "[age=" + AGES[stage] + "]");
+					set(server, i * 2 - 9, -60, stage - 4, id(vegetables.get(i).crop()) + "[age=" + AGES[stage] + "]");
 				}
 			}
 
@@ -47,10 +51,10 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			// Wild plants among vanilla's flowers and grass.
 			server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:grass_block");
 			server.runCommand("fill -9 -60 -5 9 -59 0 minecraft:air");
-			String[] vanilla = {"short_grass", "poppy", "fern", "sweet_berry_bush[age=3]", "short_grass", "oxeye_daisy", "azure_bluet"};
+			String[] vanilla = {"short_grass", "poppy", "fern", "sweet_berry_bush[age=3]", "short_grass", "oxeye_daisy"};
 
-			for (int i = 0; i < ModPlants.VEGETABLES.size(); i++) {
-				Vegetable vegetable = ModPlants.VEGETABLES.get(i);
+			for (int i = 0; i < vegetables.size(); i++) {
+				Vegetable vegetable = vegetables.get(i);
 				set(server, i * 2 - 6, -60, -2, id(vegetable.wild()));
 				set(server, i * 2 - 5, -60, -3, id(vegetable.wild()));
 				set(server, i * 2 - 6, -60, -4, "minecraft:" + vanilla[i]);
@@ -59,6 +63,7 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			server.runCommand("kill @e[type=item]");
 
 			PlateScreenshotTest.view(context, world, "0.5 -58.2 3.2 180 22", "wild_plants");
+			rice(context, world, server);
 
 			// For each fruit: vanilla's leaves, bare, flowering, ripe, then the sapling next to vanilla's.
 			server.runCommand("fill -9 -60 -5 9 -59 0 minecraft:air");
@@ -91,6 +96,40 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 
 			PlateScreenshotTest.view(context, world, "0.5 -54.0 10 180 5", "fruit_trees_1");
 			PlateScreenshotTest.view(context, world, "0.5 -54.0 -10 180 5", "fruit_trees_2");
+		}
+	}
+
+	/** Four stages of rice in a paddy, wild rice at the shore, and the same from under the water. */
+	private static void rice(ClientGameTestContext context, TestSingleplayerContext world, TestServerContext server) {
+		String crop = "jeconfections:rice_crop";
+		String wild = "jeconfections:wild_rice";
+		server.runCommand("fill -9 -60 -5 9 -59 0 minecraft:air");
+		server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:grass_block");
+		server.runCommand("fill -4 -62 -4 4 -62 -1 minecraft:dirt");
+		server.runCommand("fill -4 -61 -4 4 -61 -1 minecraft:water");
+
+		for (int stage = 0; stage < AGES.length; stage++) {
+			for (int z = -4; z < -1; z++) {
+				tall(server, stage - 4, z, crop, ",age=" + AGES[stage], AGES[stage] > 1);
+			}
+		}
+
+		for (int[] spot : new int[][] {{1, -4}, {2, -4}, {2, -3}, {4, -4}, {4, -3}, {4, -1}, {3, -2}}) {
+			tall(server, spot[0], spot[1], wild, "", true);
+		}
+
+		server.runCommand("kill @e[type=item]");
+		PlateScreenshotTest.view(context, world, "0.5 -59.4 3.0 180 28", "rice");
+		PlateScreenshotTest.view(context, world, "-1.5 -59.2 0.6 180 42", "rice_paddy");
+		PlateScreenshotTest.view(context, world, "0.6 -62.2 -1.4 120 8", "rice_under_water");
+		server.runCommand("fill -4 -61 -4 4 -61 -1 minecraft:grass_block");
+	}
+
+	private static void tall(TestServerContext server, int x, int z, String block, String state, boolean tall) {
+		set(server, x, -61, z, block + "[half=lower,waterlogged=true" + state + "]");
+
+		if (tall) {
+			set(server, x, -60, z, block + "[half=upper" + state + "]");
 		}
 	}
 
