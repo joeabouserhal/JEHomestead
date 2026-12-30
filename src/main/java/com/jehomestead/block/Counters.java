@@ -66,9 +66,9 @@ public final class Counters {
 	}
 
 	/** As hard as the planks, and burns like them, if they do. */
-	private static Block register(String name, Block planks, Function<BlockBehaviour.Properties, Block> factory) {
+	static <T extends Block> T register(String name, Block planks, Function<BlockBehaviour.Properties, T> factory) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
-		Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.ofFullCopy(planks).setId(key)));
+		T block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.ofFullCopy(planks).setId(key)));
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(name));
 		Item.Properties properties = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
 

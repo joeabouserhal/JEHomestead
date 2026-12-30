@@ -2,6 +2,7 @@ package com.jehomestead.item;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
@@ -49,12 +50,14 @@ public final class ModCreativeTabs {
 				.title(Component.translatable(FURNITURE_TITLE_KEY))
 				.icon(() -> new ItemStack(Counters.ALL.getFirst().drawers()))
 				.displayItems((parameters, output) -> {
+					output.accept(ModBlocks.FURNITURE_WORKBENCH_ITEM);
 					output.accept(ModItems.KNIFE);
 					output.accept(ModBlocks.CUTTING_BOARD_ITEM);
 					output.accept(ModBlocks.BLENDER_ITEM);
 					output.accept(ModBlocks.PLATE_ITEM);
 					output.accept(ModBlocks.FRIDGE_ITEM);
 					output.accept(ModBlocks.FREEZER_ITEM);
+					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
 				})
 				.build());

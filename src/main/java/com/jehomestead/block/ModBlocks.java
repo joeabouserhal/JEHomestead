@@ -13,6 +13,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -25,6 +27,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class ModBlocks {
@@ -132,7 +135,8 @@ public final class ModBlocks {
 	private static final ResourceKey<Block> GLASS_CUTTER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("glass_cutter"));
 	private static final ResourceKey<Item> GLASS_CUTTER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("glass_cutter"));
 
-	public static final Block GLASS_CUTTER = Registry.register(BuiltInRegistries.BLOCK, GLASS_CUTTER_KEY, new GlassCutterBlock(BlockBehaviour.Properties.of()
+	public static final Block GLASS_CUTTER = Registry.register(BuiltInRegistries.BLOCK, GLASS_CUTTER_KEY, new WorkstationBlock(
+			Shapes.or(Block.box(0, 0, 0, 16, 12, 16), Block.box(0, 12, 7, 16, 15, 9)), GlassCutterMenu::new, BlockBehaviour.Properties.of()
 			.setId(GLASS_CUTTER_KEY)
 			.mapColor(MapColor.PODZOL)
 			.sound(BlockSoundSets.WOOD)
@@ -144,6 +148,28 @@ public final class ModBlocks {
 
 	public static final MenuType<GlassCutterMenu> GLASS_CUTTER_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("glass_cutter"),
 			new MenuType<>(GlassCutterMenu::new, FeatureFlags.VANILLA_SET));
+
+	private static final ResourceKey<Block> FURNITURE_WORKBENCH_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("furniture_workbench"));
+	private static final ResourceKey<Item> FURNITURE_WORKBENCH_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("furniture_workbench"));
+
+	public static final Block FURNITURE_WORKBENCH = Registry.register(BuiltInRegistries.BLOCK, FURNITURE_WORKBENCH_KEY, new WorkstationBlock(
+			Shapes.or(Block.box(0, 11, 0, 16, 14, 16), Block.box(1, 0, 2, 15, 11, 15)), FurnitureWorkbenchMenu::new, BlockBehaviour.Properties.of()
+			.setId(FURNITURE_WORKBENCH_KEY)
+			.mapColor(MapColor.WOOD)
+			.sound(BlockSoundSets.WOOD)
+			.strength(2.5F)
+			.ignitedByLava()));
+
+	public static final Item FURNITURE_WORKBENCH_ITEM = Registry.register(BuiltInRegistries.ITEM, FURNITURE_WORKBENCH_ITEM_KEY,
+			new BlockItem(FURNITURE_WORKBENCH, new Item.Properties().setId(FURNITURE_WORKBENCH_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final MenuType<FurnitureWorkbenchMenu> FURNITURE_WORKBENCH_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("furniture_workbench"),
+			new MenuType<>(FurnitureWorkbenchMenu::new, FeatureFlags.VANILLA_SET));
+
+	private static final ResourceKey<EntityType<?>> SEAT_KEY = ResourceKey.create(Registries.ENTITY_TYPE, JEHomestead.id("seat"));
+
+	public static final EntityType<SeatEntity> SEAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEAT_KEY,
+			EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).noLootTable().noSummon().sized(0, 0).clientTrackingRange(10).build(SEAT_KEY));
 
 	private ModBlocks() {
 	}
@@ -164,6 +190,7 @@ public final class ModBlocks {
 	/** Loads this class, which registers everything above, and lets players place bowls and jars. */
 	public static void initialize() {
 		Windows.initialize();
+		Dining.initialize();
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
 	}
 }

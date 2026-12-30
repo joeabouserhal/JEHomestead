@@ -8,10 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
-import java.util.stream.Stream;
 
-import com.jehomestead.block.Counters;
 import com.jehomestead.block.CuttingBoardBlock;
+import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
@@ -49,7 +48,6 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Block;
 
 /**
  * Writes the guidebook from the recipes and biome tags of the world, so it is right
@@ -84,25 +82,22 @@ public final class Guidebook {
 		Map<String, Integer> chapters = new LinkedHashMap<>();
 		GuidebookPage contents = newPage();
 
-		List<Map.Entry<CraftingRecipe, ItemStack>> crafting = results(recipes, CraftingRecipe.class);
-		List<Item> furniture = Stream.concat(Counters.blocks(), Stream.of(ModBlocks.FRIDGE, ModBlocks.FREEZER)).map(Block::asItem).toList();
-
-		chapter(chapters, "crafting", () -> crafting(crafting.stream().filter(entry -> !furniture.contains(entry.getValue().getItem())).toList()));
+		chapter(chapters, "crafting", () -> crafting(results(recipes, CraftingRecipe.class)));
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
-		chapter(chapters, "furniture", () -> furniture(crafting));
+		chapter(chapters, "furniture", this::furniture);
 		chapter(chapters, "windows", this::windows);
 		chapter(chapters, "vegetables", () -> ModPlants.VEGETABLES.forEach(this::vegetable));
 		chapter(chapters, "fruit", () -> ModPlants.FRUITS.forEach(this::fruit));
 		chapter(chapters, "biomes", this::biomes);
 
 		contents.text(Component.translatable(KEY + "title"), 0, 0, BLACK);
-		int y = 18;
+		int y = 14;
 
 		for (Map.Entry<String, Integer> chapter : chapters.entrySet()) {
 			contents.link(Component.translatable(KEY + chapter.getKey()), 0, y, LINK, chapter::getValue);
-			y += 12;
+			y += 10;
 		}
 
 		paragraph(contents, Component.translatable(KEY + "hint"), y + 4);
@@ -193,33 +188,25 @@ public final class Guidebook {
 				page = newPage();
 			}
 
-			craftingGrid(page, recipes.get(i).getValue().getHoverName(), List.of(recipes.get(i)), i % 2 * 65);
+			craftingGrid(page, recipes.get(i).getKey(), recipes.get(i).getValue(), i % 2 * 65);
 		}
 	}
 
-	/** One recipe for each kind. Those of the counters show the woods in turn. */
-	private void furniture(List<Map.Entry<CraftingRecipe, ItemStack>> recipes) {
-		Map<Component, List<Block>> kinds = new LinkedHashMap<>();
-		kinds.put(Component.translatable(KEY + "counter"), Counters.ALL.stream().map(Counters.Counter::plain).toList());
-		kinds.put(Component.translatable(KEY + "counter_with_drawers"), Counters.ALL.stream().map(Counters.Counter::drawers).toList());
-		kinds.put(Component.translatable(KEY + "counter_with_doors"), Counters.ALL.stream().map(Counters.Counter::doors).toList());
-		kinds.put(ModBlocks.FRIDGE.getName(), List.of(ModBlocks.FRIDGE));
-		kinds.put(ModBlocks.FREEZER.getName(), List.of(ModBlocks.FREEZER));
-		GuidebookPage page = null;
-		int shown = 0;
-
-		for (Map.Entry<Component, List<Block>> kind : kinds.entrySet()) {
-			List<Item> items = kind.getValue().stream().map(Block::asItem).toList();
-			List<Map.Entry<CraftingRecipe, ItemStack>> woods = recipes.stream()
-					.filter(entry -> items.contains(entry.getValue().getItem()))
-					.sorted(Comparator.comparing(entry -> items.indexOf(entry.getValue().getItem())))
-					.toList();
-
-			if (!woods.isEmpty()) {
-				page = shown % 2 == 0 ? newPage() : page;
-				craftingGrid(page, kind.getKey(), woods, shown++ % 2 * 65);
+	/** One row for each piece, with the woods in turn. */
+	private void furniture() {
+		List<Furniture.Piece> pieces = Furniture.PIECES;
+		namedRows(pieces, piece -> Component.translatable(piece.translationKey()), (page, y, piece) -> {
+			for (int i = 0; i < piece.makes().getFirst().costs().size(); i++) {
+				int cost = i;
+				page.slot(piece.makes().stream().flatMap(make -> make.costs().get(cost).stacks().stream()).toList(), i * GuidebookPage.SLOT, y);
 			}
-		}
+
+			page.arrow(58, y + 4);
+			page.slot(piece.makes().stream().map(Furniture.Make::result).toList(), 78, y);
+			page.icon(new ItemStack(ModBlocks.FURNITURE_WORKBENCH_ITEM), 100, y + 1);
+			piece.makes().forEach(make -> remember(make.item().asItem()));
+		});
+		paragraph(pages.getLast(), Component.translatable(KEY + "cushions"), ((pieces.size() - 1) % 4 + 1) * ROW + 2);
 	}
 
 	/** One row for each design, with the colors in turn. */
@@ -236,19 +223,16 @@ public final class Guidebook {
 		paragraph(pages.getLast(), Component.translatable(KEY + "window_frames"), ((designs.size() - 1) % 4 + 1) * ROW + 4);
 	}
 
-	/** @param recipes shown in turn, usually only one */
-	private void craftingGrid(GuidebookPage page, Component name, List<Map.Entry<CraftingRecipe, ItemStack>> recipes, int y) {
-		page.text(name, 0, y, BLACK);
+	private void craftingGrid(GuidebookPage page, CraftingRecipe recipe, ItemStack result, int y) {
+		page.text(result.getHoverName(), 0, y, BLACK);
 
 		for (int slot = 0; slot < 9; slot++) {
-			int place = slot;
-			List<ItemStack> stacks = recipes.stream().flatMap(recipe -> ingredient(recipe.getKey().display().getFirst(), place).stream()).toList();
-			page.slot(stacks, slot % 3 * GuidebookPage.SLOT, y + 10 + slot / 3 * GuidebookPage.SLOT);
+			page.slot(ingredient(recipe.display().getFirst(), slot), slot % 3 * GuidebookPage.SLOT, y + 10 + slot / 3 * GuidebookPage.SLOT);
 		}
 
 		page.arrow(62, y + 32);
-		page.slot(recipes.stream().map(Map.Entry::getValue).toList(), 88, y + 28);
-		recipes.forEach(recipe -> remember(recipe.getValue().getItem()));
+		page.slot(List.of(result), 88, y + 28);
+		remember(result.getItem());
 	}
 
 	/** What fits into one of the nine slots. */
@@ -317,6 +301,13 @@ public final class Guidebook {
 
 	/** Four short recipes on each page, with their names above them. */
 	private <T> void rows(List<T> entries, Function<T, Item> result, RowWriter<T> writer) {
+		namedRows(entries, entry -> new ItemStack(result.apply(entry)).getHoverName(), (page, y, entry) -> {
+			writer.write(page, y, entry);
+			remember(result.apply(entry));
+		});
+	}
+
+	private <T> void namedRows(List<T> entries, Function<T, Component> name, RowWriter<T> writer) {
 		GuidebookPage page = null;
 
 		for (int i = 0; i < entries.size(); i++) {
@@ -324,10 +315,8 @@ public final class Guidebook {
 				page = newPage();
 			}
 
-			Item item = result.apply(entries.get(i));
-			page.text(new ItemStack(item).getHoverName(), 0, i % 4 * ROW, BLACK);
+			page.text(name.apply(entries.get(i)), 0, i % 4 * ROW, BLACK);
 			writer.write(page, i % 4 * ROW + 10, entries.get(i));
-			remember(item);
 		}
 	}
 

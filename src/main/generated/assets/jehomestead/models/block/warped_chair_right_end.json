@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/template_chair_right_end",
+  "textures": {
+    "planks": "minecraft:block/warped_planks",
+    "top": "minecraft:block/stripped_warped_stem"
+  }
+}

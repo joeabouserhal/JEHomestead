@@ -1,20 +1,26 @@
 package com.jehomestead.client.datagen;
 
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlock;
+import com.jehomestead.block.CabinetBlock;
+import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Cushion;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
-import com.jehomestead.block.CabinetBlock;
+import com.jehomestead.block.TableBlock;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.client.render.WindowModel;
@@ -51,6 +57,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.StairsShape;
@@ -73,6 +80,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	private static final TextureSlot PLANKS = TextureSlot.create("planks");
 	private static final TextureSlot COUNTERTOP = TextureSlot.create("top");
+	private static final TextureSlot WOOL = TextureSlot.create("wool");
 
 	private static ModelTemplate template(String name, TextureSlot... slots) {
 		return new ModelTemplate(Optional.of(JEHomestead.id("block/template_" + name)), Optional.empty(), slots);
@@ -88,12 +96,14 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createNonTemplateHorizontalBlock(ModBlocks.PLATE);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.CUTTING_BOARD);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.GLASS_CUTTER);
+		generators.createNonTemplateHorizontalBlock(ModBlocks.FURNITURE_WORKBENCH);
 		blender(generators);
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
 
 		Counters.ALL.forEach(counter -> counter(generators, counter));
+		dining(generators);
 		fridge(generators);
 		freezer(generators);
 		Windows.ALL.forEach(window -> window(generators, window));
@@ -205,6 +215,83 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.blockStateOutput.accept(parts);
 		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(
 				Stream.concat(Stream.of(itemBody), Stream.of(top)).map(ModModelProvider::tinted).toArray(ItemModel.Unbaked[]::new)));
+	}
+
+	/** The shapes are made in Blockbench: tools/furniture. These use vanilla's own textures too. */
+	private static void dining(BlockModelGenerators generators) {
+		Map<Cushion, Function<String, Identifier>> cushions = new EnumMap<>(Cushion.class);
+
+		for (Cushion cushion : Cushion.values()) {
+			if (cushion != Cushion.NONE) {
+				TextureMapping textures = new TextureMapping().put(WOOL, TextureMapping.getBlockTexture(Block.byItem(cushion.wool())));
+				Map<String, Identifier> models = Stream.of("cushion", "cushion_left", "cushion_right", "cushion_middle").collect(Collectors.toMap(Function.identity(),
+						name -> template(name, WOOL).create(JEHomestead.id("block/" + cushion.getSerializedName() + "_" + name), textures, generators.modelOutput)));
+				cushions.put(cushion, models::get);
+			}
+		}
+
+		for (Dining.Set set : Dining.ALL) {
+			TextureMapping textures = new TextureMapping()
+					.put(PLANKS, TextureMapping.getBlockTexture(set.counter().planks()))
+					.put(COUNTERTOP, TextureMapping.getBlockTexture(set.counter().strippedLog()));
+			Function<String, Identifier> models = name -> template(name, PLANKS, COUNTERTOP)
+					.create(JEHomestead.id("block/" + set.counter().wood().name() + "_" + name), textures, generators.modelOutput);
+			table(generators, set.table(), models);
+			chair(generators, set.chair(), models, cushions);
+		}
+	}
+
+	/** Legs at the outer corners, and boards under the outer edges, which go on where the table does. */
+	private static void table(BlockModelGenerators generators, Block table, Function<String, Identifier> models) {
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(table).with(BlockModelGenerators.plainVariant(models.apply("table_top")));
+		Identifier leg = models.apply("table_leg");
+		Identifier apron = models.apply("table_apron");
+		Identifier apronLeft = models.apply("table_apron_left");
+		Identifier apronRight = models.apply("table_apron_right");
+		Identifier bend = models.apply("table_inner_corner");
+
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			BooleanProperty here = TableBlock.SIDES.get(side);
+			BooleanProperty next = TableBlock.SIDES.get(side.getClockWise());
+			// The corner models are made for the corner before their side.
+			parts.with(BlockModelGenerators.condition(here, false).term(next, false), turned(leg, side.getClockWise()))
+					.with(BlockModelGenerators.condition(TableBlock.BENDS.get(side), true), turned(bend, side.getClockWise()))
+					.with(BlockModelGenerators.condition(here, false), turned(apron, side))
+					.with(BlockModelGenerators.condition(here, false).term(TableBlock.SIDES.get(side.getCounterClockWise()), true), turned(apronLeft, side))
+					.with(BlockModelGenerators.condition(here, false).term(next, true), turned(apronRight, side));
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.registerSimpleItemModel(table, models.apply("table"));
+	}
+
+	private static void chair(BlockModelGenerators generators, Block chair, Function<String, Identifier> models, Map<Cushion, Function<String, Identifier>> cushions) {
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(chair);
+		Identifier middle = models.apply("chair_middle");
+		Map<BooleanProperty, Identifier> ends = Map.of(ChairBlock.LEFT, models.apply("chair_left_end"), ChairBlock.RIGHT, models.apply("chair_right_end"));
+		Map<BooleanProperty, Identifier> joints = Map.of(ChairBlock.LEFT, models.apply("chair_left_joined"), ChairBlock.RIGHT, models.apply("chair_right_joined"));
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			parts.with(BlockModelGenerators.condition(ChairBlock.FACING, facing), turned(middle, facing));
+
+			for (BooleanProperty side : List.of(ChairBlock.LEFT, ChairBlock.RIGHT)) {
+				parts.with(BlockModelGenerators.condition(ChairBlock.FACING, facing).term(side, false), turned(ends.get(side), facing))
+						.with(BlockModelGenerators.condition(ChairBlock.FACING, facing).term(side, true), turned(joints.get(side), facing));
+			}
+
+			cushions.forEach((cushion, shapes) -> {
+				for (boolean left : new boolean[] {false, true}) {
+					for (boolean right : new boolean[] {false, true}) {
+						String shape = left ? right ? "cushion_middle" : "cushion_left" : right ? "cushion_right" : "cushion";
+						parts.with(BlockModelGenerators.condition(ChairBlock.FACING, facing).term(ChairBlock.CUSHION, cushion)
+								.term(ChairBlock.LEFT, left).term(ChairBlock.RIGHT, right), turned(shapes.apply(shape), facing));
+					}
+				}
+			});
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.registerSimpleItemModel(chair, models.apply("chair"));
 	}
 
 	/** The front of an inward bend is hidden, so it needs no body of its own. */

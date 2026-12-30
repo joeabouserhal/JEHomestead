@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "IS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "id": "jehomestead:furniture_workbench"
+  }
+}

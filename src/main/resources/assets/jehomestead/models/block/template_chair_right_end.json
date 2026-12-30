@@ -1,0 +1,353 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#planks"
+	},
+	"elements": [
+		{
+			"name": "seat_end",
+			"from": [
+				12,
+				6,
+				2
+			],
+			"to": [
+				14,
+				8,
+				14
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						2,
+						10,
+						4
+					],
+					"rotation": 90,
+					"texture": "#planks"
+				},
+				"east": {
+					"uv": [
+						2,
+						8,
+						14,
+						10
+					],
+					"texture": "#planks"
+				},
+				"south": {
+					"uv": [
+						8,
+						12,
+						10,
+						14
+					],
+					"rotation": 90,
+					"texture": "#planks"
+				},
+				"up": {
+					"uv": [
+						2,
+						12,
+						14,
+						14
+					],
+					"rotation": 90,
+					"texture": "#planks"
+				},
+				"down": {
+					"uv": [
+						2,
+						12,
+						14,
+						14
+					],
+					"rotation": 90,
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "leg_front",
+			"from": [
+				12,
+				0,
+				2
+			],
+			"to": [
+				14,
+				6,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						10,
+						4,
+						16
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						12,
+						10,
+						14,
+						16
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						12,
+						10,
+						14,
+						16
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						2,
+						10,
+						4,
+						16
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						12,
+						12,
+						14,
+						14
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "leg_back",
+			"from": [
+				12,
+				0,
+				12
+			],
+			"to": [
+				14,
+				6,
+				14
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						10,
+						4,
+						16
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						2,
+						10,
+						4,
+						16
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						12,
+						10,
+						14,
+						16
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						12,
+						10,
+						14,
+						16
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						12,
+						2,
+						14,
+						4
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "post",
+			"from": [
+				12,
+				8,
+				12
+			],
+			"to": [
+				14,
+				16,
+				14
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						14,
+						8
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						8
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						14,
+						14
+					],
+					"texture": "#top",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "stretcher",
+			"from": [
+				12.5,
+				2,
+				4
+			],
+			"to": [
+				13.5,
+				3,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						13,
+						12,
+						14
+					],
+					"texture": "#planks"
+				},
+				"west": {
+					"uv": [
+						4,
+						13,
+						12,
+						14
+					],
+					"texture": "#planks"
+				},
+				"up": {
+					"uv": [
+						12.5,
+						4,
+						13.5,
+						12
+					],
+					"texture": "#planks"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						4,
+						13.5,
+						12
+					],
+					"texture": "#planks"
+				}
+			}
+		}
+	]
+}

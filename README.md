@@ -16,16 +16,19 @@ A small tab with eight goals leads through the mod. The first one, finding a wil
 
 ## Furniture
 
-Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Plates, cutting boards and blenders stand on them. Where a row goes around a corner, they join by themselves, like stairs.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). Choose a wood and a piece: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible.
 
-- **Counter:** two stripped logs over four planks make four. Only for decoration.
-- **Counter with Drawers:** a counter and a chest. Holds 27 stacks.
-- **Counter with Doors:** a counter, a chest and a trapdoor of the same wood. Holds 27 stacks.
+Tables, chairs and counters come in all 13 vanilla woods. Plates, cutting boards and blenders stand on tables and counters.
 
-- **Fridge:** six iron ingots, two chests, and a snow block or ice in the middle. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
+- **Table:** three planks. Tables of the same wood join in every direction, with legs only at the outer corners.
+- **Chair:** two planks. Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it. Chairs side by side join into a bench: sneak while placing to keep them apart. Use wool on a chair for a cushion in its color, and shears to take it off.
+- **Counter:** four planks and two stripped logs make four. Where a row goes around a corner, they join by themselves, like stairs.
+- **Counter with Drawers:** four planks and a chest. Holds 27 stacks.
+- **Counter with Doors:** four planks, a chest and a trapdoor of the same wood. Holds 27 stacks.
+- **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
-Hoppers and comparators work with everything that has storage, and with both halves of the fridge. The counters use vanilla's own wood textures, so resource packs change them too.
+Hoppers and comparators work with everything that has storage, and with both halves of the fridge. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
 
 ## Windows
 
@@ -64,7 +67,7 @@ Data packs can add drinks with recipes of the type `jehomestead:blending` (three
 
 ## Just Enough Items
 
-With JEI installed, the cutting board and the blender have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
+With JEI installed, the cutting board, the blender, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
 
 ## Plants
 
@@ -94,6 +97,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
+- So were the tables, chairs and cushions, and the furniture workbench: `tools/furniture/`. `Furniture.java` lists what the workbench makes and what it costs
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - Redraw the textures: `python tools/textures.py`
 - The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)

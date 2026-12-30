@@ -275,3 +275,24 @@ def freezer(baskets, first_row, tub, bottom):
 
 MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge,
          "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137)}
+
+
+# The top of the furniture workbench: a saw, a ruler and nails on vanilla's oak planks.
+WORKBENCH_TOP = ("""
+5456666656666652
+55442hhh55445533
+4555hHHhhiiiiii2
+2112hh0hiIIIIIIi
+5636hhhhiIIIIIn5
+45543hh2nnnnn554
+3345444255544333
+0011210000111210
+5665446666666653
+54yyYyyYyyYyyYy2
+65uuuuuuuuuuuuu3
+0012210001211000
+635665536s636i66
+445i3343sS545n44
+433n54325s433333
+0110012221010000
+""", {"0": "#67502c", "1": "#7e6237", "2": "#967441", "3": "#9f844d", "4": "#af8f55", "5": "#b8945f", "6": "#c29d62", "h": "#5a3a1c", "H": "#7a5228", "i": "#a8a8a8", "I": "#d8d8d8", "n": "#6e6e6e", "y": "#e0c060", "Y": "#8a6a24", "u": "#b0913f", "s": "#e2c691", "S": "#d2b27a"})

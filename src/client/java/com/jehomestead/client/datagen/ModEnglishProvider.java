@@ -9,7 +9,9 @@ import org.apache.commons.lang3.StringUtils;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Windows;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.FreezerBlock;
+import com.jehomestead.block.Furniture;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -42,6 +44,15 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(counter.drawers(), wood + " Counter with Drawers");
 			builder.add(counter.doors(), wood + " Counter with Doors");
 		}
+
+		for (Dining.Set set : Dining.ALL) {
+			String wood = words(set.counter().wood().name());
+			builder.add(set.table(), wood + " Table");
+			builder.add(set.chair(), wood + " Chair");
+		}
+
+		Furniture.PIECES.forEach(piece -> builder.add(piece.translationKey(), words(piece.name()).replace("With", "with")));
+		builder.add(ModBlocks.SEAT, "Seat");
 
 		for (Windows.Window window : Windows.ALL) {
 			builder.add(window.block(), words((window.color() == null ? "" : window.glass() + "_") + window.design().getSerializedName()) + " Window");
@@ -179,9 +190,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
 		builder.add("jehomestead.guidebook.blending", "Blender");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
-		builder.add("jehomestead.guidebook.counter", "Counter");
-		builder.add("jehomestead.guidebook.counter_with_drawers", "Counter with Drawers");
-		builder.add("jehomestead.guidebook.counter_with_doors", "Counter with Doors");
+		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
 		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");
 		builder.add("jehomestead.guidebook.vegetables", "Vegetables");
@@ -208,9 +217,11 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
 		builder.add(ModBlocks.BLENDER, "Blender");
 		builder.add(ModBlocks.GLASS_CUTTER, "Glass Cutter");
+		builder.add(ModBlocks.FURNITURE_WORKBENCH, "Furniture Workbench");
 		builder.add("jehomestead.jei.cutting", "Cutting");
 		builder.add("jehomestead.jei.blending", "Blending");
 		builder.add("jehomestead.jei.glass_cutting", "Glass Cutting");
+		builder.add("jehomestead.jei.furniture", "Furniture");
 		builder.add("jehomestead.jei.any_other_mix", "Any other mix of fruit");
 		builder.add("subtitles.jehomestead.block.blender.blend", "Blender whirs");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");

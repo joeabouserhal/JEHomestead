@@ -2,7 +2,10 @@ package com.jehomestead.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Cushion;
+import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Windows;
@@ -44,8 +47,13 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.PLATE);
 		dropSelf(ModBlocks.CUTTING_BOARD);
 		dropSelf(ModBlocks.GLASS_CUTTER);
+		dropSelf(ModBlocks.FURNITURE_WORKBENCH);
 		// Keeps a name given on an anvil. The contents drop by themselves.
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
+		Dining.ALL.forEach(set -> {
+			dropSelf(set.table());
+			add(set.chair(), chair(set.chair()));
+		});
 		Counters.ALL.forEach(counter -> dropSelf(counter.plain()));
 		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter)));
 		Windows.ALL.forEach(window -> dropSelf(window.block()));
@@ -64,6 +72,20 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			add(fruit.leaves(), leaves(fruit));
 			dropSelf(fruit.sapling());
 		});
+	}
+
+	/** Drops the wool of its cushion too. */
+	private LootTable.Builder chair(Block chair) {
+		LootPool.Builder wool = LootPool.lootPool();
+
+		for (Cushion cushion : Cushion.values()) {
+			if (cushion != Cushion.NONE) {
+				wool.add(LootItem.lootTableItem(cushion.wool()).when(MatchBlock.blockMatches(blocks, chair,
+						StatePropertiesPredicate.Builder.properties().hasProperty(ChairBlock.CUSHION, cushion))));
+			}
+		}
+
+		return createSingleItemTable(chair).withPool(applyExplosionCondition(chair, wool));
 	}
 
 	/** Gives the vegetable and, like vanilla's wheat, more seeds with Fortune. */

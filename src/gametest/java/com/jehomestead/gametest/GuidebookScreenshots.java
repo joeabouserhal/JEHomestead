@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.function.ToIntFunction;
 
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Dining;
+import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
@@ -43,7 +45,6 @@ final class GuidebookScreenshots {
 				check(book(minecraft).book().pageOf(item) > 0, item + " has no page");
 			}
 
-			Counters.blocks().forEach(counter -> check(book(minecraft).book().pageOf(counter.asItem()) > 0, counter + " has no page"));
 			ModPlants.VEGETABLES.forEach(plant -> check(book(minecraft).book().pageOf(plant.seeds()) > 0, plant.name() + " has no page"));
 			ModPlants.FRUITS.forEach(plant -> check(book(minecraft).book().pageOf(plant.sapling().asItem()) > 0, plant.name() + " has no page"));
 		});
@@ -86,6 +87,23 @@ final class GuidebookScreenshots {
 		check(reopened == pages - 1, "the book should open on page " + (pages - 1) + ", not " + reopened);
 		click(context, 40, 20);
 		check(context.computeOnClient(minecraft -> book(minecraft).page()) == 0, "Contents should turn to the first page");
+		context.setScreen(() -> null);
+	}
+
+	/** The chapter about furniture. */
+	static void furniture(ClientGameTestContext context, TestSingleplayerContext world) {
+		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
+		context.waitTicks(10);
+		open(context);
+		context.takeScreenshot("guidebook_contents_furniture");
+		context.runOnClient(minecraft -> Furniture.PIECES.stream().flatMap(piece -> piece.makes().stream()).forEach(make ->
+				check(book(minecraft).book().pageOf(make.item().asItem()) > 0, make + " has no page")));
+
+		for (Item item : List.of(Dining.ALL.getFirst().table().asItem(), ModBlocks.FRIDGE_ITEM, ModBlocks.FURNITURE_WORKBENCH_ITEM)) {
+			show(context, book -> book.book().pageOf(item));
+			context.takeScreenshot("guidebook_" + BuiltInRegistries.ITEM.getKey(item).getPath());
+		}
+
 		context.setScreen(() -> null);
 	}
 
@@ -133,7 +151,7 @@ final class GuidebookScreenshots {
 		return (GuidebookScreen) minecraft.gui.screen();
 	}
 
-	private static void check(boolean right, String problem) {
+	static void check(boolean right, String problem) {
 		if (!right) {
 			throw new AssertionError(problem);
 		}

@@ -1,0 +1,255 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#planks"
+	},
+	"elements": [
+		{
+			"name": "seat",
+			"from": [
+				4,
+				6,
+				2
+			],
+			"to": [
+				12,
+				8,
+				14
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						12,
+						10
+					],
+					"texture": "#planks"
+				},
+				"south": {
+					"uv": [
+						4,
+						8,
+						12,
+						10
+					],
+					"texture": "#planks"
+				},
+				"up": {
+					"uv": [
+						4,
+						2,
+						12,
+						14
+					],
+					"texture": "#planks"
+				},
+				"down": {
+					"uv": [
+						4,
+						2,
+						12,
+						14
+					],
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "back",
+			"from": [
+				4,
+				13,
+				12.5
+			],
+			"to": [
+				12,
+				16,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						3,
+						12
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						3,
+						12
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						12.5,
+						4,
+						13.5,
+						12
+					],
+					"rotation": 90,
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						4,
+						3.5,
+						12
+					],
+					"rotation": 90,
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "slat",
+			"from": [
+				5,
+				8,
+				12.5
+			],
+			"to": [
+				7,
+				13,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						3,
+						11,
+						8
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						3,
+						3.5,
+						8
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						5,
+						3,
+						7,
+						8
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						3,
+						13.5,
+						8
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "slat",
+			"from": [
+				9,
+				8,
+				12.5
+			],
+			"to": [
+				11,
+				13,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						3,
+						7,
+						8
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						3,
+						3.5,
+						8
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						9,
+						3,
+						11,
+						8
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						3,
+						13.5,
+						8
+					],
+					"texture": "#top"
+				}
+			}
+		}
+	]
+}

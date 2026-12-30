@@ -8,15 +8,11 @@ import com.jehomestead.client.render.WindowModel;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.components.inventory.IconRadioButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,15 +21,8 @@ import net.minecraft.world.item.Items;
 /** A button for each design, and a picture of the window that it makes. The background is drawn by tools/textures.py. */
 public class GlassCutterScreen extends AbstractContainerScreen<GlassCutterMenu> {
 	private static final Identifier BACKGROUND = JEHomestead.id("textures/gui/container/glass_cutter.png");
-	private static final WidgetSprites BUTTON = new WidgetSprites(
-			Identifier.withDefaultNamespace("container/stonecutter/recipe_selected"),
-			Identifier.withDefaultNamespace("container/stonecutter/recipe"),
-			Identifier.withDefaultNamespace("container/stonecutter/recipe_selected"),
-			Identifier.withDefaultNamespace("container/stonecutter/recipe_highlighted"));
 	private static final int BUTTONS_X = 60;
 	private static final int BUTTONS_Y = 24;
-	private static final int BUTTON_WIDTH = 16;
-	private static final int BUTTON_HEIGHT = 18;
 	private static final int COLUMNS = 3;
 	private static final int PICTURE_X = 128;
 	private static final int PICTURE_Y = 14;
@@ -56,11 +45,8 @@ public class GlassCutterScreen extends AbstractContainerScreen<GlassCutterMenu> 
 		for (WindowDesign design : WindowDesign.values()) {
 			int index = design.ordinal();
 			ItemStack window = new ItemStack(Windows.cut(new ItemStack(pane), design).orElseThrow().block());
-			IconRadioButton button = new IconRadioButton(BUTTON_WIDTH, BUTTON_HEIGHT, window.getHoverName(), BUTTON, new IconRadioButton.ItemIcon(window),
-					SoundEvents.UI_STONECUTTER_SELECT_RECIPE, pressed -> choose(index), narration -> Component.translatable("narration.recipe", narration.get()),
-					() -> Tooltip.createForItem(getTooltipFromItem(minecraft, window), window), () -> menu.getDesign().orElse(null) == design);
-			button.setPosition(leftPos + BUTTONS_X + index % COLUMNS * BUTTON_WIDTH, topPos + BUTTONS_Y + index / COLUMNS * BUTTON_HEIGHT);
-			addRenderableWidget(button);
+			addRenderableWidget(RecipeButton.create(window, leftPos + BUTTONS_X, topPos + BUTTONS_Y, index, COLUMNS,
+					() -> choose(index), () -> menu.getDesign().orElse(null) == design));
 		}
 	}
 

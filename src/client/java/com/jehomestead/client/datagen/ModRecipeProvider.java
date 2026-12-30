@@ -7,7 +7,6 @@ import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
-import com.jehomestead.block.Counters;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
@@ -78,8 +77,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			sweets();
 			kitchen();
-			counters();
-			coldStorage();
 			drinks();
 		}
 
@@ -507,51 +504,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 		}
 
-		private void counters() {
-			for (Counters.Counter counter : Counters.ALL) {
-				shaped(RecipeCategory.DECORATIONS, counter.plain(), 4)
-						.define('S', counter.strippedLog())
-						.define('P', counter.planks())
-						.pattern("SS")
-						.pattern("PP")
-						.pattern("PP")
-						.unlockedBy(getHasName(counter.strippedLog()), has(counter.strippedLog()))
-						.save(output);
-				shapeless(RecipeCategory.DECORATIONS, counter.drawers())
-						.requires(counter.plain())
-						.requires(Items.CHEST)
-						.unlockedBy(getHasName(counter.plain()), has(counter.plain()))
-						.save(output);
-				shapeless(RecipeCategory.DECORATIONS, counter.doors())
-						.requires(counter.plain())
-						.requires(Items.CHEST)
-						.requires(counter.trapdoor())
-						.unlockedBy(getHasName(counter.plain()), has(counter.plain()))
-						.save(output);
-			}
-		}
-
-		private void coldStorage() {
-			Ingredient cold = Ingredient.of(Items.SNOW_BLOCK, Items.ICE);
-			shaped(RecipeCategory.DECORATIONS, ModBlocks.FRIDGE)
-					.define('I', Items.IRON_INGOT)
-					.define('C', Items.CHEST)
-					.define('S', cold)
-					.pattern("ICI")
-					.pattern("ISI")
-					.pattern("ICI")
-					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-					.save(output);
-			shaped(RecipeCategory.DECORATIONS, ModBlocks.FREEZER)
-					.define('I', Items.IRON_INGOT)
-					.define('C', Items.CHEST)
-					.define('S', cold)
-					.pattern("ISI")
-					.pattern("ICI")
-					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-					.save(output);
-		}
-
 		private void kitchen() {
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.PLATE_ITEM, 2)
 					.define('M', Items.BONE_MEAL)
@@ -577,6 +529,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
 					.save(output);
 			// Windows have no recipes of their own: the glass cutter knows all of them.
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.FURNITURE_WORKBENCH_ITEM)
+					.define('I', Items.IRON_INGOT)
+					.define('S', Items.STICK)
+					.define('P', ItemTags.PLANKS)
+					.pattern("IS")
+					.pattern("PP")
+					.pattern("PP")
+					.unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
+					.save(output);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.GLASS_CUTTER_ITEM)
 					.define('I', Items.IRON_INGOT)
 					.define('G', Items.GLASS)

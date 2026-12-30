@@ -1,0 +1,137 @@
+package com.jehomestead.gametest;
+
+import java.util.List;
+
+import com.jehomestead.block.Counters;
+import com.jehomestead.block.Dining;
+import com.jehomestead.block.Furniture;
+import com.jehomestead.block.FurnitureWorkbenchMenu;
+import com.jehomestead.block.ModBlocks;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+
+public class FurnitureWorkbenchGameTests {
+	private static final BlockPos BENCH = new BlockPos(2, 2, 2);
+	private static final int RESULT = FurnitureWorkbenchMenu.RESULT;
+	private static final int PIECES = FurnitureWorkbenchMenu.PIECE_BUTTONS;
+
+	/** Every piece in every wood, with exactly what it costs. */
+	@GameTest
+	public void makesEverything(GameTestHelper helper) {
+		RecipeGameTests.craft(helper, ModBlocks.FURNITURE_WORKBENCH_ITEM, 1, List.of(),
+				Items.IRON_INGOT, Items.STICK, Items.AIR, Items.OAK_PLANKS, Items.CHERRY_PLANKS, Items.AIR, Items.OAK_PLANKS, Items.OAK_PLANKS);
+		ServerPlayer player = player(helper);
+		Inventory inventory = player.getInventory();
+		FurnitureWorkbenchMenu menu = menu(helper, player);
+		int made = 0;
+
+		for (int piece = 0; piece < Furniture.PIECES.size(); piece++) {
+			List<Furniture.Make> makes = Furniture.PIECES.get(piece).makes();
+			menu.clickMenuButton(player, PIECES + piece);
+
+			for (int wood = 0; wood < makes.size(); wood++) {
+				menu.clickMenuButton(player, wood);
+				Furniture.Make make = makes.get(wood);
+				helper.assertTrue(menu.getMake() == make, "the chosen piece should be " + make);
+
+				// The last of all choices, so ice instead of a snow block.
+				for (int slot = 0; slot < make.costs().size(); slot++) {
+					Furniture.Cost cost = make.costs().get(slot);
+					menu.broadcastChanges();
+					helper.assertTrue(result(menu).isEmpty(), make + " should not be free");
+					inventory.setItem(slot * 10, new ItemStack(cost.items().getLast(), cost.count()));
+				}
+
+				menu.broadcastChanges();
+				helper.assertTrue(result(menu).is(make.item().asItem()) && result(menu).getCount() == make.count(), make + " gives " + result(menu));
+				menu.clicked(RESULT, 0, ContainerInput.PICKUP, player);
+				helper.assertTrue(menu.getCarried().is(make.item().asItem()) && menu.getCarried().getCount() == make.count(), "holds " + menu.getCarried());
+				menu.setCarried(ItemStack.EMPTY);
+				helper.assertTrue(inventory.isEmpty() && result(menu).isEmpty(), make + " should use everything up");
+				made++;
+			}
+		}
+
+		helper.assertValueEqual(made, 5 * 13 + 2, "pieces in all woods");
+		player.discard();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void takesFromTheInventory(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		Inventory inventory = player.getInventory();
+		Item birch = Items.BIRCH_PLANKS;
+		inventory.setItem(3, new ItemStack(birch, 5));
+		inventory.setItem(20, new ItemStack(birch, 12));
+		FurnitureWorkbenchMenu menu = menu(helper, player);
+		helper.assertTrue(menu.stillValid(player), "the menu should stay open");
+		helper.assertValueEqual(menu.getWood(), 2, "starts with the wood in the inventory");
+		helper.assertTrue(!menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, 13) && !menu.clickMenuButton(player, PIECES + 7), "buttons that don't exist");
+
+		// 17 planks from two stacks make 5 tables, and 2 are left.
+		menu.broadcastChanges();
+		menu.clicked(RESULT, 0, ContainerInput.QUICK_MOVE, player);
+		helper.assertValueEqual(inventory.countItem(Dining.ALL.get(2).table().asItem()), 5, "tables from one shift-click");
+		helper.assertValueEqual(inventory.countItem(birch), 2, "planks left");
+		helper.assertTrue(result(menu).isEmpty(), "too few planks are left for a table");
+		menu.clickMenuButton(player, PIECES + 1);
+		helper.assertTrue(result(menu).is(Dining.ALL.get(2).chair().asItem()), "a chair from the last planks, not " + result(menu));
+		// Gone in the meantime, for example thrown away.
+		inventory.clearContent();
+		menu.clicked(RESULT, 0, ContainerInput.PICKUP, player);
+		helper.assertTrue(menu.getCarried().isEmpty(), "nothing without planks, not " + menu.getCarried());
+
+		// Four counters with room for only two: the others are thrown out and not lost.
+		Item counter = Counters.ALL.getFirst().plain().asItem();
+		menu.clickMenuButton(player, 0);
+		menu.clickMenuButton(player, PIECES + 2);
+
+		for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+			inventory.setItem(slot, new ItemStack(Items.DIRT, 64));
+		}
+
+		inventory.setItem(0, new ItemStack(Items.OAK_PLANKS, 64));
+		inventory.setItem(1, new ItemStack(Items.STRIPPED_OAK_LOG, 3));
+		inventory.setItem(2, new ItemStack(counter, 62));
+		menu.broadcastChanges();
+		menu.clicked(RESULT, 0, ContainerInput.QUICK_MOVE, player);
+		helper.assertValueEqual(inventory.countItem(counter), 64, "counters that fit");
+		helper.assertValueEqual(inventory.countItem(Items.OAK_PLANKS), 60, "planks left");
+		helper.assertItemEntityCountIs(counter, BENCH, 4, 2);
+
+		helper.setBlock(BENCH, Blocks.AIR);
+		helper.assertTrue(!menu.stillValid(player), "the menu should close with the block gone");
+		player.discard();
+		helper.succeed();
+	}
+
+	private static ServerPlayer player(GameTestHelper helper) {
+		helper.setBlock(BENCH, ModBlocks.FURNITURE_WORKBENCH);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		player.setPos(Vec3.atCenterOf(helper.absolutePos(BENCH.above())));
+		return player;
+	}
+
+	private static FurnitureWorkbenchMenu menu(GameTestHelper helper, ServerPlayer player) {
+		return (FurnitureWorkbenchMenu) helper.getBlockState(BENCH).getMenuProvider(helper.getLevel(), helper.absolutePos(BENCH))
+				.createMenu(1, player.getInventory(), player);
+	}
+
+	private static ItemStack result(FurnitureWorkbenchMenu menu) {
+		return menu.slots.get(RESULT).getItem();
+	}
+}

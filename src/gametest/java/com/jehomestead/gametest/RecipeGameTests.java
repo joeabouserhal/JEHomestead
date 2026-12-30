@@ -41,8 +41,8 @@ public class RecipeGameTests {
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
 		// 9 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 36 meals, 9 sweets, 13 drinks,
-		// 19 cuts, plate, cutting board, knife, blender, glass cutter and guidebook, 3 counters in 13 woods, fridge, freezer
-		helper.assertValueEqual(count, 196L, "number of JEHomestead recipes");
+		// 19 cuts, plate, cutting board, knife, blender, glass cutter, furniture workbench and guidebook
+		helper.assertValueEqual(count, 156L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -101,7 +101,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 196, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 156, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}

@@ -1,0 +1,79 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#wool"
+	},
+	"elements": [
+		{
+			"name": "cushion",
+			"from": [
+				3,
+				8,
+				2.5
+			],
+			"to": [
+				16,
+				9.5,
+				11.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						13,
+						8
+					],
+					"texture": "#wool"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						6.5,
+						13.5,
+						8
+					],
+					"texture": "#wool"
+				},
+				"south": {
+					"uv": [
+						3,
+						6.5,
+						16,
+						8
+					],
+					"texture": "#wool"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						6.5,
+						11.5,
+						8
+					],
+					"texture": "#wool"
+				},
+				"up": {
+					"uv": [
+						3,
+						2.5,
+						16,
+						11.5
+					],
+					"texture": "#wool"
+				}
+			}
+		}
+	]
+}

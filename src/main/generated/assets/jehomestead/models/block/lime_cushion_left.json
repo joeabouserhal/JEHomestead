@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_cushion_left",
+  "textures": {
+    "wool": "minecraft:block/lime_wool"
+  }
+}

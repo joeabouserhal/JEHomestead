@@ -45,12 +45,6 @@ public class CounterGameTests {
 		helper.assertValueEqual(Counters.ALL.size(), 13, "number of woods");
 
 		for (Counters.Counter counter : Counters.ALL) {
-			Item log = counter.strippedLog().asItem();
-			Item planks = counter.planks().asItem();
-			RecipeGameTests.craft(helper, counter.plain().asItem(), 4, List.of(), log, log, Items.AIR, planks, planks, Items.AIR, planks, planks);
-			RecipeGameTests.craft(helper, counter.drawers().asItem(), 1, List.of(), counter.plain().asItem(), Items.CHEST);
-			RecipeGameTests.craft(helper, counter.doors().asItem(), 1, List.of(), Items.CHEST, counter.trapdoor().asItem(), counter.plain().asItem());
-
 			counter.blocks().forEach(block -> {
 				BlockState state = block.defaultBlockState();
 				helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_AXE), block + " should be broken with an axe");

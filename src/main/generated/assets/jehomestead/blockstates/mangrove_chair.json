@@ -1,0 +1,3203 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_middle"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_end"
+      },
+      "when": {
+        "facing": "north",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_joined"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_end"
+      },
+      "when": {
+        "facing": "north",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_joined"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion"
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_right"
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_left"
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_middle"
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion"
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_right"
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_left"
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_middle"
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion"
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_right"
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_left"
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_middle"
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion"
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_right"
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_left"
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_middle"
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion"
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_right"
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_left"
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_middle"
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion"
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_right"
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_left"
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_middle"
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion"
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_right"
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_left"
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_middle"
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion"
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_right"
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_left"
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_middle"
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion"
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_right"
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_left"
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_middle"
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion"
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_right"
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_left"
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_middle"
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion"
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_right"
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_left"
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_middle"
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion"
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_right"
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_left"
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_middle"
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion"
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_right"
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_left"
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_middle"
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion"
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_right"
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_left"
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_middle"
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion"
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_right"
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_left"
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_middle"
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion"
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "north",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_right"
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "north",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_left"
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "north",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_middle"
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "north",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_middle",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_joined",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_end",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_joined",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion",
+        "y": 90
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "east",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_right",
+        "y": 90
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "east",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_left",
+        "y": 90
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "east",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_middle",
+        "y": 90
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "east",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_middle",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_joined",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_end",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_joined",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion",
+        "y": 180
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "south",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_right",
+        "y": 180
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "south",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_left",
+        "y": 180
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "south",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_middle",
+        "y": 180
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "south",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_middle",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_left_joined",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_end",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/mangrove_chair_right_joined",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "white",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_gray",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "gray",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "black",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "brown",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "red",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "orange",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "yellow",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "lime",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "green",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "cyan",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "light_blue",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "blue",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "purple",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "magenta",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion",
+        "y": 270
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "west",
+        "left": "false",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_right",
+        "y": 270
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "west",
+        "left": "false",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_left",
+        "y": 270
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "west",
+        "left": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_cushion_middle",
+        "y": 270
+      },
+      "when": {
+        "cushion": "pink",
+        "facing": "west",
+        "left": "true",
+        "right": "true"
+      }
+    }
+  ]
+}

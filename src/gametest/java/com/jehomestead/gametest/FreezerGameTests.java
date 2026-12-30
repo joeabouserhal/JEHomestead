@@ -40,11 +40,6 @@ public class FreezerGameTests {
 
 	@GameTest
 	public void isComplete(GameTestHelper helper) {
-		for (Item cold : List.of(Items.SNOW_BLOCK, Items.ICE)) {
-			RecipeGameTests.craft(helper, ModBlocks.FREEZER_ITEM, 1, List.of(), Items.IRON_INGOT, cold, Items.IRON_INGOT,
-					Items.IRON_INGOT, Items.CHEST, Items.IRON_INGOT);
-		}
-
 		helper.assertTrue(ModBlocks.FREEZER.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), "a pickaxe should be the right tool");
 		helper.assertValueEqual(ModBlocks.FREEZER.getName().getString(), "Chest Freezer", "name");
 		helper.succeed();
