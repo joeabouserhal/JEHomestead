@@ -1,0 +1,126 @@
+package com.jeconfections.gametest;
+
+import java.util.List;
+
+import com.jeconfections.block.ModBlocks;
+import com.jeconfections.block.PlateBlock;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** Serves every food in a flat world and takes pictures, to check by eye how plates look. */
+public class PlateScreenshotTest implements FabricClientGameTest {
+	private static final int COLUMNS = 4;
+	private static final int PER_PICTURE = 8;
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			TestServerContext server = world.getServer();
+			List<String> foods = server.computeOnServer(minecraft -> BuiltInRegistries.ITEM.stream()
+					.filter(item -> PlateBlock.canHold(new ItemStack(item)))
+					.map(item -> BuiltInRegistries.ITEM.getKey(item).toString())
+					.sorted()
+					.toList());
+			server.runCommand("gamerule send_command_feedback false");
+			server.runCommand("fill -4 -60 -4 4 -60 3 minecraft:oak_planks");
+			placeAndPickUpStew(context, world);
+			// Spectators have no hand or hotbar in the way.
+			server.runCommand("gamemode spectator @p");
+			context.getInput().pressKey(options -> options.keyToggleGui);
+			server.runCommand("time set noon");
+
+			for (int start = 0; start < foods.size(); start += PER_PICTURE) {
+				List<String> served = foods.subList(start, Math.min(start + PER_PICTURE, foods.size()));
+				clear(server);
+
+				for (int i = 0; i < served.size(); i++) {
+					plate(server, i % COLUMNS - 2, i / COLUMNS - 1, "north", served.get(i));
+				}
+
+				view(context, world, "0.0 -59.35 1.1 180 48", "plates_" + (start / PER_PICTURE + 1));
+			}
+
+			// Bowls and jars stand on their own.
+			clear(server);
+			List<String> placed = List.of("bowl minecraft:mushroom_stew", "bowl minecraft:suspicious_stew", "jar minecraft:honey_bottle",
+					"bowl minecraft:rabbit_stew", "bowl minecraft:beetroot_soup", "jar jeconfections:sweet_berry_jam");
+
+			for (int i = 0; i < placed.size(); i++) {
+				String[] food = placed.get(i).split(" ");
+				server.runCommand("setblock " + (i % 3 - 1) + " -59 " + (i / 3 - 1) + " jeconfections:placed_" + food[0] + "{food:{id:\"" + food[1] + "\",count:1}}");
+			}
+
+			view(context, world, "0.5 -59.35 1.1 180 48", "placed");
+
+			// The same food should be turned a quarter further on each plate.
+			clear(server);
+			List<String> directions = List.of("north", "east", "south", "west");
+
+			for (int i = 0; i < directions.size(); i++) {
+				plate(server, i - 1, 0, directions.get(i), "jeconfections:egg_on_toast");
+			}
+
+			view(context, world, "1.0 -59.35 1.6 180 48", "plate_directions");
+		}
+	}
+
+	/** Presses the real keys, since placing depends on the client and server agreeing. */
+	private static void placeAndPickUpStew(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		BlockPos pos = new BlockPos(0, -59, 0);
+		server.runCommand("gamemode survival @p");
+		server.runCommand("tp @p 0.5 -59 1.5 180 60");
+		server.runCommand("item replace entity @p weapon.mainhand with minecraft:mushroom_stew");
+		world.getConnection().waitForChunksRender();
+		context.waitTicks(10);
+
+		context.getInput().holdKey(options -> options.keyShift);
+		context.waitTicks(5);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		check(server, pos, true, 0);
+		context.takeScreenshot("placed_by_hand");
+
+		context.getInput().releaseKey(options -> options.keyShift);
+		context.waitTicks(5);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitTicks(10);
+		check(server, pos, false, 1);
+		server.runCommand("clear @p");
+	}
+
+	private static void check(TestServerContext server, BlockPos pos, boolean placed, int held) {
+		server.runOnServer(minecraft -> {
+			boolean found = minecraft.overworld().getBlockState(pos).is(ModBlocks.PLACED_BOWL);
+			int count = minecraft.getPlayerList().getPlayers().getFirst().getInventory().countItem(Items.MUSHROOM_STEW);
+
+			if (found != placed || count != held) {
+				throw new AssertionError("Expected placed=" + placed + " and " + held + " stew held, got placed=" + found + " and " + count);
+			}
+		});
+	}
+
+	private static void clear(TestServerContext server) {
+		server.runCommand("fill -4 -59 -4 4 -59 3 minecraft:air");
+	}
+
+	private static void plate(TestServerContext server, int x, int z, String facing, String food) {
+		server.runCommand("setblock " + x + " -59 " + z + " jeconfections:plate[facing=" + facing + "]{food:{id:\"" + food + "\",count:1}}");
+	}
+
+	private static void view(ClientGameTestContext context, TestSingleplayerContext world, String position, String name) {
+		world.getServer().runCommand("tp @p " + position);
+		world.getConnection().waitForChunksRender();
+		context.waitTicks(20);
+		context.takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix().withSize(1280, 720));
+	}
+}

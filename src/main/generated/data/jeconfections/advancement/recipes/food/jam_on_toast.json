@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sweet_berry_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jeconfections:sweet_berry_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jeconfections:jam_on_toast"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sweet_berry_jam"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jeconfections:jam_on_toast"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jeconfections:block/plate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jeconfections:block/plate"
+    },
+    "facing=south": {
+      "model": "jeconfections:block/plate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jeconfections:block/plate",
+      "y": 270
+    }
+  }
+}

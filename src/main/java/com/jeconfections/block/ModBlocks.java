@@ -1,0 +1,70 @@
+package com.jeconfections.block;
+
+import com.jeconfections.JEConfections;
+
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+public final class ModBlocks {
+	private static final ResourceKey<Block> PLATE_KEY = ResourceKey.create(Registries.BLOCK, JEConfections.id("plate"));
+	private static final ResourceKey<Item> PLATE_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEConfections.id("plate"));
+
+	public static final Block PLATE = Registry.register(BuiltInRegistries.BLOCK, PLATE_KEY, new PlateBlock(BlockBehaviour.Properties.of()
+			.setId(PLATE_KEY)
+			.mapColor(MapColor.QUARTZ)
+			.sound(BlockSoundSets.DECORATED_POT)
+			.instabreak()
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED)));
+
+	public static final Item PLATE_ITEM = Registry.register(BuiltInRegistries.ITEM, PLATE_ITEM_KEY,
+			new BlockItem(PLATE, new Item.Properties().setId(PLATE_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<FoodBlockEntity> PLATE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEConfections.id("plate"), FabricBlockEntityTypeBuilder.create((pos, state) -> new FoodBlockEntity(ModBlocks.PLATE_ENTITY, pos, state), PLATE).build());
+
+	/** Stews and soups. */
+	public static final Block PLACED_BOWL = placedFood("placed_bowl", Block.box(3.5, 0, 3.5, 12.5, 3, 12.5), MapColor.WOOD, BlockSoundSets.WOOD);
+	/** Honey and jam. */
+	public static final Block PLACED_JAR = placedFood("placed_jar", Block.box(5, 0, 5, 11, 6, 11), MapColor.NONE, BlockSoundSets.GLASS);
+
+	public static final BlockEntityType<FoodBlockEntity> PLACED_FOOD_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEConfections.id("placed_food"), FabricBlockEntityTypeBuilder.create(
+					(pos, state) -> new FoodBlockEntity(ModBlocks.PLACED_FOOD_ENTITY, pos, state), PLACED_BOWL, PLACED_JAR).build());
+
+	private ModBlocks() {
+	}
+
+	private static Block placedFood(String name, VoxelShape shape, MapColor color, ResourceKey<BlockSoundSet> sounds) {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEConfections.id(name));
+		// No loot table: the block entity drops the food.
+		return Registry.register(BuiltInRegistries.BLOCK, key, new PlacedFoodBlock(shape, BlockBehaviour.Properties.of()
+				.setId(key)
+				.mapColor(color)
+				.sound(sounds)
+				.instabreak()
+				.noOcclusion()
+				.noLootTable()
+				.pushReaction(PushReaction.POPPED)));
+	}
+
+	/** Loads this class, which registers everything above, and lets players place bowls and jars. */
+	public static void initialize() {
+		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
+	}
+}

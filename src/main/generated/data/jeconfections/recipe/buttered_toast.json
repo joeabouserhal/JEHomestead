@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:toast",
+    "jeconfections:butter"
+  ],
+  "result": {
+    "id": "jeconfections:buttered_toast"
+  }
+}

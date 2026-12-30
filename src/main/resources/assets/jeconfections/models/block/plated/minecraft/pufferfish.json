@@ -1,0 +1,929 @@
+{
+	"textures": {
+		"pufferfish_belly": "jeconfections:block/plated/pufferfish_belly",
+		"pufferfish": "jeconfections:block/plated/pufferfish",
+		"white": "jeconfections:block/plated/white",
+		"eye": "jeconfections:block/plated/eye",
+		"pufferfish_fin": "jeconfections:block/plated/pufferfish_fin",
+		"particle": "jeconfections:block/plated/pufferfish_belly"
+	},
+	"elements": [
+		{
+			"name": "pufferfish_belly",
+			"from": [
+				5.25,
+				1.0,
+				5.25
+			],
+			"to": [
+				10.75,
+				2.75,
+				10.75
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					1.875,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.0,
+						5.5,
+						3.75
+					],
+					"texture": "#pufferfish_belly"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.0,
+						5.5,
+						3.75
+					],
+					"texture": "#pufferfish_belly"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						8.5,
+						10.5
+					],
+					"texture": "#pufferfish_belly"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						12.0,
+						11.5,
+						13.75
+					],
+					"texture": "#pufferfish_belly"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						12.0,
+						11.5,
+						13.75
+					],
+					"texture": "#pufferfish_belly"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				5.25,
+				2.75,
+				5.25
+			],
+			"to": [
+				10.75,
+				5.0,
+				10.75
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					3.875,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						6.0,
+						5.5,
+						8.25
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						6.0,
+						5.5,
+						8.25
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						8.5,
+						10.5
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						2.0,
+						11.5,
+						4.25
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						2.0,
+						11.5,
+						4.25
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				5.875,
+				5.0,
+				5.875
+			],
+			"to": [
+				10.125,
+				5.5,
+				10.125
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					5.25,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						8.5,
+						4.25,
+						9.0
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						8.5,
+						4.25,
+						9.0
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.25,
+						9.25
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						3.0,
+						10.25,
+						3.5
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						3.0,
+						10.25,
+						3.5
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "white",
+			"from": [
+				4.862,
+				3.1,
+				9.9527
+			],
+			"to": [
+				6.062,
+				4.3,
+				10.0527
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					5.462,
+					3.7,
+					10.0027
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.7
+					],
+					"texture": "#white"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.7
+					],
+					"texture": "#white"
+				},
+				"down": {
+					"uv": [
+						14.5,
+						10.5,
+						15.7,
+						10.6
+					],
+					"texture": "#white"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						10.5,
+						15.7,
+						10.6
+					],
+					"texture": "#white"
+				},
+				"south": {
+					"uv": [
+						2.5,
+						0.5,
+						3.7,
+						1.7
+					],
+					"texture": "#white"
+				}
+			}
+		},
+		{
+			"name": "eye",
+			"from": [
+				5.182,
+				3.3,
+				10.0527
+			],
+			"to": [
+				5.882,
+				4.0,
+				10.1527
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					5.532,
+					3.65,
+					10.1027
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.2
+					],
+					"texture": "#eye"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.2
+					],
+					"texture": "#eye"
+				},
+				"down": {
+					"uv": [
+						15.0,
+						10.5,
+						15.7,
+						10.6
+					],
+					"texture": "#eye"
+				},
+				"up": {
+					"uv": [
+						15.0,
+						10.5,
+						15.7,
+						10.6
+					],
+					"texture": "#eye"
+				},
+				"south": {
+					"uv": [
+						3.0,
+						0.0,
+						3.7,
+						0.7
+					],
+					"texture": "#eye"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				6.8291,
+				5.4,
+				5.9996
+			],
+			"to": [
+				7.4291,
+				6.0,
+				6.5996
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					7.1291,
+					5.7,
+					6.2996
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						9.5,
+						13.6,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						9.5,
+						13.6,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						2.5,
+						0.6,
+						3.1
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						3.0,
+						4.0,
+						3.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						3.0,
+						4.0,
+						3.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				5.9398,
+				5.4,
+				8.4428
+			],
+			"to": [
+				6.5398,
+				6.0,
+				9.0428
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					6.2398,
+					5.7,
+					8.7428
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						2.5,
+						9.5,
+						3.1,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						9.5,
+						3.1,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						7.5,
+						0.6,
+						8.1
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						3.0,
+						4.0,
+						3.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						3.0,
+						4.0,
+						3.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "white",
+			"from": [
+				8.0569,
+				3.1,
+				11.1156
+			],
+			"to": [
+				9.2569,
+				4.3,
+				11.2156
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.6569,
+					3.7,
+					11.1656
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.7
+					],
+					"texture": "#white"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.7
+					],
+					"texture": "#white"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						10.5,
+						7.7,
+						10.6
+					],
+					"texture": "#white"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						10.5,
+						7.7,
+						10.6
+					],
+					"texture": "#white"
+				},
+				"south": {
+					"uv": [
+						9.5,
+						0.5,
+						10.7,
+						1.7
+					],
+					"texture": "#white"
+				}
+			}
+		},
+		{
+			"name": "eye",
+			"from": [
+				8.189,
+				3.3,
+				11.1472
+			],
+			"to": [
+				8.889,
+				4.0,
+				11.2472
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.539,
+					3.65,
+					11.1972
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.2
+					],
+					"texture": "#eye"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						5.5,
+						5.6,
+						6.2
+					],
+					"texture": "#eye"
+				},
+				"down": {
+					"uv": [
+						6.0,
+						10.5,
+						6.7,
+						10.6
+					],
+					"texture": "#eye"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						10.5,
+						6.7,
+						10.6
+					],
+					"texture": "#eye"
+				},
+				"south": {
+					"uv": [
+						9.0,
+						0.0,
+						9.7,
+						0.7
+					],
+					"texture": "#eye"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				9.4602,
+				5.4,
+				6.9572
+			],
+			"to": [
+				10.0602,
+				6.0,
+				7.5572
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					9.7602,
+					5.7,
+					7.2572
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						9.5,
+						13.6,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						9.5,
+						13.6,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						2.5,
+						6.6,
+						3.1
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						9.0,
+						4.0,
+						9.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						9.0,
+						4.0,
+						9.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "pufferfish",
+			"from": [
+				8.5709,
+				5.4,
+				9.4004
+			],
+			"to": [
+				9.1709,
+				6.0,
+				10.0004
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.8709,
+					5.7,
+					9.7004
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						2.5,
+						9.5,
+						3.1,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						9.5,
+						3.1,
+						10.1
+					],
+					"texture": "#pufferfish"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						7.5,
+						6.6,
+						8.1
+					],
+					"texture": "#pufferfish"
+				},
+				"north": {
+					"uv": [
+						9.0,
+						4.0,
+						9.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				},
+				"south": {
+					"uv": [
+						9.0,
+						4.0,
+						9.6,
+						4.6
+					],
+					"texture": "#pufferfish"
+				}
+			}
+		},
+		{
+			"name": "pufferfish_fin",
+			"from": [
+				4.2246,
+				2.4,
+				6.7935
+			],
+			"to": [
+				5.6246,
+				3.8,
+				7.3935
+			],
+			"rotation": {
+				"x": -7.096,
+				"y": -18.747,
+				"z": 21.173,
+				"origin": [
+					4.9246,
+					3.1,
+					7.0935
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						0.6,
+						1.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						0.6,
+						1.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.4,
+						5.6
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.4,
+						5.6
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.4,
+						11.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.4,
+						11.4
+					],
+					"texture": "#pufferfish_fin"
+				}
+			}
+		},
+		{
+			"name": "pufferfish_fin",
+			"from": [
+				10.2386,
+				2.4,
+				8.9824
+			],
+			"to": [
+				11.6386,
+				3.8,
+				9.5824
+			],
+			"rotation": {
+				"x": 7.096,
+				"y": -18.747,
+				"z": -21.173,
+				"origin": [
+					10.9386,
+					3.1,
+					9.2824
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						0.6,
+						1.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						0.6,
+						1.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.4,
+						5.6
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.4,
+						5.6
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.4,
+						11.4
+					],
+					"texture": "#pufferfish_fin"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.4,
+						11.4
+					],
+					"texture": "#pufferfish_fin"
+				}
+			}
+		}
+	]
+}

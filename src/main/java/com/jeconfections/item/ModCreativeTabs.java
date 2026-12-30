@@ -1,0 +1,34 @@
+package com.jeconfections.item;
+
+import com.jeconfections.JEConfections;
+import com.jeconfections.block.ModBlocks;
+
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+public final class ModCreativeTabs {
+	public static final String TITLE_KEY = "itemGroup.jeconfections.foods";
+	public static final ResourceKey<CreativeModeTab> FOODS =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEConfections.id("foods"));
+
+	private ModCreativeTabs() {
+	}
+
+	public static void initialize() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, FOODS, FabricCreativeModeTab.builder()
+				.title(Component.translatable(TITLE_KEY))
+				.icon(() -> new ItemStack(ModItems.FRIED_EGG_SANDWICH))
+				.displayItems((parameters, output) -> {
+					ModItems.ALL.forEach(output::accept);
+					output.accept(ModBlocks.PLATE_ITEM);
+				})
+				.build());
+	}
+}

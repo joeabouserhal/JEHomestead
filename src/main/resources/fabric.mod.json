@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "jeconfections",
+	"version": "${version}",
+	"name": "JEConfections",
+	"description": "Cooking for Minecraft: new foods made from vanilla ingredients.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/jeconfections/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.jeconfections.JEConfections"
+		],
+		"client": [
+			"com.jeconfections.client.JEConfectionsClient"
+		],
+		"fabric-datagen": [
+			"com.jeconfections.client.datagen.JEConfectionsDataGenerator"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

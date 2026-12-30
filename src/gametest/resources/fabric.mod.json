@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "jeconfections-gametest",
+	"version": "1.0.0",
+	"name": "JEConfections Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.jeconfections.gametest.RecipeGameTests",
+			"com.jeconfections.gametest.PlateGameTests",
+			"com.jeconfections.gametest.PlacedFoodGameTests"
+		],
+		"fabric-client-gametest": [
+			"com.jeconfections.gametest.PlateScreenshotTest"
+		]
+	},
+	"depends": {
+		"jeconfections": "*"
+	}
+}
