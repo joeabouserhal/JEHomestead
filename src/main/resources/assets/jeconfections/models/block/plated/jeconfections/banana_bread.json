@@ -1,0 +1,540 @@
+{
+	"textures": {
+		"banana_bread": "jeconfections:block/plated/banana_bread",
+		"banana_slice": "jeconfections:block/plated/banana_slice",
+		"banana_bread_inside": "jeconfections:block/plated/banana_bread_inside",
+		"particle": "jeconfections:block/plated/banana_bread"
+	},
+	"elements": [
+		{
+			"name": "banana_bread",
+			"from": [
+				4.8138,
+				1.0,
+				5.5448
+			],
+			"to": [
+				12.3138,
+				3.6,
+				10.0448
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.5638,
+					2.3,
+					7.7948
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.5,
+						4.5,
+						5.1
+					],
+					"texture": "#banana_bread"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.5,
+						4.5,
+						5.1
+					],
+					"texture": "#banana_bread"
+				},
+				"down": {
+					"uv": [
+						4.0,
+						5.0,
+						11.5,
+						9.5
+					],
+					"texture": "#banana_bread"
+				},
+				"up": {
+					"uv": [
+						4.0,
+						5.0,
+						11.5,
+						9.5
+					],
+					"texture": "#banana_bread"
+				},
+				"north": {
+					"uv": [
+						7.0,
+						12.5,
+						14.5,
+						15.1
+					],
+					"texture": "#banana_bread"
+				},
+				"south": {
+					"uv": [
+						7.0,
+						12.5,
+						14.5,
+						15.1
+					],
+					"texture": "#banana_bread"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				5.1888,
+				3.6,
+				5.9198
+			],
+			"to": [
+				11.9388,
+				4.2,
+				9.6698
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.5638,
+					3.9,
+					7.7948
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						6.0,
+						3.75,
+						6.6
+					],
+					"texture": "#banana_bread"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						6.0,
+						3.75,
+						6.6
+					],
+					"texture": "#banana_bread"
+				},
+				"up": {
+					"uv": [
+						4.0,
+						5.0,
+						10.75,
+						8.75
+					],
+					"texture": "#banana_bread"
+				},
+				"north": {
+					"uv": [
+						7.0,
+						0.5,
+						13.75,
+						1.1
+					],
+					"texture": "#banana_bread"
+				},
+				"south": {
+					"uv": [
+						7.0,
+						0.5,
+						13.75,
+						1.1
+					],
+					"texture": "#banana_bread"
+				}
+			}
+		},
+		{
+			"name": "banana_slice",
+			"from": [
+				5.9344,
+				4.2,
+				7.7288
+			],
+			"to": [
+				7.4344,
+				4.4,
+				9.2288
+			],
+			"rotation": {
+				"angle": -8.0,
+				"axis": "y",
+				"origin": [
+					6.6844,
+					4.3,
+					8.4788
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				}
+			}
+		},
+		{
+			"name": "banana_slice",
+			"from": [
+				7.8138,
+				4.2,
+				7.0448
+			],
+			"to": [
+				9.3138,
+				4.4,
+				8.5448
+			],
+			"rotation": {
+				"angle": 32.0,
+				"axis": "y",
+				"origin": [
+					8.5638,
+					4.3,
+					7.7948
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				}
+			}
+		},
+		{
+			"name": "banana_slice",
+			"from": [
+				9.6932,
+				4.2,
+				6.3607
+			],
+			"to": [
+				11.1932,
+				4.4,
+				7.8607
+			],
+			"rotation": {
+				"angle": 72.0,
+				"axis": "y",
+				"origin": [
+					10.4432,
+					4.3,
+					7.1107
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						1.5,
+						0.2
+					],
+					"texture": "#banana_slice"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.5,
+						6.5
+					],
+					"texture": "#banana_slice"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.5,
+						10.2
+					],
+					"texture": "#banana_slice"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.1095,
+				1.0584,
+				7.0022
+			],
+			"to": [
+				5.0095,
+				3.8584,
+				11.5022
+			],
+			"rotation": {
+				"x": -5.032,
+				"y": 19.382,
+				"z": -14.86,
+				"origin": [
+					4.5595,
+					2.4584,
+					9.2522
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						3.0,
+						4.5,
+						5.8
+					],
+					"texture": "#banana_bread"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						3.0,
+						4.5,
+						5.8
+					],
+					"texture": "#banana_bread"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.9,
+						9.5
+					],
+					"texture": "#banana_bread"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.9,
+						9.5
+					],
+					"texture": "#banana_bread"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						13.0,
+						6.9,
+						15.8
+					],
+					"texture": "#banana_bread"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						13.0,
+						6.9,
+						15.8
+					],
+					"texture": "#banana_bread"
+				}
+			}
+		},
+		{
+			"name": "banana_bread_inside",
+			"from": [
+				4.106,
+				1.4721,
+				7.5582
+			],
+			"to": [
+				4.156,
+				3.6721,
+				11.2582
+			],
+			"rotation": {
+				"x": -5.032,
+				"y": 19.382,
+				"z": -14.86,
+				"origin": [
+					4.131,
+					2.5721,
+					9.4082
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						3.0,
+						3.7,
+						5.2
+					],
+					"texture": "#banana_bread_inside"
+				},
+				"down": {
+					"uv": [
+						2.0,
+						5.0,
+						2.05,
+						8.7
+					],
+					"texture": "#banana_bread_inside"
+				},
+				"up": {
+					"uv": [
+						2.0,
+						5.0,
+						2.05,
+						8.7
+					],
+					"texture": "#banana_bread_inside"
+				},
+				"north": {
+					"uv": [
+						5.0,
+						13.0,
+						5.05,
+						15.2
+					],
+					"texture": "#banana_bread_inside"
+				},
+				"south": {
+					"uv": [
+						5.0,
+						13.0,
+						5.05,
+						15.2
+					],
+					"texture": "#banana_bread_inside"
+				}
+			}
+		}
+	]
+}

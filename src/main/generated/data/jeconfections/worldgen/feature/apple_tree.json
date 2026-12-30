@@ -1,0 +1,9 @@
+{
+  "type": "jeconfections:grown_fruit_tree",
+  "feature": "minecraft:oak",
+  "tree": {
+    "fruit_leaves": "jeconfections:apple_leaves",
+    "leaves": "minecraft:oak_leaves",
+    "log": "minecraft:oak_log"
+  }
+}

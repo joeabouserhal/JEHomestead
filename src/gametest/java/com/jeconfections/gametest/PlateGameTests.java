@@ -36,7 +36,8 @@ public class PlateGameTests {
 				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item))
 				.toList();
 		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || item == ModItems.BUTTER || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEConfections item without a bowl or jar should be plate food");
-		helper.assertTrue(foods.size() > ModItems.ALL.size() + 30, "vanilla foods are missing, found only " + foods.size());
+		long vanilla = foods.stream().filter(item -> !ModItems.ALL.contains(item)).count();
+		helper.assertTrue(vanilla > 30, "vanilla foods are missing, found only " + vanilla);
 
 		for (Item food : foods) {
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);

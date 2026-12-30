@@ -31,16 +31,21 @@ import net.minecraft.world.phys.Vec3;
 
 /** Bowls and jars of food, which are placed without a plate. */
 public class PlacedFoodGameTests {
-	static final Map<Item, Block> FOODS = Map.of(
-			Items.MUSHROOM_STEW, ModBlocks.PLACED_BOWL,
-			Items.SUSPICIOUS_STEW, ModBlocks.PLACED_BOWL,
-			Items.RABBIT_STEW, ModBlocks.PLACED_BOWL,
-			Items.BEETROOT_SOUP, ModBlocks.PLACED_BOWL,
-			Items.HONEY_BOTTLE, ModBlocks.PLACED_JAR,
-			ModItems.PUMPKIN_SOUP, ModBlocks.PLACED_BOWL,
-			ModItems.GARDEN_SALAD, ModBlocks.PLACED_BOWL,
-			ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR,
-			ModItems.NETHER_WART_JAM, ModBlocks.PLACED_JAR);
+	static final Map<Item, Block> FOODS = Map.ofEntries(
+			Map.entry(Items.MUSHROOM_STEW, ModBlocks.PLACED_BOWL),
+			Map.entry(Items.SUSPICIOUS_STEW, ModBlocks.PLACED_BOWL),
+			Map.entry(Items.RABBIT_STEW, ModBlocks.PLACED_BOWL),
+			Map.entry(Items.BEETROOT_SOUP, ModBlocks.PLACED_BOWL),
+			Map.entry(Items.HONEY_BOTTLE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.PUMPKIN_SOUP, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.GARDEN_SALAD, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.FRESH_SALAD, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.FRUIT_SALAD, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.TOMATO_SOUP, ModBlocks.PLACED_BOWL),
+			Map.entry(ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.NETHER_WART_JAM, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.PLUM_JAM, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.ORANGE_JUICE, ModBlocks.PLACED_JAR));
 
 	private static final BlockPos FLOOR = new BlockPos(3, 1, 3);
 	private static final BlockPos ABOVE = FLOOR.above();

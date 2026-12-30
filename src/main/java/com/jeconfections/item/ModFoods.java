@@ -7,6 +7,19 @@ import net.minecraft.world.food.FoodProperties;
  * benefit is fewer bites and less inventory space rather than free hunger.
  */
 public final class ModFoods {
+	// Vegetables and fruits
+	public static final FoodProperties TOMATO = food(2, 0.3F);
+	public static final FoodProperties LETTUCE = food(1, 0.3F);
+	public static final FoodProperties ONION = food(1, 0.3F);
+	public static final FoodProperties CORN = food(2, 0.3F);
+	public static final FoodProperties BELL_PEPPER = food(2, 0.3F);
+	public static final FoodProperties CUCUMBER = food(2, 0.3F);
+	public static final FoodProperties PEAR = food(4, 0.3F);
+	public static final FoodProperties CHERRIES = food(2, 0.3F);
+	public static final FoodProperties PLUM = food(2, 0.3F);
+	public static final FoodProperties ORANGE = food(3, 0.3F);
+	public static final FoodProperties BANANA = food(4, 0.3F);
+
 	// Ingredients
 	public static final FoodProperties BREAD_SLICE = food(2, 0.6F);
 	public static final FoodProperties CHEESE = food(3, 0.4F);
@@ -15,6 +28,7 @@ public final class ModFoods {
 	public static final FoodProperties RAW_HASH_BROWN = food(1, 0.3F);
 
 	public static final FoodProperties NETHER_WART_JAM = food(4, 0.3F);
+	public static final FoodProperties PLUM_JAM = food(5, 0.3F);
 	public static final FoodProperties PIE_CRUST = food(2, 0.3F);
 
 	// Cooked
@@ -26,12 +40,15 @@ public final class ModFoods {
 
 	public static final FoodProperties ROASTED_CARROT = food(5, 0.6F);
 	public static final FoodProperties GRILLED_CACTUS = food(3, 0.4F);
+	public static final FoodProperties GRILLED_CORN = food(5, 0.6F);
+	public static final FoodProperties BAKED_PEAR = food(5, 0.5F);
 
 	// Assembled
 	public static final FoodProperties FRIED_EGG_SANDWICH = food(8, 0.6F);
 	public static final FoodProperties CHICKEN_SANDWICH = food(10, 0.7F);
 	public static final FoodProperties STEAK_SANDWICH = food(12, 0.8F);
 	public static final FoodProperties PORK_SANDWICH = food(12, 0.8F);
+	public static final FoodProperties BLT_SANDWICH = food(14, 0.8F);
 	public static final FoodProperties CHEESE_SANDWICH = food(7, 0.6F);
 	public static final FoodProperties EGG_ON_TOAST = food(7, 0.6F);
 	public static final FoodProperties BUTTERED_TOAST = food(5, 0.6F);
@@ -43,18 +60,26 @@ public final class ModFoods {
 	public static final FoodProperties KELP_ROLL = food(4, 0.5F);
 	public static final FoodProperties MUTTON_SKEWER = food(9, 0.7F);
 	public static final FoodProperties FUNGUS_SKEWER = food(4, 0.6F);
+	public static final FoodProperties VEGETABLE_SKEWER = food(5, 0.6F);
+	public static final FoodProperties STUFFED_PEPPER = food(12, 0.8F);
 	public static final FoodProperties GARDEN_SALAD = food(5, 0.6F);
+	public static final FoodProperties FRESH_SALAD = food(6, 0.6F);
+	public static final FoodProperties FRUIT_SALAD = food(12, 0.4F);
+	public static final FoodProperties TOMATO_SOUP = food(7, 0.6F);
 	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);
 	public static final FoodProperties RABBIT_POT_PIE = food(11, 0.7F);
 
 	// Sweets
 	public static final FoodProperties APPLE_PIE = food(10, 0.4F);
+	public static final FoodProperties CHERRY_PIE = food(8, 0.4F);
 	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
 	public static final FoodProperties PANCAKES = food(7, 0.5F);
 	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
+	public static final FoodProperties BANANA_BREAD = food(7, 0.5F);
 	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
+	public static final FoodProperties ORANGE_JUICE = food(8, 0.2F);
 
 	private ModFoods() {
 	}

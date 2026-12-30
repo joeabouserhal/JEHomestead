@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:orange",
+    "jeconfections:orange",
+    "jeconfections:orange",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "jeconfections:orange_juice"
+  }
+}

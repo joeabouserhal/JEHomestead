@@ -34,8 +34,8 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 8 ingredients, 6 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 7 meals, 7 sweets, 1 plate
-		helper.assertValueEqual(count, 53L, "number of JEConfections recipes");
+		// 9 ingredients, 8 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 13 meals, 10 sweets and drinks, 1 plate
+		helper.assertValueEqual(count, 69L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -51,6 +51,7 @@ public class RecipeGameTests {
 		craft(helper, ModItems.NETHER_WART_JAM, 1, List.of(),
 				Items.NETHER_WART, Items.NETHER_WART, Items.NETHER_WART, Items.SUGAR, Items.GLASS_BOTTLE);
 		craft(helper, ModItems.PIE_CRUST, 2, List.of(), Items.WHEAT, Items.WHEAT, Items.WHEAT, ModItems.BUTTER);
+		craft(helper, ModItems.PLUM_JAM, 1, List.of(), ModItems.PLUM, ModItems.PLUM, ModItems.PLUM, Items.SUGAR, Items.GLASS_BOTTLE);
 		helper.succeed();
 	}
 
@@ -76,6 +77,15 @@ public class RecipeGameTests {
 		craft(helper, ModItems.MUTTON_SKEWER, 1, List.of(), Items.COOKED_MUTTON, Items.CARROT, Items.STICK);
 		craft(helper, ModItems.FUNGUS_SKEWER, 1, List.of(), Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS, Items.STICK);
 		craft(helper, ModItems.GARDEN_SALAD, 1, List.of(), Items.CARROT, Items.BEETROOT, Items.BEETROOT, Items.DANDELION, Items.BOWL);
+		craft(helper, ModItems.BLT_SANDWICH, 1, List.of(),
+				Items.AIR, ModItems.BREAD_SLICE, Items.AIR,
+				ModItems.LETTUCE, Items.COOKED_PORKCHOP, ModItems.TOMATO,
+				Items.AIR, ModItems.BREAD_SLICE, Items.AIR);
+		craft(helper, ModItems.STUFFED_PEPPER, 1, List.of(), ModItems.BELL_PEPPER, Items.COOKED_BEEF, ModItems.CHEESE);
+		craft(helper, ModItems.VEGETABLE_SKEWER, 1, List.of(), ModItems.BELL_PEPPER, ModItems.ONION, ModItems.TOMATO, Items.STICK);
+		craft(helper, ModItems.FRESH_SALAD, 1, List.of(), ModItems.LETTUCE, ModItems.TOMATO, ModItems.CUCUMBER, ModItems.ONION, Items.BOWL);
+		craft(helper, ModItems.FRUIT_SALAD, 1, List.of(), ModItems.PEAR, ModItems.ORANGE, ModItems.BANANA, ModItems.CHERRIES, Items.BOWL);
+		craft(helper, ModItems.TOMATO_SOUP, 1, List.of(), ModItems.TOMATO, ModItems.TOMATO, ModItems.TOMATO, ModItems.ONION, Items.BOWL);
 		craft(helper, ModItems.PUMPKIN_SOUP, 1, List.of(), Items.PUMPKIN, ModItems.BUTTER, Items.BOWL);
 
 		for (Item mushroom : MUSHROOMS) {
@@ -88,6 +98,9 @@ public class RecipeGameTests {
 	@GameTest
 	public void sweets(GameTestHelper helper) {
 		craft(helper, ModItems.APPLE_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.APPLE, Items.APPLE, Items.SUGAR);
+		craft(helper, ModItems.CHERRY_PIE, 1, List.of(), ModItems.PIE_CRUST, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES, Items.SUGAR);
+		craft(helper, ModItems.BANANA_BREAD, 2, List.of(), ModItems.BANANA, ModItems.BANANA, Items.WHEAT, Items.WHEAT, Items.BLUE_EGG, Items.SUGAR);
+		craft(helper, ModItems.ORANGE_JUICE, 1, List.of(), ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE, Items.GLASS_BOTTLE);
 		craft(helper, ModItems.CHORUS_TART, 1, List.of(),
 				ModItems.PIE_CRUST, Items.POPPED_CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT, Items.SUGAR);
 		craft(helper, ModItems.PANCAKES, 2, List.of(Items.BUCKET, Items.GLASS_BOTTLE),
@@ -130,6 +143,8 @@ public class RecipeGameTests {
 		cook(helper, ModItems.RAW_HASH_BROWN, ModItems.HASH_BROWN);
 		cook(helper, ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
+		cook(helper, ModItems.CORN, ModItems.GRILLED_CORN);
+		cook(helper, ModItems.PEAR, ModItems.BAKED_PEAR);
 		cookAt(helper, RecipeType.SMELTING, Items.CACTUS, Items.DYE.pick(DyeColor.GREEN), 200);
 		cookAt(helper, RecipeType.SMOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 200);
 		cookAt(helper, RecipeType.CAMPFIRE_COOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 600);
@@ -158,14 +173,20 @@ public class RecipeGameTests {
 
 	@GameTest
 	public void eatingLeavesContainersAndSticks(GameTestHelper helper) {
-		Map<Item, Item> left = Map.of(
-				ModItems.SWEET_BERRY_JAM, Items.GLASS_BOTTLE,
-				ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE,
-				ModItems.PUMPKIN_SOUP, Items.BOWL,
-				ModItems.GARDEN_SALAD, Items.BOWL,
-				ModItems.MUTTON_SKEWER, Items.STICK,
-				ModItems.FUNGUS_SKEWER, Items.STICK,
-				ModItems.MELON_POPSICLE, Items.STICK);
+		Map<Item, Item> left = Map.ofEntries(
+				Map.entry(ModItems.SWEET_BERRY_JAM, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.PLUM_JAM, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.ORANGE_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.PUMPKIN_SOUP, Items.BOWL),
+				Map.entry(ModItems.TOMATO_SOUP, Items.BOWL),
+				Map.entry(ModItems.GARDEN_SALAD, Items.BOWL),
+				Map.entry(ModItems.FRESH_SALAD, Items.BOWL),
+				Map.entry(ModItems.FRUIT_SALAD, Items.BOWL),
+				Map.entry(ModItems.MUTTON_SKEWER, Items.STICK),
+				Map.entry(ModItems.FUNGUS_SKEWER, Items.STICK),
+				Map.entry(ModItems.VEGETABLE_SKEWER, Items.STICK),
+				Map.entry(ModItems.MELON_POPSICLE, Items.STICK));
 
 		for (Item food : ModItems.ALL) {
 			if (food != ModItems.BUTTER) {

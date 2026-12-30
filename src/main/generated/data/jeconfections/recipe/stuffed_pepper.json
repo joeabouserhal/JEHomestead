@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:bell_pepper",
+    "minecraft:cooked_beef",
+    "jeconfections:cheese"
+  ],
+  "result": {
+    "id": "jeconfections:stuffed_pepper"
+  }
+}

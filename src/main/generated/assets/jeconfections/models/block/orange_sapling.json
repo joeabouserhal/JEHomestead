@@ -1,0 +1,7 @@
+{
+  "parent": "jeconfections:block/template_fruit_sapling",
+  "textures": {
+    "cross": "minecraft:block/acacia_sapling",
+    "overlay": "jeconfections:block/orange_sapling_fruit"
+  }
+}

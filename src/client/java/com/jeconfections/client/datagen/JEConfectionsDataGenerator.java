@@ -2,6 +2,7 @@ package com.jeconfections.client.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.core.RegistrySetBuilder;
 
 public class JEConfectionsDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -9,8 +10,16 @@ public class JEConfectionsDataGenerator implements DataGeneratorEntrypoint {
 		FabricDataGenerator.Pack pack = generator.createPack();
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModItemTagProvider::new);
+		pack.addProvider(ModBlockTagProvider::new);
+		pack.addProvider(ModBiomeTagProvider::new);
+		pack.addProvider(ModWorldGenProvider::new);
 		pack.addProvider(ModBlockLootProvider::new);
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModEnglishProvider::new);
+	}
+
+	@Override
+	public void buildRegistry(RegistrySetBuilder registries) {
+		ModWorldGenProvider.build(registries);
 	}
 }

@@ -1,0 +1,9 @@
+{
+  "type": "jeconfections:grown_fruit_tree",
+  "feature": "minecraft:birch",
+  "tree": {
+    "fruit_leaves": "jeconfections:pear_leaves",
+    "leaves": "minecraft:birch_leaves",
+    "log": "minecraft:birch_log"
+  }
+}

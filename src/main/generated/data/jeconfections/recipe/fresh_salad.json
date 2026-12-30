@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:lettuce",
+    "jeconfections:tomato",
+    "jeconfections:cucumber",
+    "jeconfections:onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jeconfections:fresh_salad"
+  }
+}

@@ -1023,6 +1023,245 @@ def spider_eye(m):
         m.box("white", 0.8, 0.8, 0.1, -0.4, 2, 2.82)
 
 
+# --- From the garden ---------------------------------------------------------
+
+def round_fruit(m, skin, shine, size=5.5, height=3.75, y=0):
+    """A box with a smaller step below and above, which reads as round."""
+    m.box(skin, size - 1, 0.45, size - 1, y=y)
+    m.box(skin, size, height - 0.9, size, y=y + 0.45)
+    m.box(skin, size - 1.1, 0.45, size - 1.1, y=y + height - 0.45)
+    m.box(shine, 0.9, 0.9, 0.05, -size / 2 + 1.2, y + height * 0.5, size / 2)
+
+
+@food("jeconfections", "tomato")
+def tomato(m):
+    with m.at(yaw=20):
+        round_fruit(m, "tomato", "tomato_shine", 5.75, 3.75)
+        for yaw in (10, 100):
+            m.box("leaf", 3.2, 0.25, 0.8, y=3.7 + yaw / 1000, yaw=yaw)
+        m.box("leaf_dark", 0.6, 0.8, 0.6, y=3.9, roll=10)
+
+
+@food("jeconfections", "lettuce")
+def lettuce(m):
+    with m.at(yaw=15):
+        m.box("lettuce", 5.75, 3.5, 5.75)
+        m.box("lettuce_core", 4.25, 0.5, 4.25, y=3.5)
+        for x, z, yaw, roll in ((2.9, 0.2, 0, 14), (-2.9, -0.2, 180, 14), (0.2, 2.9, -90, 14), (-0.2, -2.9, 90, 14)):
+            m.box("lettuce", 0.5, 3.3, 4.6, x, 0.15, z, yaw=yaw, roll=-roll)
+
+
+@food("jeconfections", "onion")
+def onion(m):
+    """Leans over, with its dry neck to the side and the roots showing."""
+    with m.at(0, 0.3, 0, yaw=25):
+        m.box("onion", 4.4, 3.6, 4.4, -0.6, 0.3)
+        m.box("onion", 3.4, 4.2, 3.4, -0.6, 0)
+        m.box("onion", 3.4, 3, 5, -0.6, 0.6)
+        m.box("onion", 5, 3, 3.4, -0.6, 0.6)
+        m.box("onion", 1, 1.8, 1.8, 2.3, 1.2)
+        m.box("onion_root", 1.8, 0.8, 0.8, 3.6, 1.7, 0, roll=10)
+        m.box("onion_root", 0.3, 0.9, 0.9, -3.2, 1.6)
+
+
+def cob(m, kernels, husk):
+    with m.at(yaw=-24):
+        m.box(kernels, 6, 2.4, 2.4, 1, 0.1)
+        m.box(kernels, 1.6, 1.7, 1.7, 4.6, 0.45)
+        m.box(husk, 1.4, 1.2, 1.2, -4.6, 0.6)
+        m.box(husk, 4, 0.4, 2.6, -2.2, 0, 1.5, pitch=24, yaw=-6)
+        m.box(husk, 4, 0.4, 2.6, -2.2, 0, -1.5, pitch=-24, yaw=6)
+        m.box(husk, 3, 0.4, 2.2, -2.8, 2.35, 0, roll=6)
+
+
+@food("jeconfections", "corn")
+def corn(m):
+    cob(m, "corn", "corn_husk")
+
+
+@food("jeconfections", "grilled_corn")
+def grilled_corn(m):
+    cob(m, "grilled_corn", "dry_husk")
+    with m.at(yaw=-24):
+        for x in (0, 1.6, 3.2):
+            m.box("char", 0.5, 0.1, 2, x, 2.45)
+
+
+def pepper(m, y=0, pitch=0):
+    """Four lobes that meet in the middle."""
+    with m.at(y=y, pitch=pitch):
+        for x, z in ((-1.35, -1.35), (1.35, -1.35), (-1.35, 1.35), (1.35, 1.35)):
+            m.box("bell_pepper", 2.6, 4, 2.6, x, 0, z)
+        m.box("bell_pepper", 4.6, 3.6, 4.6, y=0.2)
+        m.box("bell_pepper_shine", 0.7, 1.5, 0.05, -1.8, 1.8, 2.65)
+
+
+@food("jeconfections", "bell_pepper")
+def bell_pepper(m):
+    with m.at(yaw=24):
+        pepper(m)
+        m.box("leaf", 1.8, 0.3, 1.8, y=3.8)
+        m.box("leaf_dark", 0.7, 1.2, 0.7, 0, 4, 0, roll=14)
+
+
+@food("jeconfections", "stuffed_pepper")
+def stuffed_pepper(m):
+    with m.at(yaw=24):
+        pepper(m)
+        m.box("cooked_beef", 4, 0.5, 4, y=3.8)
+        m.box("cheese", 3.2, 0.3, 3, 0.2, 4.3, 0.1, yaw=12)
+        m.box("cheese", 1, 1.2, 0.2, 1, 3.2, 2.7)
+
+
+@food("jeconfections", "cucumber")
+def cucumber(m):
+    with m.at(yaw=26):
+        m.box("cucumber", 8, 2.5, 2.5)
+        m.box("cucumber", 9.5, 1.7, 1.7, y=0.4)
+        for z in (-0.6, 0.6):
+            m.box("cucumber_line", 6.4, 0.05, 0.4, z * 0.4, 2.5, z)
+
+
+@food("jeconfections", "blt_sandwich")
+def blt_sandwich(m):
+    def filling(m):
+        m.box("lettuce", 8.8, 0.4, 4.1, 0, 1, 0.35)
+        m.box("bacon", 8.2, 0.4, 4, 0, 1.4, 0.3)
+        m.box("tomato", 8.4, 0.5, 4, 0, 1.8, 0.32)
+    sandwich(m, BREAD, 1.3, filling)
+
+
+@food("jeconfections", "vegetable_skewer")
+def vegetable_skewer(m):
+    skewer(m, (("bell_pepper", 1.9, 2.6), ("onion_inside", 1.4, 2.3), ("tomato", 2.1, 2.5), ("bell_pepper", 1.9, 2.6), ("onion_inside", 1.4, 2.2)))
+
+
+@food("jeconfections", "fresh_salad", folder="placed")
+def fresh_salad(m):
+    bowl(m, "lettuce", (("tomato", -1.5, 0.8, 20, 1.5), ("tomato", 1.6, -1.2, -25, 1.5), ("cucumber", 1.3, 1.3, 40, 1.5),
+                        ("cucumber", -1.4, -1.4, 15, 1.5), ("onion_inside", 0.1, -0.1, 30, 1.1)))
+    m.box("cucumber_inside", 1.1, 0.05, 1.1, 1.3, 2.6, 1.3, yaw=40)
+    m.box("cucumber_inside", 1.1, 0.05, 1.1, -1.4, 2.6, -1.4, yaw=15)
+    for x, z, yaw, roll in ((-0.4, 2, 25, 12), (0.1, -1.9, -20, -12), (2.3, 0.3, 70, 10)):
+        m.box("lettuce_core", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
+
+
+@food("jeconfections", "tomato_soup", folder="placed")
+def tomato_soup(m):
+    bowl(m, "tomato_soup", ())
+    m.box("cream", 1.8, 0.1, 1.8, 0.2, 2.35, 0.1, yaw=20)
+    m.box("leaf", 1.3, 0.2, 0.8, 0.2, 2.5, 0.1, yaw=-25, roll=8)
+
+
+# --- From the orchard --------------------------------------------------------
+
+@food("jeconfections", "pear")
+def pear(m):
+    """Lies on its side, so that its shape shows from above."""
+    with m.at(yaw=24):
+        m.box("pear", 4, 4, 4, -1.8, 0.2)
+        m.box("pear", 3.2, 4.6, 3.4, -1.8, 0)
+        m.box("pear", 3.2, 3.4, 4.6, -1.8, 0.5)
+        m.box("pear", 4.6, 3.4, 3.4, -1.8, 0.5)
+        m.box("pear", 1.5, 3, 3, 1.2, 0.4)
+        m.box("pear", 1.6, 2.2, 2.2, 2.7, 0.6)
+        m.box("pear_shine", 1, 0.05, 1, -2.4, 4.6, 0.6)
+        m.box("stem", 1.5, 0.5, 0.5, 4.2, 1.5, 0, roll=12)
+        m.box("leaf", 1.6, 0.3, 1, 4.1, 2, -0.6, yaw=30, roll=10)
+
+
+@food("jeconfections", "baked_pear")
+def baked_pear(m):
+    """Two halves with the cut side up."""
+    for x, z, yaw in ((-0.4, -2, 12), (0.4, 2, -10)):
+        with m.at(x, 0, z, yaw=yaw):
+            m.layer(".pppp... pppppp.. ppppppp. pppppp.. .pppp...", {"p": "baked_pear"}, 1.6, cell=0.85)
+            m.layer("iiii. iiiii iiii.", {"i": "baked_pear_inside"}, 0.1, 1.6, x=-0.8, cell=0.85)
+            m.box("char", 0.9, 0.05, 0.9, -1.2, 1.7)
+            m.box("stem", 1.2, 0.5, 0.5, 3, 0.7)
+
+
+@food("jeconfections", "cherries")
+def cherries(m):
+    for x, z, yaw, size in ((-2, 1, 15, 3.5), (2, 0.4, -20, 3.5)):
+        with m.at(x, 0, z, yaw=yaw):
+            round_fruit(m, "cherry", "cherry_shine", size, 3)
+    m.box("cherry_stem", 0.4, 0.4, 4.2, -1.2, 3.2, -0.9, yaw=-24, pitch=6)
+    m.box("cherry_stem", 0.4, 0.4, 3.8, 1, 3.2, -1.2, yaw=30, pitch=6)
+    m.box("leaf", 2.4, 0.3, 1.4, 1.3, 3.1, -3, yaw=15, roll=8)
+
+
+@food("jeconfections", "plum")
+def plum(m):
+    for x, z, yaw in ((-1.9, 0.9, 18), (2, -0.8, -24)):
+        with m.at(x, 0, z, yaw=yaw):
+            round_fruit(m, "plum", "plum_shine", 3.9, 3.4)
+            m.box("stem", 0.5, 0.9, 0.5, 0, 3.3, 0, roll=12)
+
+
+@food("jeconfections", "orange")
+def orange(m):
+    with m.at(yaw=18):
+        round_fruit(m, "orange", "orange_shine", 5.5, 4.25)
+        m.box("leaf_dark", 0.8, 0.3, 0.8, y=4.2)
+        m.box("leaf", 1.9, 0.3, 1.1, 1.2, 4.4, 0, roll=10, yaw=-20)
+
+
+@food("jeconfections", "banana")
+def banana(m):
+    """Two bananas that share a stem. Each is three pieces that turn a little further."""
+    for turn, z in ((0, 0.6), (-26, 0.2)):
+        with m.at(-3.6, 0, z - 1.6, yaw=turn - 6):
+            m.box("banana", 2.8, 1.7, 1.7, 1.4, 0.1, 0)
+            m.box("banana", 3, 1.9, 1.9, 4, 0, 0.35, yaw=-12)
+            m.box("banana", 2.3, 1.6, 1.6, 6.2, 0.1, 1.2, yaw=-32)
+            m.box("banana_tip", 0.7, 0.9, 0.9, 7.35, 0.4, 1.95, yaw=-32)
+    m.box("banana_tip", 1.4, 1.2, 1.4, -4, 0.4, -1.3, yaw=10)
+
+
+@food("jeconfections", "cherry_pie")
+def cherry_pie(m):
+    pie(m, "cherry_filling")
+    with m.at(y=1.6):
+        for n in (-2, 0, 2):
+            m.box("pastry_lid", 0.8, 0.2, 6.5 if n == 0 else 5.6, n)
+            m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
+
+
+@food("jeconfections", "banana_bread")
+def banana_bread(m):
+    with m.at(yaw=20):
+        m.box("banana_bread", 7.5, 2.6, 4.5, 0.6)
+        m.box("banana_bread", 6.75, 0.6, 3.75, 0.6, 2.6)
+        for x in (-1.4, 0.6, 2.6):
+            m.box("banana_slice", 1.5, 0.2, 1.5, x, 3.2, yaw=20 * x)
+        # The first slice leans against the loaf.
+        with m.at(-4, 0.1, 0, roll=-14):
+            m.box("banana_bread", 0.9, 2.8, 4.5)
+            m.box("banana_bread_inside", 0.05, 2.2, 3.7, -0.47, 0.3)
+
+
+@food("jeconfections", "fruit_salad", folder="placed")
+def fruit_salad(m):
+    bowl(m, "banana_slice", (("orange", -1.5, 0.8, 20, 1.5), ("orange", 1.5, -1.3, -25, 1.4), ("cherry", 1.3, 1.2, 40, 1.3),
+                             ("cherry", -1.3, -1.4, 15, 1.3), ("pear", 0, 0, 30, 1.4), ("banana", 0.2, 2.1, 10, 1.2), ("pear", 2.3, 0.1, 60, 1.1)))
+
+
+@food("jeconfections", "plum_jam", folder="placed")
+def plum_jam(m):
+    jam_jar(m, "plum_jam", "plum_shine")
+
+
+@food("jeconfections", "orange_juice", folder="placed")
+def orange_juice(m):
+    with m.at(yaw=20):
+        m.box("bottle_glass", 5, 0.4, 5)
+        m.box("orange_juice", 5, 3, 5, y=0.4)
+        m.box("bottle_glass", 5, 0.5, 5, y=3.4)
+        m.box("bottle_glass", 2.4, 1.6, 2.4, y=3.9)
+        m.box("cork", 1.9, 0.8, 1.9, y=5.5)
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, indent="\t") + "\n", newline="\n")

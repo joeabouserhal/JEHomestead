@@ -1,0 +1,7 @@
+{
+  "parent": "jeconfections:block/template_fruit_leaves",
+  "textures": {
+    "all": "minecraft:block/jungle_leaves",
+    "overlay": "jeconfections:block/banana_leaves_flowering"
+  }
+}

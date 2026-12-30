@@ -1,0 +1,38 @@
+package com.jeconfections.client.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import com.jeconfections.plant.ModPlants;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
+
+public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
+	public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		super(output, registries);
+	}
+
+	@Override
+	protected void addTags(HolderLookup.Provider registries) {
+		ModPlants.VEGETABLES.forEach(vegetable -> {
+			builder(BlockTags.CROPS).add(key(vegetable.crop()));
+			builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
+			builder(BlockTags.SWORD_EFFICIENT).add(key(vegetable.wild()));
+			// Like flowers and grass, these may not get in the way of a growing tree.
+			builder(BlockTags.REPLACEABLE_BY_TREES).add(key(vegetable.wild()));
+		});
+		ModPlants.FRUITS.forEach(fruit -> {
+			builder(BlockTags.LEAVES).add(key(fruit.leaves()));
+			builder(BlockTags.SAPLINGS).add(key(fruit.sapling()));
+		});
+	}
+
+	private static ResourceKey<Block> key(Block block) {
+		return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
+	}
+}

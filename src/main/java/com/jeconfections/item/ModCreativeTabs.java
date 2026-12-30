@@ -2,6 +2,7 @@ package com.jeconfections.item;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.plant.ModPlants;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 
@@ -28,6 +29,9 @@ public final class ModCreativeTabs {
 				.displayItems((parameters, output) -> {
 					ModItems.ALL.forEach(output::accept);
 					output.accept(ModBlocks.PLATE_ITEM);
+					ModPlants.VEGETABLES.forEach(vegetable -> output.accept(vegetable.seeds()));
+					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.sapling()));
+					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.leaves()));
 				})
 				.build());
 	}

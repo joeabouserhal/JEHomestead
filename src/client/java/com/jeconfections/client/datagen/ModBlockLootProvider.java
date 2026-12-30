@@ -3,11 +3,28 @@ package com.jeconfections.client.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.plant.Fruit;
+import com.jeconfections.plant.FruitLeavesBlock;
+import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
-
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	public ModBlockLootProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -17,5 +34,43 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	@Override
 	public void generate() {
 		dropSelf(ModBlocks.PLATE);
+		ModPlants.VEGETABLES.forEach(vegetable -> {
+			add(vegetable.crop(), crop(vegetable));
+			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()
+					.withPool(LootPool.lootPool().add(oneOrTwo(vegetable.food())))
+					.withPool(LootPool.lootPool().add(oneOrTwo(vegetable.seeds())))));
+		});
+		ModPlants.FRUITS.forEach(fruit -> {
+			add(fruit.leaves(), leaves(fruit));
+			dropSelf(fruit.sapling());
+		});
+	}
+
+	/** Gives the vegetable and, like vanilla's wheat, more seeds with Fortune. */
+	private LootTable.Builder crop(Vegetable vegetable) {
+		LootItemCondition.Builder ripe = has(vegetable.crop(), CropBlock.AGE, CropBlock.MAX_AGE);
+		return applyExplosionDecay(vegetable.crop(), LootTable.lootTable()
+				.withPool(LootPool.lootPool()
+						.add(oneOrTwo(vegetable.food()).when(ripe).otherwise(LootItem.lootTableItem(vegetable.seeds()))))
+				.withPool(LootPool.lootPool()
+						.when(ripe)
+						.add(LootItem.lootTableItem(vegetable.seeds())
+								.apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
+	}
+
+	/** The same as vanilla's leaves, and ripe fruit falls out no matter how they are broken. */
+	private LootTable.Builder leaves(Fruit fruit) {
+		return createLeavesDrops(fruit.leaves(), fruit.sapling(), NORMAL_LEAVES_SAPLING_CHANCES)
+				.withPool(LootPool.lootPool()
+						.when(has(fruit.leaves(), FruitLeavesBlock.AGE, FruitLeavesBlock.RIPE))
+						.add(applyExplosionDecay(fruit.leaves(), oneOrTwo(fruit.food()))));
+	}
+
+	private LootItemCondition.Builder has(Block block, IntegerProperty age, int value) {
+		return MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(age, value));
+	}
+
+	private static LootItem.Builder<?> oneOrTwo(Item item) {
+		return LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)));
 	}
 }

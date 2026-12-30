@@ -53,14 +53,16 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 			clear(server);
 			List<String> placed = List.of("bowl minecraft:mushroom_stew", "bowl minecraft:suspicious_stew", "jar minecraft:honey_bottle",
 					"bowl minecraft:rabbit_stew", "bowl minecraft:beetroot_soup", "jar jeconfections:sweet_berry_jam",
-					"bowl jeconfections:pumpkin_soup", "bowl jeconfections:garden_salad", "jar jeconfections:nether_wart_jam");
+					"bowl jeconfections:pumpkin_soup", "bowl jeconfections:garden_salad", "jar jeconfections:nether_wart_jam",
+					"bowl jeconfections:fresh_salad", "bowl jeconfections:tomato_soup", "bowl jeconfections:fruit_salad",
+					"jar jeconfections:orange_juice", "jar jeconfections:plum_jam");
 
 			for (int i = 0; i < placed.size(); i++) {
 				String[] food = placed.get(i).split(" ");
-				server.runCommand("setblock " + (i % 3 - 1) + " -59 " + (i / 3 - 2) + " jeconfections:placed_" + food[0] + "{food:{id:\"" + food[1] + "\",count:1}}");
+				server.runCommand("setblock " + (i % 5 - 2) + " -59 " + (i / 5 - 2) + " jeconfections:placed_" + food[0] + "{food:{id:\"" + food[1] + "\",count:1}}");
 			}
 
-			view(context, world, "0.5 -59.35 1.1 180 48", "placed");
+			view(context, world, "0.5 -59.0 1.4 180 50", "placed");
 
 			// The same food should be turned a quarter further on each plate.
 			clear(server);
@@ -129,7 +131,7 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 		server.runCommand("setblock " + x + " -59 " + z + " jeconfections:plate[facing=" + facing + "]{food:{id:\"" + food + "\",count:1}}");
 	}
 
-	private static void view(ClientGameTestContext context, TestSingleplayerContext world, String position, String name) {
+	static void view(ClientGameTestContext context, TestSingleplayerContext world, String position, String name) {
 		world.getServer().runCommand("tp @p " + position);
 		world.getConnection().waitForChunksRender();
 		context.waitTicks(20);

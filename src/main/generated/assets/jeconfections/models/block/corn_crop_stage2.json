@@ -1,0 +1,7 @@
+{
+  "parent": "jeconfections:block/template_tall_crop",
+  "textures": {
+    "lower": "jeconfections:block/corn_crop_stage2_bottom",
+    "upper": "jeconfections:block/corn_crop_stage2_top"
+  }
+}

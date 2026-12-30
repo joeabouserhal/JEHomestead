@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:bell_pepper",
+    "jeconfections:onion",
+    "jeconfections:tomato",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jeconfections:vegetable_skewer"
+  }
+}

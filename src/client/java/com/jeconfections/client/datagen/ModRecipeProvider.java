@@ -105,6 +105,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.BUTTER)
 					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
 					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.PLUM_JAM)
+					.requires(ModItems.PLUM, 3)
+					.requires(Items.SUGAR)
+					.requires(Items.GLASS_BOTTLE)
+					.unlockedBy(getHasName(ModItems.PLUM), has(ModItems.PLUM))
+					.save(output);
 		}
 
 		private void cooked() {
@@ -114,6 +120,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModItems.RAW_HASH_BROWN, ModItems.HASH_BROWN);
 			cook(ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 			cook(Items.CARROT, ModItems.ROASTED_CARROT);
+			cook(ModItems.CORN, ModItems.GRILLED_CORN);
+			cook(ModItems.PEAR, ModItems.BAKED_PEAR);
 			// No furnace recipe: vanilla furnaces turn cactus into green dye.
 			cookOverFire(Ingredient.of(Items.CACTUS), getHasName(Items.CACTUS), has(Items.CACTUS), ModItems.GRILLED_CACTUS);
 		}
@@ -186,6 +194,52 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(tag(ItemTags.MUSHROOMS))
 					.unlockedBy(getHasName(ModItems.PIE_CRUST), has(ModItems.PIE_CRUST))
 					.save(output);
+			shaped(RecipeCategory.FOOD, ModItems.BLT_SANDWICH)
+					.define('B', ModItems.BREAD_SLICE)
+					.define('L', ModItems.LETTUCE)
+					.define('P', Items.COOKED_PORKCHOP)
+					.define('T', ModItems.TOMATO)
+					.pattern(" B ")
+					.pattern("LPT")
+					.pattern(" B ")
+					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
+					.unlockedBy(getHasName(ModItems.TOMATO), has(ModItems.TOMATO))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.STUFFED_PEPPER)
+					.requires(ModItems.BELL_PEPPER)
+					.requires(Items.COOKED_BEEF)
+					.requires(ModItems.CHEESE)
+					.unlockedBy(getHasName(ModItems.BELL_PEPPER), has(ModItems.BELL_PEPPER))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.VEGETABLE_SKEWER)
+					.requires(ModItems.BELL_PEPPER)
+					.requires(ModItems.ONION)
+					.requires(ModItems.TOMATO)
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(ModItems.BELL_PEPPER), has(ModItems.BELL_PEPPER))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FRESH_SALAD)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.TOMATO)
+					.requires(ModItems.CUCUMBER)
+					.requires(ModItems.ONION)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FRUIT_SALAD)
+					.requires(ModItems.PEAR)
+					.requires(ModItems.ORANGE)
+					.requires(ModItems.BANANA)
+					.requires(ModItems.CHERRIES)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.CHERRIES), has(ModItems.CHERRIES))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.TOMATO_SOUP)
+					.requires(ModItems.TOMATO, 3)
+					.requires(ModItems.ONION)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.TOMATO), has(ModItems.TOMATO))
+					.save(output);
 		}
 
 		private void sweets() {
@@ -230,6 +284,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(Ingredient.of(Items.SNOWBALL, Items.ICE_BALL))
 					.requires(Items.STICK)
 					.unlockedBy(getHasName(Items.MELON_SLICE), has(Items.MELON_SLICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHERRY_PIE)
+					.requires(ModItems.PIE_CRUST)
+					.requires(ModItems.CHERRIES, 3)
+					.requires(Items.SUGAR)
+					.unlockedBy(getHasName(ModItems.CHERRIES), has(ModItems.CHERRIES))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BANANA_BREAD, 2)
+					.requires(ModItems.BANANA, 2)
+					.requires(Items.WHEAT, 2)
+					.requires(tag(ItemTags.EGGS))
+					.requires(Items.SUGAR)
+					.unlockedBy(getHasName(ModItems.BANANA), has(ModItems.BANANA))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.ORANGE_JUICE)
+					.requires(ModItems.ORANGE, 3)
+					.requires(Items.GLASS_BOTTLE)
+					.unlockedBy(getHasName(ModItems.ORANGE), has(ModItems.ORANGE))
 					.save(output);
 		}
 

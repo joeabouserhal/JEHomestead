@@ -1,17 +1,53 @@
 package com.jeconfections.client.datagen;
 
+import java.util.List;
+import java.util.Optional;
+
+import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
+import com.jeconfections.plant.Fruit;
+import com.jeconfections.plant.FruitLeavesBlock;
+import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 
 public class ModModelProvider extends FabricModelProvider {
+	private static final int[] STAGES = {0, 0, 1, 1, 2, 2, 2, 3};
+	/** The colors that vanilla gives its leaves in the inventory. */
+	private static final int FOLIAGE_COLOR = -12012264;
+	private static final int BIRCH_COLOR = -8345771;
+	private static final Vegetable CORN = ModPlants.VEGETABLES.stream().filter(vegetable -> vegetable.food() == ModItems.CORN).findFirst().orElseThrow();
+
+	private static final TextureSlot BOTTOM = TextureSlot.create("lower");
+	private static final TextureSlot TOP = TextureSlot.create("upper");
+	private static final TextureSlot OVERLAY = TextureSlot.create("overlay");
+	private static final ModelTemplate TALL_CROP = template("tall_crop", BOTTOM, TOP);
+	private static final ModelTemplate TALL_CROSS = template("tall_cross", BOTTOM, TOP);
+	private static final ModelTemplate FRUIT_LEAVES = template("fruit_leaves", TextureSlot.ALL, OVERLAY);
+	private static final ModelTemplate FRUIT_SAPLING = template("fruit_sapling", TextureSlot.CROSS, OVERLAY);
+
+	private static ModelTemplate template(String name, TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(JEConfections.id("block/template_" + name)), Optional.empty(), slots);
+	}
+
 	public ModModelProvider(FabricPackOutput output) {
 		super(output);
 	}
@@ -23,6 +59,76 @@ public class ModModelProvider extends FabricModelProvider {
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
+
+		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
+		ModPlants.FRUITS.forEach(fruit -> {
+			fruitLeaves(generators, fruit);
+			fruitSapling(generators, fruit);
+		});
+	}
+
+	/** Four pictures for eight ages, like vanilla's carrots. The wild plant looks like the ripe crop. */
+	private static void vegetable(BlockModelGenerators generators, Vegetable vegetable) {
+		Block crop = vegetable.crop();
+		Block wild = vegetable.wild();
+
+		if (crop != CORN.crop()) {
+			generators.createCropBlock(crop, CropBlock.AGE, STAGES);
+			generators.createCrossBlock(wild, BlockModelGenerators.PlantType.NOT_TINTED,
+					TextureMapping.cross(TextureMapping.getBlockTexture(crop, "_stage3")));
+			return;
+		}
+
+		generators.registerSimpleFlatItemModel(crop.asItem());
+		List<Identifier> models = List.of(
+				ModelTemplates.CROP.createWithSuffix(crop, "_stage0", TextureMapping.crop(TextureMapping.getBlockTexture(crop, "_stage0")), generators.modelOutput),
+				ModelTemplates.CROP.createWithSuffix(crop, "_stage1", TextureMapping.crop(TextureMapping.getBlockTexture(crop, "_stage1")), generators.modelOutput),
+				TALL_CROP.createWithSuffix(crop, "_stage2", tall(crop, "_stage2"), generators.modelOutput),
+				TALL_CROP.createWithSuffix(crop, "_stage3", tall(crop, "_stage3"), generators.modelOutput));
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(crop).with(PropertyDispatch.initial(CropBlock.AGE)
+				.generate(age -> BlockModelGenerators.plainVariant(models.get(STAGES[age])))));
+		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(wild,
+				BlockModelGenerators.plainVariant(TALL_CROSS.create(wild, tall(crop, "_stage3"), generators.modelOutput))));
+	}
+
+	private static TextureMapping tall(Block crop, String stage) {
+		return new TextureMapping()
+				.put(BOTTOM, TextureMapping.getBlockTexture(crop, stage + "_bottom"))
+				.put(TOP, TextureMapping.getBlockTexture(crop, stage + "_top"));
+	}
+
+	/** Vanilla's own leaves, with flowers or fruit drawn on top. */
+	private static void fruitLeaves(BlockModelGenerators generators, Fruit fruit) {
+		Identifier bare = ModelLocationUtils.getModelLocation(fruit.treeLeaves());
+		Identifier flowering = overlay(generators, fruit, "_flowering");
+		Identifier ripe = overlay(generators, fruit, "_ripe");
+		List<Identifier> models = List.of(bare, flowering, ripe);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(fruit.leaves()).with(PropertyDispatch.initial(FruitLeavesBlock.AGE)
+				.generate(age -> BlockModelGenerators.plainVariant(models.get(age)))));
+
+		if (fruit.treeLeaves() == Blocks.CHERRY_LEAVES) {
+			generators.registerSimpleItemModel(fruit.leaves(), ripe);
+		} else {
+			generators.registerSimpleTintedItemModel(fruit.leaves(), ripe,
+					ItemModelUtils.constantTint(fruit.treeLeaves() == Blocks.BIRCH_LEAVES ? BIRCH_COLOR : FOLIAGE_COLOR));
+		}
+	}
+
+	/** Vanilla's own sapling, with fruit drawn on top. */
+	private static void fruitSapling(BlockModelGenerators generators, Fruit fruit) {
+		Material sapling = TextureMapping.getBlockTexture(fruit.treeSapling());
+		Material drawnFruit = TextureMapping.getBlockTexture(fruit.sapling(), "_fruit");
+		Identifier model = FRUIT_SAPLING.create(fruit.sapling(), new TextureMapping()
+				.put(TextureSlot.CROSS, sapling)
+				.put(OVERLAY, drawnFruit), generators.modelOutput);
+		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(fruit.sapling(), BlockModelGenerators.plainVariant(model)));
+		generators.registerSimpleItemModel(fruit.sapling().asItem(), generators.createTwoLayeredItemModel(fruit.sapling().asItem(), sapling, drawnFruit));
+	}
+
+	private static Identifier overlay(BlockModelGenerators generators, Fruit fruit, String stage) {
+		return FRUIT_LEAVES.createWithSuffix(fruit.leaves(), stage, new TextureMapping()
+				.put(TextureSlot.ALL, TextureMapping.getBlockTexture(fruit.treeLeaves()))
+				.put(OVERLAY, TextureMapping.getBlockTexture(fruit.leaves(), stage)), generators.modelOutput);
 	}
 
 	@Override

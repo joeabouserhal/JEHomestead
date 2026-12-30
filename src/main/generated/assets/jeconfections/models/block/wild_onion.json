@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jeconfections:block/onion_crop_stage3"
+  }
+}

@@ -1,0 +1,484 @@
+{
+	"textures": {
+		"stick": "jeconfections:block/plated/stick",
+		"bell_pepper": "jeconfections:block/plated/bell_pepper",
+		"onion_inside": "jeconfections:block/plated/onion_inside",
+		"tomato": "jeconfections:block/plated/tomato",
+		"particle": "jeconfections:block/plated/stick"
+	},
+	"elements": [
+		{
+			"name": "stick",
+			"from": [
+				2.25,
+				2.0,
+				7.7
+			],
+			"to": [
+				13.75,
+				2.6,
+				8.3
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					2.3,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.5,
+						0.6,
+						3.1
+					],
+					"texture": "#stick"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.5,
+						0.6,
+						3.1
+					],
+					"texture": "#stick"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						14.5,
+						5.6
+					],
+					"texture": "#stick"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						14.5,
+						5.6
+					],
+					"texture": "#stick"
+				},
+				"north": {
+					"uv": [
+						1.5,
+						12.5,
+						13.0,
+						13.1
+					],
+					"texture": "#stick"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						12.5,
+						13.0,
+						13.1
+					],
+					"texture": "#stick"
+				}
+			}
+		},
+		{
+			"name": "bell_pepper",
+			"from": [
+				4.123,
+				1.0,
+				8.2962
+			],
+			"to": [
+				5.873,
+				3.6,
+				10.8962
+			],
+			"rotation": {
+				"x": -6.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					4.998,
+					2.3,
+					9.5962
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.75,
+						7.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.75,
+						7.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.75,
+						12.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.75,
+						12.6
+					],
+					"texture": "#bell_pepper"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				5.8298,
+				1.15,
+				7.6716
+			],
+			"to": [
+				7.0798,
+				3.45,
+				9.9716
+			],
+			"rotation": {
+				"x": 5.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					6.4548,
+					2.3,
+					8.8216
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#onion_inside"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.25,
+						7.3
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.25,
+						7.3
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.25,
+						12.3
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.25,
+						12.3
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "tomato",
+			"from": [
+				7.025,
+				1.05,
+				6.75
+			],
+			"to": [
+				8.975,
+				3.55,
+				9.25
+			],
+			"rotation": {
+				"x": -3.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					8.0,
+					2.3,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.5,
+						2.5
+					],
+					"texture": "#tomato"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.5,
+						2.5
+					],
+					"texture": "#tomato"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.5
+					],
+					"texture": "#tomato"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.5
+					],
+					"texture": "#tomato"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.5
+					],
+					"texture": "#tomato"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.5
+					],
+					"texture": "#tomato"
+				}
+			}
+		},
+		{
+			"name": "bell_pepper",
+			"from": [
+				8.8909,
+				1.0,
+				5.7611
+			],
+			"to": [
+				10.6409,
+				3.6,
+				8.3611
+			],
+			"rotation": {
+				"x": 7.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					9.7659,
+					2.3,
+					7.0611
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.75,
+						7.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.75,
+						7.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.75,
+						12.6
+					],
+					"texture": "#bell_pepper"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.75,
+						12.6
+					],
+					"texture": "#bell_pepper"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				10.5978,
+				1.2,
+				5.1864
+			],
+			"to": [
+				11.8478,
+				3.4,
+				7.3864
+			],
+			"rotation": {
+				"x": -5.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					11.2228,
+					2.3,
+					6.2864
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.2,
+						2.2
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.2,
+						2.2
+					],
+					"texture": "#onion_inside"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.25,
+						7.2
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.25,
+						7.2
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.25,
+						12.2
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.25,
+						12.2
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jeconfections:bread_slice",
+    "L": "jeconfections:lettuce",
+    "P": "minecraft:cooked_porkchop",
+    "T": "jeconfections:tomato"
+  },
+  "pattern": [
+    " B ",
+    "LPT",
+    " B "
+  ],
+  "result": {
+    "id": "jeconfections:blt_sandwich"
+  }
+}

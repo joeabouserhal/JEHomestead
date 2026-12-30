@@ -5,6 +5,9 @@ import java.util.concurrent.CompletableFuture;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModCreativeTabs;
 import com.jeconfections.item.ModItems;
+import com.jeconfections.plant.Fruit;
+import com.jeconfections.plant.ModPlants;
+import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -20,6 +23,18 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 	public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder builder) {
 		builder.add(ModCreativeTabs.TITLE_KEY, "JEConfections");
 
+		builder.add(ModItems.TOMATO, "Tomato");
+		builder.add(ModItems.LETTUCE, "Lettuce");
+		builder.add(ModItems.ONION, "Onion");
+		builder.add(ModItems.CORN, "Corn");
+		builder.add(ModItems.BELL_PEPPER, "Bell Pepper");
+		builder.add(ModItems.CUCUMBER, "Cucumber");
+		builder.add(ModItems.PEAR, "Pear");
+		builder.add(ModItems.CHERRIES, "Cherries");
+		builder.add(ModItems.PLUM, "Plum");
+		builder.add(ModItems.ORANGE, "Orange");
+		builder.add(ModItems.BANANA, "Banana");
+
 		builder.add(ModItems.BREAD_SLICE, "Bread Slice");
 		builder.add(ModItems.BUTTER, "Butter");
 		builder.add(ModItems.CHEESE, "Cheese");
@@ -27,6 +42,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.RAW_FRIES, "Raw Fries");
 		builder.add(ModItems.RAW_HASH_BROWN, "Raw Hash Brown");
 		builder.add(ModItems.NETHER_WART_JAM, "Nether Wart Jam");
+		builder.add(ModItems.PLUM_JAM, "Plum Jam");
 		builder.add(ModItems.PIE_CRUST, "Pie Crust");
 
 		builder.add(ModItems.FRIED_EGG, "Fried Egg");
@@ -35,6 +51,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.HASH_BROWN, "Hash Brown");
 		builder.add(ModItems.ROASTED_CARROT, "Roasted Carrot");
 		builder.add(ModItems.GRILLED_CACTUS, "Grilled Cactus");
+		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
+		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
 
 		builder.add(ModItems.BUTTERED_TOAST, "Buttered Toast");
 		builder.add(ModItems.JAM_ON_TOAST, "Jam on Toast");
@@ -43,6 +61,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHICKEN_SANDWICH, "Chicken Sandwich");
 		builder.add(ModItems.STEAK_SANDWICH, "Steak Sandwich");
 		builder.add(ModItems.PORK_SANDWICH, "Pork Sandwich");
+		builder.add(ModItems.BLT_SANDWICH, "BLT Sandwich");
 		builder.add(ModItems.CHEESE_SANDWICH, "Cheese Sandwich");
 		builder.add(ModItems.GRILLED_CHEESE, "Grilled Cheese");
 		builder.add(ModItems.MUSHROOMS_ON_TOAST, "Mushrooms on Toast");
@@ -51,20 +70,54 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.KELP_ROLL, "Kelp Roll");
 		builder.add(ModItems.MUTTON_SKEWER, "Mutton Skewer");
 		builder.add(ModItems.FUNGUS_SKEWER, "Fungus Skewer");
+		builder.add(ModItems.VEGETABLE_SKEWER, "Vegetable Skewer");
+		builder.add(ModItems.STUFFED_PEPPER, "Stuffed Pepper");
 		builder.add(ModItems.GARDEN_SALAD, "Garden Salad");
+		builder.add(ModItems.FRESH_SALAD, "Fresh Salad");
+		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
+		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
 		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");
 		builder.add(ModItems.RABBIT_POT_PIE, "Rabbit Pot Pie");
 
 		builder.add(ModItems.APPLE_PIE, "Apple Pie");
+		builder.add(ModItems.CHERRY_PIE, "Cherry Pie");
 		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
 		builder.add(ModItems.PANCAKES, "Pancakes");
 		builder.add(ModItems.HONEY_BUN, "Honey Bun");
 		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
+		builder.add(ModItems.BANANA_BREAD, "Banana Bread");
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
+		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
 
 		builder.add(ModBlocks.PLATE, "Plate");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");
 		builder.add(ModBlocks.PLACED_JAR, "Jar of Food");
+
+		vegetable(builder, "tomato", "Tomato Seeds", "Tomatoes");
+		vegetable(builder, "lettuce", "Lettuce Seeds", "Lettuce");
+		vegetable(builder, "onion", "Onion Seeds", "Onions");
+		vegetable(builder, "corn", "Corn Kernels", "Corn");
+		vegetable(builder, "bell_pepper", "Bell Pepper Seeds", "Bell Peppers");
+		vegetable(builder, "cucumber", "Cucumber Seeds", "Cucumbers");
+		fruit(builder, "apple", "Apple");
+		fruit(builder, "pear", "Pear");
+		fruit(builder, "sweet_cherry", "Sweet Cherry");
+		fruit(builder, "plum", "Plum");
+		fruit(builder, "orange", "Orange");
+		fruit(builder, "banana", "Banana");
+	}
+
+	private static void vegetable(TranslationBuilder builder, String name, String seeds, String plants) {
+		Vegetable vegetable = ModPlants.VEGETABLES.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+		builder.add(vegetable.seeds(), seeds);
+		builder.add(vegetable.crop(), plants);
+		builder.add(vegetable.wild(), "Wild " + plants);
+	}
+
+	private static void fruit(TranslationBuilder builder, String name, String title) {
+		Fruit fruit = ModPlants.FRUITS.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+		builder.add(fruit.leaves(), title + " Leaves");
+		builder.add(fruit.sapling(), title + " Sapling");
 	}
 }
