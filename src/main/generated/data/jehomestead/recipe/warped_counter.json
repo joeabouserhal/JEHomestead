@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:warped_planks",
+    "S": "minecraft:stripped_warped_stem"
+  },
+  "pattern": [
+    "SS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:warped_counter"
+  }
+}

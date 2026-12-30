@@ -1,9 +1,0 @@
-{
-  "type": "jeconfections:cutting",
-  "ingredient": "minecraft:carrot",
-  "result": {
-    "count": 3,
-    "id": "jeconfections:carrot_sticks"
-  },
-  "show_notification": false
-}

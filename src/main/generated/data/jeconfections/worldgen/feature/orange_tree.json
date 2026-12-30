@@ -1,9 +1,0 @@
-{
-  "type": "jeconfections:grown_fruit_tree",
-  "feature": "minecraft:acacia",
-  "tree": {
-    "fruit_leaves": "jeconfections:orange_leaves",
-    "leaves": "minecraft:acacia_leaves",
-    "log": "minecraft:acacia_log"
-  }
-}

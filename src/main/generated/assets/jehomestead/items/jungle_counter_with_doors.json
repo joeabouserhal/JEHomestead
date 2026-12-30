@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "jehomestead:block/jungle_counter_with_doors",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -4934476
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -9803158
+      }
+    ]
+  }
+}

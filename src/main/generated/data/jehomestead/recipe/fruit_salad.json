@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:pear",
+    "jehomestead:orange",
+    "jehomestead:banana",
+    "jehomestead:cherries",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:fruit_salad"
+  }
+}

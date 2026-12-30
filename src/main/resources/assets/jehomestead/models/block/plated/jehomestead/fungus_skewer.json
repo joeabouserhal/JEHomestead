@@ -1,0 +1,718 @@
+{
+	"textures": {
+		"stick": "jehomestead:block/plated/stick",
+		"crimson_fungus": "jehomestead:block/plated/crimson_fungus",
+		"warped_fungus": "jehomestead:block/plated/warped_fungus",
+		"crimson_fungus_spot": "jehomestead:block/plated/crimson_fungus_spot",
+		"warped_fungus_spot": "jehomestead:block/plated/warped_fungus_spot",
+		"particle": "jehomestead:block/plated/stick"
+	},
+	"elements": [
+		{
+			"name": "stick",
+			"from": [
+				2.25,
+				2.0,
+				7.7
+			],
+			"to": [
+				13.75,
+				2.6,
+				8.3
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					2.3,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.5,
+						0.6,
+						3.1
+					],
+					"texture": "#stick"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.5,
+						0.6,
+						3.1
+					],
+					"texture": "#stick"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						14.5,
+						5.6
+					],
+					"texture": "#stick"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						14.5,
+						5.6
+					],
+					"texture": "#stick"
+				},
+				"north": {
+					"uv": [
+						1.5,
+						12.5,
+						13.0,
+						13.1
+					],
+					"texture": "#stick"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						12.5,
+						13.0,
+						13.1
+					],
+					"texture": "#stick"
+				}
+			}
+		},
+		{
+			"name": "crimson_fungus",
+			"from": [
+				4.0554,
+				1.0,
+				8.2258
+			],
+			"to": [
+				6.2054,
+				3.6,
+				10.8258
+			],
+			"rotation": {
+				"x": -6.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					5.1304,
+					2.3,
+					9.5258
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.15,
+						7.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.15,
+						7.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						8.15,
+						12.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						8.15,
+						12.6
+					],
+					"texture": "#crimson_fungus"
+				}
+			}
+		},
+		{
+			"name": "warped_fungus",
+			"from": [
+				6.0979,
+				1.15,
+				7.3429
+			],
+			"to": [
+				8.0479,
+				3.45,
+				9.6429
+			],
+			"rotation": {
+				"x": 5.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					7.0729,
+					2.3,
+					8.4929
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.3
+					],
+					"texture": "#warped_fungus"
+				}
+			}
+		},
+		{
+			"name": "crimson_fungus",
+			"from": [
+				7.9404,
+				1.0,
+				6.1601
+			],
+			"to": [
+				10.0904,
+				3.6,
+				8.7601
+			],
+			"rotation": {
+				"x": -3.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					9.0154,
+					2.3,
+					7.4601
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.6,
+						2.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.15,
+						7.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.15,
+						7.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						8.15,
+						12.6
+					],
+					"texture": "#crimson_fungus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						8.15,
+						12.6
+					],
+					"texture": "#crimson_fungus"
+				}
+			}
+		},
+		{
+			"name": "warped_fungus",
+			"from": [
+				9.9829,
+				1.15,
+				5.2773
+			],
+			"to": [
+				11.9329,
+				3.45,
+				7.5773
+			],
+			"rotation": {
+				"x": 7.0,
+				"y": 28.0,
+				"z": 0.0,
+				"origin": [
+					10.9579,
+					2.3,
+					6.4273
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						2.3,
+						2.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.95,
+						7.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.3
+					],
+					"texture": "#warped_fungus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						7.95,
+						12.3
+					],
+					"texture": "#warped_fungus"
+				}
+			}
+		},
+		{
+			"name": "crimson_fungus_spot",
+			"from": [
+				4.921,
+				3.55,
+				9.5907
+			],
+			"to": [
+				5.721,
+				3.67,
+				10.3907
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					5.321,
+					3.61,
+					9.9907
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.0,
+						5.0,
+						1.8,
+						5.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"east": {
+					"uv": [
+						1.0,
+						5.0,
+						1.8,
+						5.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"down": {
+					"uv": [
+						11.5,
+						6.0,
+						12.3,
+						6.8
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"up": {
+					"uv": [
+						11.5,
+						6.0,
+						12.3,
+						6.8
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"north": {
+					"uv": [
+						14.5,
+						15.0,
+						15.3,
+						15.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"south": {
+					"uv": [
+						14.5,
+						15.0,
+						15.3,
+						15.12
+					],
+					"texture": "#crimson_fungus_spot"
+				}
+			}
+		},
+		{
+			"name": "crimson_fungus_spot",
+			"from": [
+				8.3835,
+				3.55,
+				6.7304
+			],
+			"to": [
+				9.1835,
+				3.67,
+				7.5304
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					8.7835,
+					3.61,
+					7.1304
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						14.5,
+						5.0,
+						15.3,
+						5.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						5.0,
+						15.3,
+						5.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"down": {
+					"uv": [
+						5.0,
+						4.0,
+						5.8,
+						4.8
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"up": {
+					"uv": [
+						5.0,
+						4.0,
+						5.8,
+						4.8
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"north": {
+					"uv": [
+						8.0,
+						15.0,
+						8.8,
+						15.12
+					],
+					"texture": "#crimson_fungus_spot"
+				},
+				"south": {
+					"uv": [
+						8.0,
+						15.0,
+						8.8,
+						15.12
+					],
+					"texture": "#crimson_fungus_spot"
+				}
+			}
+		},
+		{
+			"name": "warped_fungus_spot",
+			"from": [
+				6.5879,
+				3.4,
+				7.9515
+			],
+			"to": [
+				7.1879,
+				3.52,
+				8.5515
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					6.8879,
+					3.46,
+					8.2515
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						15.0,
+						5.0,
+						15.6,
+						5.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"east": {
+					"uv": [
+						15.0,
+						5.0,
+						15.6,
+						5.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"down": {
+					"uv": [
+						1.0,
+						4.5,
+						1.6,
+						5.1
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"up": {
+					"uv": [
+						1.0,
+						4.5,
+						1.6,
+						5.1
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"north": {
+					"uv": [
+						4.0,
+						15.0,
+						4.6,
+						15.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"south": {
+					"uv": [
+						4.0,
+						15.0,
+						4.6,
+						15.12
+					],
+					"texture": "#warped_fungus_spot"
+				}
+			}
+		},
+		{
+			"name": "warped_fungus_spot",
+			"from": [
+				10.7546,
+				3.4,
+				6.4156
+			],
+			"to": [
+				11.3546,
+				3.52,
+				7.0156
+			],
+			"rotation": {
+				"angle": 28.0,
+				"axis": "y",
+				"origin": [
+					11.0546,
+					3.46,
+					6.7156
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.5,
+						5.0,
+						1.1,
+						5.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						5.0,
+						1.1,
+						5.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"down": {
+					"uv": [
+						9.5,
+						5.5,
+						10.1,
+						6.1
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"up": {
+					"uv": [
+						9.5,
+						5.5,
+						10.1,
+						6.1
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"north": {
+					"uv": [
+						12.5,
+						15.0,
+						13.1,
+						15.12
+					],
+					"texture": "#warped_fungus_spot"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						15.0,
+						13.1,
+						15.12
+					],
+					"texture": "#warped_fungus_spot"
+				}
+			}
+		}
+	]
+}

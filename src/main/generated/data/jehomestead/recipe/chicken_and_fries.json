@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:chicken_strip",
+    "jehomestead:chicken_strip",
+    "jehomestead:fries"
+  ],
+  "result": {
+    "id": "jehomestead:chicken_and_fries"
+  }
+}

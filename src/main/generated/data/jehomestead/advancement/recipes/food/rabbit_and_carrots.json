@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rabbit_leg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:rabbit_leg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:rabbit_and_carrots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rabbit_leg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:rabbit_and_carrots"
+    ]
+  }
+}

@@ -1,10 +1,10 @@
 {
   "values": [
-    "jeconfections:tomato_crop",
-    "jeconfections:lettuce_crop",
-    "jeconfections:onion_crop",
-    "jeconfections:corn_crop",
-    "jeconfections:bell_pepper_crop",
-    "jeconfections:cucumber_crop"
+    "jehomestead:tomato_crop",
+    "jehomestead:lettuce_crop",
+    "jehomestead:onion_crop",
+    "jehomestead:corn_crop",
+    "jehomestead:bell_pepper_crop",
+    "jehomestead:cucumber_crop"
   ]
 }

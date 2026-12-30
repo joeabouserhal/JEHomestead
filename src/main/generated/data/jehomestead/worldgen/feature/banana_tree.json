@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:grown_fruit_tree",
+  "feature": "minecraft:jungle_tree_no_vine",
+  "tree": {
+    "fruit_leaves": "jehomestead:banana_leaves",
+    "leaves": "minecraft:jungle_leaves",
+    "log": "minecraft:jungle_log"
+  }
+}

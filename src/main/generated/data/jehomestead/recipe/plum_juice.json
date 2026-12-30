@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:plum",
+    "jehomestead:plum",
+    "jehomestead:plum"
+  ],
+  "result": {
+    "id": "jehomestead:plum_juice"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cooked_rice",
+    "jehomestead:fried_egg",
+    "jehomestead:carrot_sticks",
+    "jehomestead:onion_slices",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:fried_rice"
+  }
+}

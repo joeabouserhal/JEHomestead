@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:carrot",
+    "minecraft:beetroot",
+    "minecraft:beetroot",
+    "minecraft:dandelion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:garden_salad"
+  }
+}

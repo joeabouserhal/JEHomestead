@@ -1,0 +1,31 @@
+{
+  "parent": "jehomestead:root",
+  "criteria": {
+    "planted": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "jehomestead:rice_crop"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.plant_rice.description"
+    },
+    "icon": {
+      "id": "jehomestead:rice"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.plant_rice.title"
+    }
+  },
+  "requirements": [
+    [
+      "planted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

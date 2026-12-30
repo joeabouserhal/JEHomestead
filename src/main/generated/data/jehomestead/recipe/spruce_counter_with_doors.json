@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:spruce_counter",
+    "minecraft:chest",
+    "minecraft:spruce_trapdoor"
+  ],
+  "result": {
+    "id": "jehomestead:spruce_counter_with_doors"
+  }
+}

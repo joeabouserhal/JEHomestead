@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "minecraft:apple",
+    "minecraft:apple",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "jehomestead:apple_juice"
+  }
+}

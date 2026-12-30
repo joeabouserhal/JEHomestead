@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:orange",
+    "jehomestead:banana",
+    "minecraft:melon_slice"
+  ],
+  "result": {
+    "id": "jehomestead:tropical_smoothie"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_salmon_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:raw_salmon_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:salmon_slice"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_salmon_slice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:salmon_slice"
+    ]
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "jeconfections:block/bell_pepper_crop_stage3"
-  }
-}

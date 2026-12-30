@@ -1,0 +1,47 @@
+package com.jehomestead.client.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import com.jehomestead.block.Counters;
+import com.jehomestead.block.ModBlocks;
+import com.jehomestead.plant.ModPlants;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Block;
+
+public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
+	public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		super(output, registries);
+	}
+
+	@Override
+	protected void addTags(HolderLookup.Provider registries) {
+		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD));
+		Counters.blocks().forEach(counter -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(counter)));
+		Counters.storageBlocks().forEach(counter -> builder(BlockTags.GUARDED_BY_PIGLINS).add(key(counter)));
+		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER));
+		ModPlants.VEGETABLES.forEach(vegetable -> {
+			builder(BlockTags.CROPS).add(key(vegetable.crop()));
+			builder(BlockTags.SWORD_EFFICIENT).add(key(vegetable.wild()));
+			// Like flowers and grass, these may not get in the way of a growing tree.
+			builder(BlockTags.REPLACEABLE_BY_TREES).add(key(vegetable.wild()));
+
+			if (!vegetable.growsInWater()) {
+				builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
+			}
+		});
+		ModPlants.FRUITS.forEach(fruit -> {
+			builder(BlockTags.LEAVES).add(key(fruit.leaves()));
+			builder(BlockTags.SAPLINGS).add(key(fruit.sapling()));
+		});
+	}
+
+	private static ResourceKey<Block> key(Block block) {
+		return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
+	}
+}

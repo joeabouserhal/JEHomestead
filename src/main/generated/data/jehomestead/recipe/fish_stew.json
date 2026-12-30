@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cod_fillet",
+    "jehomestead:salmon_slice",
+    "jehomestead:tomato_slices",
+    "jehomestead:onion_slices",
+    "jehomestead:carrot_sticks",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:fish_stew"
+  }
+}

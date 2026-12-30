@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:burger_bun",
+    "jehomestead:cod_fillet",
+    "jehomestead:tomato_slices",
+    "jehomestead:lettuce"
+  ],
+  "result": {
+    "id": "jehomestead:fish_burger"
+  }
+}

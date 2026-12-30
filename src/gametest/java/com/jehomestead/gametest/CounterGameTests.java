@@ -1,0 +1,196 @@
+package com.jehomestead.gametest;
+
+import java.util.List;
+import java.util.stream.IntStream;
+
+import com.jehomestead.block.CabinetBlockEntity;
+import com.jehomestead.block.CounterBlock;
+import com.jehomestead.block.Counters;
+import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PlateBlock;
+import com.jehomestead.block.StorageCounterBlock;
+import com.jehomestead.block.StorageMenu;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+public class CounterGameTests {
+	private static final BlockPos COUNTER = new BlockPos(3, 3, 3);
+	private static final List<Block> STORAGE = List.of(Counters.ALL.getFirst().drawers(), Counters.ALL.getFirst().doors());
+
+	@GameTest
+	public void everyWoodIsComplete(GameTestHelper helper) {
+		helper.assertValueEqual(Counters.ALL.size(), 13, "number of woods");
+
+		for (Counters.Counter counter : Counters.ALL) {
+			Item log = counter.strippedLog().asItem();
+			Item planks = counter.planks().asItem();
+			RecipeGameTests.craft(helper, counter.plain().asItem(), 4, List.of(), log, log, Items.AIR, planks, planks, Items.AIR, planks, planks);
+			RecipeGameTests.craft(helper, counter.drawers().asItem(), 1, List.of(), counter.plain().asItem(), Items.CHEST);
+			RecipeGameTests.craft(helper, counter.doors().asItem(), 1, List.of(), Items.CHEST, counter.trapdoor().asItem(), counter.plain().asItem());
+
+			counter.blocks().forEach(block -> {
+				BlockState state = block.defaultBlockState();
+				helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_AXE), block + " should be broken with an axe");
+				helper.assertValueEqual(state.ignitedByLava(), counter.planks().defaultBlockState().ignitedByLava(), block + " burns");
+				List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(COUNTER), null, null, ItemStack.EMPTY);
+				helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()), block + " drops " + drops);
+				helper.assertTrue(!block.getName().getString().startsWith("block."), block + " has no name");
+			});
+		}
+
+		helper.succeed();
+	}
+
+	/** The top is flat, so plates can stand on it whichever way the counter faces. */
+	@GameTest
+	public void thingsStandOnTop(GameTestHelper helper) {
+		Counters.ALL.getFirst().blocks().forEach(block -> {
+			for (Direction direction : Direction.Plane.HORIZONTAL) {
+				helper.setBlock(COUNTER, block.defaultBlockState().setValue(CounterBlock.FACING, direction));
+				helper.setBlock(COUNTER.above(), ModBlocks.PLATE.defaultBlockState().setValue(PlateBlock.FACING, direction));
+				helper.assertTrue(helper.getBlockState(COUNTER).isFaceSturdy(helper.getLevel(), helper.absolutePos(COUNTER), Direction.UP), "the top should be solid");
+				helper.assertTrue(helper.getBlockState(COUNTER.above()).canSurvive(helper.getLevel(), helper.absolutePos(COUNTER.above())), "a plate should stand on " + block);
+			}
+		});
+		helper.succeed();
+	}
+
+	@GameTest
+	public void dropsItsContentsOnceAndKeepsItsName(GameTestHelper helper) {
+		for (Block block : STORAGE) {
+			CabinetBlockEntity cabinet = place(helper, block);
+			ItemStack named = new ItemStack(block);
+			named.set(DataComponents.CUSTOM_NAME, Component.literal("Spices"));
+			cabinet.applyComponentsFromItemStack(named);
+			cabinet.setItem(0, new ItemStack(Items.APPLE, 10));
+			cabinet.setItem(26, new ItemStack(Items.BREAD, 5));
+			helper.getLevel().destroyBlock(helper.absolutePos(COUNTER), true);
+			List<ItemStack> drops = helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).toList();
+			helper.assertValueEqual(count(drops, Items.APPLE), 10, "apples from " + block);
+			helper.assertValueEqual(count(drops, Items.BREAD), 5, "bread from " + block);
+			helper.assertValueEqual(count(drops, block.asItem()), 1, "counters from " + block);
+			helper.assertTrue(drops.stream().anyMatch(stack -> stack.is(block.asItem()) && stack.getHoverName().getString().equals("Spices")), "the name was lost");
+			helper.getEntities(EntityTypes.ITEM).forEach(ItemEntity::discard);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 100)
+	public void hoppersFillAndEmptyIt(GameTestHelper helper) {
+		CabinetBlockEntity cabinet = place(helper, STORAGE.getFirst());
+		helper.setBlock(COUNTER.above(), Blocks.HOPPER);
+		helper.getBlockEntity(COUNTER.above(), HopperBlockEntity.class).setItem(0, new ItemStack(Items.CARROT, 3));
+		helper.runAfterDelay(40, () -> {
+			helper.assertValueEqual(cabinet.countItem(Items.CARROT), 3, "carrots in the drawers");
+			helper.setBlock(COUNTER.above(), Blocks.AIR);
+			helper.setBlock(COUNTER.below(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		});
+		helper.runAfterDelay(80, () -> {
+			helper.assertValueEqual(cabinet.countItem(Items.CARROT), 0, "carrots left in the drawers");
+			helper.succeed();
+		});
+	}
+
+	@GameTest
+	public void comparatorsReadIt(GameTestHelper helper) {
+		CabinetBlockEntity cabinet = place(helper, STORAGE.getLast());
+		helper.assertValueEqual(signal(helper), 0, "signal of empty cupboard");
+		IntStream.range(0, cabinet.getContainerSize()).forEach(slot -> cabinet.setItem(slot, new ItemStack(Items.APPLE, 64)));
+		helper.assertValueEqual(signal(helper), 15, "signal of full cupboard");
+		helper.succeed();
+	}
+
+	/** Also when two players look inside, and when one of them walks away without closing it. */
+	@GameTest(maxTicks = 60)
+	public void staysOpenWhileSomeoneLooks(GameTestHelper helper) {
+		CabinetBlockEntity cabinet = place(helper, STORAGE.getFirst());
+		ServerPlayer first = player(helper);
+		ServerPlayer second = player(helper);
+		helper.assertTrue(!isOpen(helper), "it should start closed");
+		first.openMenu(cabinet);
+		second.openMenu(cabinet);
+		helper.assertTrue(first.containerMenu instanceof StorageMenu && isOpen(helper), "it should open");
+		first.closeContainer();
+		helper.assertTrue(isOpen(helper), "it should stay open for the second player");
+		second.setPos(second.getX() + 100, second.getY(), second.getZ());
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(!isOpen(helper), "it should close when the player is gone");
+			first.discard();
+			second.discard();
+			helper.succeed();
+		});
+	}
+
+	/** Shift-clicks put things in and take them out, and every slot belongs to the right place. */
+	@GameTest
+	public void theMenuMovesItems(GameTestHelper helper) {
+		for (Block block : STORAGE) {
+			CabinetBlockEntity cabinet = place(helper, block);
+			ServerPlayer player = player(helper);
+			player.getInventory().setItem(0, new ItemStack(Items.APPLE, 7));
+			player.openMenu(cabinet);
+			StorageMenu menu = (StorageMenu) player.containerMenu;
+			helper.assertValueEqual(menu.slots.size(), 27 + 36, "slots");
+
+			for (Slot slot : menu.slots) {
+				boolean inside = slot.index < 27;
+				helper.assertTrue(slot.container == (inside ? cabinet : player.getInventory()), "slot " + slot.index + " belongs to the wrong container");
+				helper.assertTrue(slot.x >= 0 && slot.x + 16 <= menu.getLayout().width() && slot.y + 16 <= menu.getLayout().height(), "slot " + slot.index + " is outside");
+				helper.assertTrue(inside == slot.y < menu.getLayout().inventoryTop(), "slot " + slot.index + " is in the wrong part");
+			}
+
+			menu.quickMoveStack(player, 27 + 27);
+			helper.assertValueEqual(cabinet.getItem(0).getCount(), 7, "apples moved in");
+			menu.quickMoveStack(player, 0);
+			helper.assertTrue(cabinet.isEmpty() && player.getInventory().countItem(Items.APPLE) == 7, "the apples should be back");
+			player.closeContainer();
+			player.discard();
+		}
+
+		helper.succeed();
+	}
+
+	private static CabinetBlockEntity place(GameTestHelper helper, Block block) {
+		helper.setBlock(COUNTER, block);
+		return helper.getBlockEntity(COUNTER, CabinetBlockEntity.class);
+	}
+
+	private static ServerPlayer player(GameTestHelper helper) {
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setPos(Vec3.atCenterOf(helper.absolutePos(COUNTER.above())));
+		return player;
+	}
+
+	private static boolean isOpen(GameTestHelper helper) {
+		return helper.getBlockState(COUNTER).getValue(StorageCounterBlock.OPEN);
+	}
+
+	private static int signal(GameTestHelper helper) {
+		return helper.getBlockState(COUNTER).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(COUNTER), Direction.NORTH);
+	}
+
+	private static int count(List<ItemStack> stacks, Item item) {
+		return stacks.stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
+	}
+}

@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nether_wart_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:nether_wart_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_plum_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:plum_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sweet_berry_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:sweet_berry_jam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:jam_on_toast"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sweet_berry_jam",
+      "has_plum_jam",
+      "has_nether_wart_jam"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:jam_on_toast"
+    ]
+  }
+}

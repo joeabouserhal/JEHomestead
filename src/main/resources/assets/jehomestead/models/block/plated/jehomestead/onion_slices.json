@@ -1,0 +1,1871 @@
+{
+	"textures": {
+		"onion": "jehomestead:block/plated/onion",
+		"onion_inside": "jehomestead:block/plated/onion_inside",
+		"onion_ring": "jehomestead:block/plated/onion_ring",
+		"particle": "jehomestead:block/plated/onion"
+	},
+	"elements": [
+		{
+			"name": "onion",
+			"from": [
+				4.1,
+				1.0,
+				5.735
+			],
+			"to": [
+				8.7,
+				1.7,
+				8.265
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.35,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						2.53,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						2.53,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						7.6,
+						7.53
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.6,
+						7.53
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						10.6,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						10.6,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion",
+			"from": [
+				5.135,
+				1.0,
+				4.7
+			],
+			"to": [
+				7.665,
+				1.7,
+				9.3
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.35,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						4.6,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						4.6,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.53,
+						9.6
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.53,
+						9.6
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						8.53,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						8.53,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion",
+			"from": [
+				4.514,
+				1.0,
+				5.114
+			],
+			"to": [
+				8.286,
+				1.7,
+				8.886
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.35,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						3.772,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						3.772,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.772,
+						8.772
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.772,
+						8.772
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						9.772,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						9.772,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				4.4,
+				1.7,
+				5.9
+			],
+			"to": [
+				8.4,
+				1.76,
+				8.1
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.73,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.2,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.2,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.0,
+						7.2
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				5.3,
+				1.7,
+				5.0
+			],
+			"to": [
+				7.5,
+				1.76,
+				9.0
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.73,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						4.0,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						4.0,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.2,
+						9.0
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.2,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.2,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				4.76,
+				1.7,
+				5.36
+			],
+			"to": [
+				8.04,
+				1.76,
+				8.64
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.73,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						3.28,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						3.28,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.28,
+						8.28
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						9.28,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						9.28,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				5.0,
+				1.76,
+				6.23
+			],
+			"to": [
+				7.8,
+				1.81,
+				7.77
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.785,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.54,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.54,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.8,
+						6.54
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.8,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.8,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				5.63,
+				1.76,
+				5.6
+			],
+			"to": [
+				7.17,
+				1.81,
+				8.4
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.785,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.8,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.8,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.54,
+						7.8
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.54,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.54,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				5.252,
+				1.76,
+				5.852
+			],
+			"to": [
+				7.548,
+				1.81,
+				8.148
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.785,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.296,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.296,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.296,
+						7.296
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.296,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.296,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				5.45,
+				1.81,
+				6.4775
+			],
+			"to": [
+				7.35,
+				1.86,
+				7.5225
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.835,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.045,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.045,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.9,
+						6.045
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.9,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.9,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				5.8775,
+				1.81,
+				6.05
+			],
+			"to": [
+				6.9225,
+				1.86,
+				7.95
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.835,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.9,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.9,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.045,
+						6.9
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.045,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.045,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				5.621,
+				1.81,
+				6.221
+			],
+			"to": [
+				7.179,
+				1.86,
+				7.779
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.835,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.558,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.558,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.558,
+						6.558
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.558,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.558,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				6.05,
+				1.86,
+				6.65
+			],
+			"to": [
+				6.75,
+				1.91,
+				7.35
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					6.4,
+					1.885,
+					7.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.0,
+						0.7,
+						2.05
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.0,
+						0.7,
+						2.05
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.7,
+						5.7
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						12.0,
+						6.7,
+						12.05
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						12.0,
+						6.7,
+						12.05
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion",
+			"from": [
+				7.2355,
+				1.341,
+				7.6802
+			],
+			"to": [
+				11.8355,
+				2.041,
+				10.2102
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.5355,
+					1.691,
+					8.9452
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						2.53,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						2.53,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						7.6,
+						7.53
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.6,
+						7.53
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						10.6,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						10.6,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion",
+			"from": [
+				8.2705,
+				1.341,
+				6.6452
+			],
+			"to": [
+				10.8005,
+				2.041,
+				11.2452
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.5355,
+					1.691,
+					8.9452
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						4.6,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						4.6,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.53,
+						9.6
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.53,
+						9.6
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						8.53,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						8.53,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion",
+			"from": [
+				7.6495,
+				1.341,
+				7.0592
+			],
+			"to": [
+				11.4215,
+				2.041,
+				10.8312
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.5355,
+					1.691,
+					8.9452
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						3.772,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						3.772,
+						1.2
+					],
+					"texture": "#onion"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.772,
+						8.772
+					],
+					"texture": "#onion"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.772,
+						8.772
+					],
+					"texture": "#onion"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						9.772,
+						11.2
+					],
+					"texture": "#onion"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						9.772,
+						11.2
+					],
+					"texture": "#onion"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				7.4655,
+				2.0313,
+				7.8942
+			],
+			"to": [
+				11.4655,
+				2.0913,
+				10.0942
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4655,
+					2.0613,
+					8.9942
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.2,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.2,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.0,
+						7.2
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				8.3655,
+				2.0313,
+				6.9942
+			],
+			"to": [
+				10.5655,
+				2.0913,
+				10.9942
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4655,
+					2.0613,
+					8.9942
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						4.0,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						4.0,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.2,
+						9.0
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.2,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.2,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				7.8255,
+				2.0313,
+				7.3542
+			],
+			"to": [
+				11.1055,
+				2.0913,
+				10.6342
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4655,
+					2.0613,
+					8.9942
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						3.28,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						3.28,
+						1.56
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.28,
+						8.28
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						9.28,
+						11.56
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						9.28,
+						11.56
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				8.0553,
+				2.0899,
+				8.2313
+			],
+			"to": [
+				10.8553,
+				2.1399,
+				9.7713
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4553,
+					2.1149,
+					9.0013
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.54,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.54,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.8,
+						6.54
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.8,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.8,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				8.6853,
+				2.0899,
+				7.6013
+			],
+			"to": [
+				10.2253,
+				2.1399,
+				10.4013
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4553,
+					2.1149,
+					9.0013
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.8,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.8,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.54,
+						7.8
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.54,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.54,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				8.3073,
+				2.0899,
+				7.8533
+			],
+			"to": [
+				10.6033,
+				2.1399,
+				10.1493
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4553,
+					2.1149,
+					9.0013
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.296,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.296,
+						1.55
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.296,
+						7.296
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.296,
+						11.55
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.296,
+						11.55
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				8.4961,
+				2.1386,
+				8.4852
+			],
+			"to": [
+				10.3961,
+				2.1886,
+				9.5302
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4461,
+					2.1636,
+					9.0077
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.045,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.045,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.9,
+						6.045
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.9,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.9,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				8.9236,
+				2.1386,
+				8.0577
+			],
+			"to": [
+				9.9686,
+				2.1886,
+				9.9577
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4461,
+					2.1636,
+					9.0077
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.9,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.9,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.045,
+						6.9
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.045,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.045,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_inside",
+			"from": [
+				8.6671,
+				2.1386,
+				8.2287
+			],
+			"to": [
+				10.2251,
+				2.1886,
+				9.7867
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4461,
+					2.1636,
+					9.0077
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.558,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.558,
+						1.55
+					],
+					"texture": "#onion_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.558,
+						6.558
+					],
+					"texture": "#onion_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.558,
+						11.55
+					],
+					"texture": "#onion_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.558,
+						11.55
+					],
+					"texture": "#onion_inside"
+				}
+			}
+		},
+		{
+			"name": "onion_ring",
+			"from": [
+				9.0869,
+				2.1873,
+				8.6642
+			],
+			"to": [
+				9.7869,
+				2.2373,
+				9.3642
+			],
+			"rotation": {
+				"x": 8.951,
+				"y": 33.978,
+				"z": 15.74,
+				"origin": [
+					9.4369,
+					2.2123,
+					9.0142
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						2.0,
+						0.7,
+						2.05
+					],
+					"texture": "#onion_ring"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						2.0,
+						0.7,
+						2.05
+					],
+					"texture": "#onion_ring"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.7,
+						5.7
+					],
+					"texture": "#onion_ring"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						12.0,
+						6.7,
+						12.05
+					],
+					"texture": "#onion_ring"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						12.0,
+						6.7,
+						12.05
+					],
+					"texture": "#onion_ring"
+				}
+			}
+		}
+	]
+}

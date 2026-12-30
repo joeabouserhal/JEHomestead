@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cooked_rice",
+    "jehomestead:chicken_strip",
+    "jehomestead:chicken_strip",
+    "jehomestead:orange",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:orange_chicken"
+  }
+}

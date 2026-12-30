@@ -1,8 +1,10 @@
-# JEConfections
+# JEHomestead
 
-A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
+A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
 There are 107 foods and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+
+The mod was called JEConfections at first. Blocks and items in worlds from that time are converted when the world loads.
 
 ## Guidebook
 
@@ -34,7 +36,7 @@ Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pi
 
 Raw meat and fish give raw pieces, and cooked ones give cooked pieces.
 
-Data packs can add more with recipes of the type `jeconfections:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jeconfections:knives` or `c:tools/knife` can cut.
+Data packs can add more with recipes of the type `jehomestead:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jehomestead:knives` or `c:tools/knife` can cut.
 
 ## Blender
 
@@ -49,7 +51,7 @@ Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. I
 
 Hoppers put fruit in from above and bottles in from the sides, and take drinks out below. Comparators show how full it is.
 
-Data packs can add drinks with recipes of the type `jeconfections:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jeconfections:blendable` fit in the fruit slots.
+Data packs can add drinks with recipes of the type `jehomestead:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jehomestead:blendable` fit in the fruit slots.
 
 ## Just Enough Items
 
@@ -62,7 +64,7 @@ These appear only in newly generated land.
 - **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers and rice grow wild in small patches. A patch grows in about 1 in 16 chunks where a vegetable is at home, 1 in 40 in similar biomes and 1 in 120 elsewhere. Wild plants drop seeds for farmland. Rice grows in shallow water at the edge of swamps, mangrove swamps and rivers. Plant its seeds on dirt under exactly one block of water. It has to be cooked before it can be eaten.
 - **Fruit:** about 1 in 10 oaks, birches, cherry trees, dark oaks, acacias and jungle trees bear apples, pears, cherries, plums, oranges or bananas (1 in 25 outside their usual biomes). Use ripe leaves to pick 1 or 2 fruits. They ripen again in about 20 minutes, as long as the leaves are near a log. Fruit leaves drop saplings that always grow a tree with fruit.
 
-Data packs can change where plants grow with the biome tags `jeconfections:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`).
+Data packs can change where plants grow with the biome tags `jehomestead:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`).
 
 To add a plant, add it to the list in `ModPlants.java`, then add its name, biomes and textures (`tools/plant_art.py`).
 
@@ -72,7 +74,7 @@ To add a plant, add it to the list in `ModPlants.java`, then add its name, biome
 - **Butchers** buy raw bacon, beef patties and mutton chops, and sell bacon, hamburgers and full breakfasts.
 - **Chests** in village houses, butchers' and fishers' huts, shipwrecks and jungle temples have a 60 % chance of one extra stack of food or seeds.
 
-Data packs can change the trades with vanilla's `villager_trade` tags, and the chests with the loot tables in `jeconfections:chests/`.
+Data packs can change the trades with vanilla's `villager_trade` tags, and the chests with the loot tables in `jehomestead:chests/`.
 
 ## Development
 
@@ -86,10 +88,10 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 
-The plate model is `tools/plate.bbmodel`. After editing it in Blockbench, export it as a Java block model to `src/main/resources/assets/jeconfections/models/block/plate.json`.
+The plate model is `tools/plate.bbmodel`. After editing it in Blockbench, export it as a Java block model to `src/main/resources/assets/jehomestead/models/block/plate.json`.
 
 After changing items or recipes, run `runDatagen` before `build`.
 
 Plates hold anything edible. Food that comes in a bowl or bottle is placed on its own instead: sneak and use it on a surface, then pick it up with an empty hand.
 
-Foods on plates use the item model `jeconfections:plated/<mod>/<food>`, and placed bowls and jars use `jeconfections:placed/<mod>/<food>`. Their block models are in `src/main/resources/assets/jeconfections/models/block/` and open in Blockbench as Java block models. Rebuilding a food with the script replaces edits made in Blockbench. Foods without such a model show their flat sprite instead.
+Foods on plates use the item model `jehomestead:plated/<mod>/<food>`, and placed bowls and jars use `jehomestead:placed/<mod>/<food>`. Their block models are in `src/main/resources/assets/jehomestead/models/block/` and open in Blockbench as Java block models. Rebuilding a food with the script replaces edits made in Blockbench. Foods without such a model show their flat sprite instead.

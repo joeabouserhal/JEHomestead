@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:plum",
+    "jehomestead:plum",
+    "jehomestead:plum",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "jehomestead:plum_jam"
+  }
+}

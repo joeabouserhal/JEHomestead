@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "jehomestead:cherries"
+  ],
+  "result": {
+    "id": "jehomestead:berry_smoothie"
+  }
+}

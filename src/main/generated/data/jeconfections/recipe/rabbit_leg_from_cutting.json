@@ -1,9 +1,0 @@
-{
-  "type": "jeconfections:cutting",
-  "ingredient": "minecraft:cooked_rabbit",
-  "result": {
-    "count": 2,
-    "id": "jeconfections:rabbit_leg"
-  },
-  "show_notification": false
-}

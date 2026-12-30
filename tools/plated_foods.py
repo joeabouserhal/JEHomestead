@@ -21,7 +21,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "src/main/resources/assets/jeconfections"
+ASSETS = ROOT / "src/main/resources/assets/jehomestead"
 CENTERS = {"plated": (8, 1, 8), "placed": (8, 0, 8)}
 FOODS = {}
 AXES = {"west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1), "north": (2, -1), "south": (2, 1)}
@@ -131,7 +131,7 @@ class Model:
             for surface, low, high, glow in boxes:
                 if not (ASSETS / f"textures/block/plated/{surface}.png").exists():
                     raise SystemExit(f"There is no surface named {surface}")
-                textures[surface] = f"jeconfections:block/plated/{surface}"
+                textures[surface] = f"jehomestead:block/plated/{surface}"
                 size = [high[n] - low[n] for n in range(3)]
                 middle = [(high[n] + low[n]) / 2 for n in range(3)]
                 middle = [origin[i] + sum(matrix[i][j] * middle[j] for j in range(3)) for i in range(3)]
@@ -188,19 +188,19 @@ TOAST = {"c": "bread_crust_dark", "b": "toast_crumb"}
 GRILLED = {"c": "grilled_crust", "b": "grilled_crumb"}
 
 
-@food("jeconfections", "bread_slice")
+@food("jehomestead", "bread_slice")
 def bread_slice(m):
     with m.at(yaw=12):
         m.layer(SLICE, BREAD, 1.25)
 
 
-@food("jeconfections", "toast")
+@food("jehomestead", "toast")
 def toast(m):
     with m.at(yaw=12):
         m.layer(SLICE, TOAST, 1.25)
 
 
-@food("jeconfections", "buttered_toast")
+@food("jehomestead", "buttered_toast")
 def buttered_toast(m):
     toast(m)
     with m.at(yaw=12, y=1.25):
@@ -208,7 +208,7 @@ def buttered_toast(m):
         m.box("butter", 2.5, 0.75, 2.5, 0, 0.1, 0.25, yaw=25)
 
 
-@food("jeconfections", "jam_on_toast")
+@food("jehomestead", "jam_on_toast")
 def jam_on_toast(m):
     toast(m)
     with m.at(yaw=12, y=1.25):
@@ -237,13 +237,13 @@ def egg(m, y=0):
     m.box("egg_yolk_shine", 0.8, 0.05, 0.8, -0.6, y + 1.15, -0.4)
 
 
-@food("jeconfections", "fried_egg")
+@food("jehomestead", "fried_egg")
 def fried_egg(m):
     with m.at(yaw=-10):
         egg(m)
 
 
-@food("jeconfections", "egg_on_toast")
+@food("jehomestead", "egg_on_toast")
 def egg_on_toast(m):
     toast(m)
     with m.at(yaw=24, z=0.2):
@@ -259,7 +259,7 @@ def sandwich(m, bread, thickness, filling):
             m.layer(HALF, bread, 1, 1 + thickness)
 
 
-@food("jeconfections", "fried_egg_sandwich")
+@food("jehomestead", "fried_egg_sandwich")
 def fried_egg_sandwich(m):
     def filling(m):
         m.box("egg_white", 8.4, 0.8, 4, 0, 1, 0.3)
@@ -267,7 +267,7 @@ def fried_egg_sandwich(m):
     sandwich(m, BREAD, 0.8, filling)
 
 
-@food("jeconfections", "chicken_sandwich")
+@food("jehomestead", "chicken_sandwich")
 def chicken_sandwich(m):
     def filling(m):
         m.box("cooked_chicken_meat", 8.2, 0.9, 4, 0, 1, 0.3)
@@ -275,14 +275,14 @@ def chicken_sandwich(m):
     sandwich(m, BREAD, 1.25, filling)
 
 
-@food("jeconfections", "steak_sandwich")
+@food("jehomestead", "steak_sandwich")
 def steak_sandwich(m):
     def filling(m):
         m.box("cooked_beef", 8.4, 1.25, 4, 0, 1, 0.3)
     sandwich(m, BREAD, 1.25, filling)
 
 
-@food("jeconfections", "pork_sandwich")
+@food("jehomestead", "pork_sandwich")
 def pork_sandwich(m):
     def filling(m):
         m.box("pork_slice", 8.2, 0.8, 4, 0, 1, 0.3)
@@ -290,14 +290,14 @@ def pork_sandwich(m):
     sandwich(m, BREAD, 1.15, filling)
 
 
-@food("jeconfections", "cheese_sandwich")
+@food("jehomestead", "cheese_sandwich")
 def cheese_sandwich(m):
     def filling(m):
         m.box("cheese", 8.6, 0.75, 4.1, 0, 1, 0.3)
     sandwich(m, BREAD, 0.75, filling)
 
 
-@food("jeconfections", "grilled_cheese")
+@food("jehomestead", "grilled_cheese")
 def grilled_cheese(m):
     def filling(m):
         m.box("cheese", 8.6, 0.8, 4.1, 0, 1, 0.3)
@@ -305,7 +305,7 @@ def grilled_cheese(m):
     sandwich(m, GRILLED, 0.8, filling)
 
 
-@food("jeconfections", "fish_sandwich")
+@food("jehomestead", "fish_sandwich")
 def fish_sandwich(m):
     def filling(m):
         m.box("cod_belly", 8.4, 0.75, 4, 0, 1, 0.3)
@@ -313,7 +313,7 @@ def fish_sandwich(m):
     sandwich(m, BREAD, 1.1, filling)
 
 
-@food("jeconfections", "mushrooms_on_toast")
+@food("jehomestead", "mushrooms_on_toast")
 def mushrooms_on_toast(m):
     toast(m)
     for x, z, yaw in ((-1.7, -2, 35), (1.6, -0.6, -20), (-0.9, 1.6, 15)):
@@ -322,7 +322,7 @@ def mushrooms_on_toast(m):
             m.box("mushroom_stem", 1.1, 0.45, 1.2, z=0.8)
 
 
-@food("jeconfections", "honey_bun")
+@food("jehomestead", "honey_bun")
 def honey_bun(m):
     with m.at(yaw=15):
         m.layer(".bbbbbb. bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb .bbbbbb.", {"b": "pastry_lid"}, 1.9)
@@ -346,7 +346,7 @@ def bread(m):
 
 # --- Dairy, eggs and spreads -------------------------------------------------
 
-@food("jeconfections", "cheese")
+@food("jehomestead", "cheese")
 def cheese(m):
     with m.at(yaw=28):
         m.layer("""
@@ -372,12 +372,12 @@ def jam_jar(m, jam, shine):
         m.box(shine, 0.6, 1.75, 0.05, -1.75, 1.25, 2.75)
 
 
-@food("jeconfections", "sweet_berry_jam", folder="placed")
+@food("jehomestead", "sweet_berry_jam", folder="placed")
 def sweet_berry_jam(m):
     jam_jar(m, "jam", "jam_shine")
 
 
-@food("jeconfections", "nether_wart_jam", folder="placed")
+@food("jehomestead", "nether_wart_jam", folder="placed")
 def nether_wart_jam(m):
     jam_jar(m, "nether_wart_jam", "nether_wart_jam_shine")
 
@@ -391,12 +391,12 @@ def fry_pile(m, surface):
         m.box(surface, 1.2, 1.2, 6.5 + i % 3 * 0.6, x, y, z, yaw=yaw)
 
 
-@food("jeconfections", "raw_fries")
+@food("jehomestead", "raw_fries")
 def raw_fries(m):
     fry_pile(m, "fries_raw")
 
 
-@food("jeconfections", "fries")
+@food("jehomestead", "fries")
 def fries(m):
     fry_pile(m, "fries")
 
@@ -406,7 +406,7 @@ def fries_behind(m):
         m.box("fries", 1.1, 1.1, 4.5 + i % 2 * 0.6, x, y, z, yaw=yaw)
 
 
-@food("jeconfections", "fish_and_chips")
+@food("jehomestead", "fish_and_chips")
 def fish_and_chips(m):
     fries_behind(m)
     with m.at(z=2.3, yaw=8):
@@ -427,12 +427,12 @@ def patties(m, surface):
             m.layer(shape, {"h": surface}, 1.25)
 
 
-@food("jeconfections", "raw_hash_brown")
+@food("jehomestead", "raw_hash_brown")
 def raw_hash_brown(m):
     patties(m, "hash_brown_raw")
 
 
-@food("jeconfections", "hash_brown")
+@food("jehomestead", "hash_brown")
 def hash_brown(m):
     patties(m, "hash_brown")
 
@@ -477,7 +477,7 @@ def root(m, body, leaves):
             m.box(leaves, 2.6, 0.8, 0.8, 4.5, 1.1, z, yaw=yaw, roll=roll)
 
 
-@food("jeconfections", "roasted_carrot")
+@food("jehomestead", "roasted_carrot")
 def roasted_carrot(m):
     root(m, "roasted_carrot", "leaf_dark")
     with m.at(yaw=32, x=-0.3):
@@ -485,7 +485,7 @@ def roasted_carrot(m):
             m.box("char", 0.5, 0.1, width, x, y)
 
 
-@food("jeconfections", "cooked_rice")
+@food("jehomestead", "cooked_rice")
 def cooked_rice(m):
     with m.at(yaw=18):
         m.box("rice", 7, 1.1, 5.4)
@@ -640,13 +640,13 @@ def bacon_strip(m, meat, fat, x=0, y=0, z=0, yaw=0, length=8):
                 m.box(fat, part + 0.2, 0.1, 0.6, y=0.2, z=-0.35)
 
 
-@food("jeconfections", "raw_bacon")
+@food("jehomestead", "raw_bacon")
 def raw_bacon(m):
     bacon_strip(m, "raw_bacon", "raw_bacon_fat", z=-1.6, yaw=8)
     bacon_strip(m, "raw_bacon", "raw_bacon_fat", x=0.4, z=1.6, yaw=16)
 
 
-@food("jeconfections", "bacon")
+@food("jehomestead", "bacon")
 def bacon(m):
     bacon_strip(m, "bacon", "bacon_fat", z=-1.6, yaw=8)
     bacon_strip(m, "bacon", "bacon_fat", x=0.4, z=1.6, yaw=16)
@@ -663,13 +663,13 @@ PATTY = """
     ..mmmm.."""
 
 
-@food("jeconfections", "raw_beef_patty")
+@food("jehomestead", "raw_beef_patty")
 def raw_beef_patty(m):
     with m.at(yaw=12):
         m.layer(PATTY, {"m": "raw_beef_patty"}, 1.5, cell=0.9)
 
 
-@food("jeconfections", "beef_patty")
+@food("jehomestead", "beef_patty")
 def beef_patty(m):
     with m.at(yaw=12):
         m.layer(PATTY, {"m": "beef_patty"}, 1.5, cell=0.9)
@@ -684,13 +684,13 @@ def finger(m, meat, x=0, y=0, z=0, yaw=0, pitch=0):
         m.box(meat, 5, 1.6, 2.4, 0.3)
 
 
-@food("jeconfections", "raw_chicken_strip")
+@food("jehomestead", "raw_chicken_strip")
 def raw_chicken_strip(m):
     finger(m, "chicken", -0.2, 0, -1.5, 14)
     finger(m, "chicken", 0.3, 0, 1.7, -8)
 
 
-@food("jeconfections", "chicken_strip")
+@food("jehomestead", "chicken_strip")
 def chicken_strip(m):
     finger(m, "cooked_chicken", -0.2, 0, -1.5, 14)
     finger(m, "cooked_chicken", 0.3, 0, 1.7, -8)
@@ -707,12 +707,12 @@ def mutton_chop(m, meat, fat):
         m.box("bone", 3.4, 1.1, 1.4, 4, 0.2, 1.4, yaw=-12)
 
 
-@food("jeconfections", "raw_mutton_chop")
+@food("jehomestead", "raw_mutton_chop")
 def raw_mutton_chop(m):
     mutton_chop(m, "mutton", "raw_fat")
 
 
-@food("jeconfections", "mutton_chop")
+@food("jehomestead", "mutton_chop")
 def cooked_mutton_chop(m):
     mutton_chop(m, "cooked_mutton", "cooked_fat")
 
@@ -726,12 +726,12 @@ def rabbit_leg(m, meat):
         m.box("bone", 0.8, 1, 1.5, -4.6, 0.3)
 
 
-@food("jeconfections", "raw_rabbit_leg")
+@food("jehomestead", "raw_rabbit_leg")
 def raw_rabbit_leg(m):
     rabbit_leg(m, "rabbit")
 
 
-@food("jeconfections", "rabbit_leg")
+@food("jehomestead", "rabbit_leg")
 def cooked_rabbit_leg(m):
     rabbit_leg(m, "cooked_rabbit")
 
@@ -749,7 +749,7 @@ def rotten_flesh(m):
             ..mmmmm..""", {"m": "rotten_flesh", "s": "rotten_flesh_spot"}, 1.1)
 
 
-@food("jeconfections", "kelp_roll")
+@food("jehomestead", "kelp_roll")
 def kelp_roll(m):
     """One roll stands up, the other leans against it."""
     for x, y, z, yaw, roll in ((-1.7, 0, -1.2, 15, 0), (2, 0.35, 1.2, -20, -14)):
@@ -769,13 +769,13 @@ def skewer(m, chunks):
             x += width
 
 
-@food("jeconfections", "mutton_skewer")
+@food("jehomestead", "mutton_skewer")
 def mutton_skewer(m):
     skewer(m, (("skewer_mutton", 2.2, 2.6), ("roasted_carrot", 1.3, 2), ("skewer_mutton", 2.2, 2.6),
                ("roasted_carrot", 1.3, 2), ("skewer_mutton", 2, 2.4)))
 
 
-@food("jeconfections", "fungus_skewer")
+@food("jehomestead", "fungus_skewer")
 def fungus_skewer(m):
     skewer(m, (("crimson_fungus", 2.3, 2.6), ("warped_fungus", 2.1, 2.3), ("crimson_fungus", 2.3, 2.6), ("warped_fungus", 2.1, 2.3)))
     with m.at(yaw=28):
@@ -837,12 +837,12 @@ def fillet(m, flesh, flake, skin):
             m.box(flake, 0.35, 0.08, 2, x, 1.68, yaw=24)
 
 
-@food("jeconfections", "raw_cod_fillet")
+@food("jehomestead", "raw_cod_fillet")
 def raw_cod_fillet(m):
     fillet(m, "raw_cod_flesh", "raw_cod_flake", "cod")
 
 
-@food("jeconfections", "cod_fillet")
+@food("jehomestead", "cod_fillet")
 def cod_fillet(m):
     fillet(m, "fish_fillet", "cod_flake", "cooked_cod")
 
@@ -859,13 +859,13 @@ def salmon_slab(m, flesh, stripe):
         m.box(stripe, 0.4, 0.06, 3, x, 1.4, yaw=-22)
 
 
-@food("jeconfections", "raw_salmon_slice")
+@food("jehomestead", "raw_salmon_slice")
 def raw_salmon_slice(m):
     with m.at(yaw=20, roll=3):
         salmon_slab(m, "salmon_filling", "salmon_stripe")
 
 
-@food("jeconfections", "salmon_slice")
+@food("jehomestead", "salmon_slice")
 def salmon_slice(m):
     with m.at(yaw=20, roll=3):
         salmon_slab(m, "cooked_salmon_flesh", "cooked_salmon_stripe")
@@ -912,7 +912,7 @@ def golden_apple(m):
     orchard_fruit(m, "golden_apple", "golden_shine")
 
 
-@food("jeconfections", "melon_popsicle")
+@food("jehomestead", "melon_popsicle")
 def melon_popsicle(m):
     with m.at(yaw=-28, z=-0.6):
         m.layer("""
@@ -928,7 +928,7 @@ def melon_popsicle(m):
         m.box("stick", 1, 0.6, 2.8, 0, 0.5, 4.6)
 
 
-@food("jeconfections", "grilled_cactus")
+@food("jehomestead", "grilled_cactus")
 def grilled_cactus(m):
     """Two thick pads, one leaning on the other."""
     for x, y, z, yaw, roll in ((-0.9, 0, -1.3, 18, 0), (1, 0.7, 1.4, -20, -9)):
@@ -1020,12 +1020,12 @@ def pie(m, filling):
         ..ccccc..""", {"c": "pie_crust"}, 0.4, 1.6, cell=0.95)
 
 
-@food("jeconfections", "pie_crust")
+@food("jehomestead", "pie_crust")
 def pie_crust(m):
     pie(m, "crust_inside")
 
 
-@food("jeconfections", "apple_pie")
+@food("jehomestead", "apple_pie")
 def apple_pie(m):
     pie(m, "apple_filling")
     with m.at(y=1.6):
@@ -1034,14 +1034,14 @@ def apple_pie(m):
             m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
 
 
-@food("jeconfections", "chorus_tart")
+@food("jehomestead", "chorus_tart")
 def chorus_tart(m):
     pie(m, "chorus_filling")
     for x, z, yaw in ((-1.4, -1.2, 20), (1.5, -0.5, -15), (-0.3, 1.5, 40)):
         m.box("chorus_light", 1.4, 0.35, 1.4, x, 1.6, z, yaw=yaw)
 
 
-@food("jeconfections", "rabbit_pot_pie")
+@food("jehomestead", "rabbit_pot_pie")
 def rabbit_pot_pie(m):
     pie(m, "gravy")
     m.layer(".ppppp. ppppppp ppppppp ppppppp ppppppp ppppppp .ppppp.", {"p": "pastry_lid"}, 0.7, 1.6, cell=0.95)
@@ -1049,7 +1049,7 @@ def rabbit_pot_pie(m):
         m.box("gravy", 0.5, 0.05, 2.4, x, 2.3, 0, yaw=-20)
 
 
-@food("jeconfections", "pancakes")
+@food("jehomestead", "pancakes")
 def pancakes(m):
     disc = "..ppppp.. .ppppppp. ppppppppp ppppppppp ppppppppp ppppppppp ppppppppp .ppppppp. ..ppppp.."
     for i, (x, z, yaw) in enumerate(((0, 0, 0), (0.3, -0.2, 14), (-0.2, 0.2, -10))):
@@ -1061,7 +1061,7 @@ def pancakes(m):
         m.box("butter", 1.7, 0.6, 1.7, 0, 0.15, 0, yaw=25)
 
 
-@food("jeconfections", "glow_berry_muffin")
+@food("jehomestead", "glow_berry_muffin")
 def glow_berry_muffin(m):
     """Leans back a little, so the paper cup shows."""
     with m.at(y=0.7, z=0.6, yaw=12, pitch=-18):
@@ -1075,7 +1075,7 @@ def glow_berry_muffin(m):
         m.box("glow_berry", 1, 0.8, 0.2, 1.1, 2.75, 2.76, glow=10)
 
 
-@food("jeconfections", "chocolate_bar")
+@food("jehomestead", "chocolate_bar")
 def chocolate_bar(m):
     with m.at(yaw=-18):
         m.box("chocolate_bar", 6, 0.8, 8.5, y=0.1)
@@ -1165,13 +1165,13 @@ def beetroot_soup(m):
     bowl(m, "beetroot_soup", (("beetroot", -1.2, -0.6, 20, 1.4), ("beetroot", 1.3, -0.9, -30, 1.4), ("beetroot", 0.4, 1.5, 45, 1.4)))
 
 
-@food("jeconfections", "pumpkin_soup", folder="placed")
+@food("jehomestead", "pumpkin_soup", folder="placed")
 def pumpkin_soup(m):
     bowl(m, "pumpkin_soup", ())
     m.layer(".ccc c... .cc. ...c ccc.", {"c": "cream"}, 0.1, 2.35, cell=0.8)
 
 
-@food("jeconfections", "garden_salad", folder="placed")
+@food("jehomestead", "garden_salad", folder="placed")
 def garden_salad(m):
     bowl(m, "lettuce", (("beetroot", -1.4, 0.9, 20, 1.6), ("beetroot", 1.6, -1.1, -25, 1.6), ("carrot", 1.4, 1.4, 40, 1.3),
                         ("carrot", -1.5, -1.3, 15, 1.3), ("dandelion", 0, 0, 30, 1.2)))
@@ -1208,7 +1208,7 @@ def round_fruit(m, skin, shine, size=5.5, height=3.75, y=0):
     m.box(shine, 0.9, 0.9, 0.05, -size / 2 + 1.2, y + height * 0.5, size / 2)
 
 
-@food("jeconfections", "tomato")
+@food("jehomestead", "tomato")
 def tomato(m):
     with m.at(yaw=20):
         round_fruit(m, "tomato", "tomato_shine", 5.75, 3.75)
@@ -1217,7 +1217,7 @@ def tomato(m):
         m.box("leaf_dark", 0.6, 0.8, 0.6, y=3.9, roll=10)
 
 
-@food("jeconfections", "lettuce")
+@food("jehomestead", "lettuce")
 def lettuce(m):
     with m.at(yaw=15):
         m.box("lettuce", 5.75, 3.5, 5.75)
@@ -1226,7 +1226,7 @@ def lettuce(m):
             m.box("lettuce", 0.5, 3.3, 4.6, x, 0.15, z, yaw=yaw, roll=-roll)
 
 
-@food("jeconfections", "onion")
+@food("jehomestead", "onion")
 def onion(m):
     """Leans over, with its dry neck to the side and the roots showing."""
     with m.at(0, 0.3, 0, yaw=25):
@@ -1244,7 +1244,7 @@ def disc(m, surface, size, height, y=0):
         m.box(surface, size * width, height, size * depth, y=y)
 
 
-@food("jeconfections", "tomato_slices")
+@food("jehomestead", "tomato_slices")
 def tomato_slices(m):
     for x, y, z, yaw, roll in ((-1.7, 0, -0.9, 15, 0), (1.6, 0.35, 1, 40, 13)):
         with m.at(x, y, z, yaw=yaw, roll=roll):
@@ -1254,7 +1254,7 @@ def tomato_slices(m):
                 m.box("tomato_shine", 0.6, 0.05, 1.3, side * 0.9, 0.85)
 
 
-@food("jeconfections", "onion_slices")
+@food("jehomestead", "onion_slices")
 def onion_slices(m):
     for x, y, z, yaw, roll in ((-1.6, 0, -1, 10, 0), (1.6, 0.35, 0.9, 35, 13)):
         with m.at(x, y, z, yaw=yaw, roll=roll):
@@ -1265,7 +1265,7 @@ def onion_slices(m):
             m.box("onion_ring", 0.7, 0.05, 0.7, y=0.86)
 
 
-@food("jeconfections", "cucumber_slices")
+@food("jehomestead", "cucumber_slices")
 def cucumber_slices(m):
     for x, y, z, yaw, roll in ((-2.2, 0, -1.1, 15, 0), (1.9, 0, -1.6, 50, 0), (0.3, 0.35, 1.5, 30, 14)):
         with m.at(x, y, z, yaw=yaw, roll=roll):
@@ -1273,7 +1273,7 @@ def cucumber_slices(m):
             disc(m, "cucumber_inside", 2.9, 0.06, 0.7)
 
 
-@food("jeconfections", "carrot_sticks")
+@food("jehomestead", "carrot_sticks")
 def carrot_sticks(m):
     for x, y, z, yaw in ((-0.4, 0, -1.5, 18), (0.5, 0, 1, 27), (0.2, 1.05, -0.2, -20)):
         m.box("carrot", 7.4, 1.05, 1.1, x, y, z, yaw=yaw)
@@ -1289,12 +1289,12 @@ def cob(m, kernels, husk):
         m.box(husk, 3, 0.4, 2.2, -2.8, 2.35, 0, roll=6)
 
 
-@food("jeconfections", "corn")
+@food("jehomestead", "corn")
 def corn(m):
     cob(m, "corn", "corn_husk")
 
 
-@food("jeconfections", "grilled_corn")
+@food("jehomestead", "grilled_corn")
 def grilled_corn(m):
     cob(m, "grilled_corn", "dry_husk")
     with m.at(yaw=-24):
@@ -1311,7 +1311,7 @@ def pepper(m, y=0, pitch=0):
         m.box("bell_pepper_shine", 0.7, 1.5, 0.05, -1.8, 1.8, 2.65)
 
 
-@food("jeconfections", "bell_pepper")
+@food("jehomestead", "bell_pepper")
 def bell_pepper(m):
     with m.at(yaw=24):
         pepper(m)
@@ -1319,7 +1319,7 @@ def bell_pepper(m):
         m.box("leaf_dark", 0.7, 1.2, 0.7, 0, 4, 0, roll=14)
 
 
-@food("jeconfections", "stuffed_pepper")
+@food("jehomestead", "stuffed_pepper")
 def stuffed_pepper(m):
     with m.at(yaw=24):
         pepper(m)
@@ -1328,7 +1328,7 @@ def stuffed_pepper(m):
         m.box("cheese", 1, 1.2, 0.2, 1, 3.2, 2.7)
 
 
-@food("jeconfections", "cucumber")
+@food("jehomestead", "cucumber")
 def cucumber(m):
     with m.at(yaw=26):
         m.box("cucumber", 8, 2.5, 2.5)
@@ -1337,7 +1337,7 @@ def cucumber(m):
             m.box("cucumber_line", 6.4, 0.05, 0.4, z * 0.4, 2.5, z)
 
 
-@food("jeconfections", "blt_sandwich")
+@food("jehomestead", "blt_sandwich")
 def blt_sandwich(m):
     def filling(m):
         m.box("lettuce", 8.8, 0.4, 4.1, 0, 1, 0.35)
@@ -1348,12 +1348,12 @@ def blt_sandwich(m):
     sandwich(m, BREAD, 1.3, filling)
 
 
-@food("jeconfections", "vegetable_skewer")
+@food("jehomestead", "vegetable_skewer")
 def vegetable_skewer(m):
     skewer(m, (("bell_pepper", 1.9, 2.6), ("onion_inside", 1.4, 2.3), ("tomato", 2.1, 2.5), ("bell_pepper", 1.9, 2.6), ("onion_inside", 1.4, 2.2)))
 
 
-@food("jeconfections", "fresh_salad", folder="placed")
+@food("jehomestead", "fresh_salad", folder="placed")
 def fresh_salad(m):
     bowl(m, "lettuce", (("tomato", -1.5, 0.8, 20, 1.5), ("tomato", 1.6, -1.2, -25, 1.5), ("cucumber", 1.3, 1.3, 40, 1.5),
                         ("cucumber", -1.4, -1.4, 15, 1.5), ("onion_inside", 0.1, -0.1, 30, 1.1)))
@@ -1363,7 +1363,7 @@ def fresh_salad(m):
         m.box("lettuce_core", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
 
 
-@food("jeconfections", "tomato_soup", folder="placed")
+@food("jehomestead", "tomato_soup", folder="placed")
 def tomato_soup(m):
     bowl(m, "tomato_soup", ())
     m.box("cream", 1.8, 0.1, 1.8, 0.2, 2.35, 0.1, yaw=20)
@@ -1372,7 +1372,7 @@ def tomato_soup(m):
 
 # --- From the orchard --------------------------------------------------------
 
-@food("jeconfections", "pear")
+@food("jehomestead", "pear")
 def pear(m):
     """Lies on its side, so that its shape shows from above."""
     with m.at(yaw=24):
@@ -1387,7 +1387,7 @@ def pear(m):
         m.box("leaf", 1.6, 0.3, 1, 4.1, 2, -0.6, yaw=30, roll=10)
 
 
-@food("jeconfections", "baked_pear")
+@food("jehomestead", "baked_pear")
 def baked_pear(m):
     """Two halves with the cut side up."""
     for x, z, yaw in ((-0.4, -2, 12), (0.4, 2, -10)):
@@ -1398,7 +1398,7 @@ def baked_pear(m):
             m.box("stem", 1.2, 0.5, 0.5, 3, 0.7)
 
 
-@food("jeconfections", "cherries")
+@food("jehomestead", "cherries")
 def cherries(m):
     for x, z, yaw, size in ((-2, 1, 15, 3.5), (2, 0.4, -20, 3.5)):
         with m.at(x, 0, z, yaw=yaw):
@@ -1408,7 +1408,7 @@ def cherries(m):
     m.box("leaf", 2.4, 0.3, 1.4, 1.3, 3.1, -3, yaw=15, roll=8)
 
 
-@food("jeconfections", "plum")
+@food("jehomestead", "plum")
 def plum(m):
     for x, z, yaw in ((-1.9, 0.9, 18), (2, -0.8, -24)):
         with m.at(x, 0, z, yaw=yaw):
@@ -1416,7 +1416,7 @@ def plum(m):
             m.box("stem", 0.5, 0.9, 0.5, 0, 3.3, 0, roll=12)
 
 
-@food("jeconfections", "orange")
+@food("jehomestead", "orange")
 def orange(m):
     with m.at(yaw=18):
         round_fruit(m, "orange", "orange_shine", 5.5, 4.25)
@@ -1424,7 +1424,7 @@ def orange(m):
         m.box("leaf", 1.9, 0.3, 1.1, 1.2, 4.4, 0, roll=10, yaw=-20)
 
 
-@food("jeconfections", "banana")
+@food("jehomestead", "banana")
 def banana(m):
     """Two bananas that share a stem. Each is three pieces that turn a little further."""
     for turn, z in ((0, 0.6), (-26, 0.2)):
@@ -1436,7 +1436,7 @@ def banana(m):
     m.box("banana_tip", 1.4, 1.2, 1.4, -4, 0.4, -1.3, yaw=10)
 
 
-@food("jeconfections", "cherry_pie")
+@food("jehomestead", "cherry_pie")
 def cherry_pie(m):
     pie(m, "cherry_filling")
     with m.at(y=1.6):
@@ -1445,7 +1445,7 @@ def cherry_pie(m):
             m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
 
 
-@food("jeconfections", "banana_bread")
+@food("jehomestead", "banana_bread")
 def banana_bread(m):
     with m.at(yaw=20):
         m.box("banana_bread", 7.5, 2.6, 4.5, 0.6)
@@ -1458,13 +1458,13 @@ def banana_bread(m):
             m.box("banana_bread_inside", 0.05, 2.2, 3.7, -0.47, 0.3)
 
 
-@food("jeconfections", "fruit_salad", folder="placed")
+@food("jehomestead", "fruit_salad", folder="placed")
 def fruit_salad(m):
     bowl(m, "banana_slice", (("orange", -1.5, 0.8, 20, 1.5), ("orange", 1.5, -1.3, -25, 1.4), ("cherry", 1.3, 1.2, 40, 1.3),
                              ("cherry", -1.3, -1.4, 15, 1.3), ("pear", 0, 0, 30, 1.4), ("banana", 0.2, 2.1, 10, 1.2), ("pear", 2.3, 0.1, 60, 1.1)))
 
 
-@food("jeconfections", "plum_jam", folder="placed")
+@food("jehomestead", "plum_jam", folder="placed")
 def plum_jam(m):
     jam_jar(m, "plum_jam", "plum_shine")
 
@@ -1482,7 +1482,7 @@ def drink(name, smoothie):
             m.box("bottle_glass", 5, 0.5, 5, y=3.4)
             m.box("bottle_glass", 2.4, 1.6, 2.4, y=3.9)
             m.box("cork", 1.9, 0.8, 1.9, y=5.5)
-    food("jeconfections", name, folder="placed")(bottle)
+    food("jehomestead", name, folder="placed")(bottle)
 
 
 for juice in kitchen.JUICES:
@@ -1508,12 +1508,12 @@ def burger(m, filling, height):
             m.box("sesame", 0.7, 0.1, 0.4, x, top + 1.8, z, yaw=yaw)
 
 
-@food("jeconfections", "burger_bun")
+@food("jehomestead", "burger_bun")
 def burger_bun(m):
     burger(m, lambda m: None, 0)
 
 
-@food("jeconfections", "hamburger")
+@food("jehomestead", "hamburger")
 def hamburger(m):
     def filling(m):
         m.layer(PATTY, {"m": "beef_patty"}, 1.1, cell=0.98)
@@ -1523,7 +1523,7 @@ def hamburger(m):
     burger(m, filling, 2.1)
 
 
-@food("jeconfections", "bacon_cheeseburger")
+@food("jehomestead", "bacon_cheeseburger")
 def bacon_cheeseburger(m):
     def filling(m):
         m.layer(PATTY, {"m": "beef_patty"}, 1.1, cell=0.98)
@@ -1534,7 +1534,7 @@ def bacon_cheeseburger(m):
     burger(m, filling, 1.8)
 
 
-@food("jeconfections", "bacon_and_eggs")
+@food("jehomestead", "bacon_and_eggs")
 def bacon_and_eggs(m):
     with m.at(-1.8, 0, -0.3, yaw=-10, scale=0.78):
         egg(m)
@@ -1543,7 +1543,7 @@ def bacon_and_eggs(m):
         bacon_strip(m, "bacon", "bacon_fat", z=1.6, yaw=-4, length=9)
 
 
-@food("jeconfections", "full_breakfast")
+@food("jehomestead", "full_breakfast")
 def full_breakfast(m):
     with m.at(-2.5, 0, -2.2, yaw=8, scale=0.55):
         m.layer(SLICE, TOAST, 1.6)
@@ -1556,7 +1556,7 @@ def full_breakfast(m):
         bacon_strip(m, "bacon", "bacon_fat", z=1.3, yaw=-6, length=6)
 
 
-@food("jeconfections", "loaded_potato")
+@food("jehomestead", "loaded_potato")
 def loaded_potato(m):
     with m.at(yaw=25):
         m.box("baked_potato_skin", 7.5, 2.75, 5)
@@ -1570,14 +1570,14 @@ def loaded_potato(m):
             m.box("bacon", 1.1, 0.35, 0.8, x, 3.45, z, yaw=yaw)
 
 
-@food("jeconfections", "chicken_and_fries")
+@food("jehomestead", "chicken_and_fries")
 def chicken_and_fries(m):
     fries_behind(m)
     finger(m, "cooked_chicken", -0.4, 0, 1.4, 10)
     finger(m, "cooked_chicken", 0.4, 0, 3.7, -6)
 
 
-@food("jeconfections", "mutton_chops_and_corn")
+@food("jehomestead", "mutton_chops_and_corn")
 def mutton_chops_and_corn(m):
     with m.at(0.2, 0, -2.7, yaw=14, scale=0.85):
         grilled_corn(m)
@@ -1586,7 +1586,7 @@ def mutton_chops_and_corn(m):
             mutton_chop(m, "cooked_mutton", "cooked_fat")
 
 
-@food("jeconfections", "rabbit_and_carrots")
+@food("jehomestead", "rabbit_and_carrots")
 def rabbit_and_carrots(m):
     with m.at(-0.6, 0, -2.2, yaw=-14, scale=0.8):
         roasted_carrot(m)
@@ -1594,7 +1594,7 @@ def rabbit_and_carrots(m):
         rabbit_leg(m, "cooked_rabbit")
 
 
-@food("jeconfections", "chicken_salad", folder="placed")
+@food("jehomestead", "chicken_salad", folder="placed")
 def chicken_salad(m):
     bowl(m, "lettuce", (("cucumber", -1.4, -1.4, 15, 1.5), ("cucumber", 1.5, 1.4, 40, 1.5)))
     m.box("cucumber_inside", 1.1, 0.05, 1.1, -1.4, 2.6, -1.4, yaw=15)
@@ -1615,17 +1615,17 @@ def maki(m, left, right):
                     {"k": "kelp", "w": "rice", "a": left, "b": right}, 2, cell=0.58)
 
 
-@food("jeconfections", "salmon_roll")
+@food("jehomestead", "salmon_roll")
 def salmon_roll(m):
     maki(m, "salmon_filling", "cucumber_inside")
 
 
-@food("jeconfections", "garden_roll")
+@food("jehomestead", "garden_roll")
 def garden_roll(m):
     maki(m, "cucumber_line", "carrot")
 
 
-@food("jeconfections", "salmon_nigiri")
+@food("jehomestead", "salmon_nigiri")
 def salmon_nigiri(m):
     with m.at(yaw=22):
         m.box("rice", 8, 1.9, 3.8)
@@ -1636,7 +1636,7 @@ def salmon_nigiri(m):
             m.box("salmon_stripe", 0.4, 0.06, 2.1, x, 2.95, yaw=-22)
 
 
-@food("jeconfections", "salmon_rice_bowl", folder="placed")
+@food("jehomestead", "salmon_rice_bowl", folder="placed")
 def salmon_rice_bowl(m):
     bowl(m, "rice", ())
     m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "rice"}, 0.45, 2.35, cell=0.95)
@@ -1651,7 +1651,7 @@ def salmon_rice_bowl(m):
             disc(m, "cucumber_inside", 1.5, 0.05, 0.35)
 
 
-@food("jeconfections", "fried_rice", folder="placed")
+@food("jehomestead", "fried_rice", folder="placed")
 def fried_rice(m):
     bowl(m, "fried_rice", ())
     m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "fried_rice"}, 0.45, 2.35, cell=0.95)
@@ -1663,7 +1663,7 @@ def fried_rice(m):
         m.box(surface, w, 0.35, d, x, y, z, yaw=yaw)
 
 
-@food("jeconfections", "fish_stew", folder="placed")
+@food("jehomestead", "fish_stew", folder="placed")
 def fish_stew(m):
     bowl(m, "fish_broth", (("tomato", 1.8, 0.9, 35, 1.3), ("tomato", -1.9, -0.9, 10, 1.2),
                            ("onion_inside", 0, 0.2, 40, 1.1), ("onion_inside", 0.4, -2.3, 15, 1)))
@@ -1675,7 +1675,7 @@ def fish_stew(m):
         m.box("carrot", 1.7, 0.45, 0.6, x, 2.3, z, yaw=yaw)
 
 
-@food("jeconfections", "fish_burger")
+@food("jehomestead", "fish_burger")
 def fish_burger(m):
     def filling(m):
         with m.at(yaw=-10):
@@ -1699,19 +1699,19 @@ def tacos(m, first, second):
                 m.layer("tttttttt tttttttt .tttttt. ..tttt..", {"t": "tortilla"}, 0.45)
 
 
-@food("jeconfections", "fish_tacos")
+@food("jehomestead", "fish_tacos")
 def fish_tacos(m):
     tacos(m, "fish_fillet", "onion_inside")
 
 
 # --- More from the kitchen -------------------------------------------------------
 
-@food("jeconfections", "beef_tacos")
+@food("jehomestead", "beef_tacos")
 def beef_tacos(m):
     tacos(m, "beef_patty", "lettuce")
 
 
-@food("jeconfections", "pizza")
+@food("jehomestead", "pizza")
 def pizza(m):
     with m.at(yaw=20):
         m.layer("""
@@ -1740,7 +1740,7 @@ def pizza(m):
                 disc(m, "tomato_inside", 1.4, 0.05, 0.25)
 
 
-@food("jeconfections", "omelette")
+@food("jehomestead", "omelette")
 def omelette(m):
     """Folded in half, with the filling showing along the round edge."""
     with m.at(z=-0.6, yaw=-14):
@@ -1755,7 +1755,7 @@ def omelette(m):
                 m.box("omelette_browned", w, 0.06, d, x, 0.8, z, yaw=-20)
 
 
-@food("jeconfections", "popcorn")
+@food("jehomestead", "popcorn")
 def popcorn(m):
     for i, (x, y, z) in enumerate((
             (-3, 0, -0.8), (-2.6, 0, 1.4), (-1.3, 0, -2.6), (-0.8, 0, 2.7), (1, 0, -2.9), (1.4, 0, 2.6), (2.8, 0, -1.3), (3, 0, 1),
@@ -1767,7 +1767,7 @@ def popcorn(m):
                 m.box("corn", 0.8, 0.12, 0.8, -0.3, 1.55, 0.2)
 
 
-@food("jeconfections", "orange_chicken", folder="placed")
+@food("jehomestead", "orange_chicken", folder="placed")
 def orange_chicken(m):
     bowl(m, "rice", ())
     m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "rice"}, 0.45, 2.35, cell=0.95)
@@ -1779,7 +1779,7 @@ def orange_chicken(m):
             disc(m, "orange_inside", 1.8, 0.05, 0.35)
 
 
-@food("jeconfections", "rice_pudding", folder="placed")
+@food("jehomestead", "rice_pudding", folder="placed")
 def rice_pudding(m):
     bowl(m, "rice_pudding", ())
     m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "rice_pudding"}, 0.35, 2.35, cell=0.95)
@@ -1809,7 +1809,7 @@ def main(names):
         most = max(most, len(built["elements"]))
         write(ASSETS / f"models/block/{folder}/{namespace}/{name}.json", built)
         write(ASSETS / f"items/{folder}/{namespace}/{name}.json",
-              {"model": {"type": "minecraft:model", "model": f"jeconfections:block/{folder}/{namespace}/{name}"}})
+              {"model": {"type": "minecraft:model", "model": f"jehomestead:block/{folder}/{namespace}/{name}"}})
     print(f"Wrote {len(names or FOODS)} models of at most {most} boxes, with {problems} flickering surfaces")
 
 

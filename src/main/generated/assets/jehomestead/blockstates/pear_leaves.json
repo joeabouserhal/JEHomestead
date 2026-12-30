@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "minecraft:block/birch_leaves"
+    },
+    "age=1": {
+      "model": "jehomestead:block/pear_leaves_flowering"
+    },
+    "age=2": {
+      "model": "jehomestead:block/pear_leaves_ripe"
+    }
+  }
+}

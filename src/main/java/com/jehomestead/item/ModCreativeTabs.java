@@ -1,0 +1,55 @@
+package com.jehomestead.item;
+
+import com.jehomestead.JEHomestead;
+import com.jehomestead.block.Counters;
+import com.jehomestead.block.ModBlocks;
+import com.jehomestead.plant.ModPlants;
+
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+public final class ModCreativeTabs {
+	/** Foods, plants and the guidebook. */
+	public static final String TITLE_KEY = "itemGroup.jehomestead.foods";
+	public static final ResourceKey<CreativeModeTab> FOODS =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("foods"));
+	/** Furniture, tools and decoration. */
+	public static final String FURNITURE_TITLE_KEY = "itemGroup.jehomestead.furniture";
+	public static final ResourceKey<CreativeModeTab> FURNITURE =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("furniture"));
+
+	private ModCreativeTabs() {
+	}
+
+	public static void initialize() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, FOODS, FabricCreativeModeTab.builder()
+				.title(Component.translatable(TITLE_KEY))
+				.icon(() -> new ItemStack(ModItems.FRIED_EGG_SANDWICH))
+				.displayItems((parameters, output) -> {
+					output.accept(ModItems.GUIDEBOOK);
+					ModItems.ALL.forEach(output::accept);
+					ModPlants.VEGETABLES.forEach(vegetable -> output.accept(vegetable.seeds()));
+					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.sapling()));
+					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.leaves()));
+				})
+				.build());
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, FURNITURE, FabricCreativeModeTab.builder()
+				.title(Component.translatable(FURNITURE_TITLE_KEY))
+				.icon(() -> new ItemStack(Counters.ALL.getFirst().drawers()))
+				.displayItems((parameters, output) -> {
+					output.accept(ModItems.KNIFE);
+					output.accept(ModBlocks.CUTTING_BOARD_ITEM);
+					output.accept(ModBlocks.BLENDER_ITEM);
+					output.accept(ModBlocks.PLATE_ITEM);
+					Counters.blocks().forEach(output::accept);
+				})
+				.build());
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_seagrass",
+  "textures": {
+    "texture": "jehomestead:block/rice_crop_stage0"
+  }
+}

@@ -1,14 +1,14 @@
 {
   "values": [
-    "jeconfections:tomato_slices",
-    "jeconfections:onion_slices",
-    "jeconfections:cucumber_slices",
-    "jeconfections:carrot_sticks",
-    "jeconfections:tomato",
-    "jeconfections:lettuce",
-    "jeconfections:onion",
-    "jeconfections:corn",
-    "jeconfections:bell_pepper",
-    "jeconfections:cucumber"
+    "jehomestead:tomato_slices",
+    "jehomestead:onion_slices",
+    "jehomestead:cucumber_slices",
+    "jehomestead:carrot_sticks",
+    "jehomestead:tomato",
+    "jehomestead:lettuce",
+    "jehomestead:onion",
+    "jehomestead:corn",
+    "jehomestead:bell_pepper",
+    "jehomestead:cucumber"
   ]
 }

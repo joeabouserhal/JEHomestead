@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:block/birch_sapling",
-    "layer1": "jeconfections:block/pear_sapling_fruit"
-  }
-}

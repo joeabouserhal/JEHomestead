@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:brick",
+    "M": "minecraft:bone_meal"
+  },
+  "pattern": [
+    " M ",
+    "BBB"
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:plate"
+  }
+}

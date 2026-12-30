@@ -1,9 +1,0 @@
-{
-  "type": "jeconfections:cutting",
-  "ingredient": "minecraft:cooked_porkchop",
-  "result": {
-    "count": 3,
-    "id": "jeconfections:bacon"
-  },
-  "show_notification": false
-}

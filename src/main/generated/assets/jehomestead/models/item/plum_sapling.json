@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:block/dark_oak_sapling",
+    "layer1": "jehomestead:block/plum_sapling_fruit"
+  }
+}

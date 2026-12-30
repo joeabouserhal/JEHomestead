@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/blender",
+  "textures": {
+    "base": "jehomestead:block/blender_base_on"
+  }
+}

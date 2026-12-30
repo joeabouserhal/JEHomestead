@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jehomestead:block/plate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jehomestead:block/plate"
+    },
+    "facing=south": {
+      "model": "jehomestead:block/plate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jehomestead:block/plate",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/template_fruit_sapling",
+  "textures": {
+    "cross": "minecraft:block/oak_sapling",
+    "overlay": "jehomestead:block/apple_sapling_fruit"
+  }
+}

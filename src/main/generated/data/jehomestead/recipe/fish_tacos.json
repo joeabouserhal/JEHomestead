@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:corn",
+    "jehomestead:cod_fillet",
+    "jehomestead:tomato_slices",
+    "jehomestead:onion_slices"
+  ],
+  "result": {
+    "id": "jehomestead:fish_tacos"
+  }
+}

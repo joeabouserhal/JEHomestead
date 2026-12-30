@@ -1,9 +1,0 @@
-{
-  "type": "jeconfections:cutting",
-  "ingredient": "minecraft:mutton",
-  "result": {
-    "count": 2,
-    "id": "jeconfections:raw_mutton_chop"
-  },
-  "show_notification": false
-}

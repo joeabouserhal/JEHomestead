@@ -1,10 +1,10 @@
 {
   "values": [
-    "jeconfections:tomato_seeds",
-    "jeconfections:lettuce_seeds",
-    "jeconfections:onion_seeds",
-    "jeconfections:corn_seeds",
-    "jeconfections:bell_pepper_seeds",
-    "jeconfections:cucumber_seeds"
+    "jehomestead:tomato_seeds",
+    "jehomestead:lettuce_seeds",
+    "jehomestead:onion_seeds",
+    "jehomestead:corn_seeds",
+    "jehomestead:bell_pepper_seeds",
+    "jehomestead:cucumber_seeds"
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "parent": "jehomestead:plant_rice",
+  "criteria": {
+    "garden_roll": {
+      "conditions": {
+        "recipes": "jehomestead:garden_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "kelp_roll": {
+      "conditions": {
+        "recipes": "jehomestead:kelp_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "salmon_nigiri": {
+      "conditions": {
+        "recipes": "jehomestead:salmon_nigiri"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "salmon_roll": {
+      "conditions": {
+        "recipes": "jehomestead:salmon_roll"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.sushi.description"
+    },
+    "icon": {
+      "id": "jehomestead:salmon_nigiri"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.sushi.title"
+    }
+  },
+  "requirements": [
+    [
+      "salmon_roll",
+      "garden_roll",
+      "kelp_roll",
+      "salmon_nigiri"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

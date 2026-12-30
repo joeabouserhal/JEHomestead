@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:block/cherry_sapling",
+    "layer1": "jehomestead:block/sweet_cherry_sapling_fruit"
+  }
+}

@@ -1,12 +1,12 @@
 {
   "values": [
-    "jeconfections:orange_juice",
-    "jeconfections:apple_juice",
-    "jeconfections:pear_juice",
-    "jeconfections:cherry_juice",
-    "jeconfections:plum_juice",
-    "jeconfections:melon_juice",
-    "jeconfections:sweet_berry_juice",
-    "jeconfections:glow_berry_juice"
+    "jehomestead:orange_juice",
+    "jehomestead:apple_juice",
+    "jehomestead:pear_juice",
+    "jehomestead:cherry_juice",
+    "jehomestead:plum_juice",
+    "jehomestead:melon_juice",
+    "jehomestead:sweet_berry_juice",
+    "jehomestead:glow_berry_juice"
   ]
 }

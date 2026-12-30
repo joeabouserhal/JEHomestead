@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jehomestead:bread_slice",
+    "F": "jehomestead:fried_egg"
+  },
+  "pattern": [
+    "B",
+    "F",
+    "B"
+  ],
+  "result": {
+    "id": "jehomestead:fried_egg_sandwich"
+  }
+}

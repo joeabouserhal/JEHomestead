@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jehomestead:block/cucumber_crop_stage3"
+  }
+}

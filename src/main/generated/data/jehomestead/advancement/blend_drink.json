@@ -1,0 +1,46 @@
+{
+  "parent": "jehomestead:root",
+  "criteria": {
+    "drink": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "jehomestead:orange_juice",
+              "jehomestead:apple_juice",
+              "jehomestead:pear_juice",
+              "jehomestead:cherry_juice",
+              "jehomestead:plum_juice",
+              "jehomestead:melon_juice",
+              "jehomestead:sweet_berry_juice",
+              "jehomestead:glow_berry_juice",
+              "jehomestead:banana_smoothie",
+              "jehomestead:tropical_smoothie",
+              "jehomestead:berry_smoothie",
+              "jehomestead:orchard_smoothie",
+              "jehomestead:mixed_fruit_smoothie"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.blend_drink.description"
+    },
+    "icon": {
+      "id": "jehomestead:orange_juice"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.blend_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "drink"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:cutting",
+  "ingredient": "minecraft:porkchop",
+  "result": {
+    "count": 3,
+    "id": "jehomestead:raw_bacon"
+  },
+  "show_notification": false
+}

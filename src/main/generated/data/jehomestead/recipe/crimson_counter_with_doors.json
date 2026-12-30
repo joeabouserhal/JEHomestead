@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:crimson_counter",
+    "minecraft:chest",
+    "minecraft:crimson_trapdoor"
+  ],
+  "result": {
+    "id": "jehomestead:crimson_counter_with_doors"
+  }
+}

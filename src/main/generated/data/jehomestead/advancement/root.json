@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "vegetable": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "jehomestead:tomato",
+              "jehomestead:tomato_seeds",
+              "jehomestead:lettuce",
+              "jehomestead:lettuce_seeds",
+              "jehomestead:onion",
+              "jehomestead:onion_seeds",
+              "jehomestead:corn",
+              "jehomestead:corn_seeds",
+              "jehomestead:bell_pepper",
+              "jehomestead:bell_pepper_seeds",
+              "jehomestead:cucumber",
+              "jehomestead:cucumber_seeds",
+              "jehomestead:rice",
+              "jehomestead:rice_seeds"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:block/spruce_planks",
+    "description": {
+      "translate": "advancements.jehomestead.root.description"
+    },
+    "icon": {
+      "id": "jehomestead:guidebook"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "vegetable"
+    ]
+  ],
+  "rewards": {
+    "loot": "jehomestead:advancements/guidebook"
+  },
+  "sends_telemetry_event": true
+}

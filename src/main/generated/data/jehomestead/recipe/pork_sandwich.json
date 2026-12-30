@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jehomestead:bread_slice",
+    "F": "minecraft:cooked_porkchop"
+  },
+  "pattern": [
+    "B",
+    "F",
+    "B"
+  ],
+  "result": {
+    "id": "jehomestead:pork_sandwich"
+  }
+}

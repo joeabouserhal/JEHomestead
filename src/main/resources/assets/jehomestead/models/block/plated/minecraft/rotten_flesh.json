@@ -1,0 +1,732 @@
+{
+	"textures": {
+		"rotten_flesh": "jehomestead:block/plated/rotten_flesh",
+		"rotten_flesh_spot": "jehomestead:block/plated/rotten_flesh_spot",
+		"particle": "jehomestead:block/plated/rotten_flesh"
+	},
+	"elements": [
+		{
+			"name": "rotten_flesh",
+			"from": [
+				5.0307,
+				1.0,
+				4.4507
+			],
+			"to": [
+				11.0307,
+				2.1,
+				6.4507
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					8.0307,
+					1.55,
+					5.4507
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						9.0,
+						1.0,
+						11.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						9.0,
+						1.0,
+						11.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						2.0,
+						0.0,
+						8.0,
+						2.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						2.0,
+						0.0,
+						8.0,
+						2.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"north": {
+					"uv": [
+						5.0,
+						11.0,
+						11.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						5.0,
+						11.0,
+						11.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				3.7953,
+				1.0,
+				4.6902
+			],
+			"to": [
+				4.7953,
+				2.1,
+				7.6902
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					4.2953,
+					1.55,
+					6.1902
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						11.0,
+						1.0,
+						14.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						11.0,
+						1.0,
+						14.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						10.0,
+						3.0,
+						11.0,
+						6.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						10.0,
+						3.0,
+						11.0,
+						6.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"north": {
+					"uv": [
+						13.0,
+						11.0,
+						14.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						11.0,
+						14.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				10.7354,
+				1.0,
+				6.2605
+			],
+			"to": [
+				12.7354,
+				2.1,
+				8.2605
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					11.7354,
+					1.55,
+					7.2605
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						11.0,
+						1.0,
+						13.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						11.0,
+						1.0,
+						13.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						10.0,
+						2.0,
+						12.0,
+						4.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						10.0,
+						2.0,
+						12.0,
+						4.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"north": {
+					"uv": [
+						13.0,
+						11.0,
+						15.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						11.0,
+						15.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				4.4616,
+				1.0,
+				5.8653
+			],
+			"to": [
+				5.4616,
+				2.1,
+				9.8653
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					4.9616,
+					1.55,
+					7.8653
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.0,
+						1.0,
+						5.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						1.0,
+						1.0,
+						5.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						12.0,
+						6.0,
+						13.0,
+						10.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						12.0,
+						6.0,
+						13.0,
+						10.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						11.0,
+						1.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh_spot",
+			"from": [
+				5.6367,
+				1.0,
+				6.1991
+			],
+			"to": [
+				7.6367,
+				2.1,
+				8.1991
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					6.6367,
+					1.55,
+					7.1991
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.0,
+						4.0,
+						2.0,
+						6.0
+					],
+					"texture": "#rotten_flesh_spot"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						4.0,
+						2.0,
+						6.0
+					],
+					"texture": "#rotten_flesh_spot"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				7.5821,
+				1.0,
+				6.7188
+			],
+			"to": [
+				10.5821,
+				2.1,
+				8.7188
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					9.0821,
+					1.55,
+					7.7188
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						13.0,
+						1.0,
+						15.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						5.0,
+						4.0,
+						8.0,
+						6.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						5.0,
+						4.0,
+						8.0,
+						6.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						8.0,
+						11.0,
+						11.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				10.2265,
+				1.0,
+				8.1019
+			],
+			"to": [
+				11.2265,
+				2.1,
+				11.1019
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					10.7265,
+					1.55,
+					9.6019
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						2.0,
+						1.0,
+						5.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						2.0,
+						1.0,
+						5.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						9.0,
+						7.0,
+						10.0,
+						10.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						9.0,
+						7.0,
+						10.0,
+						10.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						12.0,
+						11.0,
+						13.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				5.106,
+				1.0,
+				8.2484
+			],
+			"to": [
+				8.106,
+				2.1,
+				11.2484
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					6.606,
+					1.55,
+					9.7484
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						4.0,
+						1.0,
+						7.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"east": {
+					"uv": [
+						4.0,
+						1.0,
+						7.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						1.0,
+						9.0,
+						4.0,
+						12.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						1.0,
+						9.0,
+						4.0,
+						12.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"north": {
+					"uv": [
+						4.0,
+						11.0,
+						7.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						4.0,
+						11.0,
+						7.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh_spot",
+			"from": [
+				8.1554,
+				1.0,
+				8.7791
+			],
+			"to": [
+				10.1554,
+				2.1,
+				10.7791
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					9.1554,
+					1.55,
+					9.7791
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						6.0,
+						8.0,
+						8.0,
+						10.0
+					],
+					"texture": "#rotten_flesh_spot"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						8.0,
+						8.0,
+						10.0
+					],
+					"texture": "#rotten_flesh_spot"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				11.2047,
+				1.0,
+				9.3098
+			],
+			"to": [
+				12.2047,
+				2.1,
+				10.3098
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					11.7047,
+					1.55,
+					9.8098
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						2.0,
+						1.0,
+						3.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						7.0,
+						12.0,
+						8.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						11.0,
+						7.0,
+						12.0,
+						8.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"north": {
+					"uv": [
+						14.0,
+						11.0,
+						15.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						14.0,
+						11.0,
+						15.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		},
+		{
+			"name": "rotten_flesh",
+			"from": [
+				7.8435,
+				1.0,
+				10.7463
+			],
+			"to": [
+				9.8435,
+				2.1,
+				11.7463
+			],
+			"rotation": {
+				"angle": -12.0,
+				"axis": "y",
+				"origin": [
+					8.8435,
+					1.55,
+					11.2463
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						6.0,
+						1.0,
+						7.0,
+						2.1
+					],
+					"texture": "#rotten_flesh"
+				},
+				"down": {
+					"uv": [
+						6.0,
+						11.0,
+						8.0,
+						12.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						11.0,
+						8.0,
+						12.0
+					],
+					"texture": "#rotten_flesh"
+				},
+				"south": {
+					"uv": [
+						9.0,
+						11.0,
+						11.0,
+						12.1
+					],
+					"texture": "#rotten_flesh"
+				}
+			}
+		}
+	]
+}

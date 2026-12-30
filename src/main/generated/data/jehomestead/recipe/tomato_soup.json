@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:tomato",
+    "jehomestead:tomato",
+    "jehomestead:tomato",
+    "jehomestead:onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:tomato_soup"
+  }
+}

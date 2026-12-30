@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:lettuce",
+    [
+      "jehomestead:tomato",
+      "jehomestead:tomato_slices"
+    ],
+    [
+      "jehomestead:cucumber",
+      "jehomestead:cucumber_slices"
+    ],
+    [
+      "jehomestead:onion",
+      "jehomestead:onion_slices"
+    ],
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:fresh_salad"
+  }
+}

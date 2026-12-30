@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:grown_fruit_tree",
+  "feature": "minecraft:birch",
+  "tree": {
+    "fruit_leaves": "jehomestead:pear_leaves",
+    "leaves": "minecraft:birch_leaves",
+    "log": "minecraft:birch_log"
+  }
+}

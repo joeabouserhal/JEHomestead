@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:acacia_counter",
+    "minecraft:chest",
+    "minecraft:acacia_trapdoor"
+  ],
+  "result": {
+    "id": "jehomestead:acacia_counter_with_doors"
+  }
+}

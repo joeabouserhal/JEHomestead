@@ -1,0 +1,86 @@
+{
+  "parent": "jehomestead:blend_drink",
+  "criteria": {
+    "apple": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:apple"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "banana": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:banana"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "orange": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:orange"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "pear": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:pear"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "plum": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:plum"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "sweet_cherry": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:cherries"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.all_fruits.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "jehomestead:orange"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.all_fruits.title"
+    }
+  },
+  "requirements": [
+    [
+      "apple"
+    ],
+    [
+      "pear"
+    ],
+    [
+      "sweet_cherry"
+    ],
+    [
+      "plum"
+    ],
+    [
+      "orange"
+    ],
+    [
+      "banana"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

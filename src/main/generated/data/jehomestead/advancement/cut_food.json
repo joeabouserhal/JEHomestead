@@ -1,0 +1,46 @@
+{
+  "parent": "jehomestead:root",
+  "criteria": {
+    "cut": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "jehomestead:cutting_board"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "#jehomestead:knives"
+              }
+            }
+          ]
+        }
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.cut_food.description"
+    },
+    "icon": {
+      "id": "jehomestead:knife"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.cut_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "cut"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

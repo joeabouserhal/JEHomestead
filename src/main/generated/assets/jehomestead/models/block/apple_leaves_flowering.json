@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/template_fruit_leaves",
+  "textures": {
+    "all": "minecraft:block/oak_leaves",
+    "overlay": "jehomestead:block/apple_leaves_flowering"
+  }
+}

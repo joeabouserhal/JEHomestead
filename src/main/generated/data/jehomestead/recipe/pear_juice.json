@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:pear",
+    "jehomestead:pear",
+    "jehomestead:pear"
+  ],
+  "result": {
+    "id": "jehomestead:pear_juice"
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "jeconfections:block/blender",
-  "textures": {
-    "base": "jeconfections:block/blender_base_on"
-  }
-}

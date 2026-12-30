@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "SSS"
+  ],
+  "result": {
+    "id": "jehomestead:cutting_board"
+  }
+}

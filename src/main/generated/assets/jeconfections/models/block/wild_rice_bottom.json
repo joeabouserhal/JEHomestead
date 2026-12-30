@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "jeconfections:block/rice_crop_bottom"
-  }
-}

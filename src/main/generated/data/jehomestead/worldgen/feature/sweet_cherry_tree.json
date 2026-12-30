@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:grown_fruit_tree",
+  "feature": "minecraft:cherry",
+  "tree": {
+    "fruit_leaves": "jehomestead:sweet_cherry_leaves",
+    "leaves": "minecraft:cherry_leaves",
+    "log": "minecraft:cherry_log"
+  }
+}

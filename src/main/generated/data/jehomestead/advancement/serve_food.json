@@ -1,0 +1,45 @@
+{
+  "parent": "jehomestead:cut_food",
+  "criteria": {
+    "served": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "jehomestead:plate",
+                  "nbt": "{food:{count:1}}"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {}
+            }
+          ]
+        }
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.serve_food.description"
+    },
+    "icon": {
+      "id": "jehomestead:plate"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.serve_food.title"
+    }
+  },
+  "requirements": [
+    [
+      "served"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/template_tall_crop",
+  "textures": {
+    "lower": "jehomestead:block/corn_crop_stage3_bottom",
+    "upper": "jehomestead:block/corn_crop_stage3_top"
+  }
+}

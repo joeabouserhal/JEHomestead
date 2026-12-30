@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jehomestead:bread_slice",
+    "L": "jehomestead:lettuce",
+    "P": "jehomestead:bacon",
+    "T": [
+      "jehomestead:tomato",
+      "jehomestead:tomato_slices"
+    ]
+  },
+  "pattern": [
+    " B ",
+    "LPT",
+    " B "
+  ],
+  "result": {
+    "id": "jehomestead:blt_sandwich"
+  }
+}

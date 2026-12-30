@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cherry_counter",
+    "minecraft:chest"
+  ],
+  "result": {
+    "id": "jehomestead:cherry_counter_with_drawers"
+  }
+}

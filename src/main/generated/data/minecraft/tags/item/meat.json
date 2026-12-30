@@ -1,14 +1,14 @@
 {
   "values": [
-    "jeconfections:raw_bacon",
-    "jeconfections:raw_beef_patty",
-    "jeconfections:raw_chicken_strip",
-    "jeconfections:raw_mutton_chop",
-    "jeconfections:raw_rabbit_leg",
-    "jeconfections:bacon",
-    "jeconfections:beef_patty",
-    "jeconfections:chicken_strip",
-    "jeconfections:mutton_chop",
-    "jeconfections:rabbit_leg"
+    "jehomestead:raw_bacon",
+    "jehomestead:raw_beef_patty",
+    "jehomestead:raw_chicken_strip",
+    "jehomestead:raw_mutton_chop",
+    "jehomestead:raw_rabbit_leg",
+    "jehomestead:bacon",
+    "jehomestead:beef_patty",
+    "jehomestead:chicken_strip",
+    "jehomestead:mutton_chop",
+    "jehomestead:rabbit_leg"
   ]
 }

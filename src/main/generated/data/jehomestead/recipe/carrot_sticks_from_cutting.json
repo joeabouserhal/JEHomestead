@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:cutting",
+  "ingredient": "minecraft:carrot",
+  "result": {
+    "count": 3,
+    "id": "jehomestead:carrot_sticks"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:cutting",
+  "ingredient": "minecraft:cooked_chicken",
+  "result": {
+    "count": 3,
+    "id": "jehomestead:chicken_strip"
+  },
+  "show_notification": false
+}

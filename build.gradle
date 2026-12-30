@@ -18,7 +18,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"jeconfections" {
+		"jehomestead" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -35,7 +35,7 @@ fabricApi {
 	// ./gradlew runClientGameTest opens the game and takes screenshots of plates
 	configureTests {
 		createSourceSet = true
-		modId = "jeconfections-gametest"
+		modId = "jehomestead-gametest"
 		enableClientGameTests = true
 	}
 }

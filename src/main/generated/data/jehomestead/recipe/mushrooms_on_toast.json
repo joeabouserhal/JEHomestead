@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:toast",
+    "jehomestead:butter",
+    "#minecraft:mushrooms"
+  ],
+  "result": {
+    "id": "jehomestead:mushrooms_on_toast"
+  }
+}

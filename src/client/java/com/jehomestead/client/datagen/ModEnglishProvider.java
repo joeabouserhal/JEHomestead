@@ -1,0 +1,236 @@
+package com.jehomestead.client.datagen;
+
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+
+import org.apache.commons.lang3.StringUtils;
+
+import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.Counters;
+import com.jehomestead.item.ModCreativeTabs;
+import com.jehomestead.item.ModItems;
+import com.jehomestead.plant.Fruit;
+import com.jehomestead.plant.ModPlants;
+import com.jehomestead.plant.Vegetable;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+
+import net.minecraft.core.HolderLookup;
+
+public class ModEnglishProvider extends FabricLanguageProvider {
+	public ModEnglishProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		super(output, registries);
+	}
+
+	@Override
+	public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder builder) {
+		builder.add(ModCreativeTabs.TITLE_KEY, "JEHomestead Food & Plants");
+		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
+
+		for (Counters.Counter counter : Counters.ALL) {
+			String wood = Arrays.stream(counter.wood().name().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
+			builder.add(counter.plain(), wood + " Counter");
+			builder.add(counter.drawers(), wood + " Counter with Drawers");
+			builder.add(counter.doors(), wood + " Counter with Doors");
+		}
+
+		builder.add(ModItems.TOMATO, "Tomato");
+		builder.add(ModItems.LETTUCE, "Lettuce");
+		builder.add(ModItems.ONION, "Onion");
+		builder.add(ModItems.CORN, "Corn");
+		builder.add(ModItems.BELL_PEPPER, "Bell Pepper");
+		builder.add(ModItems.CUCUMBER, "Cucumber");
+		builder.add(ModItems.RICE, "Rice");
+		builder.add(ModItems.PEAR, "Pear");
+		builder.add(ModItems.CHERRIES, "Cherries");
+		builder.add(ModItems.PLUM, "Plum");
+		builder.add(ModItems.ORANGE, "Orange");
+		builder.add(ModItems.BANANA, "Banana");
+
+		builder.add(ModItems.BREAD_SLICE, "Bread Slice");
+		builder.add(ModItems.BUTTER, "Butter");
+		builder.add(ModItems.CHEESE, "Cheese");
+		builder.add(ModItems.SWEET_BERRY_JAM, "Sweet Berry Jam");
+		builder.add(ModItems.RAW_FRIES, "Raw Fries");
+		builder.add(ModItems.RAW_HASH_BROWN, "Raw Hash Brown");
+		builder.add(ModItems.NETHER_WART_JAM, "Nether Wart Jam");
+		builder.add(ModItems.PLUM_JAM, "Plum Jam");
+		builder.add(ModItems.PIE_CRUST, "Pie Crust");
+
+		builder.add(ModItems.FRIED_EGG, "Fried Egg");
+		builder.add(ModItems.TOAST, "Toast");
+		builder.add(ModItems.FRIES, "Fries");
+		builder.add(ModItems.HASH_BROWN, "Hash Brown");
+		builder.add(ModItems.ROASTED_CARROT, "Roasted Carrot");
+		builder.add(ModItems.GRILLED_CACTUS, "Grilled Cactus");
+		builder.add(ModItems.POPCORN, "Popcorn");
+		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
+		builder.add(ModItems.COOKED_RICE, "Cooked Rice");
+		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
+
+		builder.add(ModItems.RAW_BACON, "Raw Bacon");
+		builder.add(ModItems.BACON, "Bacon");
+		builder.add(ModItems.RAW_BEEF_PATTY, "Raw Beef Patty");
+		builder.add(ModItems.BEEF_PATTY, "Beef Patty");
+		builder.add(ModItems.RAW_CHICKEN_STRIP, "Raw Chicken Strip");
+		builder.add(ModItems.CHICKEN_STRIP, "Chicken Strip");
+		builder.add(ModItems.RAW_MUTTON_CHOP, "Raw Mutton Chop");
+		builder.add(ModItems.MUTTON_CHOP, "Mutton Chop");
+		builder.add(ModItems.RAW_RABBIT_LEG, "Raw Rabbit Leg");
+		builder.add(ModItems.RABBIT_LEG, "Rabbit Leg");
+		builder.add(ModItems.RAW_COD_FILLET, "Raw Cod Fillet");
+		builder.add(ModItems.COD_FILLET, "Cod Fillet");
+		builder.add(ModItems.RAW_SALMON_SLICE, "Raw Salmon Slice");
+		builder.add(ModItems.SALMON_SLICE, "Salmon Slice");
+		builder.add(ModItems.TOMATO_SLICES, "Tomato Slices");
+		builder.add(ModItems.ONION_SLICES, "Onion Slices");
+		builder.add(ModItems.CUCUMBER_SLICES, "Cucumber Slices");
+		builder.add(ModItems.CARROT_STICKS, "Carrot Sticks");
+
+		builder.add(ModItems.BUTTERED_TOAST, "Buttered Toast");
+		builder.add(ModItems.JAM_ON_TOAST, "Jam on Toast");
+		builder.add(ModItems.EGG_ON_TOAST, "Egg on Toast");
+		builder.add(ModItems.FRIED_EGG_SANDWICH, "Fried Egg Sandwich");
+		builder.add(ModItems.CHICKEN_SANDWICH, "Chicken Sandwich");
+		builder.add(ModItems.STEAK_SANDWICH, "Steak Sandwich");
+		builder.add(ModItems.PORK_SANDWICH, "Pork Sandwich");
+		builder.add(ModItems.BLT_SANDWICH, "BLT Sandwich");
+		builder.add(ModItems.CHEESE_SANDWICH, "Cheese Sandwich");
+		builder.add(ModItems.GRILLED_CHEESE, "Grilled Cheese");
+		builder.add(ModItems.MUSHROOMS_ON_TOAST, "Mushrooms on Toast");
+		builder.add(ModItems.FISH_SANDWICH, "Fish Sandwich");
+		builder.add(ModItems.FISH_AND_CHIPS, "Fish and Chips");
+		builder.add(ModItems.BURGER_BUN, "Burger Bun");
+		builder.add(ModItems.BACON_AND_EGGS, "Bacon and Eggs");
+		builder.add(ModItems.OMELETTE, "Omelette");
+		builder.add(ModItems.FULL_BREAKFAST, "Full Breakfast");
+		builder.add(ModItems.LOADED_POTATO, "Loaded Potato");
+		builder.add(ModItems.HAMBURGER, "Hamburger");
+		builder.add(ModItems.BACON_CHEESEBURGER, "Bacon Cheeseburger");
+		builder.add(ModItems.CHICKEN_AND_FRIES, "Chicken and Fries");
+		builder.add(ModItems.MUTTON_CHOPS_AND_CORN, "Mutton Chops and Corn");
+		builder.add(ModItems.RABBIT_AND_CARROTS, "Rabbit and Carrots");
+		builder.add(ModItems.KELP_ROLL, "Kelp Roll");
+		builder.add(ModItems.MUTTON_SKEWER, "Mutton Skewer");
+		builder.add(ModItems.FUNGUS_SKEWER, "Fungus Skewer");
+		builder.add(ModItems.VEGETABLE_SKEWER, "Vegetable Skewer");
+		builder.add(ModItems.STUFFED_PEPPER, "Stuffed Pepper");
+		builder.add(ModItems.GARDEN_SALAD, "Garden Salad");
+		builder.add(ModItems.FRESH_SALAD, "Fresh Salad");
+		builder.add(ModItems.CHICKEN_SALAD, "Chicken Salad");
+		builder.add(ModItems.SALMON_ROLL, "Salmon Roll");
+		builder.add(ModItems.GARDEN_ROLL, "Garden Roll");
+		builder.add(ModItems.SALMON_NIGIRI, "Salmon Nigiri");
+		builder.add(ModItems.SALMON_RICE_BOWL, "Salmon Rice Bowl");
+		builder.add(ModItems.FRIED_RICE, "Fried Rice");
+		builder.add(ModItems.ORANGE_CHICKEN, "Orange Chicken");
+		builder.add(ModItems.FISH_STEW, "Fish Stew");
+		builder.add(ModItems.FISH_BURGER, "Fish Burger");
+		builder.add(ModItems.FISH_TACOS, "Fish Tacos");
+		builder.add(ModItems.BEEF_TACOS, "Beef Tacos");
+		builder.add(ModItems.PIZZA, "Pizza");
+		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
+		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
+		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");
+		builder.add(ModItems.RABBIT_POT_PIE, "Rabbit Pot Pie");
+
+		builder.add(ModItems.APPLE_PIE, "Apple Pie");
+		builder.add(ModItems.CHERRY_PIE, "Cherry Pie");
+		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
+		builder.add(ModItems.PANCAKES, "Pancakes");
+		builder.add(ModItems.RICE_PUDDING, "Rice Pudding");
+		builder.add(ModItems.HONEY_BUN, "Honey Bun");
+		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
+		builder.add(ModItems.BANANA_BREAD, "Banana Bread");
+		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
+		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
+		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
+		builder.add(ModItems.APPLE_JUICE, "Apple Juice");
+		builder.add(ModItems.PEAR_JUICE, "Pear Juice");
+		builder.add(ModItems.CHERRY_JUICE, "Cherry Juice");
+		builder.add(ModItems.PLUM_JUICE, "Plum Juice");
+		builder.add(ModItems.MELON_JUICE, "Melon Juice");
+		builder.add(ModItems.SWEET_BERRY_JUICE, "Sweet Berry Juice");
+		builder.add(ModItems.GLOW_BERRY_JUICE, "Glow Berry Juice");
+		builder.add(ModItems.BANANA_SMOOTHIE, "Banana Smoothie");
+		builder.add(ModItems.TROPICAL_SMOOTHIE, "Tropical Smoothie");
+		builder.add(ModItems.BERRY_SMOOTHIE, "Berry Smoothie");
+		builder.add(ModItems.ORCHARD_SMOOTHIE, "Orchard Smoothie");
+		builder.add(ModItems.MIXED_FRUIT_SMOOTHIE, "Mixed Fruit Smoothie");
+
+		builder.add(ModItems.GUIDEBOOK, "Guidebook");
+		builder.add("jehomestead.guidebook.title", "JEHomestead Guide");
+		builder.add("jehomestead.guidebook.contents", "Contents");
+		builder.add("jehomestead.guidebook.crafting", "Crafting");
+		builder.add("jehomestead.guidebook.cooking", "Cooking");
+		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
+		builder.add("jehomestead.guidebook.blending", "Blender");
+		builder.add("jehomestead.guidebook.furniture", "Furniture");
+		builder.add("jehomestead.guidebook.counter", "Counter");
+		builder.add("jehomestead.guidebook.counter_with_drawers", "Counter with Drawers");
+		builder.add("jehomestead.guidebook.counter_with_doors", "Counter with Doors");
+		builder.add("jehomestead.guidebook.vegetables", "Vegetables");
+		builder.add("jehomestead.guidebook.fruit", "Fruit Trees");
+		builder.add("jehomestead.guidebook.biomes", "Biomes");
+		builder.add("jehomestead.guidebook.hint", "Click words and items to turn to their page.");
+		builder.add("jehomestead.guidebook.vegetable", "Wild plants drop seeds for farmland. Farmers may sell seeds too.");
+		builder.add("jehomestead.guidebook.water_vegetable", "Grows at the water's edge. Plant seeds on dirt under one block of water. Farmers may sell seeds too.");
+		builder.add("jehomestead.guidebook.fruit_tree", "Found among %s. Pick ripe fruit by hand. It grows back.");
+		builder.add("jehomestead.guidebook.chunks", "1 in %s chunks");
+		builder.add("jehomestead.guidebook.trees", "1 in %s trees");
+
+		advancement(builder, "root", "JEHomestead", "Find a wild vegetable or its seeds");
+		advancement(builder, "cut_food", "Chop Chop", "Cut food with a knife on a cutting board");
+		advancement(builder, "serve_food", "Dinner Is Served", "Put food on a plate");
+		advancement(builder, "full_breakfast", "Rise and Dine", "Make a full breakfast");
+		advancement(builder, "plant_rice", "Rice to Meet You", "Plant rice on dirt under one block of water");
+		advancement(builder, "sushi", "That's How I Roll", "Make any kind of sushi");
+		advancement(builder, "blend_drink", "Smooth Operator", "Make a drink in a blender");
+		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange and a banana");
+
+		builder.add(ModItems.KNIFE, "Knife");
+		builder.add(ModBlocks.PLATE, "Plate");
+		builder.add(ModBlocks.CUTTING_BOARD, "Cutting Board");
+		builder.add(ModBlocks.BLENDER, "Blender");
+		builder.add("jehomestead.jei.cutting", "Cutting");
+		builder.add("jehomestead.jei.blending", "Blending");
+		builder.add("jehomestead.jei.any_other_mix", "Any other mix of fruit");
+		builder.add("subtitles.jehomestead.block.blender.blend", "Blender whirs");
+		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");
+		builder.add(ModBlocks.PLACED_JAR, "Jar of Food");
+
+		vegetable(builder, "tomato", "Tomato Seeds", "Tomatoes");
+		vegetable(builder, "lettuce", "Lettuce Seeds", "Lettuce");
+		vegetable(builder, "onion", "Onion Seeds", "Onions");
+		vegetable(builder, "corn", "Corn Kernels", "Corn");
+		vegetable(builder, "bell_pepper", "Bell Pepper Seeds", "Bell Peppers");
+		vegetable(builder, "cucumber", "Cucumber Seeds", "Cucumbers");
+		vegetable(builder, "rice", "Rice Seeds", "Rice Plants");
+		fruit(builder, "apple", "Apple");
+		fruit(builder, "pear", "Pear");
+		fruit(builder, "sweet_cherry", "Sweet Cherry");
+		fruit(builder, "plum", "Plum");
+		fruit(builder, "orange", "Orange");
+		fruit(builder, "banana", "Banana");
+	}
+
+	private static void advancement(TranslationBuilder builder, String name, String title, String description) {
+		builder.add("advancements.jehomestead." + name + ".title", title);
+		builder.add("advancements.jehomestead." + name + ".description", description);
+	}
+
+	private static void vegetable(TranslationBuilder builder, String name, String seeds, String plants) {
+		Vegetable vegetable = ModPlants.VEGETABLES.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+		builder.add(vegetable.seeds(), seeds);
+		builder.add(vegetable.crop(), plants);
+		builder.add(vegetable.wild(), "Wild " + plants);
+	}
+
+	private static void fruit(TranslationBuilder builder, String name, String title) {
+		Fruit fruit = ModPlants.FRUITS.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
+		builder.add(fruit.leaves(), title + " Leaves");
+		builder.add(fruit.sapling(), title + " Sapling");
+	}
+}

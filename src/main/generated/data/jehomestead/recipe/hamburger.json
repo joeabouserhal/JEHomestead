@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:burger_bun",
+    "jehomestead:beef_patty",
+    "jehomestead:lettuce",
+    [
+      "jehomestead:tomato",
+      "jehomestead:tomato_slices"
+    ],
+    [
+      "jehomestead:onion",
+      "jehomestead:onion_slices"
+    ]
+  ],
+  "result": {
+    "id": "jehomestead:hamburger"
+  }
+}

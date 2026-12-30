@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cooked_mutton",
+    "minecraft:carrot",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jehomestead:mutton_skewer"
+  }
+}

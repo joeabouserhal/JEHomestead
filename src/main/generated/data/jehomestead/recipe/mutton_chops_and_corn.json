@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:mutton_chop",
+    "jehomestead:mutton_chop",
+    "jehomestead:grilled_corn"
+  ],
+  "result": {
+    "id": "jehomestead:mutton_chops_and_corn"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "minecraft:apple",
+    "jehomestead:pear",
+    "jehomestead:plum"
+  ],
+  "result": {
+    "id": "jehomestead:orchard_smoothie"
+  }
+}

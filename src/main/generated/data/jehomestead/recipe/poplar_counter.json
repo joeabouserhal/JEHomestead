@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:poplar_planks",
+    "S": "minecraft:stripped_poplar_log"
+  },
+  "pattern": [
+    "SS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:poplar_counter"
+  }
+}

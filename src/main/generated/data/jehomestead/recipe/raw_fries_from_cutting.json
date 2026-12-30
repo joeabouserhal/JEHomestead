@@ -1,0 +1,8 @@
+{
+  "type": "jehomestead:cutting",
+  "ingredient": "minecraft:potato",
+  "result": {
+    "id": "jehomestead:raw_fries"
+  },
+  "show_notification": false
+}

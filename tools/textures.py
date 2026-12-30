@@ -18,7 +18,7 @@ import kitchen_art as kitchen
 import plant_art as plants
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "src/main/resources/assets/jeconfections"
+ASSETS = ROOT / "src/main/resources/assets/jehomestead"
 
 # --- Palettes. o/p = light/dark outline, l m s d = light to dark shading. ---
 

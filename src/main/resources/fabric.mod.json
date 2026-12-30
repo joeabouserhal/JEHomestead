@@ -1,28 +1,28 @@
 {
 	"schemaVersion": 1,
-	"id": "jeconfections",
+	"id": "jehomestead",
 	"version": "${version}",
-	"name": "JEConfections",
-	"description": "Cooking for Minecraft: new foods made from vanilla ingredients.",
+	"name": "JEHomestead",
+	"description": "Cooking, farming and kitchen furniture that fit into vanilla Minecraft.",
 	"authors": [
 		"Me!"
 	],
 	"contact": {},
 	"license": "CC0-1.0",
-	"icon": "assets/jeconfections/icon.png",
+	"icon": "assets/jehomestead/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.jeconfections.JEConfections"
+			"com.jehomestead.JEHomestead"
 		],
 		"client": [
-			"com.jeconfections.client.JEConfectionsClient"
+			"com.jehomestead.client.JEHomesteadClient"
 		],
 		"jei_mod_plugin": [
-			"com.jeconfections.client.jei.JeiPages"
+			"com.jehomestead.client.jei.JeiPages"
 		],
 		"fabric-datagen": [
-			"com.jeconfections.client.datagen.JEConfectionsDataGenerator"
+			"com.jehomestead.client.datagen.JEHomesteadDataGenerator"
 		]
 	},
 	"depends": {

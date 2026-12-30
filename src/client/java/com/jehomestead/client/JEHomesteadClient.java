@@ -1,0 +1,74 @@
+package com.jehomestead.client;
+
+import java.util.Arrays;
+import java.util.List;
+
+import com.jehomestead.JEHomestead;
+import com.jehomestead.block.BlenderBlockEntity;
+import com.jehomestead.block.BlenderMenu;
+import com.jehomestead.block.Counters;
+import com.jehomestead.block.StorageMenu;
+import com.jehomestead.block.FoodBlockEntity;
+import com.jehomestead.client.guide.Guidebook;
+import com.jehomestead.client.guide.GuidebookScreen;
+import com.jehomestead.client.render.BlenderRenderState;
+import com.jehomestead.client.render.BlenderRenderer;
+import com.jehomestead.client.render.FoodRenderState;
+import com.jehomestead.client.render.FoodRenderer;
+import com.jehomestead.client.screen.BlenderScreen;
+import com.jehomestead.client.screen.StorageScreen;
+import com.jehomestead.guide.GuidebookPayload;
+import com.jehomestead.plant.Fruit;
+import com.jehomestead.plant.ModPlants;
+
+import net.fabricmc.api.ClientModInitializer;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+public class JEHomesteadClient implements ClientModInitializer {
+	private static final MenuScreens.ScreenConstructor<BlenderMenu, BlenderScreen> BLENDER_SCREEN = BlenderScreen::new;
+	private static final MenuScreens.ScreenConstructor<StorageMenu, StorageScreen> STORAGE_SCREEN = StorageScreen::new;
+	/** The colors that the counters' models are tinted with: none, in the shade, and in a gap. */
+	public static final int[] COUNTER_SHADES = {0xFFFFFFFF, 0xFFB4B4B4, 0xFF6A6A6A};
+
+	@Override
+	public void onInitializeClient() {
+		foodRenderer("plate", "plated", 1);
+		// The board is as high as the plate's hollow, so the same models fit on both.
+		foodRenderer("cutting_board", "plated", 1);
+		foodRenderer("placed_food", "placed", 0);
+		BlockEntityRendererProvider<BlenderBlockEntity, BlenderRenderState> blender = BlenderRenderer::new;
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id("blender"), blender);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("blender"), BLENDER_SCREEN);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
+		leafColors();
+		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
+				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));
+	}
+
+	/** Renderers are looked up by the id of their block entity type. */
+	private static void foodRenderer(String blockEntity, String folder, float surface) {
+		BlockEntityRendererProvider<FoodBlockEntity, FoodRenderState> renderer = context -> new FoodRenderer(context, folder, surface);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id(blockEntity), renderer);
+	}
+
+	/** The same colors as the vanilla leaves that the fruit grows on. Cherry leaves have none. */
+	private static void leafColors() {
+		for (Fruit fruit : ModPlants.FRUITS) {
+			if (fruit.treeLeaves() == Blocks.BIRCH_LEAVES) {
+				BlockColorRegistry.register(List.of(BlockTintSources.constant(-8345771)), fruit.leaves());
+			} else if (fruit.treeLeaves() != Blocks.CHERRY_LEAVES) {
+				BlockColorRegistry.register(List.of(BlockTintSources.foliage()), fruit.leaves());
+			}
+		}
+	}
+}

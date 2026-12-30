@@ -1,0 +1,406 @@
+{
+	"textures": {
+		"cooked_fat": "jehomestead:block/plated/cooked_fat",
+		"cooked_mutton": "jehomestead:block/plated/cooked_mutton",
+		"bone": "jehomestead:block/plated/bone",
+		"particle": "jehomestead:block/plated/cooked_fat"
+	},
+	"elements": [
+		{
+			"name": "cooked_fat",
+			"from": [
+				6.4856,
+				1.0,
+				5.1679
+			],
+			"to": [
+				10.4856,
+				2.4,
+				6.1679
+			],
+			"rotation": {
+				"angle": -40.0,
+				"axis": "y",
+				"origin": [
+					8.4856,
+					1.7,
+					5.6679
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						11.0,
+						1.5,
+						12.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"east": {
+					"uv": [
+						11.0,
+						1.5,
+						12.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						1.0,
+						7.0,
+						2.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						1.0,
+						7.0,
+						2.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				}
+			}
+		},
+		{
+			"name": "cooked_fat",
+			"from": [
+				4.7849,
+				1.0,
+				4.093
+			],
+			"to": [
+				5.7849,
+				2.4,
+				7.093
+			],
+			"rotation": {
+				"angle": -40.0,
+				"axis": "y",
+				"origin": [
+					5.2849,
+					1.7,
+					5.593
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						3.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"down": {
+					"uv": [
+						13.0,
+						5.0,
+						14.0,
+						8.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"up": {
+					"uv": [
+						13.0,
+						5.0,
+						14.0,
+						8.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"north": {
+					"uv": [
+						1.0,
+						11.5,
+						2.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"south": {
+					"uv": [
+						1.0,
+						11.5,
+						2.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				}
+			}
+		},
+		{
+			"name": "cooked_mutton",
+			"from": [
+				5.2,
+				1.0,
+				5.7
+			],
+			"to": [
+				9.2,
+				2.4,
+				8.7
+			],
+			"rotation": {
+				"angle": -40.0,
+				"axis": "y",
+				"origin": [
+					7.2,
+					1.7,
+					7.2
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						7.0,
+						8.0
+					],
+					"texture": "#cooked_mutton"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						7.0,
+						8.0
+					],
+					"texture": "#cooked_mutton"
+				}
+			}
+		},
+		{
+			"name": "cooked_fat",
+			"from": [
+				8.2937,
+				1.0,
+				7.19
+			],
+			"to": [
+				9.2937,
+				2.4,
+				11.19
+			],
+			"rotation": {
+				"angle": -40.0,
+				"axis": "y",
+				"origin": [
+					8.7937,
+					1.7,
+					9.19
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.0,
+						1.5,
+						5.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"east": {
+					"uv": [
+						1.0,
+						1.5,
+						5.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"down": {
+					"uv": [
+						8.0,
+						6.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"up": {
+					"uv": [
+						8.0,
+						6.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"north": {
+					"uv": [
+						11.0,
+						11.5,
+						12.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"south": {
+					"uv": [
+						11.0,
+						11.5,
+						12.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				}
+			}
+		},
+		{
+			"name": "cooked_fat",
+			"from": [
+				3.9144,
+				1.0,
+				8.2321
+			],
+			"to": [
+				7.9144,
+				2.4,
+				9.2321
+			],
+			"rotation": {
+				"angle": -40.0,
+				"axis": "y",
+				"origin": [
+					5.9144,
+					1.7,
+					8.7321
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						4.0,
+						1.5,
+						5.0,
+						2.9
+					],
+					"texture": "#cooked_fat"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						9.0,
+						7.0,
+						10.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						9.0,
+						7.0,
+						10.0
+					],
+					"texture": "#cooked_fat"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						10.0,
+						12.9
+					],
+					"texture": "#cooked_fat"
+				}
+			}
+		},
+		{
+			"name": "bone",
+			"from": [
+				7.6643,
+				1.2,
+				10.1436
+			],
+			"to": [
+				11.0643,
+				2.3,
+				11.5436
+			],
+			"rotation": {
+				"angle": -52.0,
+				"axis": "y",
+				"origin": [
+					9.3643,
+					1.75,
+					10.8436
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						1.4,
+						1.1
+					],
+					"texture": "#bone"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						1.4,
+						1.1
+					],
+					"texture": "#bone"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.4,
+						6.4
+					],
+					"texture": "#bone"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.4,
+						6.4
+					],
+					"texture": "#bone"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						9.4,
+						11.1
+					],
+					"texture": "#bone"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						9.4,
+						11.1
+					],
+					"texture": "#bone"
+				}
+			}
+		}
+	]
+}

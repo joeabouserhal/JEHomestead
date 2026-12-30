@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_knife": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:knife"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:cutting_board"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wooden_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:wooden_slabs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_knife",
+      "has_wooden_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:cutting_board"
+    ]
+  }
+}

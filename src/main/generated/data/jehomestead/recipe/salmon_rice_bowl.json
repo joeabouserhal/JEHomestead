@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cooked_rice",
+    "jehomestead:salmon_slice",
+    "jehomestead:salmon_slice",
+    "jehomestead:cucumber_slices",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:salmon_rice_bowl"
+  }
+}

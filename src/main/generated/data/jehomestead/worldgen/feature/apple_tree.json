@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:grown_fruit_tree",
+  "feature": "minecraft:oak",
+  "tree": {
+    "fruit_leaves": "jehomestead:apple_leaves",
+    "leaves": "minecraft:oak_leaves",
+    "log": "minecraft:oak_log"
+  }
+}

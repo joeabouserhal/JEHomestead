@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "S": "minecraft:stripped_spruce_log"
+  },
+  "pattern": [
+    "SS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:spruce_counter"
+  }
+}

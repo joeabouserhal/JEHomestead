@@ -1,29 +1,30 @@
 {
 	"schemaVersion": 1,
-	"id": "jeconfections-gametest",
+	"id": "jehomestead-gametest",
 	"version": "1.0.0",
-	"name": "JEConfections Game Tests",
+	"name": "JEHomestead Game Tests",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"com.jeconfections.gametest.RecipeGameTests",
-			"com.jeconfections.gametest.PlateGameTests",
-			"com.jeconfections.gametest.PlacedFoodGameTests",
-			"com.jeconfections.gametest.PlantGameTests",
-			"com.jeconfections.gametest.CuttingBoardGameTests",
-			"com.jeconfections.gametest.BlenderGameTests",
-			"com.jeconfections.gametest.CounterGameTests",
-			"com.jeconfections.gametest.VillageGameTests"
+			"com.jehomestead.gametest.RecipeGameTests",
+			"com.jehomestead.gametest.PlateGameTests",
+			"com.jehomestead.gametest.PlacedFoodGameTests",
+			"com.jehomestead.gametest.PlantGameTests",
+			"com.jehomestead.gametest.CuttingBoardGameTests",
+			"com.jehomestead.gametest.BlenderGameTests",
+			"com.jehomestead.gametest.CounterGameTests",
+			"com.jehomestead.gametest.OldNameGameTests",
+			"com.jehomestead.gametest.VillageGameTests"
 		],
 		"fabric-client-gametest": [
-			"com.jeconfections.gametest.PlateScreenshotTest",
-			"com.jeconfections.gametest.PlantScreenshotTest",
-			"com.jeconfections.gametest.KitchenScreenshotTest",
-			"com.jeconfections.gametest.FurnitureScreenshotTest",
-			"com.jeconfections.gametest.JeiScreenshotTest"
+			"com.jehomestead.gametest.PlateScreenshotTest",
+			"com.jehomestead.gametest.PlantScreenshotTest",
+			"com.jehomestead.gametest.KitchenScreenshotTest",
+			"com.jehomestead.gametest.FurnitureScreenshotTest",
+			"com.jehomestead.gametest.JeiScreenshotTest"
 		]
 	},
 	"depends": {
-		"jeconfections": "*"
+		"jehomestead": "*"
 	}
 }

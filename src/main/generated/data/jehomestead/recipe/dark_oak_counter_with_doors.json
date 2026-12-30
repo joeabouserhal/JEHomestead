@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:dark_oak_counter",
+    "minecraft:chest",
+    "minecraft:dark_oak_trapdoor"
+  ],
+  "result": {
+    "id": "jehomestead:dark_oak_counter_with_doors"
+  }
+}
