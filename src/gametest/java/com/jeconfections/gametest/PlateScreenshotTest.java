@@ -65,6 +65,15 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 			view(context, world, "0.5 -59.0 1.4 180 50", "placed");
 
 			clear(server);
+			List<String> riceAndFish = List.of("salmon_rice_bowl", "fried_rice", "fish_stew");
+
+			for (int i = 0; i < riceAndFish.size(); i++) {
+				server.runCommand("setblock " + (i - 1) + " -59 0 jeconfections:placed_bowl{food:{id:\"jeconfections:" + riceAndFish.get(i) + "\",count:1}}");
+			}
+
+			view(context, world, "0.5 -59.2 1.7 180 50", "placed_2");
+
+			clear(server);
 			List<String> drinks = List.of("orange_juice", "apple_juice", "pear_juice", "cherry_juice", "plum_juice", "melon_juice",
 					"sweet_berry_juice", "glow_berry_juice", "banana_smoothie", "tropical_smoothie",
 					"berry_smoothie", "orchard_smoothie", "mixed_fruit_smoothie");

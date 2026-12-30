@@ -32,7 +32,8 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamerule send_command_feedback false");
 			server.runCommand("gamemode survival @p");
 			server.runCommand("fill -4 -60 -4 4 -60 3 minecraft:oak_planks");
-			List<String> items = List.of("jeconfections:orange_juice", "jeconfections:mixed_fruit_smoothie", "jeconfections:raw_bacon", "minecraft:porkchop");
+			List<String> items = List.of("jeconfections:orange_juice", "jeconfections:mixed_fruit_smoothie", "jeconfections:raw_bacon", "minecraft:porkchop",
+					"minecraft:salmon", "jeconfections:carrot_sticks", "jeconfections:salmon_roll");
 
 			for (int slot = 0; slot < items.size(); slot++) {
 				server.runCommand("item replace entity @p hotbar." + slot + " with " + items.get(slot));
@@ -44,6 +45,9 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 1, InputConstants.KEY_R, "jei_mixed_fruit_smoothie");
 			page(context, 2, InputConstants.KEY_R, "jei_raw_bacon");
 			page(context, 3, InputConstants.KEY_U, "jei_uses_of_porkchop");
+			page(context, 4, InputConstants.KEY_U, "jei_uses_of_salmon");
+			page(context, 5, InputConstants.KEY_R, "jei_carrot_sticks");
+			page(context, 6, InputConstants.KEY_R, "jei_salmon_roll");
 			fillFromPage(context, world);
 		}
 	}

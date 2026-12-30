@@ -1605,6 +1605,101 @@ def chicken_salad(m):
         m.box("lettuce_core", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
 
 
+# --- Fish and rice -------------------------------------------------------------
+
+def maki(m, left, right):
+    """Three pieces of a roll, two standing up and one leaning on them."""
+    for x, y, z, yaw, roll in ((-2.3, 0, -1.4, 15, 0), (2, 0, -1.8, 40, 0), (0.4, 0.4, 2, -10, 16)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            m.layer("..kkk.. .kwwwk. kwaaawk kwaabwk kwabbwk .kwwwk. ..kkk..",
+                    {"k": "kelp", "w": "rice", "a": left, "b": right}, 2, cell=0.58)
+
+
+@food("jeconfections", "salmon_roll")
+def salmon_roll(m):
+    maki(m, "salmon_filling", "cucumber_inside")
+
+
+@food("jeconfections", "garden_roll")
+def garden_roll(m):
+    maki(m, "cucumber_line", "carrot")
+
+
+@food("jeconfections", "salmon_nigiri")
+def salmon_nigiri(m):
+    with m.at(yaw=22):
+        m.box("rice", 8, 1.9, 3.8)
+        m.box("rice", 7.2, 1.7, 4.8, y=0.1)
+        m.box("salmon_filling", 7.4, 0.8, 3, y=1.9)
+        m.box("salmon_filling", 6.2, 0.25, 2.5, y=2.7)
+        for x in (-2.3, -0.75, 0.8, 2.35):
+            m.box("salmon_stripe", 0.4, 0.06, 2.1, x, 2.95, yaw=-22)
+
+
+@food("jeconfections", "salmon_rice_bowl", folder="placed")
+def salmon_rice_bowl(m):
+    bowl(m, "rice", ())
+    m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "rice"}, 0.45, 2.35, cell=0.95)
+    for x, z, yaw in ((-1.3, -1, 25), (-0.7, 1.4, 12)):
+        with m.at(x, 2.8, z, yaw=yaw):
+            m.box("cooked_salmon_flesh", 3, 0.6, 1.9)
+            for stripe in (-0.9, 0, 0.9):
+                m.box("cooked_salmon_stripe", 0.3, 0.05, 1.4, stripe, 0.6, yaw=-22)
+    for x, y, z, yaw in ((1.7, 2.8, -1.1, 10), (2, 2.95, 0.7, 40)):
+        with m.at(x, y, z, yaw=yaw):
+            disc(m, "cucumber", 2, 0.35)
+            disc(m, "cucumber_inside", 1.5, 0.05, 0.35)
+
+
+@food("jeconfections", "fried_rice", folder="placed")
+def fried_rice(m):
+    bowl(m, "fried_rice", ())
+    m.layer(".rrrr. rrrrrr rrrrrr rrrrrr rrrrrr .rrrr.", {"r": "fried_rice"}, 0.45, 2.35, cell=0.95)
+    m.layer(".rr. rrrr rrrr .rr.", {"r": "fried_rice"}, 0.4, 2.8, cell=0.95)
+    for surface, w, d, x, y, z, yaw in (
+            ("egg_yolk", 1.5, 1.1, -1.2, 3.05, -0.8, 20), ("egg_yolk", 1.3, 1, 1.3, 3.05, 0.9, -35), ("egg_white", 1.2, 0.9, 0.9, 3.05, -1.1, 50),
+            ("carrot", 1.9, 0.5, -0.4, 3.05, 1.1, 35), ("carrot", 1.6, 0.5, 2.2, 2.65, -0.5, 75), ("carrot", 1.6, 0.5, -2.2, 2.65, 0.8, -60),
+            ("onion_inside", 1, 0.5, 0.1, 3.05, 0, -20), ("onion_inside", 1.1, 0.5, 0.3, 2.65, 2.4, 10)):
+        m.box(surface, w, 0.35, d, x, y, z, yaw=yaw)
+
+
+@food("jeconfections", "fish_stew", folder="placed")
+def fish_stew(m):
+    bowl(m, "fish_broth", (("tomato", 1.8, 0.9, 35, 1.3), ("tomato", -1.9, -0.9, 10, 1.2),
+                           ("onion_inside", 0, 0.2, 40, 1.1), ("onion_inside", 0.4, -2.3, 15, 1)))
+    for x, z, yaw in ((-1.1, 1.5, 25), (1.2, -0.9, -20)):
+        m.box("fish_fillet", 2.2, 0.75, 1.4, x, 2.25, z, yaw=yaw)
+    m.box("cooked_salmon_flesh", 1.7, 0.65, 1.2, 0.9, 2.25, 2.2, yaw=-15)
+    m.box("cooked_salmon_flesh", 1.5, 0.65, 1.1, -0.8, 2.25, -1.6, yaw=30)
+    for x, z, yaw in ((-2.4, 0.4, 70), (2.6, -0.3, 80)):
+        m.box("carrot", 1.7, 0.45, 0.6, x, 2.3, z, yaw=yaw)
+
+
+@food("jeconfections", "fish_burger")
+def fish_burger(m):
+    def filling(m):
+        with m.at(yaw=-10):
+            m.box("fish_fillet", 8.4, 1, 5)
+            m.box("fish_fillet", 6.8, 0.9, 6.6)
+        m.box("tomato", 6.4, 0.45, 6.4, y=1, yaw=30)
+        m.box("lettuce", 7.6, 0.3, 7.6, y=1.45, yaw=-12)
+    burger(m, filling, 1.75)
+
+
+@food("jeconfections", "fish_tacos")
+def fish_tacos(m):
+    """Each taco lies on its side, with the filling showing along the round edge."""
+    for x, z, yaw in ((-0.6, -2.7, 10), (0.7, 1.7, 20)):
+        with m.at(x, 0, z, yaw=yaw, scale=0.85):
+            m.layer("tttttttt tttttttt tttttttt .tttttt. ..tttt..", {"t": "tortilla"}, 0.45)
+            for surface, w, d, fx, fz, turn in (("fish_fillet", 2.2, 1.6, -1.9, 1.5, 20), ("fish_fillet", 2.2, 1.6, 1.3, 1.9, -15),
+                                                ("tomato", 1.5, 1.4, -0.3, 2.3, 10), ("onion_inside", 1.4, 1.1, -3.2, 0.5, 40),
+                                                ("tomato", 1.5, 1.3, 3.1, 0.7, 30), ("onion_inside", 1.2, 1, 2.5, 1.7, -40)):
+                m.box(surface, w, 1.1 + fx / 50, d, fx, 0.45, fz, yaw=turn)
+            with m.at(0, 0.9, -1, pitch=-14):
+                m.layer("tttttttt tttttttt .tttttt. ..tttt..", {"t": "tortilla"}, 0.45)
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, indent="\t") + "\n", newline="\n")

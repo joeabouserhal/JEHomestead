@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:cod_fillet",
+    "jeconfections:salmon_slice",
+    "jeconfections:tomato_slices",
+    "jeconfections:onion_slices",
+    "jeconfections:carrot_sticks",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jeconfections:fish_stew"
+  }
+}

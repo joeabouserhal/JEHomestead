@@ -71,6 +71,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			sandwich(ModItems.PORK_SANDWICH, Items.COOKED_PORKCHOP);
 			sandwich(ModItems.CHEESE_SANDWICH, ModItems.CHEESE);
 			sandwich(ModItems.FISH_SANDWICH, Items.COOKED_COD);
+			fishAndRice();
 			meals();
 			mealsFromCuts();
 			sweets();
@@ -253,6 +254,66 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.CUCUMBER)
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
+					.save(output);
+		}
+
+		private void fishAndRice() {
+			shapeless(RecipeCategory.FOOD, ModItems.SALMON_ROLL, 2)
+					.requires(ModItems.COOKED_RICE)
+					.requires(Items.DRIED_KELP)
+					.requires(ModItems.RAW_SALMON_SLICE)
+					.requires(ModItems.CUCUMBER_SLICES)
+					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.GARDEN_ROLL, 2)
+					.requires(ModItems.COOKED_RICE)
+					.requires(Items.DRIED_KELP)
+					.requires(ModItems.CUCUMBER_SLICES)
+					.requires(ModItems.CARROT_STICKS)
+					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.SALMON_NIGIRI)
+					.requires(ModItems.COOKED_RICE)
+					.requires(ModItems.RAW_SALMON_SLICE)
+					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.SALMON_RICE_BOWL)
+					.requires(ModItems.COOKED_RICE)
+					.requires(ModItems.SALMON_SLICE, 2)
+					.requires(ModItems.CUCUMBER_SLICES)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FRIED_RICE)
+					.requires(ModItems.COOKED_RICE)
+					.requires(ModItems.FRIED_EGG)
+					.requires(ModItems.CARROT_STICKS)
+					.requires(ModItems.ONION_SLICES)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FISH_STEW)
+					.requires(ModItems.COD_FILLET)
+					.requires(ModItems.SALMON_SLICE)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.ONION_SLICES)
+					.requires(ModItems.CARROT_STICKS)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.COD_FILLET), has(ModItems.COD_FILLET))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FISH_BURGER)
+					.requires(ModItems.BURGER_BUN)
+					.requires(ModItems.COD_FILLET)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.LETTUCE)
+					.unlockedBy(getHasName(ModItems.COD_FILLET), has(ModItems.COD_FILLET))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FISH_TACOS)
+					.requires(ModItems.CORN)
+					.requires(ModItems.COD_FILLET)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.ONION_SLICES)
+					.unlockedBy(getHasName(ModItems.COD_FILLET), has(ModItems.COD_FILLET))
 					.save(output);
 		}
 

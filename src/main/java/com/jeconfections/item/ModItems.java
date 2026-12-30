@@ -128,6 +128,14 @@ public final class ModItems {
 	public static final Item GARDEN_SALAD = registerBowl("garden_salad", ModFoods.GARDEN_SALAD);
 	public static final Item FRESH_SALAD = registerBowl("fresh_salad", ModFoods.FRESH_SALAD);
 	public static final Item CHICKEN_SALAD = registerBowl("chicken_salad", ModFoods.CHICKEN_SALAD);
+	public static final Item SALMON_ROLL = registerFood("salmon_roll", ModFoods.SALMON_ROLL);
+	public static final Item GARDEN_ROLL = registerFood("garden_roll", ModFoods.GARDEN_ROLL);
+	public static final Item SALMON_NIGIRI = registerFood("salmon_nigiri", ModFoods.SALMON_NIGIRI);
+	public static final Item SALMON_RICE_BOWL = registerBowl("salmon_rice_bowl", ModFoods.SALMON_RICE_BOWL);
+	public static final Item FRIED_RICE = registerBowl("fried_rice", ModFoods.FRIED_RICE);
+	public static final Item FISH_STEW = registerBowl("fish_stew", ModFoods.FISH_STEW);
+	public static final Item FISH_BURGER = registerFood("fish_burger", ModFoods.FISH_BURGER);
+	public static final Item FISH_TACOS = registerFood("fish_tacos", ModFoods.FISH_TACOS);
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()

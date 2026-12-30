@@ -265,6 +265,51 @@ aFFMMFFFMMFFFMMa
 .qUyYuuuyYYyuvq.
 .qvvyvvvvyyvvvq.
 """ + BURGER_BOTTOM, {**BUN, **PATTY_LAYER, "a": "#6d2b15", "F": "#e6ab82", "M": "#b04a2b", "Y": "#ffd662", "y": "#eaae30"}),
+    "fish_burger": (BURGER_TOP + """\
+GNGGNGGGNGGNGGNG
+.NRRrRRRrRRRrRN.
+.tFFHFFFFHFFFFt.
+.tsssHssssHssst.
+""" + BURGER_BOTTOM, {**BUN, "G": "#8cc04a", "N": "#5f9432", "R": "#e8352a", "r": "#b8231c",
+                      "F": "#f7e6c4", "H": "#fffaf0", "s": "#d9b982", "t": "#83593a"}),
+    "fish_tacos": ("""
+................
+................
+................
+......TT.FF.....
+...FFFTtTFfFWW..
+..FfFooooooTWwW.
+.FfoolllmmmoowT.
+.sollmlmmmmmmow.
+.olmmmmmsmmmmso.
+.olmsmmmmmmsmsp.
+olmmmmmsmmmmmssp
+ommmsmmmmmsmmssp
+osmmmmmmmmmmsssp
+.pppppppppppppp.
+................
+................
+""", {"o": "#b0761f", "p": "#774a10", "l": "#ffe08a", "m": "#f0bf55", "s": "#d39a36", "F": "#fbeed0", "f": "#d9b982",
+      "T": "#e8352a", "t": "#b8231c", "W": "#fbf6ee", "w": "#d9c3d4"}),
+    "salmon_nigiri": ("""
+................
+................
+................
+.....ooooooo....
+...oommwmmwmmo..
+..ommwmmwmmwmmo.
+.ommwmmwmmwmmmso
+.omwmmwmmwmmmsso
+.osmmmwmmwmsssp.
+.rpppssssssspqq.
+.rrrrppppppplqq.
+.rrlrrrrrlrrlqq.
+.qrrrlrrrrrlqqt.
+..tqrrrrrlqqqt..
+...tttttttttt...
+................
+""", {"o": "#c4512f", "p": "#8a3018", "m": "#fb8a5c", "s": "#e96f42", "w": "#ffd0b0",
+      "r": "#ffffff", "l": "#e8e2d2", "q": "#cfc7b4", "t": "#8b8474"}),
     "chicken_and_fries": ("""
 ................
 ....oo...oo.....

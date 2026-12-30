@@ -105,6 +105,14 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.GARDEN_SALAD, "Garden Salad");
 		builder.add(ModItems.FRESH_SALAD, "Fresh Salad");
 		builder.add(ModItems.CHICKEN_SALAD, "Chicken Salad");
+		builder.add(ModItems.SALMON_ROLL, "Salmon Roll");
+		builder.add(ModItems.GARDEN_ROLL, "Garden Roll");
+		builder.add(ModItems.SALMON_NIGIRI, "Salmon Nigiri");
+		builder.add(ModItems.SALMON_RICE_BOWL, "Salmon Rice Bowl");
+		builder.add(ModItems.FRIED_RICE, "Fried Rice");
+		builder.add(ModItems.FISH_STEW, "Fish Stew");
+		builder.add(ModItems.FISH_BURGER, "Fish Burger");
+		builder.add(ModItems.FISH_TACOS, "Fish Tacos");
 		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
 		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
 		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");

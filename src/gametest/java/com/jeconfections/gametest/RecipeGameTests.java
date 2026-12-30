@@ -35,9 +35,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 16 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
+		// 9 ingredients, 16 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 31 meals, 9 sweets, 13 drinks,
 		// 19 cuts, plate, cutting board, knife and blender
-		helper.assertValueEqual(count, 137L, "number of JEConfections recipes");
+		helper.assertValueEqual(count, 145L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -83,6 +83,19 @@ public class RecipeGameTests {
 		craft(helper, ModItems.MUTTON_CHOPS_AND_CORN, 1, List.of(), ModItems.MUTTON_CHOP, ModItems.MUTTON_CHOP, ModItems.GRILLED_CORN);
 		craft(helper, ModItems.RABBIT_AND_CARROTS, 1, List.of(), ModItems.RABBIT_LEG, ModItems.ROASTED_CARROT);
 		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void fishAndRice(GameTestHelper helper) {
+		craft(helper, ModItems.SALMON_ROLL, 2, List.of(), ModItems.COOKED_RICE, Items.DRIED_KELP, ModItems.RAW_SALMON_SLICE, ModItems.CUCUMBER_SLICES);
+		craft(helper, ModItems.GARDEN_ROLL, 2, List.of(), ModItems.COOKED_RICE, Items.DRIED_KELP, ModItems.CUCUMBER_SLICES, ModItems.CARROT_STICKS);
+		craft(helper, ModItems.SALMON_NIGIRI, 1, List.of(), ModItems.COOKED_RICE, ModItems.RAW_SALMON_SLICE);
+		craft(helper, ModItems.SALMON_RICE_BOWL, 1, List.of(), ModItems.COOKED_RICE, ModItems.SALMON_SLICE, ModItems.SALMON_SLICE, ModItems.CUCUMBER_SLICES, Items.BOWL);
+		craft(helper, ModItems.FRIED_RICE, 1, List.of(), ModItems.COOKED_RICE, ModItems.FRIED_EGG, ModItems.CARROT_STICKS, ModItems.ONION_SLICES, Items.BOWL);
+		craft(helper, ModItems.FISH_STEW, 1, List.of(), ModItems.COD_FILLET, ModItems.SALMON_SLICE, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES, ModItems.CARROT_STICKS, Items.BOWL);
+		craft(helper, ModItems.FISH_BURGER, 1, List.of(), ModItems.BURGER_BUN, ModItems.COD_FILLET, ModItems.TOMATO_SLICES, ModItems.LETTUCE);
+		craft(helper, ModItems.FISH_TACOS, 1, List.of(), ModItems.CORN, ModItems.COD_FILLET, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES);
 		helper.succeed();
 	}
 
@@ -219,6 +232,9 @@ public class RecipeGameTests {
 				Map.entry(ModItems.GARDEN_SALAD, Items.BOWL),
 				Map.entry(ModItems.FRESH_SALAD, Items.BOWL),
 				Map.entry(ModItems.CHICKEN_SALAD, Items.BOWL),
+				Map.entry(ModItems.SALMON_RICE_BOWL, Items.BOWL),
+				Map.entry(ModItems.FRIED_RICE, Items.BOWL),
+				Map.entry(ModItems.FISH_STEW, Items.BOWL),
 				Map.entry(ModItems.FRUIT_SALAD, Items.BOWL),
 				Map.entry(ModItems.MUTTON_SKEWER, Items.STICK),
 				Map.entry(ModItems.FUNGUS_SKEWER, Items.STICK),
