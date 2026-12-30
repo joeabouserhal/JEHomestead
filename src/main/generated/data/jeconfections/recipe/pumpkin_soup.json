@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:pumpkin",
+    "jeconfections:butter",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jeconfections:pumpkin_soup"
+  }
+}

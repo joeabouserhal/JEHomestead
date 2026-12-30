@@ -35,7 +35,7 @@ public class PlateGameTests {
 				.filter(item -> new ItemStack(item).has(DataComponents.FOOD) && new ItemStack(item).has(DataComponents.CONSUMABLE) || item == Items.CAKE)
 				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item))
 				.toList();
-		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || item == ModItems.BUTTER || item == ModItems.SWEET_BERRY_JAM), "every edible JEConfections item without a jar should be plate food");
+		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || item == ModItems.BUTTER || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEConfections item without a bowl or jar should be plate food");
 		helper.assertTrue(foods.size() > ModItems.ALL.size() + 30, "vanilla foods are missing, found only " + foods.size());
 
 		for (Item food : foods) {

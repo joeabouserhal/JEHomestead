@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:pie_crust",
+    "minecraft:cooked_rabbit",
+    "minecraft:carrot",
+    "#minecraft:mushrooms"
+  ],
+  "result": {
+    "id": "jeconfections:rabbit_pot_pie"
+  }
+}

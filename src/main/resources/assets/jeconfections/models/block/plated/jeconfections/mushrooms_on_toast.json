@@ -1,0 +1,1355 @@
+{
+	"textures": {
+		"bread_crust_dark": "jeconfections:block/plated/bread_crust_dark",
+		"toast_crumb": "jeconfections:block/plated/toast_crumb",
+		"brown_mushroom": "jeconfections:block/plated/brown_mushroom",
+		"mushroom_stem": "jeconfections:block/plated/mushroom_stem",
+		"particle": "jeconfections:block/plated/bread_crust_dark"
+	},
+	"elements": [
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				3.7723,
+				1.0,
+				4.0765
+			],
+			"to": [
+				10.7723,
+				2.25,
+				5.0765
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					7.2723,
+					1.625,
+					4.5765
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8.0,
+						1.0,
+						9.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"east": {
+					"uv": [
+						8.0,
+						1.0,
+						9.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						13.0,
+						10.0,
+						14.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						13.0,
+						10.0,
+						14.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.0,
+						13.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				3.1716,
+				1.0,
+				5.8754
+			],
+			"to": [
+				4.1716,
+				2.25,
+				7.8754
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					3.6716,
+					1.625,
+					6.8754
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						10.0,
+						1.0,
+						12.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"down": {
+					"uv": [
+						10.0,
+						1.0,
+						11.0,
+						3.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						10.0,
+						1.0,
+						11.0,
+						3.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"north": {
+					"uv": [
+						13.0,
+						11.0,
+						14.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						11.0,
+						14.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "toast_crumb",
+			"from": [
+				4.0842,
+				1.0,
+				5.0437
+			],
+			"to": [
+				11.0842,
+				2.25,
+				7.0437
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					7.5842,
+					1.625,
+					6.0437
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						3.0,
+						1.0,
+						10.0,
+						3.0
+					],
+					"texture": "#toast_crumb"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						1.0,
+						10.0,
+						3.0
+					],
+					"texture": "#toast_crumb"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.0,
+						13.0,
+						12.25
+					],
+					"texture": "#toast_crumb"
+				}
+			}
+		},
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				10.9968,
+				1.0,
+				4.2121
+			],
+			"to": [
+				11.9968,
+				2.25,
+				6.2121
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					11.4968,
+					1.625,
+					5.2121
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						10.0,
+						1.0,
+						12.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						1.0,
+						12.0,
+						3.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						11.0,
+						1.0,
+						12.0,
+						3.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"north": {
+					"uv": [
+						14.0,
+						11.0,
+						15.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"south": {
+					"uv": [
+						14.0,
+						11.0,
+						15.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				4.8774,
+				1.0,
+				7.591
+			],
+			"to": [
+				5.8774,
+				2.25,
+				12.591
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					5.3774,
+					1.625,
+					10.091
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						3.0,
+						1.0,
+						8.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"east": {
+					"uv": [
+						3.0,
+						1.0,
+						8.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"down": {
+					"uv": [
+						12.0,
+						8.0,
+						13.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						12.0,
+						8.0,
+						13.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						11.0,
+						1.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "toast_crumb",
+			"from": [
+				5.7079,
+				1.0,
+				6.9781
+			],
+			"to": [
+				10.7079,
+				2.25,
+				10.9781
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					8.2079,
+					1.625,
+					8.9781
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						3.0,
+						7.0,
+						8.0,
+						11.0
+					],
+					"texture": "#toast_crumb"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						7.0,
+						8.0,
+						11.0
+					],
+					"texture": "#toast_crumb"
+				}
+			}
+		},
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				10.7463,
+				1.0,
+				6.3435
+			],
+			"to": [
+				11.7463,
+				2.25,
+				11.3435
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					11.2463,
+					1.625,
+					8.8435
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						3.0,
+						1.0,
+						8.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"east": {
+					"uv": [
+						3.0,
+						1.0,
+						8.0,
+						2.25
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"down": {
+					"uv": [
+						9.0,
+						8.0,
+						10.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						9.0,
+						8.0,
+						10.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"south": {
+					"uv": [
+						12.0,
+						11.0,
+						13.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "bread_crust_dark",
+			"from": [
+				6.2277,
+				1.0,
+				10.9235
+			],
+			"to": [
+				11.2277,
+				2.25,
+				11.9235
+			],
+			"rotation": {
+				"angle": 12.0,
+				"axis": "y",
+				"origin": [
+					8.7277,
+					1.625,
+					11.4235
+				]
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						3.0,
+						12.0,
+						8.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						12.0,
+						8.0,
+						13.0
+					],
+					"texture": "#bread_crust_dark"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.0,
+						11.0,
+						12.25
+					],
+					"texture": "#bread_crust_dark"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				5.1559,
+				2.25,
+				4.7085
+			],
+			"to": [
+				6.7559,
+				2.85,
+				6.3085
+			],
+			"rotation": {
+				"angle": 35.0,
+				"axis": "y",
+				"origin": [
+					5.9559,
+					2.55,
+					5.5085
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				4.8023,
+				2.25,
+				6.1245
+			],
+			"to": [
+				5.6023,
+				2.85,
+				6.9245
+			],
+			"rotation": {
+				"angle": 35.0,
+				"axis": "y",
+				"origin": [
+					5.2023,
+					2.55,
+					6.5245
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				6.7683,
+				2.25,
+				4.7479
+			],
+			"to": [
+				7.5683,
+				2.85,
+				5.5479
+			],
+			"rotation": {
+				"angle": 35.0,
+				"axis": "y",
+				"origin": [
+					7.1683,
+					2.55,
+					5.1479
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "mushroom_stem",
+			"from": [
+				6.2089,
+				2.25,
+				6.0553
+			],
+			"to": [
+				7.3089,
+				2.7,
+				7.2553
+			],
+			"rotation": {
+				"angle": 35.0,
+				"axis": "y",
+				"origin": [
+					6.7589,
+					2.475,
+					6.6553
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.1,
+						10.95
+					],
+					"texture": "#mushroom_stem"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				9.0052,
+				2.25,
+				6.0362
+			],
+			"to": [
+				10.6052,
+				2.85,
+				7.6362
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					9.8052,
+					2.55,
+					6.8362
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				8.1408,
+				2.25,
+				6.4016
+			],
+			"to": [
+				8.9408,
+				2.85,
+				7.2016
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					8.5408,
+					2.55,
+					6.8016
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				10.396,
+				2.25,
+				7.2225
+			],
+			"to": [
+				11.196,
+				2.85,
+				8.0225
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					10.796,
+					2.55,
+					7.6225
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "mushroom_stem",
+			"from": [
+				8.7764,
+				2.25,
+				7.5518
+			],
+			"to": [
+				9.8764,
+				2.7,
+				8.7518
+			],
+			"rotation": {
+				"angle": -20.0,
+				"axis": "y",
+				"origin": [
+					9.3264,
+					2.475,
+					8.1518
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.1,
+						10.95
+					],
+					"texture": "#mushroom_stem"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				6.1447,
+				2.25,
+				8.2204
+			],
+			"to": [
+				7.7447,
+				2.85,
+				9.8204
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					6.9447,
+					2.55,
+					9.0204
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"east": {
+					"uv": [
+						13.0,
+						0.5,
+						14.6,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						4.0,
+						4.6,
+						5.6
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.6,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				5.4891,
+				2.25,
+				9.3174
+			],
+			"to": [
+				6.2891,
+				2.85,
+				10.1174
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8891,
+					2.55,
+					9.7174
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						4.5,
+						1.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						10.5,
+						4.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "brown_mushroom",
+			"from": [
+				7.8073,
+				2.25,
+				8.6962
+			],
+			"to": [
+				8.6073,
+				2.85,
+				9.4962
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					8.2073,
+					2.55,
+					9.0962
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						15.0,
+						0.5,
+						15.8,
+						1.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						4.5,
+						6.3,
+						5.3
+					],
+					"texture": "#brown_mushroom"
+				},
+				"north": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						10.5,
+						9.3,
+						11.1
+					],
+					"texture": "#brown_mushroom"
+				}
+			}
+		},
+		{
+			"name": "mushroom_stem",
+			"from": [
+				6.7571,
+				2.25,
+				9.7727
+			],
+			"to": [
+				7.8571,
+				2.7,
+				10.9727
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					7.3071,
+					2.475,
+					10.3727
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						0.5,
+						2.7,
+						0.95
+					],
+					"texture": "#mushroom_stem"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						6.5,
+						4.1,
+						7.7
+					],
+					"texture": "#mushroom_stem"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.1,
+						10.95
+					],
+					"texture": "#mushroom_stem"
+				}
+			}
+		}
+	]
+}

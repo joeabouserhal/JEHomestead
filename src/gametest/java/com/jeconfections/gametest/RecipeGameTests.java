@@ -2,6 +2,7 @@ package com.jeconfections.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.ModBlocks;
@@ -11,6 +12,9 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,13 +27,15 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 
 public class RecipeGameTests {
+	private static final List<Item> MUSHROOMS = List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.SHELF_MUSHROOM);
+
 	@GameTest
 	public void everyRecipeLoads(GameTestHelper helper) {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 6 ingredients, 5 cooked foods at 3 stations, 3 toasts, 5 sandwiches, 1 plate
-		helper.assertValueEqual(count, 30L, "number of JEConfections recipes");
+		// 8 ingredients, 6 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 7 meals, 7 sweets, 1 plate
+		helper.assertValueEqual(count, 53L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -42,6 +48,9 @@ public class RecipeGameTests {
 				Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.SUGAR, Items.GLASS_BOTTLE);
 		craft(helper, ModItems.RAW_FRIES, 1, List.of(), Items.POTATO);
 		craft(helper, ModItems.RAW_HASH_BROWN, 2, List.of(), Items.POTATO, Items.POTATO, ModItems.BUTTER);
+		craft(helper, ModItems.NETHER_WART_JAM, 1, List.of(),
+				Items.NETHER_WART, Items.NETHER_WART, Items.NETHER_WART, Items.SUGAR, Items.GLASS_BOTTLE);
+		craft(helper, ModItems.PIE_CRUST, 2, List.of(), Items.WHEAT, Items.WHEAT, Items.WHEAT, ModItems.BUTTER);
 		helper.succeed();
 	}
 
@@ -51,6 +60,45 @@ public class RecipeGameTests {
 		craft(helper, ModItems.JAM_ON_TOAST, 3, List.of(Items.GLASS_BOTTLE),
 				ModItems.TOAST, ModItems.TOAST, ModItems.TOAST, ModItems.SWEET_BERRY_JAM);
 		craft(helper, ModItems.EGG_ON_TOAST, 1, List.of(), ModItems.TOAST, ModItems.FRIED_EGG);
+
+		for (Item mushroom : MUSHROOMS) {
+			craft(helper, ModItems.MUSHROOMS_ON_TOAST, 1, List.of(), ModItems.TOAST, ModItems.BUTTER, mushroom);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void meals(GameTestHelper helper) {
+		craft(helper, ModItems.FISH_AND_CHIPS, 1, List.of(), Items.COOKED_COD, ModItems.FRIES);
+		craft(helper, ModItems.KELP_ROLL, 2, List.of(), Items.DRIED_KELP, Items.DRIED_KELP, Items.SALMON, Items.CARROT);
+		craft(helper, ModItems.KELP_ROLL, 2, List.of(), Items.DRIED_KELP, Items.DRIED_KELP, Items.TROPICAL_FISH, Items.CARROT);
+		craft(helper, ModItems.MUTTON_SKEWER, 1, List.of(), Items.COOKED_MUTTON, Items.CARROT, Items.STICK);
+		craft(helper, ModItems.FUNGUS_SKEWER, 1, List.of(), Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS, Items.STICK);
+		craft(helper, ModItems.GARDEN_SALAD, 1, List.of(), Items.CARROT, Items.BEETROOT, Items.BEETROOT, Items.DANDELION, Items.BOWL);
+		craft(helper, ModItems.PUMPKIN_SOUP, 1, List.of(), Items.PUMPKIN, ModItems.BUTTER, Items.BOWL);
+
+		for (Item mushroom : MUSHROOMS) {
+			craft(helper, ModItems.RABBIT_POT_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.COOKED_RABBIT, Items.CARROT, mushroom);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void sweets(GameTestHelper helper) {
+		craft(helper, ModItems.APPLE_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.APPLE, Items.APPLE, Items.SUGAR);
+		craft(helper, ModItems.CHORUS_TART, 1, List.of(),
+				ModItems.PIE_CRUST, Items.POPPED_CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT, Items.SUGAR);
+		craft(helper, ModItems.PANCAKES, 2, List.of(Items.BUCKET, Items.GLASS_BOTTLE),
+				Items.WHEAT, Items.WHEAT, Items.EGG, Items.MILK_BUCKET, Items.HONEY_BOTTLE);
+		craft(helper, ModItems.HONEY_BUN, 2, List.of(Items.GLASS_BOTTLE), Items.BREAD, Items.HONEY_BOTTLE);
+		craft(helper, ModItems.GLOW_BERRY_MUFFIN, 2, List.of(),
+				Items.WHEAT, Items.WHEAT, Items.BROWN_EGG, Items.GLOW_BERRIES, Items.GLOW_BERRIES);
+		craft(helper, ModItems.CHOCOLATE_BAR, 3, List.of(Items.BUCKET),
+				Items.COCOA_BEANS, Items.COCOA_BEANS, Items.COCOA_BEANS, Items.SUGAR, Items.MILK_BUCKET);
+		craft(helper, ModItems.MELON_POPSICLE, 1, List.of(), Items.MELON_SLICE, Items.MELON_SLICE, Items.SNOWBALL, Items.STICK);
+		craft(helper, ModItems.MELON_POPSICLE, 1, List.of(), Items.MELON_SLICE, Items.MELON_SLICE, Items.ICE_BALL, Items.STICK);
 		helper.succeed();
 	}
 
@@ -68,6 +116,7 @@ public class RecipeGameTests {
 		sandwich(helper, ModItems.STEAK_SANDWICH, Items.COOKED_BEEF);
 		sandwich(helper, ModItems.PORK_SANDWICH, Items.COOKED_PORKCHOP);
 		sandwich(helper, ModItems.CHEESE_SANDWICH, ModItems.CHEESE);
+		sandwich(helper, ModItems.FISH_SANDWICH, Items.COOKED_COD);
 		helper.succeed();
 	}
 
@@ -80,6 +129,10 @@ public class RecipeGameTests {
 		cook(helper, ModItems.RAW_FRIES, ModItems.FRIES);
 		cook(helper, ModItems.RAW_HASH_BROWN, ModItems.HASH_BROWN);
 		cook(helper, ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
+		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
+		cookAt(helper, RecipeType.SMELTING, Items.CACTUS, Items.DYE.pick(DyeColor.GREEN), 200);
+		cookAt(helper, RecipeType.SMOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 200);
+		cookAt(helper, RecipeType.CAMPFIRE_COOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 600);
 		helper.succeed();
 	}
 
@@ -100,6 +153,52 @@ public class RecipeGameTests {
 		ItemStack left = new ItemStack(ModItems.SWEET_BERRY_JAM).finishUsingItem(helper.getLevel(), player);
 		helper.assertTrue(left.is(Items.GLASS_BOTTLE), "expected a glass bottle, got " + left);
 		helper.assertValueEqual(player.getFoodData().getFoodLevel(), 14, "food level after eating jam");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eatingLeavesContainersAndSticks(GameTestHelper helper) {
+		Map<Item, Item> left = Map.of(
+				ModItems.SWEET_BERRY_JAM, Items.GLASS_BOTTLE,
+				ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE,
+				ModItems.PUMPKIN_SOUP, Items.BOWL,
+				ModItems.GARDEN_SALAD, Items.BOWL,
+				ModItems.MUTTON_SKEWER, Items.STICK,
+				ModItems.FUNGUS_SKEWER, Items.STICK,
+				ModItems.MELON_POPSICLE, Items.STICK);
+
+		for (Item food : ModItems.ALL) {
+			if (food != ModItems.BUTTER) {
+				ItemStack rest = new ItemStack(food).finishUsingItem(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL));
+				helper.assertTrue(rest.is(left.getOrDefault(food, Items.AIR)), "eating " + food + " left " + rest);
+			}
+		}
+
+		helper.succeed();
+	}
+
+	/** Every food is eaten, so one that gives an effect by mistake fails too. */
+	@GameTest
+	public void onlySpecialFoodsGiveEffects(GameTestHelper helper) {
+		Map<Item, MobEffectInstance> effects = Map.of(
+				ModItems.PUMPKIN_SOUP, new MobEffectInstance(MobEffects.REGENERATION, 100),
+				ModItems.CHOCOLATE_BAR, new MobEffectInstance(MobEffects.SPEED, 200),
+				ModItems.GLOW_BERRY_MUFFIN, new MobEffectInstance(MobEffects.GLOWING, 200),
+				ModItems.FUNGUS_SKEWER, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200),
+				ModItems.CHORUS_TART, new MobEffectInstance(MobEffects.SLOW_FALLING, 200));
+
+		for (Item food : ModItems.ALL) {
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			ItemStack stack = new ItemStack(food);
+
+			if (stack.has(DataComponents.CONSUMABLE)) {
+				stack.finishUsingItem(helper.getLevel(), player);
+			}
+
+			List<MobEffectInstance> expected = effects.containsKey(food) ? List.of(effects.get(food)) : List.of();
+			helper.assertValueEqual(List.copyOf(player.getActiveEffects()), expected, "effects of " + food);
+		}
+
 		helper.succeed();
 	}
 

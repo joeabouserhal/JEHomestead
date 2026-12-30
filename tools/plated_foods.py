@@ -218,13 +218,16 @@ def jam_on_toast(m):
 
 def egg(m, y=0):
     """A fried egg about 7 wide."""
-    m.layer("""
+    shape = """
         .wwwww..
         wwwwwww.
         wwwwwwww
         wwwwwwww
         .wwwwwww
-        ..wwwww.""", {"w": "egg_white"}, 0.4, y, cell=0.9)
+        ..wwwww."""
+    # The golden edge keeps the egg visible on a white plate, also with bright shaders.
+    m.layer(shape, {"w": "egg_edge"}, 0.2, y, cell=1)
+    m.layer(shape, {"w": "egg_white"}, 0.2, y + 0.2, cell=0.88)
     m.layer(".yy. yyyy yyyy .yy.", {"y": "egg_yolk"}, 0.75, y + 0.4, -0.2, 0, 0.8)
     m.box("egg_yolk_shine", 0.8, 0.05, 0.8, -0.6, y + 1.15, -0.4)
 
@@ -297,6 +300,36 @@ def grilled_cheese(m):
     sandwich(m, GRILLED, 0.8, filling)
 
 
+@food("jeconfections", "fish_sandwich")
+def fish_sandwich(m):
+    def filling(m):
+        m.box("cod_belly", 8.4, 0.75, 4, 0, 1, 0.3)
+        m.box("cooked_cod", 8.4, 0.35, 4, 0, 1.75, 0.3)
+    sandwich(m, BREAD, 1.1, filling)
+
+
+@food("jeconfections", "mushrooms_on_toast")
+def mushrooms_on_toast(m):
+    toast(m)
+    for x, z, yaw in ((-1.7, -2, 35), (1.6, -0.6, -20), (-0.9, 1.6, 15)):
+        with m.at(x, 1.25, z, yaw=yaw):
+            m.layer(".bb. bbbb", {"b": "brown_mushroom"}, 0.6, z=-0.6, cell=0.8)
+            m.box("mushroom_stem", 1.1, 0.45, 1.2, z=0.8)
+
+
+@food("jeconfections", "honey_bun")
+def honey_bun(m):
+    with m.at(yaw=15):
+        m.layer(".bbbbbb. bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb .bbbbbb.", {"b": "pastry_lid"}, 1.9)
+        m.box("pastry_lid", 6.5, 0.4, 6.5, y=1.9)
+        m.layer("""
+            hhhhhh
+            h....h
+            h.hh.h
+            h.h..h
+            h.hhhh""", {"h": "honey_glaze"}, 0.15, 2.3, cell=0.95)
+
+
 @food("minecraft", "bread")
 def bread(m):
     with m.at(yaw=20):
@@ -325,14 +358,23 @@ def cheese(m):
         m.box("cheese_hole", 0.05, 1, 1, 3, 0.9, -1)
 
 
-@food("jeconfections", "sweet_berry_jam", folder="placed")
-def sweet_berry_jam(m):
+def jam_jar(m, jam, shine):
     with m.at(yaw=20):
         m.box("jar_glass", 5.5, 0.5, 5.5)
-        m.box("jam", 5.5, 3.25, 5.5, y=0.5)
+        m.box(jam, 5.5, 3.25, 5.5, y=0.5)
         m.box("jar_glass", 4.75, 0.5, 4.75, y=3.75)
         m.box("jar_lid", 5.25, 1, 5.25, y=4.25)
-        m.box("jam_shine", 0.6, 1.75, 0.05, -1.75, 1.25, 2.75)
+        m.box(shine, 0.6, 1.75, 0.05, -1.75, 1.25, 2.75)
+
+
+@food("jeconfections", "sweet_berry_jam", folder="placed")
+def sweet_berry_jam(m):
+    jam_jar(m, "jam", "jam_shine")
+
+
+@food("jeconfections", "nether_wart_jam", folder="placed")
+def nether_wart_jam(m):
+    jam_jar(m, "nether_wart_jam", "nether_wart_jam_shine")
 
 
 # --- Potatoes and roots ------------------------------------------------------
@@ -352,6 +394,21 @@ def raw_fries(m):
 @food("jeconfections", "fries")
 def fries(m):
     fry_pile(m, "fries")
+
+
+@food("jeconfections", "fish_and_chips")
+def fish_and_chips(m):
+    for i, (x, y, z, yaw) in enumerate(((-3, 0, -2.4, 8), (-1.2, 0, -2.6, -6), (0.7, 0, -2.4, 5), (2.6, 0, -2.6, -9), (-0.8, 1.1, -2.9, 62), (1.4, 1.1, -2.2, 110))):
+        m.box("fries", 1.1, 1.1, 4.5 + i % 2 * 0.6, x, y, z, yaw=yaw)
+    with m.at(z=2.3, yaw=8):
+        m.layer("""
+            .ffffffff
+            fffffffff
+            fffffffff
+            .fffffff.""", {"f": "fish_fillet"}, 1.4)
+        m.box("fish_fillet", 6.5, 0.4, 2.6, 0.2, 1.4)
+        for x in (-1.9, 0.2, 2.3):
+            m.box("cod_belly", 0.6, 0.1, 2, x, 1.75, yaw=20)
 
 
 def patties(m, surface):
@@ -409,6 +466,14 @@ def root(m, body, leaves):
             m.box(body, width, size, size, x)
         for z, yaw, roll in ((-0.5, 22, 8), (0.5, -22, 18)):
             m.box(leaves, 2.6, 0.8, 0.8, 4.5, 1.1, z, yaw=yaw, roll=roll)
+
+
+@food("jeconfections", "roasted_carrot")
+def roasted_carrot(m):
+    root(m, "roasted_carrot", "leaf_dark")
+    with m.at(yaw=32, x=-0.3):
+        for x, y, width in ((1.4, 2.7, 2.4), (2.6, 2.7, 2.4), (-0.8, 2.2, 1.9), (-2.8, 1.45, 1.2)):
+            m.box("char", 0.5, 0.1, width, x, y)
 
 
 @food("minecraft", "carrot")
@@ -557,6 +622,42 @@ def rotten_flesh(m):
             ..mmmmm..""", {"m": "rotten_flesh", "s": "rotten_flesh_spot"}, 1.1)
 
 
+@food("jeconfections", "kelp_roll")
+def kelp_roll(m):
+    """One roll stands up, the other leans against it."""
+    for x, y, z, yaw, roll in ((-1.7, 0, -1.2, 15, 0), (2, 0.35, 1.2, -20, -14)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            m.layer(".kkk. kfffk kfcfk kfffk .kkk.", {"k": "kelp", "f": "salmon_filling", "c": "carrot"}, 2.4, cell=0.95)
+
+
+# --- On a stick --------------------------------------------------------------
+
+def skewer(m, chunks):
+    """Chunks lie next to each other along a stick. Each is a surface, its width and its size."""
+    with m.at(yaw=28):
+        m.box("stick", 11.5, 0.6, 0.6, 0, 1)
+        x = -sum(width for _, width, _ in chunks) / 2
+        for i, (surface, width, size) in enumerate(chunks):
+            m.box(surface, width - 0.15, size, size, x + width / 2, (2.6 - size) / 2, 0, pitch=(-6, 5, -3, 7, -5)[i])
+            x += width
+
+
+@food("jeconfections", "mutton_skewer")
+def mutton_skewer(m):
+    skewer(m, (("skewer_mutton", 2.2, 2.6), ("roasted_carrot", 1.3, 2), ("skewer_mutton", 2.2, 2.6),
+               ("roasted_carrot", 1.3, 2), ("skewer_mutton", 2, 2.4)))
+
+
+@food("jeconfections", "fungus_skewer")
+def fungus_skewer(m):
+    skewer(m, (("crimson_fungus", 2.3, 2.6), ("warped_fungus", 2.1, 2.3), ("crimson_fungus", 2.3, 2.6), ("warped_fungus", 2.1, 2.3)))
+    with m.at(yaw=28):
+        for x, y, z in ((-3.3, 2.55, 0.5), (1.1, 2.55, -0.4)):
+            m.box("crimson_fungus_spot", 0.8, 0.12, 0.8, x, y, z)
+        for x, y, z in ((-1.1, 2.4, -0.3), (3.3, 2.4, 0.3)):
+            m.box("warped_fungus_spot", 0.6, 0.12, 0.6, x, y, z)
+
+
 # --- Fish, lying on their side with the head to the left -----------------------
 
 def fish(m, back, belly, fin, stripe=None):
@@ -636,6 +737,32 @@ def golden_apple(m):
     orchard_fruit(m, "golden_apple", "golden_shine")
 
 
+@food("jeconfections", "melon_popsicle")
+def melon_popsicle(m):
+    with m.at(yaw=-28, z=-0.6):
+        m.layer("""
+            .rrrr.
+            rrrrrr
+            rrrrrr
+            rrrrrr
+            rrrrrr
+            pppppp
+            gggggg""", {"r": "melon", "p": "melon_pale", "g": "melon_rind"}, 1.6, cell=0.95)
+        for x, z in ((-1.2, -1.7), (1.1, -1), (-0.5, 0.2)):
+            m.box("eye", 0.5, 0.05, 0.6, x, 1.6, z)
+        m.box("stick", 1, 0.6, 2.8, 0, 0.5, 4.6)
+
+
+@food("jeconfections", "grilled_cactus")
+def grilled_cactus(m):
+    """Two thick pads, one leaning on the other."""
+    for x, y, z, yaw, roll in ((-0.9, 0, -1.3, 18, 0), (1, 0.7, 1.4, -20, -9)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            m.layer(".cccccc. cccccccc cccccccc cccccccc .cccccc.", {"c": "cactus"}, 1.3)
+            for bar in (-2.2, 0, 2.2):
+                m.box("cactus_char", 0.6, 0.1, 3.4, bar, 1.25, 0, yaw=-20)
+
+
 @food("minecraft", "melon_slice")
 def melon_slice(m):
     with m.at(yaw=14, y=0.4, z=0.75, pitch=-14):
@@ -693,6 +820,95 @@ def cookie(m):
         m.layer("..ccc.. .ccccc. ccccccc ccccccc ccccccc .ccccc. ..ccc..", {"c": "cookie"}, 1.2)
         for x, z in ((-1.4, -1.2), (1.2, -1.4), (0.2, 0.5), (-1.7, 1.2), (1.8, 1.1)):
             m.box("chocolate", 1, 0.15, 1, x, 1.2, z)
+
+
+def pie(m, filling):
+    m.layer("""
+        ..ccccc..
+        .cfffffc.
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        .cfffffc.
+        ..ccccc..""", {"c": "pie_crust", "f": filling}, 1.6, cell=0.95)
+    m.layer("""
+        ..ccccc..
+        .c.....c.
+        c.......c
+        c.......c
+        c.......c
+        c.......c
+        c.......c
+        .c.....c.
+        ..ccccc..""", {"c": "pie_crust"}, 0.4, 1.6, cell=0.95)
+
+
+@food("jeconfections", "pie_crust")
+def pie_crust(m):
+    pie(m, "crust_inside")
+
+
+@food("jeconfections", "apple_pie")
+def apple_pie(m):
+    pie(m, "apple_filling")
+    with m.at(y=1.6):
+        for n in (-2, 0, 2):
+            m.box("pastry_lid", 0.8, 0.2, 6.5 if n == 0 else 5.6, n)
+            m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
+
+
+@food("jeconfections", "chorus_tart")
+def chorus_tart(m):
+    pie(m, "chorus_filling")
+    for x, z, yaw in ((-1.4, -1.2, 20), (1.5, -0.5, -15), (-0.3, 1.5, 40)):
+        m.box("chorus_light", 1.4, 0.35, 1.4, x, 1.6, z, yaw=yaw)
+
+
+@food("jeconfections", "rabbit_pot_pie")
+def rabbit_pot_pie(m):
+    pie(m, "gravy")
+    m.layer(".ppppp. ppppppp ppppppp ppppppp ppppppp ppppppp .ppppp.", {"p": "pastry_lid"}, 0.7, 1.6, cell=0.95)
+    for x in (-1.5, 0, 1.5):
+        m.box("gravy", 0.5, 0.05, 2.4, x, 2.3, 0, yaw=-20)
+
+
+@food("jeconfections", "pancakes")
+def pancakes(m):
+    disc = "..ppppp.. .ppppppp. ppppppppp ppppppppp ppppppppp ppppppppp ppppppppp .ppppppp. ..ppppp.."
+    for i, (x, z, yaw) in enumerate(((0, 0, 0), (0.3, -0.2, 14), (-0.2, 0.2, -10))):
+        with m.at(x, i * 0.95, z, yaw=yaw):
+            m.layer(disc, {"p": "pancake"}, 0.95, cell=0.85)
+    with m.at(-0.2, 2.85, 0.2, yaw=-10):
+        m.layer("..hhh. hhhhh. hhhhhh .hhhhh .hhh..", {"h": "honey_glaze"}, 0.15)
+        m.box("honey_glaze", 1.2, 1.4, 0.15, 0.8, -1.25, 3.85)
+        m.box("butter", 1.7, 0.6, 1.7, 0, 0.15, 0, yaw=25)
+
+
+@food("jeconfections", "glow_berry_muffin")
+def glow_berry_muffin(m):
+    """Leans back a little, so the paper cup shows."""
+    with m.at(y=0.7, z=0.6, yaw=12, pitch=-18):
+        m.box("muffin_cup", 4.6, 2.5, 4.6)
+        for x in (-1.5, 0, 1.5):
+            m.box("wrapper_paper", 0.7, 2.4, 0.1, x, 0.05, 2.3)
+        m.layer(".mmmm. mmmmmm mmmmmm mmmmmm mmmmmm .mmmm.", {"m": "muffin_top"}, 1.2, 2.5, cell=0.92)
+        m.box("muffin_top", 3.8, 0.5, 3.8, y=3.7)
+        for x, y, z in ((-1.1, 4, -0.8), (1, 4, 0.5), (-0.7, 4, 1.2)):
+            m.box("glow_berry", 1, 0.35, 1, x, y, z, glow=10)
+        m.box("glow_berry", 1, 0.8, 0.2, 1.1, 2.75, 2.76, glow=10)
+
+
+@food("jeconfections", "chocolate_bar")
+def chocolate_bar(m):
+    with m.at(yaw=-18):
+        m.box("chocolate_bar", 6, 0.8, 8.5, y=0.1)
+        for x in (-1.9, 0, 1.9):
+            for z in (-3.1, -1.2):
+                m.box("chocolate_square", 1.6, 0.3, 1.6, x, 0.9, z)
+        m.box("wrapper", 6.5, 1.3, 4.4, z=2.3)
+        m.box("wrapper_paper", 6.3, 1.15, 0.5, y=0.05, z=-0.1)
 
 
 @food("minecraft", "pumpkin_pie")
@@ -772,6 +988,20 @@ def rabbit_stew(m):
 @food("minecraft", "beetroot_soup", folder="placed")
 def beetroot_soup(m):
     bowl(m, "beetroot_soup", (("beetroot", -1.2, -0.6, 20, 1.4), ("beetroot", 1.3, -0.9, -30, 1.4), ("beetroot", 0.4, 1.5, 45, 1.4)))
+
+
+@food("jeconfections", "pumpkin_soup", folder="placed")
+def pumpkin_soup(m):
+    bowl(m, "pumpkin_soup", ())
+    m.layer(".ccc c... .cc. ...c ccc.", {"c": "cream"}, 0.1, 2.35, cell=0.8)
+
+
+@food("jeconfections", "garden_salad", folder="placed")
+def garden_salad(m):
+    bowl(m, "lettuce", (("beetroot", -1.4, 0.9, 20, 1.6), ("beetroot", 1.6, -1.1, -25, 1.6), ("carrot", 1.4, 1.4, 40, 1.3),
+                        ("carrot", -1.5, -1.3, 15, 1.3), ("dandelion", 0, 0, 30, 1.2)))
+    for x, z, yaw, roll in ((-0.4, 2, 25, 12), (0.1, -1.9, -20, -12), (2.3, 0.3, 70, 10)):
+        m.box("leaf", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
 
 
 @food("minecraft", "honey_bottle", folder="placed")

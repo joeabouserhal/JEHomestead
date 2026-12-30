@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jeconfections:bread_slice",
+    "F": "minecraft:cooked_cod"
+  },
+  "pattern": [
+    "B",
+    "F",
+    "B"
+  ],
+  "result": {
+    "id": "jeconfections:fish_sandwich"
+  }
+}

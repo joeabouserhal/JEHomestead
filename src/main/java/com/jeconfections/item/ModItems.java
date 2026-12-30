@@ -6,13 +6,20 @@ import java.util.List;
 
 import com.jeconfections.JEConfections;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 public final class ModItems {
 	private static final List<Item> REGISTERED = new ArrayList<>();
@@ -24,11 +31,9 @@ public final class ModItems {
 	public static final Item BREAD_SLICE = registerFood("bread_slice", ModFoods.BREAD_SLICE);
 	public static final Item BUTTER = register("butter", new Item.Properties());
 	public static final Item CHEESE = registerFood("cheese", ModFoods.CHEESE);
-	public static final Item SWEET_BERRY_JAM = register("sweet_berry_jam", new Item.Properties()
-			.food(ModFoods.SWEET_BERRY_JAM)
-			.craftRemainder(Items.GLASS_BOTTLE)
-			.usingConvertsTo(Items.GLASS_BOTTLE)
-			.stacksTo(16));
+	public static final Item SWEET_BERRY_JAM = registerJam("sweet_berry_jam", ModFoods.SWEET_BERRY_JAM);
+	public static final Item NETHER_WART_JAM = registerJam("nether_wart_jam", ModFoods.NETHER_WART_JAM);
+	public static final Item PIE_CRUST = registerFood("pie_crust", ModFoods.PIE_CRUST);
 	public static final Item RAW_FRIES = registerFood("raw_fries", ModFoods.RAW_FRIES);
 	public static final Item RAW_HASH_BROWN = registerFood("raw_hash_brown", ModFoods.RAW_HASH_BROWN);
 
@@ -37,6 +42,9 @@ public final class ModItems {
 	public static final Item TOAST = registerFood("toast", ModFoods.TOAST);
 	public static final Item FRIES = registerFood("fries", ModFoods.FRIES);
 	public static final Item HASH_BROWN = registerFood("hash_brown", ModFoods.HASH_BROWN);
+
+	public static final Item ROASTED_CARROT = registerFood("roasted_carrot", ModFoods.ROASTED_CARROT);
+	public static final Item GRILLED_CACTUS = registerFood("grilled_cactus", ModFoods.GRILLED_CACTUS);
 
 	// Assembled
 	public static final Item BUTTERED_TOAST = registerFood("buttered_toast", ModFoods.BUTTERED_TOAST);
@@ -49,6 +57,40 @@ public final class ModItems {
 	public static final Item CHEESE_SANDWICH = registerFood("cheese_sandwich", ModFoods.CHEESE_SANDWICH);
 	public static final Item GRILLED_CHEESE = registerFood("grilled_cheese", ModFoods.GRILLED_CHEESE);
 
+	public static final Item MUSHROOMS_ON_TOAST = registerFood("mushrooms_on_toast", ModFoods.MUSHROOMS_ON_TOAST);
+	public static final Item FISH_SANDWICH = registerFood("fish_sandwich", ModFoods.FISH_SANDWICH);
+	public static final Item FISH_AND_CHIPS = registerFood("fish_and_chips", ModFoods.FISH_AND_CHIPS);
+	public static final Item KELP_ROLL = registerFood("kelp_roll", ModFoods.KELP_ROLL);
+	public static final Item MUTTON_SKEWER = register("mutton_skewer", new Item.Properties()
+			.food(ModFoods.MUTTON_SKEWER)
+			.usingConvertsTo(Items.STICK));
+	public static final Item FUNGUS_SKEWER = register("fungus_skewer", new Item.Properties()
+			.food(ModFoods.FUNGUS_SKEWER, givesEffect(MobEffects.FIRE_RESISTANCE, 10))
+			.usingConvertsTo(Items.STICK));
+	public static final Item GARDEN_SALAD = register("garden_salad", new Item.Properties()
+			.food(ModFoods.GARDEN_SALAD)
+			.usingConvertsTo(Items.BOWL)
+			.stacksTo(1));
+	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
+			.food(ModFoods.PUMPKIN_SOUP, givesEffect(MobEffects.REGENERATION, 5))
+			.usingConvertsTo(Items.BOWL)
+			.stacksTo(1));
+	public static final Item RABBIT_POT_PIE = registerFood("rabbit_pot_pie", ModFoods.RABBIT_POT_PIE);
+
+	// Sweets
+	public static final Item APPLE_PIE = registerFood("apple_pie", ModFoods.APPLE_PIE);
+	public static final Item CHORUS_TART = register("chorus_tart", new Item.Properties()
+			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
+	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
+	public static final Item HONEY_BUN = registerFood("honey_bun", ModFoods.HONEY_BUN);
+	public static final Item GLOW_BERRY_MUFFIN = register("glow_berry_muffin", new Item.Properties()
+			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));
+	public static final Item CHOCOLATE_BAR = register("chocolate_bar", new Item.Properties()
+			.food(ModFoods.CHOCOLATE_BAR, givesEffect(MobEffects.SPEED, 10)));
+	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()
+			.food(ModFoods.MELON_POPSICLE)
+			.usingConvertsTo(Items.STICK));
+
 	private ModItems() {
 	}
 
@@ -58,6 +100,21 @@ public final class ModItems {
 
 	private static Item registerFood(String name, FoodProperties food) {
 		return register(name, new Item.Properties().food(food));
+	}
+
+	private static Item registerJam(String name, FoodProperties food) {
+		return register(name, new Item.Properties()
+				.food(food)
+				.craftRemainder(Items.GLASS_BOTTLE)
+				.usingConvertsTo(Items.GLASS_BOTTLE)
+				.stacksTo(16));
+	}
+
+	/** Eaten like any other food, but gives a level I effect. */
+	private static Consumable givesEffect(Holder<MobEffect> effect, int seconds) {
+		return Consumables.defaultFood()
+				.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, seconds * 20)))
+				.build();
 	}
 
 	private static Item register(String name, Item.Properties properties) {

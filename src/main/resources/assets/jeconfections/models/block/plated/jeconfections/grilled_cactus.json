@@ -1,0 +1,915 @@
+{
+	"textures": {
+		"cactus": "jeconfections:block/plated/cactus",
+		"cactus_char": "jeconfections:block/plated/cactus_char",
+		"particle": "jeconfections:block/plated/cactus"
+	},
+	"elements": [
+		{
+			"name": "cactus",
+			"from": [
+				4.1,
+				1.0,
+				4.2
+			],
+			"to": [
+				10.1,
+				2.3,
+				9.2
+			],
+			"rotation": {
+				"angle": 18.0,
+				"axis": "y",
+				"origin": [
+					7.1,
+					1.65,
+					6.7
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						5.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						5.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						12.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						12.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus",
+			"from": [
+				3.2713,
+				1.0,
+				6.2816
+			],
+			"to": [
+				4.2713,
+				2.3,
+				9.2816
+			],
+			"rotation": {
+				"angle": 18.0,
+				"axis": "y",
+				"origin": [
+					3.7713,
+					1.65,
+					7.7816
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						3.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						5.0,
+						12.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						11.0,
+						5.0,
+						12.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						14.0,
+						11.5,
+						15.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						14.0,
+						11.5,
+						15.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus",
+			"from": [
+				9.9287,
+				1.0,
+				4.1184
+			],
+			"to": [
+				10.9287,
+				2.3,
+				7.1184
+			],
+			"rotation": {
+				"angle": 18.0,
+				"axis": "y",
+				"origin": [
+					10.4287,
+					1.65,
+					5.6184
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						3.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						10.0,
+						5.0,
+						11.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						10.0,
+						5.0,
+						11.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						13.0,
+						11.5,
+						14.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						11.5,
+						14.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				4.7077,
+				2.25,
+				5.6798
+			],
+			"to": [
+				5.3077,
+				2.35,
+				9.0798
+			],
+			"rotation": {
+				"angle": -2.0,
+				"axis": "y",
+				"origin": [
+					5.0077,
+					2.3,
+					7.3798
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				6.8,
+				2.25,
+				5.0
+			],
+			"to": [
+				7.4,
+				2.35,
+				8.4
+			],
+			"rotation": {
+				"angle": -2.0,
+				"axis": "y",
+				"origin": [
+					7.1,
+					2.3,
+					6.7
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				8.8923,
+				2.25,
+				4.3202
+			],
+			"to": [
+				9.4923,
+				2.35,
+				7.7202
+			],
+			"rotation": {
+				"angle": -2.0,
+				"axis": "y",
+				"origin": [
+					9.1923,
+					2.3,
+					6.0202
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		},
+		{
+			"name": "cactus",
+			"from": [
+				6.0956,
+				1.692,
+				6.9348
+			],
+			"to": [
+				12.0956,
+				2.992,
+				11.9348
+			],
+			"rotation": {
+				"x": 3.259,
+				"y": -19.743,
+				"z": -9.567,
+				"origin": [
+					9.0956,
+					2.342,
+					9.4348
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						5.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						5.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						9.0,
+						10.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						12.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						12.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus",
+			"from": [
+				5.3471,
+				2.2395,
+				6.7524
+			],
+			"to": [
+				6.3471,
+				3.5395,
+				9.7524
+			],
+			"rotation": {
+				"x": 3.259,
+				"y": -19.743,
+				"z": -9.567,
+				"origin": [
+					5.8471,
+					2.8895,
+					8.2524
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						3.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						5.0,
+						12.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						11.0,
+						5.0,
+						12.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						14.0,
+						11.5,
+						15.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						14.0,
+						11.5,
+						15.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus",
+			"from": [
+				11.844,
+				1.1445,
+				9.1171
+			],
+			"to": [
+				12.844,
+				2.4445,
+				12.1171
+			],
+			"rotation": {
+				"x": 3.259,
+				"y": -19.743,
+				"z": -9.567,
+				"origin": [
+					12.344,
+					1.7945,
+					10.6171
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						3.0,
+						2.8
+					],
+					"texture": "#cactus"
+				},
+				"down": {
+					"uv": [
+						10.0,
+						5.0,
+						11.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"up": {
+					"uv": [
+						10.0,
+						5.0,
+						11.0,
+						8.0
+					],
+					"texture": "#cactus"
+				},
+				"north": {
+					"uv": [
+						13.0,
+						11.5,
+						14.0,
+						12.8
+					],
+					"texture": "#cactus"
+				},
+				"south": {
+					"uv": [
+						13.0,
+						11.5,
+						14.0,
+						12.8
+					],
+					"texture": "#cactus"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				6.8492,
+				3.2782,
+				7.0264
+			],
+			"to": [
+				7.4492,
+				3.3782,
+				10.4264
+			],
+			"rotation": {
+				"x": 3.988,
+				"y": -39.705,
+				"z": -11.015,
+				"origin": [
+					7.1492,
+					3.3282,
+					8.7264
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				8.8911,
+				2.934,
+				7.7696
+			],
+			"to": [
+				9.4911,
+				3.034,
+				11.1696
+			],
+			"rotation": {
+				"x": 3.988,
+				"y": -39.705,
+				"z": -11.015,
+				"origin": [
+					9.1911,
+					2.984,
+					9.4696
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		},
+		{
+			"name": "cactus_char",
+			"from": [
+				10.933,
+				2.5898,
+				8.5127
+			],
+			"to": [
+				11.533,
+				2.6898,
+				11.9127
+			],
+			"rotation": {
+				"x": 3.988,
+				"y": -39.705,
+				"z": -11.015,
+				"origin": [
+					11.233,
+					2.6398,
+					10.2127
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						3.4,
+						0.1
+					],
+					"texture": "#cactus_char"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						3.6,
+						8.4
+					],
+					"texture": "#cactus_char"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.0,
+						6.6,
+						10.1
+					],
+					"texture": "#cactus_char"
+				}
+			}
+		}
+	]
+}

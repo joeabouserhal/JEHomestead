@@ -59,6 +59,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			sandwich(ModItems.STEAK_SANDWICH, Items.COOKED_BEEF);
 			sandwich(ModItems.PORK_SANDWICH, Items.COOKED_PORKCHOP);
 			sandwich(ModItems.CHEESE_SANDWICH, ModItems.CHEESE);
+			sandwich(ModItems.FISH_SANDWICH, Items.COOKED_COD);
+			meals();
+			sweets();
 			plate();
 		}
 
@@ -91,6 +94,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.BUTTER)
 					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
 					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.NETHER_WART_JAM)
+					.requires(Items.NETHER_WART, 3)
+					.requires(Items.SUGAR)
+					.requires(Items.GLASS_BOTTLE)
+					.unlockedBy(getHasName(Items.NETHER_WART), has(Items.NETHER_WART))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.PIE_CRUST, 2)
+					.requires(Items.WHEAT, 3)
+					.requires(ModItems.BUTTER)
+					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
+					.save(output);
 		}
 
 		private void cooked() {
@@ -99,6 +113,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModItems.RAW_FRIES, ModItems.FRIES);
 			cook(ModItems.RAW_HASH_BROWN, ModItems.HASH_BROWN);
 			cook(ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
+			cook(Items.CARROT, ModItems.ROASTED_CARROT);
+			// No furnace recipe: vanilla furnaces turn cactus into green dye.
+			cookOverFire(Ingredient.of(Items.CACTUS), getHasName(Items.CACTUS), has(Items.CACTUS), ModItems.GRILLED_CACTUS);
 		}
 
 		private void toasts() {
@@ -116,6 +133,103 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.TOAST)
 					.requires(ModItems.FRIED_EGG)
 					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.MUSHROOMS_ON_TOAST)
+					.requires(ModItems.TOAST)
+					.requires(ModItems.BUTTER)
+					.requires(tag(ItemTags.MUSHROOMS))
+					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
+					.save(output);
+		}
+
+		private void meals() {
+			shapeless(RecipeCategory.FOOD, ModItems.FISH_AND_CHIPS)
+					.requires(Items.COOKED_COD)
+					.requires(ModItems.FRIES)
+					.unlockedBy(getHasName(ModItems.FRIES), has(ModItems.FRIES))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.KELP_ROLL, 2)
+					.requires(Items.DRIED_KELP, 2)
+					.requires(Ingredient.of(Items.SALMON, Items.TROPICAL_FISH))
+					.requires(Items.CARROT)
+					.unlockedBy(getHasName(Items.DRIED_KELP), has(Items.DRIED_KELP))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.MUTTON_SKEWER)
+					.requires(Items.COOKED_MUTTON)
+					.requires(Items.CARROT)
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(Items.COOKED_MUTTON), has(Items.COOKED_MUTTON))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FUNGUS_SKEWER)
+					.requires(Items.CRIMSON_FUNGUS)
+					.requires(Items.WARPED_FUNGUS)
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(Items.WARPED_FUNGUS), has(Items.WARPED_FUNGUS))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.GARDEN_SALAD)
+					.requires(Items.CARROT)
+					.requires(Items.BEETROOT, 2)
+					.requires(Items.DANDELION)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.PUMPKIN_SOUP)
+					.requires(Items.PUMPKIN)
+					.requires(ModItems.BUTTER)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(Items.PUMPKIN), has(Items.PUMPKIN))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.RABBIT_POT_PIE)
+					.requires(ModItems.PIE_CRUST)
+					.requires(Items.COOKED_RABBIT)
+					.requires(Items.CARROT)
+					.requires(tag(ItemTags.MUSHROOMS))
+					.unlockedBy(getHasName(ModItems.PIE_CRUST), has(ModItems.PIE_CRUST))
+					.save(output);
+		}
+
+		private void sweets() {
+			shapeless(RecipeCategory.FOOD, ModItems.APPLE_PIE)
+					.requires(ModItems.PIE_CRUST)
+					.requires(Items.APPLE, 2)
+					.requires(Items.SUGAR)
+					.unlockedBy(getHasName(ModItems.PIE_CRUST), has(ModItems.PIE_CRUST))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHORUS_TART)
+					.requires(ModItems.PIE_CRUST)
+					.requires(Items.POPPED_CHORUS_FRUIT, 2)
+					.requires(Items.SUGAR)
+					.unlockedBy(getHasName(Items.POPPED_CHORUS_FRUIT), has(Items.POPPED_CHORUS_FRUIT))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.PANCAKES, 2)
+					.requires(Items.WHEAT, 2)
+					.requires(tag(ItemTags.EGGS))
+					.requires(Items.MILK_BUCKET)
+					.requires(Items.HONEY_BOTTLE)
+					.unlockedBy(getHasName(Items.HONEY_BOTTLE), has(Items.HONEY_BOTTLE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.HONEY_BUN, 2)
+					.requires(Items.BREAD)
+					.requires(Items.HONEY_BOTTLE)
+					.unlockedBy(getHasName(Items.HONEY_BOTTLE), has(Items.HONEY_BOTTLE))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.GLOW_BERRY_MUFFIN, 2)
+					.requires(Items.WHEAT, 2)
+					.requires(tag(ItemTags.EGGS))
+					.requires(Items.GLOW_BERRIES, 2)
+					.unlockedBy(getHasName(Items.GLOW_BERRIES), has(Items.GLOW_BERRIES))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_BAR, 3)
+					.requires(Items.COCOA_BEANS, 3)
+					.requires(Items.SUGAR)
+					.requires(Items.MILK_BUCKET)
+					.unlockedBy(getHasName(Items.COCOA_BEANS), has(Items.COCOA_BEANS))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.MELON_POPSICLE)
+					.requires(Items.MELON_SLICE, 2)
+					.requires(Ingredient.of(Items.SNOWBALL, Items.ICE_BALL))
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(Items.MELON_SLICE), has(Items.MELON_SLICE))
 					.save(output);
 		}
 
@@ -146,10 +260,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		/** Adds the furnace, smoker and campfire recipes for one cooked food. */
 		private void cook(Ingredient input, String criterionName, Criterion<?> criterion, ItemLike result) {
-			String name = "jeconfections:" + getItemName(result);
 			SimpleCookingRecipeBuilder.smelting(input, RecipeCategory.FOOD, CookingBookCategory.FOOD, result, EXPERIENCE, FURNACE_TIME)
 					.unlockedBy(criterionName, criterion)
 					.save(output);
+			cookOverFire(input, criterionName, criterion, result);
+		}
+
+		/** Adds only the smoker and campfire recipes. */
+		private void cookOverFire(Ingredient input, String criterionName, Criterion<?> criterion, ItemLike result) {
+			String name = "jeconfections:" + getItemName(result);
 			SimpleCookingRecipeBuilder.smoking(input, RecipeCategory.FOOD, result, EXPERIENCE, SMOKER_TIME)
 					.unlockedBy(criterionName, criterion)
 					.save(output, name + "_from_smoking");

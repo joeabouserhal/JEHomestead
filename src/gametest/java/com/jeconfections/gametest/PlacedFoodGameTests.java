@@ -37,7 +37,10 @@ public class PlacedFoodGameTests {
 			Items.RABBIT_STEW, ModBlocks.PLACED_BOWL,
 			Items.BEETROOT_SOUP, ModBlocks.PLACED_BOWL,
 			Items.HONEY_BOTTLE, ModBlocks.PLACED_JAR,
-			ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR);
+			ModItems.PUMPKIN_SOUP, ModBlocks.PLACED_BOWL,
+			ModItems.GARDEN_SALAD, ModBlocks.PLACED_BOWL,
+			ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR,
+			ModItems.NETHER_WART_JAM, ModBlocks.PLACED_JAR);
 
 	private static final BlockPos FLOOR = new BlockPos(3, 1, 3);
 	private static final BlockPos ABOVE = FLOOR.above();

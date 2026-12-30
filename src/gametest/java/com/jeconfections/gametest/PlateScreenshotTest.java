@@ -46,17 +46,18 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 					plate(server, i % COLUMNS - 2, i / COLUMNS - 1, "north", served.get(i));
 				}
 
-				view(context, world, "0.0 -59.35 1.1 180 48", "plates_" + (start / PER_PICTURE + 1));
+				view(context, world, "0.0 -58.9 1.05 180 56", "plates_" + (start / PER_PICTURE + 1));
 			}
 
 			// Bowls and jars stand on their own.
 			clear(server);
 			List<String> placed = List.of("bowl minecraft:mushroom_stew", "bowl minecraft:suspicious_stew", "jar minecraft:honey_bottle",
-					"bowl minecraft:rabbit_stew", "bowl minecraft:beetroot_soup", "jar jeconfections:sweet_berry_jam");
+					"bowl minecraft:rabbit_stew", "bowl minecraft:beetroot_soup", "jar jeconfections:sweet_berry_jam",
+					"bowl jeconfections:pumpkin_soup", "bowl jeconfections:garden_salad", "jar jeconfections:nether_wart_jam");
 
 			for (int i = 0; i < placed.size(); i++) {
 				String[] food = placed.get(i).split(" ");
-				server.runCommand("setblock " + (i % 3 - 1) + " -59 " + (i / 3 - 1) + " jeconfections:placed_" + food[0] + "{food:{id:\"" + food[1] + "\",count:1}}");
+				server.runCommand("setblock " + (i % 3 - 1) + " -59 " + (i / 3 - 2) + " jeconfections:placed_" + food[0] + "{food:{id:\"" + food[1] + "\",count:1}}");
 			}
 
 			view(context, world, "0.5 -59.35 1.1 180 48", "placed");
@@ -70,6 +71,17 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 			}
 
 			view(context, world, "1.0 -59.35 1.6 180 48", "plate_directions");
+
+			// Only the glow berries should stay bright.
+			clear(server);
+			server.runCommand("time set midnight");
+			List<String> night = List.of("minecraft:glow_berries", "jeconfections:glow_berry_muffin", "jeconfections:fried_egg", "jeconfections:apple_pie");
+
+			for (int i = 0; i < night.size(); i++) {
+				plate(server, i - 2, 0, "north", night.get(i));
+			}
+
+			view(context, world, "0.0 -58.9 2.05 180 56", "night");
 		}
 	}
 

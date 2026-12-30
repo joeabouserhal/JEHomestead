@@ -14,12 +14,18 @@ public final class ModFoods {
 	public static final FoodProperties RAW_FRIES = food(1, 0.3F);
 	public static final FoodProperties RAW_HASH_BROWN = food(1, 0.3F);
 
+	public static final FoodProperties NETHER_WART_JAM = food(4, 0.3F);
+	public static final FoodProperties PIE_CRUST = food(2, 0.3F);
+
 	// Cooked
 	public static final FoodProperties FRIED_EGG = food(4, 0.6F);
 	public static final FoodProperties TOAST = food(3, 0.6F);
 	public static final FoodProperties FRIES = food(6, 0.6F);
 	public static final FoodProperties HASH_BROWN = food(6, 0.7F);
 	public static final FoodProperties GRILLED_CHEESE = food(8, 0.8F);
+
+	public static final FoodProperties ROASTED_CARROT = food(5, 0.6F);
+	public static final FoodProperties GRILLED_CACTUS = food(3, 0.4F);
 
 	// Assembled
 	public static final FoodProperties FRIED_EGG_SANDWICH = food(8, 0.6F);
@@ -30,6 +36,25 @@ public final class ModFoods {
 	public static final FoodProperties EGG_ON_TOAST = food(7, 0.6F);
 	public static final FoodProperties BUTTERED_TOAST = food(5, 0.6F);
 	public static final FoodProperties JAM_ON_TOAST = food(5, 0.5F);
+
+	public static final FoodProperties MUSHROOMS_ON_TOAST = food(6, 0.6F);
+	public static final FoodProperties FISH_SANDWICH = food(9, 0.6F);
+	public static final FoodProperties FISH_AND_CHIPS = food(11, 0.6F);
+	public static final FoodProperties KELP_ROLL = food(4, 0.5F);
+	public static final FoodProperties MUTTON_SKEWER = food(9, 0.7F);
+	public static final FoodProperties FUNGUS_SKEWER = food(4, 0.6F);
+	public static final FoodProperties GARDEN_SALAD = food(5, 0.6F);
+	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);
+	public static final FoodProperties RABBIT_POT_PIE = food(11, 0.7F);
+
+	// Sweets
+	public static final FoodProperties APPLE_PIE = food(10, 0.4F);
+	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
+	public static final FoodProperties PANCAKES = food(7, 0.5F);
+	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
+	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
+	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
+	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
 
 	private ModFoods() {
 	}
