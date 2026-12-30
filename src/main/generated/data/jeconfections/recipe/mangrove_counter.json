@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:mangrove_planks",
+    "S": "minecraft:stripped_mangrove_log"
+  },
+  "pattern": [
+    "SS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jeconfections:mangrove_counter"
+  }
+}

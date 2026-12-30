@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "minecraft:dark_oak_planks",
+    "S": "minecraft:stripped_dark_oak_log"
+  },
+  "pattern": [
+    "SS",
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jeconfections:dark_oak_counter"
+  }
+}

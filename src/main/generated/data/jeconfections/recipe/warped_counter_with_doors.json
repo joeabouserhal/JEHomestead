@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:warped_counter",
+    "minecraft:chest",
+    "minecraft:warped_trapdoor"
+  ],
+  "result": {
+    "id": "jeconfections:warped_counter_with_doors"
+  }
+}

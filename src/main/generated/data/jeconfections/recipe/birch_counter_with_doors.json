@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:birch_counter",
+    "minecraft:chest",
+    "minecraft:birch_trapdoor"
+  ],
+  "result": {
+    "id": "jeconfections:birch_counter_with_doors"
+  }
+}

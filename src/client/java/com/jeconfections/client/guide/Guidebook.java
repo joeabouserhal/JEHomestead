@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
 
+import com.jeconfections.block.Counters;
 import com.jeconfections.block.CuttingBoardBlock;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
@@ -44,6 +45,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Writes the guidebook from the recipes and biome tags of the world, so it is right
@@ -78,10 +80,14 @@ public final class Guidebook {
 		Map<String, Integer> chapters = new LinkedHashMap<>();
 		GuidebookPage contents = newPage();
 
-		chapter(chapters, "crafting", () -> crafting(results(recipes, CraftingRecipe.class)));
+		List<Map.Entry<CraftingRecipe, ItemStack>> crafting = results(recipes, CraftingRecipe.class);
+		List<Item> counters = Counters.blocks().map(Block::asItem).toList();
+
+		chapter(chapters, "crafting", () -> crafting(crafting.stream().filter(entry -> !counters.contains(entry.getValue().getItem())).toList()));
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
+		chapter(chapters, "furniture", () -> furniture(crafting));
 		chapter(chapters, "vegetables", () -> ModPlants.VEGETABLES.forEach(this::vegetable));
 		chapter(chapters, "fruit", () -> ModPlants.FRUITS.forEach(this::fruit));
 		chapter(chapters, "biomes", this::biomes);
@@ -182,28 +188,58 @@ public final class Guidebook {
 				page = newPage();
 			}
 
-			craftingGrid(page, recipes.get(i).getKey().display().getFirst(), recipes.get(i).getValue(), i % 2 * 65);
+			craftingGrid(page, recipes.get(i).getValue().getHoverName(), List.of(recipes.get(i)), i % 2 * 65);
 		}
 	}
 
-	private void craftingGrid(GuidebookPage page, RecipeDisplay display, ItemStack result, int y) {
+	/** One recipe for each kind of counter, which shows the woods in turn. */
+	private void furniture(List<Map.Entry<CraftingRecipe, ItemStack>> recipes) {
+		Map<String, Function<Counters.Counter, Block>> kinds = new LinkedHashMap<>();
+		kinds.put("counter", Counters.Counter::plain);
+		kinds.put("counter_with_drawers", Counters.Counter::drawers);
+		kinds.put("counter_with_doors", Counters.Counter::doors);
+		GuidebookPage page = null;
+		int shown = 0;
+
+		for (Map.Entry<String, Function<Counters.Counter, Block>> kind : kinds.entrySet()) {
+			List<Item> counters = Counters.ALL.stream().map(kind.getValue()).map(Block::asItem).toList();
+			List<Map.Entry<CraftingRecipe, ItemStack>> woods = recipes.stream()
+					.filter(entry -> counters.contains(entry.getValue().getItem()))
+					.sorted(Comparator.comparing(entry -> counters.indexOf(entry.getValue().getItem())))
+					.toList();
+
+			if (!woods.isEmpty()) {
+				page = shown % 2 == 0 ? newPage() : page;
+				craftingGrid(page, Component.translatable(KEY + kind.getKey()), woods, shown++ % 2 * 65);
+			}
+		}
+	}
+
+	/** @param recipes shown in turn, usually only one */
+	private void craftingGrid(GuidebookPage page, Component name, List<Map.Entry<CraftingRecipe, ItemStack>> recipes, int y) {
+		page.text(name, 0, y, BLACK);
+
+		for (int slot = 0; slot < 9; slot++) {
+			int place = slot;
+			List<ItemStack> stacks = recipes.stream().flatMap(recipe -> ingredient(recipe.getKey().display().getFirst(), place).stream()).toList();
+			page.slot(stacks, slot % 3 * GuidebookPage.SLOT, y + 10 + slot / 3 * GuidebookPage.SLOT);
+		}
+
+		page.arrow(62, y + 32);
+		page.slot(recipes.stream().map(Map.Entry::getValue).toList(), 88, y + 28);
+		recipes.forEach(recipe -> remember(recipe.getValue().getItem()));
+	}
+
+	/** What fits into one of the nine slots. */
+	private List<ItemStack> ingredient(RecipeDisplay display, int slot) {
 		int width = display instanceof ShapedCraftingRecipeDisplay shaped ? shaped.width() : 3;
 		List<SlotDisplay> ingredients = switch (display) {
 			case ShapedCraftingRecipeDisplay shaped -> shaped.ingredients();
 			case ShapelessCraftingRecipeDisplay shapeless -> shapeless.ingredients();
 			default -> List.of();
 		};
-		page.text(result.getHoverName(), 0, y, BLACK);
-
-		for (int slot = 0; slot < 9; slot++) {
-			int index = slot / 3 * width + slot % 3;
-			boolean used = slot % 3 < width && index < ingredients.size();
-			page.slot(used ? ingredients.get(index).resolveForStacks(context) : List.of(), slot % 3 * GuidebookPage.SLOT, y + 10 + slot / 3 * GuidebookPage.SLOT);
-		}
-
-		page.arrow(62, y + 32);
-		page.slot(List.of(result), 88, y + 28);
-		remember(result.getItem());
+		int index = slot / 3 * width + slot % 3;
+		return slot % 3 < width && index < ingredients.size() ? ingredients.get(index).resolveForStacks(context) : List.of();
 	}
 
 	/** Furnaces, smokers and campfires often cook the same things, so these share a row. */

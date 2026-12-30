@@ -14,6 +14,16 @@ It is written from the world's recipes and biome tags, so it also shows what dat
 
 A small tab with eight goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
 
+## Furniture
+
+Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Plates, cutting boards and blenders stand on them.
+
+- **Counter:** two stripped logs over four planks make four. Only for decoration.
+- **Counter with Drawers:** a counter and a chest. Holds 27 stacks.
+- **Counter with Doors:** a counter, a chest and a trapdoor of the same wood. Holds 27 stacks.
+
+Hoppers and comparators work with the last two. They use vanilla's own wood textures, so resource packs change them too.
+
 ## Cutting board
 
 Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pieces pop out. Together, they are worth about as much as the whole food. An empty hand takes the food back.
@@ -72,6 +82,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Test the recipes, blocks and plants: `./gradlew runGameTest`
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`
+- The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 

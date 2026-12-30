@@ -1,8 +1,13 @@
 package com.jeconfections.client.datagen;
 
+import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+
+import org.apache.commons.lang3.StringUtils;
 
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.block.Counters;
 import com.jeconfections.item.ModCreativeTabs;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
@@ -22,6 +27,14 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 	@Override
 	public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder builder) {
 		builder.add(ModCreativeTabs.TITLE_KEY, "JEConfections");
+		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEConfections Furniture");
+
+		for (Counters.Counter counter : Counters.ALL) {
+			String wood = Arrays.stream(counter.wood().name().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));
+			builder.add(counter.plain(), wood + " Counter");
+			builder.add(counter.drawers(), wood + " Counter with Drawers");
+			builder.add(counter.doors(), wood + " Counter with Doors");
+		}
 
 		builder.add(ModItems.TOMATO, "Tomato");
 		builder.add(ModItems.LETTUCE, "Lettuce");
@@ -154,6 +167,10 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jeconfections.guidebook.cooking", "Cooking");
 		builder.add("jeconfections.guidebook.cutting", "Cutting Board");
 		builder.add("jeconfections.guidebook.blending", "Blender");
+		builder.add("jeconfections.guidebook.furniture", "Furniture");
+		builder.add("jeconfections.guidebook.counter", "Counter");
+		builder.add("jeconfections.guidebook.counter_with_drawers", "Counter with Drawers");
+		builder.add("jeconfections.guidebook.counter_with_doors", "Counter with Doors");
 		builder.add("jeconfections.guidebook.vegetables", "Vegetables");
 		builder.add("jeconfections.guidebook.fruit", "Fruit Trees");
 		builder.add("jeconfections.guidebook.biomes", "Biomes");

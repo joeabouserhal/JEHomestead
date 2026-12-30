@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:jungle_counter",
+    "minecraft:chest",
+    "minecraft:jungle_trapdoor"
+  ],
+  "result": {
+    "id": "jeconfections:jungle_counter_with_doors"
+  }
+}

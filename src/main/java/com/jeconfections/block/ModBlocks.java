@@ -3,11 +3,13 @@ package com.jeconfections.block;
 import com.jeconfections.JEConfections;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
@@ -90,6 +92,12 @@ public final class ModBlocks {
 	/** Vanilla's beehive sound, played faster: see sounds.json. */
 	public static final SoundEvent BLENDER_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEConfections.id("block.blender.blend"),
 			SoundEvent.createVariableRangeEvent(JEConfections.id("block.blender.blend")));
+
+	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEConfections.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Counters.storageBlocks().toArray(Block[]::new)).build());
+
+	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEConfections.id("storage"),
+			new ExtendedMenuType<>(StorageMenu::new, ByteBufCodecs.registry(Registries.BLOCK)));
 
 	private ModBlocks() {
 	}

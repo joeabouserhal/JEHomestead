@@ -12,12 +12,14 @@
 			"com.jeconfections.gametest.PlantGameTests",
 			"com.jeconfections.gametest.CuttingBoardGameTests",
 			"com.jeconfections.gametest.BlenderGameTests",
+			"com.jeconfections.gametest.CounterGameTests",
 			"com.jeconfections.gametest.VillageGameTests"
 		],
 		"fabric-client-gametest": [
 			"com.jeconfections.gametest.PlateScreenshotTest",
 			"com.jeconfections.gametest.PlantScreenshotTest",
 			"com.jeconfections.gametest.KitchenScreenshotTest",
+			"com.jeconfections.gametest.FurnitureScreenshotTest",
 			"com.jeconfections.gametest.JeiScreenshotTest"
 		]
 	},

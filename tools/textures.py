@@ -13,6 +13,7 @@ import random
 import struct
 import zlib
 
+import furniture_art as furniture
 import kitchen_art as kitchen
 import plant_art as plants
 
@@ -1366,6 +1367,7 @@ def main():
         (folder / f"{name}.png").write_bytes(png(surface(name)))
     gui = {"container/blender": menu(BLENDER_SLOTS, BLENDER_RESULT, BLENDER_ARROW),
            "sprites/container/blender/blend_progress": filled_arrow()}
+    gui |= {name: draw() for name, draw in furniture.MENUS.items()}
     for name, pixels in gui.items():
         file = ASSETS / f"textures/gui/{name}.png"
         file.parent.mkdir(parents=True, exist_ok=True)

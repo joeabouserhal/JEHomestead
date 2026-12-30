@@ -1,11 +1,15 @@
 package com.jeconfections.client.datagen;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.BlenderBlock;
+import com.jeconfections.block.Counters;
 import com.jeconfections.block.ModBlocks;
+import com.jeconfections.block.StorageCounterBlock;
+import com.jeconfections.client.JEConfectionsClient;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
@@ -15,6 +19,7 @@ import com.jeconfections.plant.Vegetable;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
@@ -48,6 +53,9 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final ModelTemplate FRUIT_LEAVES = template("fruit_leaves", TextureSlot.ALL, OVERLAY);
 	private static final ModelTemplate FRUIT_SAPLING = template("fruit_sapling", TextureSlot.CROSS, OVERLAY);
 
+	private static final TextureSlot PLANKS = TextureSlot.create("planks");
+	private static final TextureSlot COUNTERTOP = TextureSlot.create("top");
+
 	private static ModelTemplate template(String name, TextureSlot... slots) {
 		return new ModelTemplate(Optional.of(JEConfections.id("block/template_" + name)), Optional.empty(), slots);
 	}
@@ -66,6 +74,7 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
 
+		Counters.ALL.forEach(counter -> counter(generators, counter));
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
 		ModPlants.FRUITS.forEach(fruit -> {
 			fruitLeaves(generators, fruit);
@@ -81,6 +90,33 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLENDER)
 				.with(BlockModelGenerators.createBooleanModelDispatch(BlenderBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+	}
+
+	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */
+	private static void counter(BlockModelGenerators generators, Counters.Counter counter) {
+		TextureMapping textures = new TextureMapping()
+				.put(PLANKS, TextureMapping.getBlockTexture(counter.planks()))
+				.put(COUNTERTOP, TextureMapping.getBlockTexture(counter.strippedLog()));
+		Identifier plain = template("counter", PLANKS, COUNTERTOP).create(counter.plain(), textures, generators.modelOutput);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(counter.plain(), BlockModelGenerators.plainVariant(plain))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		counterItem(generators, counter.plain(), plain);
+		storageCounter(generators, counter.drawers(), "counter_with_drawers", textures);
+		storageCounter(generators, counter.doors(), "counter_with_doors", textures);
+	}
+
+	private static void storageCounter(BlockModelGenerators generators, Block block, String shape, TextureMapping textures) {
+		Identifier closed = template(shape, PLANKS, COUNTERTOP).create(block, textures, generators.modelOutput);
+		Identifier open = template(shape + "_open", PLANKS, COUNTERTOP).createWithSuffix(block, "_open", textures, generators.modelOutput);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+				.with(BlockModelGenerators.createBooleanModelDispatch(StorageCounterBlock.OPEN, BlockModelGenerators.plainVariant(open), BlockModelGenerators.plainVariant(closed)))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		counterItem(generators, block, closed);
+	}
+
+	private static void counterItem(BlockModelGenerators generators, Block block, Identifier model) {
+		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.tintedModel(model,
+				Arrays.stream(JEConfectionsClient.COUNTER_SHADES).mapToObj(ItemModelUtils::constantTint).toArray(ItemTintSource[]::new)));
 	}
 
 	/** Four pictures for eight ages, like vanilla's carrots. The wild plant looks like the ripe crop. */

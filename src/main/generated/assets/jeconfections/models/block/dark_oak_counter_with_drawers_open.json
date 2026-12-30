@@ -1,0 +1,7 @@
+{
+  "parent": "jeconfections:block/template_counter_with_drawers_open",
+  "textures": {
+    "planks": "minecraft:block/dark_oak_planks",
+    "top": "minecraft:block/stripped_dark_oak_log"
+  }
+}

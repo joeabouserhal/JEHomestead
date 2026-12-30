@@ -1,6 +1,7 @@
 package com.jeconfections.item;
 
 import com.jeconfections.JEConfections;
+import com.jeconfections.block.Counters;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.plant.ModPlants;
 
@@ -18,6 +19,9 @@ public final class ModCreativeTabs {
 	public static final String TITLE_KEY = "itemGroup.jeconfections.foods";
 	public static final ResourceKey<CreativeModeTab> FOODS =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEConfections.id("foods"));
+	public static final String FURNITURE_TITLE_KEY = "itemGroup.jeconfections.furniture";
+	public static final ResourceKey<CreativeModeTab> FURNITURE =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEConfections.id("furniture"));
 
 	private ModCreativeTabs() {
 	}
@@ -37,6 +41,11 @@ public final class ModCreativeTabs {
 					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.sapling()));
 					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.leaves()));
 				})
+				.build());
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, FURNITURE, FabricCreativeModeTab.builder()
+				.title(Component.translatable(FURNITURE_TITLE_KEY))
+				.icon(() -> new ItemStack(Counters.ALL.getFirst().drawers()))
+				.displayItems((parameters, output) -> Counters.blocks().forEach(output::accept))
 				.build());
 	}
 }

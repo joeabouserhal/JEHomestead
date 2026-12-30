@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.BlenderBlockEntity;
+import com.jeconfections.block.Counters;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.ModPlants;
@@ -77,6 +78,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			sweets();
 			kitchen();
+			counters();
 			drinks();
 		}
 
@@ -502,6 +504,30 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(Items.SUGAR)
 					.unlockedBy(getHasName(ModItems.BANANA), has(ModItems.BANANA))
 					.save(output);
+		}
+
+		private void counters() {
+			for (Counters.Counter counter : Counters.ALL) {
+				shaped(RecipeCategory.DECORATIONS, counter.plain(), 4)
+						.define('S', counter.strippedLog())
+						.define('P', counter.planks())
+						.pattern("SS")
+						.pattern("PP")
+						.pattern("PP")
+						.unlockedBy(getHasName(counter.strippedLog()), has(counter.strippedLog()))
+						.save(output);
+				shapeless(RecipeCategory.DECORATIONS, counter.drawers())
+						.requires(counter.plain())
+						.requires(Items.CHEST)
+						.unlockedBy(getHasName(counter.plain()), has(counter.plain()))
+						.save(output);
+				shapeless(RecipeCategory.DECORATIONS, counter.doors())
+						.requires(counter.plain())
+						.requires(Items.CHEST)
+						.requires(counter.trapdoor())
+						.unlockedBy(getHasName(counter.plain()), has(counter.plain()))
+						.save(output);
+			}
 		}
 
 		private void kitchen() {

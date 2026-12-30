@@ -1,10 +1,13 @@
 package com.jeconfections.client;
 
+import java.util.Arrays;
 import java.util.List;
 
 import com.jeconfections.JEConfections;
 import com.jeconfections.block.BlenderBlockEntity;
 import com.jeconfections.block.BlenderMenu;
+import com.jeconfections.block.Counters;
+import com.jeconfections.block.StorageMenu;
 import com.jeconfections.block.FoodBlockEntity;
 import com.jeconfections.client.guide.Guidebook;
 import com.jeconfections.client.guide.GuidebookScreen;
@@ -13,6 +16,7 @@ import com.jeconfections.client.render.BlenderRenderer;
 import com.jeconfections.client.render.FoodRenderState;
 import com.jeconfections.client.render.FoodRenderer;
 import com.jeconfections.client.screen.BlenderScreen;
+import com.jeconfections.client.screen.StorageScreen;
 import com.jeconfections.guide.GuidebookPayload;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.ModPlants;
@@ -26,10 +30,14 @@ import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Registry;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 public class JEConfectionsClient implements ClientModInitializer {
 	private static final MenuScreens.ScreenConstructor<BlenderMenu, BlenderScreen> BLENDER_SCREEN = BlenderScreen::new;
+	private static final MenuScreens.ScreenConstructor<StorageMenu, StorageScreen> STORAGE_SCREEN = StorageScreen::new;
+	/** The colors that the counters' models are tinted with: none, in the shade, and in a gap. */
+	public static final int[] COUNTER_SHADES = {0xFFFFFFFF, 0xFFB4B4B4, 0xFF6A6A6A};
 
 	@Override
 	public void onInitializeClient() {
@@ -40,6 +48,8 @@ public class JEConfectionsClient implements ClientModInitializer {
 		BlockEntityRendererProvider<BlenderBlockEntity, BlenderRenderState> blender = BlenderRenderer::new;
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEConfections.id("blender"), blender);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEConfections.id("blender"), BLENDER_SCREEN);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEConfections.id("storage"), STORAGE_SCREEN);
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
 		leafColors();
 		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));

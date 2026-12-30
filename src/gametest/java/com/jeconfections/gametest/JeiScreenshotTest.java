@@ -5,7 +5,9 @@ import java.util.List;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import com.jeconfections.block.BlenderBlockEntity;
+import com.jeconfections.block.CabinetBlockEntity;
 import com.jeconfections.client.screen.BlenderScreen;
+import com.jeconfections.client.screen.StorageScreen;
 import com.jeconfections.item.ModItems;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -50,6 +52,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 6, InputConstants.KEY_R, "jei_salmon_roll");
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
+			counter(context, world);
 		}
 	}
 
@@ -64,6 +67,17 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		context.takeScreenshot(name);
 		context.setScreen(() -> null);
 		context.waitTicks(5);
+	}
+
+	/** JEI's list of items must leave room for the open doors at the sides of the screen. */
+	private static void counter(ClientGameTestContext context, TestSingleplayerContext world) {
+		world.getServer().runCommand("setblock 0 -59 0 jeconfections:oak_counter_with_doors[facing=south]");
+		world.getServer().runOnServer(minecraft -> minecraft.getPlayerList().getPlayers().getFirst()
+				.openMenu((CabinetBlockEntity) minecraft.overworld().getBlockEntity(BLENDER)));
+		context.waitForScreen(StorageScreen.class);
+		context.waitTicks(10);
+		context.takeScreenshot("jei_counter");
+		context.setScreen(() -> null);
 	}
 
 	/** Opens a blender, clicks its arrow to see the drinks, and clicks the + of the Orchard Smoothie. */

@@ -2,6 +2,7 @@ package com.jeconfections.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.jeconfections.block.Counters;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.plant.Fruit;
 import com.jeconfections.plant.FruitLeavesBlock;
@@ -39,6 +40,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.CUTTING_BOARD);
 		// Keeps a name given on an anvil. The contents drop by themselves.
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
+		Counters.ALL.forEach(counter -> dropSelf(counter.plain()));
+		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter)));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()

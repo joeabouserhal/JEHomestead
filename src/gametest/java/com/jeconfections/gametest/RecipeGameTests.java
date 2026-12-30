@@ -41,8 +41,8 @@ public class RecipeGameTests {
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
 		// 9 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 36 meals, 9 sweets, 13 drinks,
-		// 19 cuts, plate, cutting board, knife, blender and guidebook
-		helper.assertValueEqual(count, 154L, "number of JEConfections recipes");
+		// 19 cuts, plate, cutting board, knife, blender and guidebook, 3 counters in 13 woods
+		helper.assertValueEqual(count, 193L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -101,7 +101,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 154, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 193, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -335,7 +335,7 @@ public class RecipeGameTests {
 				new ItemStack(ModItems.BREAD_SLICE), new ItemStack(filling), new ItemStack(ModItems.BREAD_SLICE))));
 	}
 
-	private static void craft(GameTestHelper helper, Item result, int count, List<Item> leftovers, Item... inputs) {
+	static void craft(GameTestHelper helper, Item result, int count, List<Item> leftovers, Item... inputs) {
 		List<ItemStack> grid = new ArrayList<>();
 
 		for (int slot = 0; slot < 9; slot++) {

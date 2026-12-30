@@ -3,6 +3,7 @@ package com.jeconfections.gametest;
 import java.util.List;
 import java.util.function.ToIntFunction;
 
+import com.jeconfections.block.Counters;
 import com.jeconfections.client.guide.GuidebookScreen;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.plant.ModPlants;
@@ -14,8 +15,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 
 /** Reads the guidebook: every food and plant has a page, clicks turn to the right one, and it opens where it was closed. */
 final class GuidebookScreenshots {
@@ -37,6 +40,7 @@ final class GuidebookScreenshots {
 				check(book(minecraft).book().pageOf(item) > 0, item + " has no page");
 			}
 
+			Counters.blocks().forEach(counter -> check(book(minecraft).book().pageOf(counter.asItem()) > 0, counter + " has no page"));
 			ModPlants.VEGETABLES.forEach(plant -> check(book(minecraft).book().pageOf(plant.seeds()) > 0, plant.name() + " has no page"));
 			ModPlants.FRUITS.forEach(plant -> check(book(minecraft).book().pageOf(plant.sapling().asItem()) > 0, plant.name() + " has no page"));
 		});
@@ -57,6 +61,11 @@ final class GuidebookScreenshots {
 				ModItems.MIXED_FRUIT_SMOOTHIE, ModItems.TOMATO, ModItems.CUCUMBER, ModItems.RICE, ModItems.PEAR, Items.APPLE)) {
 			show(context, book -> book.book().pageOf(item));
 			context.takeScreenshot("guidebook_" + item.toString().split(":")[1]);
+		}
+
+		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors())) {
+			show(context, book -> book.book().pageOf(counter.asItem()));
+			context.takeScreenshot("guidebook_" + BuiltInRegistries.BLOCK.getKey(counter).getPath());
 		}
 
 		int pages = context.computeOnClient(minecraft -> book(minecraft).book().pages().size());

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jeconfections:pale_oak_counter",
+    "minecraft:chest",
+    "minecraft:pale_oak_trapdoor"
+  ],
+  "result": {
+    "id": "jeconfections:pale_oak_counter_with_doors"
+  }
+}
