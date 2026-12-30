@@ -34,32 +34,41 @@ public class CuttingBoardGameTests {
 	private record Pieces(Item item, int count) {
 	}
 
-	private static final Map<Item, Pieces> CUTS = Map.of(
-			Items.PORKCHOP, new Pieces(ModItems.RAW_BACON, 3),
-			Items.COOKED_PORKCHOP, new Pieces(ModItems.BACON, 3),
-			Items.BEEF, new Pieces(ModItems.RAW_BEEF_PATTY, 2),
-			Items.COOKED_BEEF, new Pieces(ModItems.BEEF_PATTY, 2),
-			Items.CHICKEN, new Pieces(ModItems.RAW_CHICKEN_STRIP, 3),
-			Items.COOKED_CHICKEN, new Pieces(ModItems.CHICKEN_STRIP, 3),
-			Items.MUTTON, new Pieces(ModItems.RAW_MUTTON_CHOP, 2),
-			Items.COOKED_MUTTON, new Pieces(ModItems.MUTTON_CHOP, 2),
-			Items.RABBIT, new Pieces(ModItems.RAW_RABBIT_LEG, 2),
-			Items.COOKED_RABBIT, new Pieces(ModItems.RABBIT_LEG, 2));
+	private static final Map<Item, Pieces> CUTS = Map.ofEntries(
+			Map.entry(Items.PORKCHOP, new Pieces(ModItems.RAW_BACON, 3)),
+			Map.entry(Items.COOKED_PORKCHOP, new Pieces(ModItems.BACON, 3)),
+			Map.entry(Items.BEEF, new Pieces(ModItems.RAW_BEEF_PATTY, 2)),
+			Map.entry(Items.COOKED_BEEF, new Pieces(ModItems.BEEF_PATTY, 2)),
+			Map.entry(Items.CHICKEN, new Pieces(ModItems.RAW_CHICKEN_STRIP, 3)),
+			Map.entry(Items.COOKED_CHICKEN, new Pieces(ModItems.CHICKEN_STRIP, 3)),
+			Map.entry(Items.MUTTON, new Pieces(ModItems.RAW_MUTTON_CHOP, 2)),
+			Map.entry(Items.COOKED_MUTTON, new Pieces(ModItems.MUTTON_CHOP, 2)),
+			Map.entry(Items.RABBIT, new Pieces(ModItems.RAW_RABBIT_LEG, 2)),
+			Map.entry(Items.COOKED_RABBIT, new Pieces(ModItems.RABBIT_LEG, 2)),
+			Map.entry(Items.COD, new Pieces(ModItems.RAW_COD_FILLET, 2)),
+			Map.entry(Items.COOKED_COD, new Pieces(ModItems.COD_FILLET, 2)),
+			Map.entry(Items.SALMON, new Pieces(ModItems.RAW_SALMON_SLICE, 2)),
+			Map.entry(Items.COOKED_SALMON, new Pieces(ModItems.SALMON_SLICE, 2)),
+			Map.entry(ModItems.TOMATO, new Pieces(ModItems.TOMATO_SLICES, 2)),
+			Map.entry(ModItems.ONION, new Pieces(ModItems.ONION_SLICES, 2)),
+			Map.entry(ModItems.CUCUMBER, new Pieces(ModItems.CUCUMBER_SLICES, 2)),
+			Map.entry(Items.CARROT, new Pieces(ModItems.CARROT_STICKS, 3)),
+			Map.entry(Items.POTATO, new Pieces(ModItems.RAW_FRIES, 1)));
 
 	@GameTest
-	public void cutsEveryMeat(GameTestHelper helper) {
+	public void cutsEverything(GameTestHelper helper) {
 		FoodBlockEntity board = placeBoard(helper);
 
-		CUTS.forEach((meat, pieces) -> {
+		CUTS.forEach((whole, pieces) -> {
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(meat));
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(whole));
 			helper.useBlock(BOARD, player);
-			helper.assertTrue(board.getFood().is(meat) && player.getMainHandItem().isEmpty(), meat + " was not put on the board");
+			helper.assertTrue(board.getFood().is(whole) && player.getMainHandItem().isEmpty(), whole + " was not put on the board");
 
 			ItemStack knife = new ItemStack(ModItems.KNIFE);
 			player.setItemInHand(InteractionHand.MAIN_HAND, knife);
 			helper.useBlock(BOARD, player);
-			helper.assertTrue(board.getFood().isEmpty(), meat + " is still on the board");
+			helper.assertTrue(board.getFood().isEmpty(), whole + " is still on the board");
 			helper.assertValueEqual(knife.getDamageValue(), 1, "wear of the knife");
 			assertDropped(helper, pieces.item(), pieces.count());
 		});
@@ -104,7 +113,8 @@ public class CuttingBoardGameTests {
 		FoodBlockEntity board = placeBoard(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
-		for (Item item : List.of(Items.STICK, Items.BREAD, Items.COD, ModItems.RAW_BACON, ModItems.BEEF_PATTY, ModItems.KNIFE)) {
+		for (Item item : List.of(Items.STICK, Items.BREAD, Items.PUFFERFISH, ModItems.LETTUCE, ModItems.RAW_BACON, ModItems.BEEF_PATTY,
+				ModItems.COD_FILLET, ModItems.CARROT_STICKS, ModItems.KNIFE)) {
 			helper.assertTrue(CuttingRecipe.find(helper.getLevel(), new ItemStack(item)).isEmpty(), item + " should not be cuttable");
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
 			helper.useBlock(BOARD, player);

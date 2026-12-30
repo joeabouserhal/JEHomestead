@@ -137,6 +137,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cut(Items.COOKED_MUTTON, ModItems.MUTTON_CHOP, 2);
 			cut(Items.RABBIT, ModItems.RAW_RABBIT_LEG, 2);
 			cut(Items.COOKED_RABBIT, ModItems.RABBIT_LEG, 2);
+			cut(Items.COD, ModItems.RAW_COD_FILLET, 2);
+			cut(Items.COOKED_COD, ModItems.COD_FILLET, 2);
+			cut(Items.SALMON, ModItems.RAW_SALMON_SLICE, 2);
+			cut(Items.COOKED_SALMON, ModItems.SALMON_SLICE, 2);
+			cut(ModItems.TOMATO, ModItems.TOMATO_SLICES, 2);
+			cut(ModItems.ONION, ModItems.ONION_SLICES, 2);
+			cut(ModItems.CUCUMBER, ModItems.CUCUMBER_SLICES, 2);
+			cut(Items.CARROT, ModItems.CARROT_STICKS, 3);
+			cut(Items.POTATO, ModItems.RAW_FRIES, 1);
 		}
 
 		private void cooked() {
@@ -154,6 +163,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModItems.RAW_CHICKEN_STRIP, ModItems.CHICKEN_STRIP);
 			cook(ModItems.RAW_MUTTON_CHOP, ModItems.MUTTON_CHOP);
 			cook(ModItems.RAW_RABBIT_LEG, ModItems.RABBIT_LEG);
+			cook(ModItems.RAW_COD_FILLET, ModItems.COD_FILLET);
+			cook(ModItems.RAW_SALMON_SLICE, ModItems.SALMON_SLICE);
 			// No furnace recipe: vanilla furnaces turn cactus into green dye.
 			cookOverFire(Ingredient.of(Items.CACTUS), getHasName(Items.CACTUS), has(Items.CACTUS), ModItems.GRILLED_CACTUS);
 		}

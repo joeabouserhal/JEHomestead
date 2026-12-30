@@ -30,6 +30,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			ModItems.RAW_MUTTON_CHOP, ModItems.RAW_RABBIT_LEG);
 	private static final List<Item> COOKED_CUTS = List.of(ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP,
 			ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG);
+	private static final List<Item> CUT_VEGETABLES = List.of(ModItems.TOMATO_SLICES, ModItems.ONION_SLICES, ModItems.CUCUMBER_SLICES, ModItems.CARROT_STICKS);
 	private static final List<Item> JUICES = List.of(ModItems.ORANGE_JUICE, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE, ModItems.CHERRY_JUICE,
 			ModItems.PLUM_JUICE, ModItems.MELON_JUICE, ModItems.SWEET_BERRY_JUICE, ModItems.GLOW_BERRY_JUICE);
 	private static final List<Item> SMOOTHIES = List.of(ModItems.BANANA_SMOOTHIE, ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE,
@@ -54,6 +55,10 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			builder(ItemTags.MEAT).add(key(cut));
 			builder(ConventionalItemTags.COOKED_MEAT_FOODS).add(key(cut));
 		});
+
+		builder(ConventionalItemTags.RAW_FISH_FOODS).add(key(ModItems.RAW_COD_FILLET)).add(key(ModItems.RAW_SALMON_SLICE));
+		builder(ConventionalItemTags.COOKED_FISH_FOODS).add(key(ModItems.COD_FILLET)).add(key(ModItems.SALMON_SLICE));
+		CUT_VEGETABLES.forEach(cut -> builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(cut)));
 
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			builder(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(key(vegetable.seeds()));

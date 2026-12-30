@@ -823,6 +823,54 @@ def cooked_salmon(m):
     fish(m, "cooked_salmon", "cooked_salmon_belly", "salmon_fin")
 
 
+def fillet(m, flesh, flake, skin):
+    shape = """
+        ..aaaaaa.
+        aaaaaaaaa
+        aaaaaaaaa
+        .aaaaaaa."""
+    with m.at(yaw=24):
+        m.layer(shape, {"a": skin}, 0.35)
+        m.layer(shape, {"a": flesh}, 1, 0.35)
+        m.box(flesh, 6, 0.35, 2.4, 0.2, 1.35)
+        for x in (-2, 0, 2):
+            m.box(flake, 0.35, 0.08, 2, x, 1.68, yaw=24)
+
+
+@food("jeconfections", "raw_cod_fillet")
+def raw_cod_fillet(m):
+    fillet(m, "raw_cod_flesh", "raw_cod_flake", "cod")
+
+
+@food("jeconfections", "cod_fillet")
+def cod_fillet(m):
+    fillet(m, "fish_fillet", "cod_flake", "cooked_cod")
+
+
+def salmon_slab(m, flesh, stripe):
+    m.layer("""
+        .aaaaaa.
+        aaaaaaaa
+        aaaaaaaa
+        aaaaaaaa
+        .aaaaaa.""", {"a": flesh}, 1.1)
+    m.box(flesh, 6.4, 0.3, 3.6, y=1.1)
+    for x in (-2.2, -0.75, 0.7, 2.15):
+        m.box(stripe, 0.4, 0.06, 3, x, 1.4, yaw=-22)
+
+
+@food("jeconfections", "raw_salmon_slice")
+def raw_salmon_slice(m):
+    with m.at(yaw=20, roll=3):
+        salmon_slab(m, "salmon_filling", "salmon_stripe")
+
+
+@food("jeconfections", "salmon_slice")
+def salmon_slice(m):
+    with m.at(yaw=20, roll=3):
+        salmon_slab(m, "cooked_salmon_flesh", "cooked_salmon_stripe")
+
+
 @food("minecraft", "tropical_fish")
 def tropical_fish(m):
     fish(m, "tropical_fish", "tropical_fish", "tropical_fish_fin", "tropical_fish_stripe")
@@ -1189,6 +1237,46 @@ def onion(m):
         m.box("onion", 1, 1.8, 1.8, 2.3, 1.2)
         m.box("onion_root", 1.8, 0.8, 0.8, 3.6, 1.7, 0, roll=10)
         m.box("onion_root", 0.3, 0.9, 0.9, -3.2, 1.6)
+
+
+def disc(m, surface, size, height, y=0):
+    for width, depth in ((1, 0.55), (0.55, 1), (0.82, 0.82)):
+        m.box(surface, size * width, height, size * depth, y=y)
+
+
+@food("jeconfections", "tomato_slices")
+def tomato_slices(m):
+    for x, y, z, yaw, roll in ((-1.7, 0, -0.9, 15, 0), (1.6, 0.35, 1, 40, 13)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            disc(m, "tomato", 4.8, 0.8)
+            disc(m, "tomato_inside", 3.9, 0.06, 0.8)
+            for side in (-1, 1):
+                m.box("tomato_shine", 0.6, 0.05, 1.3, side * 0.9, 0.85)
+
+
+@food("jeconfections", "onion_slices")
+def onion_slices(m):
+    for x, y, z, yaw, roll in ((-1.6, 0, -1, 10, 0), (1.6, 0.35, 0.9, 35, 13)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            disc(m, "onion", 4.6, 0.7)
+            disc(m, "onion_inside", 4, 0.06, 0.7)
+            disc(m, "onion_ring", 2.8, 0.05, 0.76)
+            disc(m, "onion_inside", 1.9, 0.05, 0.81)
+            m.box("onion_ring", 0.7, 0.05, 0.7, y=0.86)
+
+
+@food("jeconfections", "cucumber_slices")
+def cucumber_slices(m):
+    for x, y, z, yaw, roll in ((-2.2, 0, -1.1, 15, 0), (1.9, 0, -1.6, 50, 0), (0.3, 0.35, 1.5, 30, 14)):
+        with m.at(x, y, z, yaw=yaw, roll=roll):
+            disc(m, "cucumber", 3.5, 0.7)
+            disc(m, "cucumber_inside", 2.9, 0.06, 0.7)
+
+
+@food("jeconfections", "carrot_sticks")
+def carrot_sticks(m):
+    for x, y, z, yaw in ((-0.4, 0, -1.5, 18), (0.5, 0, 1, 27), (0.2, 1.05, -0.2, -20)):
+        m.box("carrot", 7.4, 1.05, 1.1, x, y, z, yaw=yaw)
 
 
 def cob(m, kernels, husk):

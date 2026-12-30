@@ -56,6 +56,16 @@ public final class ModFoods {
 	public static final FoodProperties RAW_RABBIT_LEG = food(1, 0.3F);
 	public static final FoodProperties RABBIT_LEG = food(3, 0.6F);
 
+	// Cuts of fish and vegetables
+	public static final FoodProperties RAW_COD_FILLET = food(1, 0.1F);
+	public static final FoodProperties COD_FILLET = food(3, 0.6F);
+	public static final FoodProperties RAW_SALMON_SLICE = food(1, 0.1F);
+	public static final FoodProperties SALMON_SLICE = food(3, 0.8F);
+	public static final FoodProperties TOMATO_SLICES = food(1, 0.3F);
+	public static final FoodProperties ONION_SLICES = food(1, 0.3F);
+	public static final FoodProperties CUCUMBER_SLICES = food(1, 0.3F);
+	public static final FoodProperties CARROT_STICKS = food(1, 0.6F);
+
 	// Assembled
 	public static final FoodProperties FRIED_EGG_SANDWICH = food(8, 0.6F);
 	public static final FoodProperties CHICKEN_SANDWICH = food(10, 0.7F);

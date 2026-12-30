@@ -35,9 +35,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 14 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
-		// 10 cuts, plate, cutting board, knife and blender
-		helper.assertValueEqual(count, 122L, "number of JEConfections recipes");
+		// 9 ingredients, 16 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
+		// 19 cuts, plate, cutting board, knife and blender
+		helper.assertValueEqual(count, 137L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -167,6 +167,8 @@ public class RecipeGameTests {
 		cook(helper, ModItems.RAW_CHICKEN_STRIP, ModItems.CHICKEN_STRIP);
 		cook(helper, ModItems.RAW_MUTTON_CHOP, ModItems.MUTTON_CHOP);
 		cook(helper, ModItems.RAW_RABBIT_LEG, ModItems.RABBIT_LEG);
+		cook(helper, ModItems.RAW_COD_FILLET, ModItems.COD_FILLET);
+		cook(helper, ModItems.RAW_SALMON_SLICE, ModItems.SALMON_SLICE);
 		cookAt(helper, RecipeType.SMELTING, Items.CACTUS, Items.DYE.pick(DyeColor.GREEN), 200);
 		cookAt(helper, RecipeType.SMOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 200);
 		cookAt(helper, RecipeType.CAMPFIRE_COOKING, Items.CACTUS, ModItems.GRILLED_CACTUS, 600);

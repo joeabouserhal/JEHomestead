@@ -1,0 +1,9 @@
+{
+  "type": "jeconfections:cutting",
+  "ingredient": "jeconfections:tomato",
+  "result": {
+    "count": 2,
+    "id": "jeconfections:tomato_slices"
+  },
+  "show_notification": false
+}

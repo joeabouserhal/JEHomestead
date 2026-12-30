@@ -34,7 +34,8 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamemode spectator @p");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			server.runCommand("kill @e[type=item]");
-			List<String> meats = List.of("porkchop", "beef", "chicken", "mutton", "rabbit", "cooked_porkchop", "cooked_beef", "air");
+			List<String> meats = List.of("minecraft:porkchop", "minecraft:beef", "minecraft:chicken", "minecraft:mutton", "minecraft:rabbit",
+					"minecraft:cooked_porkchop", "minecraft:cooked_beef", "minecraft:air");
 
 			for (int i = 0; i < meats.size(); i++) {
 				board(server, i % 4 - 2, i / 4 - 1, "north", meats.get(i));
@@ -43,10 +44,20 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 			PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "cutting_boards");
 
 			server.runCommand("fill -4 -59 -4 4 -59 3 minecraft:air");
+			List<String> others = List.of("minecraft:cod", "minecraft:salmon", "minecraft:cooked_salmon", "minecraft:potato",
+					"jeconfections:tomato", "jeconfections:onion", "jeconfections:cucumber", "minecraft:carrot");
+
+			for (int i = 0; i < others.size(); i++) {
+				board(server, i % 4 - 2, i / 4 - 1, "north", others.get(i));
+			}
+
+			PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "cutting_boards_2");
+
+			server.runCommand("fill -4 -59 -4 4 -59 3 minecraft:air");
 			List<String> directions = List.of("north", "east", "south", "west");
 
 			for (int i = 0; i < directions.size(); i++) {
-				board(server, i - 2, 0, directions.get(i), "porkchop");
+				board(server, i - 2, 0, directions.get(i), "minecraft:porkchop");
 			}
 
 			PlateScreenshotTest.view(context, world, "0.0 -58.9 2.05 180 56", "cutting_board_directions");
@@ -201,7 +212,7 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void board(TestServerContext server, int x, int z, String facing, String food) {
-		String contents = food.equals("air") ? "" : "{food:{id:\"minecraft:" + food + "\",count:1}}";
+		String contents = food.equals("minecraft:air") ? "" : "{food:{id:\"" + food + "\",count:1}}";
 		server.runCommand("setblock " + x + " -59 " + z + " jeconfections:cutting_board[facing=" + facing + "]" + contents);
 	}
 }

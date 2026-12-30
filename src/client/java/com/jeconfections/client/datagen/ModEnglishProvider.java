@@ -66,6 +66,14 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.MUTTON_CHOP, "Mutton Chop");
 		builder.add(ModItems.RAW_RABBIT_LEG, "Raw Rabbit Leg");
 		builder.add(ModItems.RABBIT_LEG, "Rabbit Leg");
+		builder.add(ModItems.RAW_COD_FILLET, "Raw Cod Fillet");
+		builder.add(ModItems.COD_FILLET, "Cod Fillet");
+		builder.add(ModItems.RAW_SALMON_SLICE, "Raw Salmon Slice");
+		builder.add(ModItems.SALMON_SLICE, "Salmon Slice");
+		builder.add(ModItems.TOMATO_SLICES, "Tomato Slices");
+		builder.add(ModItems.ONION_SLICES, "Onion Slices");
+		builder.add(ModItems.CUCUMBER_SLICES, "Cucumber Slices");
+		builder.add(ModItems.CARROT_STICKS, "Carrot Sticks");
 
 		builder.add(ModItems.BUTTERED_TOAST, "Buttered Toast");
 		builder.add(ModItems.JAM_ON_TOAST, "Jam on Toast");

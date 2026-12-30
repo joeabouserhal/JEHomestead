@@ -332,6 +332,50 @@ PRODUCE = {
 .....ppppp......
 ................
 """, RICE),
+    # Cut on a cutting board
+    "tomato_slices": (scatter("""
+..ooooo..
+.ommmmmo.
+ommlmlmmo
+omlylylmo
+ommlmlmmo
+omlylylmo
+ommlmlmmp
+.ommmmmp.
+..opppp..
+""", ((1, 1), (6, 6))), {"o": "#a3191a", "p": "#7a1410", "m": "#e8352a", "l": "#f4705a", "y": "#ffd98a"}),
+    "onion_slices": (scatter("""
+..ooooo..
+.owwwwwo.
+owvvvvvwo
+owvwwwvwo
+owvwvwvwo
+owvwwwvwo
+owvvvvvwp
+.owwwwwp.
+..opppp..
+""", ((1, 1), (6, 6))), {"o": "#9c5f1b", "p": "#6b4110", "w": "#fbf6ee", "v": "#d9c3d4"}),
+    "cucumber_slices": (scatter("""
+..ooo..
+.owwwo.
+owylywo
+owlllwo
+owylywp
+.owwwp.
+..opp..
+""", ((1, 2), (8, 3), (4, 8))), {"o": "#2d6124", "p": "#1f4a1c", "w": "#a9d27c", "l": "#e3f2c0", "y": "#b5cf7c"}),
+    "carrot_sticks": (scatter("""
+.......oo.
+......olmo
+.....olmsp
+....olmsp.
+...olmsp..
+..olmsp...
+.olmsp....
+olmsp.....
+omsp......
+.pp.......
+""", ((0, 0), (3, 3), (6, 6))), {"o": "#ac3900", "p": "#752802", "l": "#ffc177", "m": "#ff8e09", "s": "#d36a0d"}),
     "tomato_seeds": (SMALL_SEEDS, {"a": "#f4dda4", "b": "#cf9d5c", "c": "#935f34"}),
     "lettuce_seeds": (LONG_SEEDS, {"a": "#9a8562", "b": "#4c3e2a"}),
     "onion_seeds": (mirror(SMALL_SEEDS), {"a": "#5a5a63", "b": "#33333a", "c": "#17171b"}),

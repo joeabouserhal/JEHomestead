@@ -2,11 +2,17 @@
 
 A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 85 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 93 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Cutting board
 
-Put meat on a cutting board, then use a knife on it. The pieces pop out: porkchops give bacon, beef gives patties, chicken gives strips, mutton gives chops and rabbits give legs. Raw meat gives raw pieces and cooked meat gives cooked ones. Together, the pieces are worth about as much as the whole meat. An empty hand takes the meat back.
+Put meat, fish or a vegetable on a cutting board, then use a knife on it. The pieces pop out. Together, they are worth about as much as the whole food. An empty hand takes the food back.
+
+- **Meat:** porkchops give bacon, beef gives patties, chicken gives strips, mutton gives chops and rabbits give legs.
+- **Fish:** cod gives fillets and salmon gives slices.
+- **Vegetables:** tomatoes, onions and cucumbers give slices, carrots give sticks and potatoes give raw fries.
+
+Raw meat and fish give raw pieces, and cooked ones give cooked pieces.
 
 Data packs can add more with recipes of the type `jeconfections:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jeconfections:knives` or `c:tools/knife` can cut.
 

@@ -1,0 +1,1338 @@
+{
+	"textures": {
+		"cucumber": "jeconfections:block/plated/cucumber",
+		"cucumber_inside": "jeconfections:block/plated/cucumber_inside",
+		"particle": "jeconfections:block/plated/cucumber"
+	},
+	"elements": [
+		{
+			"name": "cucumber",
+			"from": [
+				4.05,
+				1.0,
+				5.9375
+			],
+			"to": [
+				7.55,
+				1.7,
+				7.8625
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.35,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				4.8375,
+				1.0,
+				5.15
+			],
+			"to": [
+				6.7625,
+				1.7,
+				8.65
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.35,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				4.365,
+				1.0,
+				5.465
+			],
+			"to": [
+				7.235,
+				1.7,
+				8.335
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.35,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				4.35,
+				1.7,
+				6.1025
+			],
+			"to": [
+				7.25,
+				1.76,
+				7.6975
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.73,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.9,
+						6.595
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				5.0025,
+				1.7,
+				5.45
+			],
+			"to": [
+				6.5975,
+				1.76,
+				8.35
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.73,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.595,
+						7.9
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				4.611,
+				1.7,
+				5.711
+			],
+			"to": [
+				6.989,
+				1.76,
+				8.089
+			],
+			"rotation": {
+				"angle": 15.0,
+				"axis": "y",
+				"origin": [
+					5.8,
+					1.73,
+					6.9
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.378,
+						7.378
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				8.15,
+				1.0,
+				5.4375
+			],
+			"to": [
+				11.65,
+				1.7,
+				7.3625
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.35,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				8.9375,
+				1.0,
+				4.65
+			],
+			"to": [
+				10.8625,
+				1.7,
+				8.15
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.35,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				8.465,
+				1.0,
+				4.965
+			],
+			"to": [
+				11.335,
+				1.7,
+				7.835
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.35,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				8.45,
+				1.7,
+				5.6025
+			],
+			"to": [
+				11.35,
+				1.76,
+				7.1975
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.73,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.9,
+						6.595
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				9.1025,
+				1.7,
+				4.95
+			],
+			"to": [
+				10.6975,
+				1.76,
+				7.85
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.73,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.595,
+						7.9
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				8.711,
+				1.7,
+				5.211
+			],
+			"to": [
+				11.089,
+				1.76,
+				7.589
+			],
+			"rotation": {
+				"angle": 50.0,
+				"axis": "y",
+				"origin": [
+					9.9,
+					1.73,
+					6.4
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.378,
+						7.378
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				6.4767,
+				1.3396,
+				8.5798
+			],
+			"to": [
+				9.9767,
+				2.0396,
+				10.5048
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.2267,
+					1.6896,
+					9.5423
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						1.925,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						6.5,
+						6.925
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						9.5,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				7.2642,
+				1.3396,
+				7.7923
+			],
+			"to": [
+				9.1892,
+				2.0396,
+				11.2923
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.2267,
+					1.6896,
+					9.5423
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						3.5,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.925,
+						8.5
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						7.925,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber",
+			"from": [
+				6.7917,
+				1.3396,
+				8.1073
+			],
+			"to": [
+				9.6617,
+				2.0396,
+				10.9773
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.2267,
+					1.6896,
+					9.5423
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.5,
+						2.87,
+						1.2
+					],
+					"texture": "#cucumber"
+				},
+				"down": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.87,
+						7.87
+					],
+					"texture": "#cucumber"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						10.5,
+						8.87,
+						11.2
+					],
+					"texture": "#cucumber"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				6.6971,
+				2.0283,
+				8.7908
+			],
+			"to": [
+				9.5971,
+				2.0883,
+				10.3858
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.1471,
+					2.0583,
+					9.5883
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						1.595,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.9,
+						6.595
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.9,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				7.3496,
+				2.0283,
+				8.1383
+			],
+			"to": [
+				8.9446,
+				2.0883,
+				11.0383
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.1471,
+					2.0583,
+					9.5883
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.9,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						4.595,
+						7.9
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						7.595,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		},
+		{
+			"name": "cucumber_inside",
+			"from": [
+				6.9581,
+				2.0283,
+				8.3993
+			],
+			"to": [
+				9.3361,
+				2.0883,
+				10.7773
+			],
+			"rotation": {
+				"x": 7.951,
+				"y": 29.022,
+				"z": 16.061,
+				"origin": [
+					8.1471,
+					2.0583,
+					9.5883
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						1.5,
+						2.378,
+						1.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"up": {
+					"uv": [
+						3.0,
+						5.0,
+						5.378,
+						7.378
+					],
+					"texture": "#cucumber_inside"
+				},
+				"north": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						11.5,
+						8.378,
+						11.56
+					],
+					"texture": "#cucumber_inside"
+				}
+			}
+		}
+	]
+}

@@ -80,6 +80,16 @@ public final class ModItems {
 	public static final Item RAW_RABBIT_LEG = registerFood("raw_rabbit_leg", ModFoods.RAW_RABBIT_LEG);
 	public static final Item RABBIT_LEG = registerFood("rabbit_leg", ModFoods.RABBIT_LEG);
 
+	// Cuts of fish and vegetables
+	public static final Item RAW_COD_FILLET = registerFood("raw_cod_fillet", ModFoods.RAW_COD_FILLET);
+	public static final Item COD_FILLET = registerFood("cod_fillet", ModFoods.COD_FILLET);
+	public static final Item RAW_SALMON_SLICE = registerFood("raw_salmon_slice", ModFoods.RAW_SALMON_SLICE);
+	public static final Item SALMON_SLICE = registerFood("salmon_slice", ModFoods.SALMON_SLICE);
+	public static final Item TOMATO_SLICES = registerProduce("tomato_slices", ModFoods.TOMATO_SLICES);
+	public static final Item ONION_SLICES = registerProduce("onion_slices", ModFoods.ONION_SLICES);
+	public static final Item CUCUMBER_SLICES = registerProduce("cucumber_slices", ModFoods.CUCUMBER_SLICES);
+	public static final Item CARROT_STICKS = registerProduce("carrot_sticks", ModFoods.CARROT_STICKS);
+
 	// Assembled
 	public static final Item BUTTERED_TOAST = registerFood("buttered_toast", ModFoods.BUTTERED_TOAST);
 	public static final Item JAM_ON_TOAST = registerFood("jam_on_toast", ModFoods.JAM_ON_TOAST);

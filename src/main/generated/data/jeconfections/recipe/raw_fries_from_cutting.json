@@ -1,0 +1,8 @@
+{
+  "type": "jeconfections:cutting",
+  "ingredient": "minecraft:potato",
+  "result": {
+    "id": "jeconfections:raw_fries"
+  },
+  "show_notification": false
+}
