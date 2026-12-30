@@ -3,9 +3,13 @@ package com.jehomestead.client.datagen;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlock;
+import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
@@ -23,6 +27,9 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.ConditionBuilder;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -31,7 +38,9 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -39,6 +48,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.StairsShape;
 
 public class ModModelProvider extends FabricModelProvider {
 	private static final int[] STAGES = {0, 0, 1, 1, 2, 2, 2, 3};
@@ -122,26 +132,76 @@ public class ModModelProvider extends FabricModelProvider {
 		TextureMapping textures = new TextureMapping()
 				.put(PLANKS, TextureMapping.getBlockTexture(counter.planks()))
 				.put(COUNTERTOP, TextureMapping.getBlockTexture(counter.strippedLog()));
-		Identifier plain = template("counter", PLANKS, COUNTERTOP).create(counter.plain(), textures, generators.modelOutput);
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(counter.plain(), BlockModelGenerators.plainVariant(plain))
-				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-		counterItem(generators, counter.plain(), plain);
-		storageCounter(generators, counter.drawers(), "counter_with_drawers", textures);
-		storageCounter(generators, counter.doors(), "counter_with_doors", textures);
+		Function<String, Identifier> models = name -> template(name, PLANKS, COUNTERTOP)
+				.create(JEHomestead.id("block/" + counter.wood().name() + "_" + name), textures, generators.modelOutput);
+		Identifier top = models.apply("countertop");
+		Identifier topCorner = models.apply("countertop_corner");
+		Identifier plain = models.apply("counter");
+		Identifier corner = models.apply("counter_corner");
+		counter(generators, counter.plain(), top, topCorner, (parts, facing) -> {
+			parts.with(straight(facing), turned(plain, facing));
+
+			for (StairsShape shape : List.of(StairsShape.OUTER_LEFT, StairsShape.OUTER_RIGHT)) {
+				parts.with(at(facing, shape), turned(corner, CounterBlock.cornerDirection(facing, shape)));
+			}
+		}, plain);
+
+		Identifier cabinet = models.apply("counter_cabinet");
+		Identifier left = models.apply("counter_cabinet_left");
+		Identifier right = models.apply("counter_cabinet_right");
+
+		for (Block block : List.of(counter.drawers(), counter.doors())) {
+			String front = block == counter.drawers() ? "counter_drawers" : "counter_doors";
+			Identifier closed = models.apply(front);
+			Identifier open = models.apply(front + "_open");
+			counter(generators, block, top, topCorner, (parts, facing) -> parts
+					.with(straight(facing), turned(cabinet, facing))
+					.with(at(facing, StairsShape.OUTER_LEFT), turned(left, facing))
+					.with(at(facing, StairsShape.OUTER_RIGHT), turned(right, facing))
+					.with(BlockModelGenerators.condition(CounterBlock.FACING, facing).term(CabinetBlock.OPEN, false), turned(closed, facing))
+					.with(BlockModelGenerators.condition(CounterBlock.FACING, facing).term(CabinetBlock.OPEN, true), turned(open, facing)), cabinet, closed);
+		}
 	}
 
-	private static void storageCounter(BlockModelGenerators generators, Block block, String shape, TextureMapping textures) {
-		Identifier closed = template(shape, PLANKS, COUNTERTOP).create(block, textures, generators.modelOutput);
-		Identifier open = template(shape + "_open", PLANKS, COUNTERTOP).createWithSuffix(block, "_open", textures, generators.modelOutput);
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-				.with(BlockModelGenerators.createBooleanModelDispatch(CabinetBlock.OPEN, BlockModelGenerators.plainVariant(open), BlockModelGenerators.plainVariant(closed)))
-				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-		counterItem(generators, block, closed);
+	/** The top is a model of its own, because it runs around bends. */
+	private static void counter(BlockModelGenerators generators, Block block, Identifier top, Identifier topCorner,
+			BiConsumer<MultiPartGenerator, Direction> body, Identifier... itemBody) {
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(block);
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			body.accept(parts, facing);
+
+			for (StairsShape shape : StairsShape.values()) {
+				parts.with(at(facing, shape), turned(shape == StairsShape.STRAIGHT ? top : topCorner, CounterBlock.cornerDirection(facing, shape)));
+			}
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(
+				Stream.concat(Stream.of(itemBody), Stream.of(top)).map(ModModelProvider::tinted).toArray(ItemModel.Unbaked[]::new)));
 	}
 
-	private static void counterItem(BlockModelGenerators generators, Block block, Identifier model) {
-		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.tintedModel(model,
-				Arrays.stream(JEHomesteadClient.COUNTER_SHADES).mapToObj(ItemModelUtils::constantTint).toArray(ItemTintSource[]::new)));
+	/** The front of an inward bend is hidden, so it needs no body of its own. */
+	private static ConditionBuilder straight(Direction facing) {
+		return BlockModelGenerators.condition(CounterBlock.FACING, facing)
+				.term(CounterBlock.SHAPE, StairsShape.STRAIGHT, StairsShape.INNER_LEFT, StairsShape.INNER_RIGHT);
+	}
+
+	private static ConditionBuilder at(Direction facing, StairsShape shape) {
+		return BlockModelGenerators.condition(CounterBlock.FACING, facing).term(CounterBlock.SHAPE, shape);
+	}
+
+	private static MultiVariant turned(Identifier model, Direction direction) {
+		return BlockModelGenerators.plainVariant(model).with(switch (direction) {
+			case EAST -> BlockModelGenerators.Y_ROT_90;
+			case SOUTH -> BlockModelGenerators.Y_ROT_180;
+			case WEST -> BlockModelGenerators.Y_ROT_270;
+			default -> BlockModelGenerators.NOP;
+		});
+	}
+
+	private static ItemModel.Unbaked tinted(Identifier model) {
+		return ItemModelUtils.tintedModel(model, Arrays.stream(JEHomesteadClient.COUNTER_SHADES).mapToObj(ItemModelUtils::constantTint).toArray(ItemTintSource[]::new));
 	}
 
 	/** Four pictures for eight ages, like vanilla's carrots. The wild plant looks like the ripe crop. */

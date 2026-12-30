@@ -16,7 +16,7 @@ A small tab with eight goals leads through the mod. The first one, finding a wil
 
 ## Furniture
 
-Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Plates, cutting boards and blenders stand on them.
+Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Plates, cutting boards and blenders stand on them. Where a row goes around a corner, they join by themselves, like stairs.
 
 - **Counter:** two stripped logs over four planks make four. Only for decoration.
 - **Counter with Drawers:** a counter and a chest. Holds 27 stacks.

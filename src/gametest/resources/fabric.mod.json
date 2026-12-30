@@ -24,6 +24,7 @@
 			"com.jehomestead.gametest.KitchenScreenshotTest",
 			"com.jehomestead.gametest.FurnitureScreenshotTest",
 			"com.jehomestead.gametest.FreezerScreenshotTest",
+			"com.jehomestead.gametest.BendScreenshotTest",
 			"com.jehomestead.gametest.JeiScreenshotTest"
 		]
 	},

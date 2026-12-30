@@ -1,7 +1,0 @@
-{
-  "parent": "jehomestead:block/template_counter_with_doors",
-  "textures": {
-    "planks": "minecraft:block/bamboo_planks",
-    "top": "minecraft:block/stripped_bamboo_block"
-  }
-}

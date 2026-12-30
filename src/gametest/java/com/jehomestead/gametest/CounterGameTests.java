@@ -30,8 +30,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.phys.Vec3;
 
 public class CounterGameTests {
@@ -63,6 +65,52 @@ public class CounterGameTests {
 	}
 
 	/** The top is flat, so plates can stand on it whichever way the counter faces. */
+	/** Bends in all directions, whichever way the corner piece faces, with every kind of counter. */
+	@GameTest
+	public void topsRunAroundBends(GameTestHelper helper) {
+		Counters.Counter oak = Counters.ALL.getFirst();
+		List<Block> kinds = List.of(oak.plain(), oak.drawers(), oak.doors());
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			for (Direction side : List.of(facing.getClockWise(), facing.getCounterClockWise())) {
+				boolean right = side == facing.getClockWise();
+				StairsShape outer = right ? StairsShape.OUTER_RIGHT : StairsShape.OUTER_LEFT;
+				StairsShape inner = right ? StairsShape.INNER_RIGHT : StairsShape.INNER_LEFT;
+				BlockPos behind = COUNTER.relative(facing.getOpposite());
+				BlockPos before = COUNTER.relative(facing);
+				BlockPos beside = COUNTER.relative(side);
+
+				for (int kind = 0; kind < 3; kind++) {
+					BlockState row = kinds.get((kind + 1) % 3).defaultBlockState().setValue(CounterBlock.FACING, facing);
+					BlockState turned = kinds.get((kind + 2) % 3).defaultBlockState().setValue(CounterBlock.FACING, side);
+					helper.setBlock(COUNTER, kinds.get(kind).defaultBlockState().setValue(CounterBlock.FACING, facing));
+					checkShape(helper, StairsShape.STRAIGHT, "alone");
+					helper.setBlock(behind, turned);
+					checkShape(helper, outer, "in an outward bend");
+					helper.assertTrue(helper.getBlockState(COUNTER).mirror(Mirror.FRONT_BACK).getValue(CounterBlock.SHAPE) == (right ? StairsShape.OUTER_LEFT : StairsShape.OUTER_RIGHT),
+							"mirroring should swap the sides");
+					helper.setBlock(beside, row);
+					checkShape(helper, StairsShape.STRAIGHT, "when the row goes on");
+					helper.setBlock(behind, Blocks.AIR);
+					helper.setBlock(before, turned);
+					checkShape(helper, inner, "in an inward bend");
+					helper.setBlock(beside, Blocks.AIR);
+					checkShape(helper, StairsShape.STRAIGHT, "without the row");
+					helper.setBlock(before, Blocks.AIR);
+					helper.setBlock(behind, ModBlocks.FRIDGE.defaultBlockState().setValue(CounterBlock.FACING, side));
+					checkShape(helper, StairsShape.STRAIGHT, "in front of a fridge");
+					helper.setBlock(behind, Blocks.AIR);
+				}
+			}
+		}
+
+		helper.succeed();
+	}
+
+	private static void checkShape(GameTestHelper helper, StairsShape shape, String when) {
+		helper.assertValueEqual(helper.getBlockState(COUNTER).getValue(CounterBlock.SHAPE), shape, "shape " + when);
+	}
+
 	@GameTest
 	public void thingsStandOnTop(GameTestHelper helper) {
 		Counters.ALL.getFirst().blocks().forEach(block -> {

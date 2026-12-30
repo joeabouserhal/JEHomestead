@@ -1,34 +1,394 @@
 {
-  "variants": {
-    "facing=east,open=false": {
-      "model": "jehomestead:block/birch_counter_with_drawers",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_left|inner_right|straight"
+      }
     },
-    "facing=east,open=true": {
-      "model": "jehomestead:block/birch_counter_with_drawers_open",
-      "y": 90
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_left"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_left"
+      }
     },
-    "facing=north,open=false": {
-      "model": "jehomestead:block/birch_counter_with_drawers"
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_right"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_right"
+      }
     },
-    "facing=north,open=true": {
-      "model": "jehomestead:block/birch_counter_with_drawers_open"
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers"
+      },
+      "when": {
+        "facing": "north",
+        "open": "false"
+      }
     },
-    "facing=south,open=false": {
-      "model": "jehomestead:block/birch_counter_with_drawers",
-      "y": 180
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers_open"
+      },
+      "when": {
+        "facing": "north",
+        "open": "true"
+      }
     },
-    "facing=south,open=true": {
-      "model": "jehomestead:block/birch_counter_with_drawers_open",
-      "y": 180
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "straight"
+      }
     },
-    "facing=west,open=false": {
-      "model": "jehomestead:block/birch_counter_with_drawers",
-      "y": 270
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_left"
+      }
     },
-    "facing=west,open=true": {
-      "model": "jehomestead:block/birch_counter_with_drawers_open",
-      "y": 270
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner"
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner"
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_cabinet_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_counter_drawers_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/birch_countertop_corner"
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_right"
+      }
     }
-  }
+  ]
 }
