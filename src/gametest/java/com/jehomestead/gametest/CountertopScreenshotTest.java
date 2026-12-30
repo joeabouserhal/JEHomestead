@@ -135,13 +135,14 @@ public class CountertopScreenshotTest implements FabricClientGameTest {
 		context.waitForScreen(FurnitureWorkbenchScreen.class);
 		DiningScreenshotTest.shoot(context, 5, -20, "stone_menu_table");
 		top(context, Countertop.GRANITE);
-		piece(context, 2);
+		DiningScreenshotTest.click(context, -15, 4 + 27 + 13);
+		piece(context, 0);
 		DiningScreenshotTest.shoot(context, 5, -20, "stone_menu_wood");
 		top(context, Countertop.GRANITE);
 		DiningScreenshotTest.shoot(context, 5, -20, "stone_menu_granite");
-		piece(context, 4);
+		piece(context, 2);
 		DiningScreenshotTest.shoot(context, 148, 96, "stone_menu_doors");
-		piece(context, 3);
+		piece(context, 1);
 		top(context, Countertop.BRICKS);
 		DiningScreenshotTest.quickMove(context, 0);
 		DiningScreenshotTest.shoot(context, 8 + 7 * 18 + 8, 208 + 8, "stone_menu_tooltip");

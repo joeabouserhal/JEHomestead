@@ -1,0 +1,490 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/sink_basin"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/sink_tap"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "straight",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "shape": "inner_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "shape": "outer_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/sink_tap",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "straight",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner"
+      },
+      "when": {
+        "facing": "east",
+        "shape": "inner_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "shape": "outer_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/sink_tap",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "straight",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner"
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "shape": "inner_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "shape": "outer_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_left|inner_right|straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_counter_corner"
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/sink_tap",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "straight",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "shape": "inner_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_left",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_sink_top_corner"
+      },
+      "when": {
+        "facing": "west",
+        "shape": "outer_right",
+        "top": "wood"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/stone_sink_top"
+      },
+      "when": {
+        "top": "stone"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cobblestone_sink_top"
+      },
+      "when": {
+        "top": "cobblestone"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/stone_bricks_sink_top"
+      },
+      "when": {
+        "top": "stone_bricks"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/bricks_sink_top"
+      },
+      "when": {
+        "top": "bricks"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/granite_sink_top"
+      },
+      "when": {
+        "top": "granite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/diorite_sink_top"
+      },
+      "when": {
+        "top": "diorite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/andesite_sink_top"
+      },
+      "when": {
+        "top": "andesite"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/smooth_quartz_sink_top"
+      },
+      "when": {
+        "top": "smooth_quartz"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "sink": true,
+        "texture": "minecraft:block/smooth_stone"
+      },
+      "when": {
+        "top": "smooth_stone"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "sink": true,
+        "texture": "minecraft:block/polished_granite"
+      },
+      "when": {
+        "top": "polished_granite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "sink": true,
+        "texture": "minecraft:block/polished_diorite"
+      },
+      "when": {
+        "top": "polished_diorite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "sink": true,
+        "texture": "minecraft:block/polished_andesite"
+      },
+      "when": {
+        "top": "polished_andesite"
+      }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:countertop",
+        "sink": true,
+        "texture": "minecraft:block/polished_deepslate"
+      },
+      "when": {
+        "top": "polished_deepslate"
+      }
+    }
+  ]
+}

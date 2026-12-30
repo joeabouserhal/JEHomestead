@@ -1,0 +1,312 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "jehomestead:block/sink",
+		"sink": "jehomestead:block/sink"
+	},
+	"elements": [
+		{
+			"name": "rim_north",
+			"from": [
+				3,
+				16,
+				3
+			],
+			"to": [
+				13,
+				16,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						10,
+						1
+					],
+					"texture": "#sink",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "rim_south",
+			"from": [
+				3,
+				16,
+				12
+			],
+			"to": [
+				13,
+				16,
+				13
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						9,
+						10,
+						10
+					],
+					"texture": "#sink",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "rim_west",
+			"from": [
+				3,
+				16,
+				4
+			],
+			"to": [
+				4,
+				16,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						1,
+						1,
+						9
+					],
+					"texture": "#sink",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "rim_east",
+			"from": [
+				12,
+				16,
+				4
+			],
+			"to": [
+				13,
+				16,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						9,
+						1,
+						10,
+						9
+					],
+					"texture": "#sink",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "floor",
+			"from": [
+				4,
+				10,
+				4
+			],
+			"to": [
+				12,
+				10,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1,
+						1,
+						9,
+						9
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "wall_north",
+			"from": [
+				4,
+				10,
+				4
+			],
+			"to": [
+				12,
+				16,
+				4
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						8,
+						16
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "wall_south",
+			"from": [
+				4,
+				10,
+				12
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						8,
+						16
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "wall_west",
+			"from": [
+				4,
+				10,
+				4
+			],
+			"to": [
+				4,
+				16,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						10,
+						8,
+						16
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "wall_east",
+			"from": [
+				12,
+				10,
+				4
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						10,
+						8,
+						16
+					],
+					"texture": "#sink"
+				}
+			}
+		}
+	]
+}

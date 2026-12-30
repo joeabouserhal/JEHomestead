@@ -5,7 +5,9 @@ import java.util.function.Predicate;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Countertop;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import org.jspecify.annotations.Nullable;
 
@@ -45,12 +47,19 @@ public final class CountertopModel implements BlockStateModel {
 	private static final int[] COVERS = {9, 2, 5};
 	/** The tint for parts in the shade, as in the other models of the counters. */
 	private static final int SHADE = 1;
+	/** Where the basin of a sink is, from the middle band's edge at 2 to the one at 14. */
+	private static final int BASIN = 3;
+	private static final int BASIN_END = 13;
 
 	private final Material.Baked stone;
+	private final boolean sink;
 
-	public record Unbaked(Identifier texture) implements CustomUnbakedBlockStateModel {
+	/** @param sink leaves a hole for the basin */
+	public record Unbaked(Identifier texture, boolean sink) implements CustomUnbakedBlockStateModel {
 		public static final Identifier ID = JEHomestead.id("countertop");
-		public static final MapCodec<Unbaked> CODEC = Identifier.CODEC.fieldOf("texture").xmap(Unbaked::new, Unbaked::texture);
+		public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Identifier.CODEC.fieldOf("texture").forGetter(Unbaked::texture),
+				Codec.BOOL.optionalFieldOf("sink", false).forGetter(Unbaked::sink)).apply(instance, Unbaked::new));
 
 		@Override
 		public MapCodec<Unbaked> codec() {
@@ -63,7 +72,7 @@ public final class CountertopModel implements BlockStateModel {
 
 		@Override
 		public BlockStateModel bake(ModelBaker baker) {
-			return new CountertopModel(baker.materials().get(new Material(texture), ID::toString));
+			return new CountertopModel(baker.materials().get(new Material(texture), ID::toString), sink);
 		}
 	}
 
@@ -72,8 +81,9 @@ public final class CountertopModel implements BlockStateModel {
 		boolean joined(int x, int z);
 	}
 
-	private CountertopModel(Material.Baked stone) {
+	private CountertopModel(Material.Baked stone, boolean sink) {
 		this.stone = stone;
+		this.sink = sink;
 	}
 
 	@Override
@@ -111,7 +121,14 @@ public final class CountertopModel implements BlockStateModel {
 				int u = joinedX ? COVERS[column] : x;
 				int v = joinedZ ? COVERS[row] : z;
 
-				if (bend) {
+				if (sink && column == 1 && row == 1) {
+					int border = BASIN - x;
+					int length = BASIN_END - BASIN;
+					top(emitter, x, z, length + 2 * border, border, x, z);
+					top(emitter, x, BASIN_END, length + 2 * border, border, x, BASIN_END);
+					top(emitter, x, BASIN, border, length, x, BASIN);
+					top(emitter, BASIN_END, BASIN, border, length, BASIN_END, BASIN);
+				} else if (bend) {
 					int outerX = column / 2;
 					int outerZ = row / 2;
 					// Only the pixel in the corner is a border: 0 or 15 in both directions.

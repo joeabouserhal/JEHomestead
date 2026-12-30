@@ -1100,7 +1100,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | tableware.textures()
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | {"sink": furniture.sink()} | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()

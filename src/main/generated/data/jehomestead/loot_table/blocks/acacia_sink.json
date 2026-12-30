@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:acacia_sink",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:acacia_sink",
+        "state": {
+          "top": "wood"
+        }
+      }
+    },
+    "properties": [
+      "top"
+    ]
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jehomestead:acacia_sink"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "jehomestead:block/sink",
+		"sink": "jehomestead:block/sink"
+	},
+	"elements": [
+		{
+			"name": "post",
+			"from": [
+				7,
+				16,
+				13
+			],
+			"to": [
+				9,
+				19,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						14,
+						3
+					],
+					"texture": "#sink"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						14,
+						3
+					],
+					"texture": "#sink"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						14,
+						3
+					],
+					"texture": "#sink"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						3
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "spout",
+			"from": [
+				7,
+				19,
+				8
+			],
+			"to": [
+				9,
+				21,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						3,
+						14,
+						5
+					],
+					"texture": "#sink"
+				},
+				"east": {
+					"uv": [
+						8,
+						10,
+						15,
+						12
+					],
+					"texture": "#sink"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						14,
+						2
+					],
+					"texture": "#sink"
+				},
+				"west": {
+					"uv": [
+						15,
+						10,
+						8,
+						12
+					],
+					"texture": "#sink"
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						12,
+						7
+					],
+					"texture": "#sink"
+				},
+				"down": {
+					"uv": [
+						14,
+						5,
+						16,
+						10
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "nozzle",
+			"from": [
+				7,
+				18,
+				8
+			],
+			"to": [
+				9,
+				19,
+				10
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						5,
+						14,
+						6
+					],
+					"texture": "#sink"
+				},
+				"east": {
+					"uv": [
+						12,
+						5,
+						14,
+						6
+					],
+					"texture": "#sink"
+				},
+				"south": {
+					"uv": [
+						12,
+						5,
+						14,
+						6
+					],
+					"texture": "#sink"
+				},
+				"west": {
+					"uv": [
+						12,
+						5,
+						14,
+						6
+					],
+					"texture": "#sink"
+				},
+				"down": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "handle_west",
+			"from": [
+				4,
+				16,
+				13
+			],
+			"to": [
+				6,
+				17,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"east": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"south": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"up": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#sink"
+				}
+			}
+		},
+		{
+			"name": "handle_east",
+			"from": [
+				10,
+				16,
+				13
+			],
+			"to": [
+				12,
+				17,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"east": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"south": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						16,
+						5
+					],
+					"texture": "#sink"
+				},
+				"up": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#sink"
+				}
+			}
+		}
+	]
+}

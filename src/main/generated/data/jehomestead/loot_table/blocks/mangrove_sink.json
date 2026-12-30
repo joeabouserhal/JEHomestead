@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:mangrove_sink",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:mangrove_sink",
+        "state": {
+          "top": "wood"
+        }
+      }
+    },
+    "properties": [
+      "top"
+    ]
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jehomestead:mangrove_sink"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

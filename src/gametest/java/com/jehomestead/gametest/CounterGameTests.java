@@ -11,6 +11,7 @@ import com.jehomestead.block.Countertop;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PlateBlock;
 import com.jehomestead.block.CabinetBlock;
+import com.jehomestead.block.SinkBlock;
 import com.jehomestead.block.StorageMenu;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -43,14 +44,14 @@ import net.minecraft.world.phys.Vec3;
 
 public class CounterGameTests {
 	private static final BlockPos COUNTER = new BlockPos(3, 3, 3);
-	private static final List<Block> STORAGE = List.of(Counters.ALL.getFirst().drawers(), Counters.ALL.getFirst().doors());
+	private static final List<Block> STORAGE = List.of(Counters.ALL.getFirst().drawers(), Counters.ALL.getFirst().doors(), Counters.ALL.getFirst().wallCabinet());
 
 	@GameTest
 	public void everyWoodIsComplete(GameTestHelper helper) {
 		helper.assertValueEqual(Counters.ALL.size(), 13, "number of woods");
 
 		for (Counters.Counter counter : Counters.ALL) {
-			counter.blocks().forEach(block -> {
+			Stream.concat(counter.blocks(), Stream.of(counter.wallCabinet())).forEach(block -> {
 				BlockState state = block.defaultBlockState();
 				helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_AXE), block + " should be broken with an axe");
 				helper.assertValueEqual(state.ignitedByLava(), counter.planks().defaultBlockState().ignitedByLava(), block + " burns");
@@ -67,7 +68,7 @@ public class CounterGameTests {
 	@GameTest
 	public void topsRunAroundBends(GameTestHelper helper) {
 		Counters.Counter oak = Counters.ALL.getFirst();
-		List<Block> kinds = List.of(oak.plain(), oak.drawers(), oak.doors());
+		List<Block> kinds = List.of(oak.plain(), oak.drawers(), oak.doors(), oak.sink());
 
 		for (Direction facing : Direction.Plane.HORIZONTAL) {
 			for (Direction side : List.of(facing.getClockWise(), facing.getCounterClockWise())) {
@@ -78,9 +79,9 @@ public class CounterGameTests {
 				BlockPos before = COUNTER.relative(facing);
 				BlockPos beside = COUNTER.relative(side);
 
-				for (int kind = 0; kind < 3; kind++) {
-					BlockState row = kinds.get((kind + 1) % 3).defaultBlockState().setValue(CounterBlock.FACING, facing);
-					BlockState turned = kinds.get((kind + 2) % 3).defaultBlockState().setValue(CounterBlock.FACING, side);
+				for (int kind = 0; kind < 4; kind++) {
+					BlockState row = kinds.get((kind + 1) % 4).defaultBlockState().setValue(CounterBlock.FACING, facing);
+					BlockState turned = kinds.get((kind + 2) % 4).defaultBlockState().setValue(CounterBlock.FACING, side);
 					helper.setBlock(COUNTER, kinds.get(kind).defaultBlockState().setValue(CounterBlock.FACING, facing));
 					checkShape(helper, StairsShape.STRAIGHT, "alone");
 					helper.setBlock(behind, turned);
@@ -135,7 +136,7 @@ public class CounterGameTests {
 				helper.assertTrue(ItemStack.matches(state.getCloneItemStack(helper.getLevel(), pos, false), stack), "picked " + top);
 				List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), pos, helper.getLevel().getBlockEntity(pos), null, ItemStack.EMPTY);
 				helper.assertTrue(drops.size() == 1 && ItemStack.matches(drops.getFirst(), stack), top + " drops " + drops);
-				helper.assertTrue(state.isFaceSturdy(helper.getLevel(), pos, Direction.UP), "the top should be solid");
+				helper.assertTrue(block instanceof SinkBlock || state.isFaceSturdy(helper.getLevel(), pos, Direction.UP), "the top should be solid");
 				helper.setBlock(COUNTER.north(), Blocks.AIR);
 				helper.setBlock(COUNTER, Blocks.AIR);
 			}
@@ -147,7 +148,7 @@ public class CounterGameTests {
 
 	@GameTest
 	public void thingsStandOnTop(GameTestHelper helper) {
-		Counters.ALL.getFirst().blocks().forEach(block -> {
+		Counters.ALL.getFirst().blocks().filter(block -> !(block instanceof SinkBlock)).forEach(block -> {
 			for (Direction direction : Direction.Plane.HORIZONTAL) {
 				helper.setBlock(COUNTER, block.defaultBlockState().setValue(CounterBlock.FACING, direction));
 				helper.setBlock(COUNTER.above(), ModBlocks.PLATE.defaultBlockState().setValue(PlateBlock.FACING, direction));

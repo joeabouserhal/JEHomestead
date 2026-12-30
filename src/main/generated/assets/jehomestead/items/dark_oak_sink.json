@@ -1,0 +1,359 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "jehomestead:block/dark_oak_counter",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -4934476
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -9803158
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "jehomestead:block/sink_basin",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -4934476
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -9803158
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "jehomestead:block/sink_tap",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -4934476
+          },
+          {
+            "type": "minecraft:constant",
+            "value": -9803158
+          }
+        ]
+      },
+      {
+        "type": "minecraft:select",
+        "block_state_property": "top",
+        "cases": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/stone_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "stone"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/cobblestone_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "cobblestone"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/smooth_stone_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "smooth_stone"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/stone_bricks_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "stone_bricks"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/bricks_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "bricks"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/granite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "granite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_granite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_granite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/diorite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "diorite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_diorite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_diorite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/andesite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "andesite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_andesite_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_andesite"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/polished_deepslate_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "polished_deepslate"
+          },
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "jehomestead:block/smooth_quartz_sink_top",
+              "tints": [
+                {
+                  "type": "minecraft:constant",
+                  "value": -1
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -4934476
+                },
+                {
+                  "type": "minecraft:constant",
+                  "value": -9803158
+                }
+              ]
+            },
+            "when": "smooth_quartz"
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/dark_oak_sink_top",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -4934476
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -9803158
+            }
+          ]
+        },
+        "property": "minecraft:block_state"
+      }
+    ]
+  }
+}

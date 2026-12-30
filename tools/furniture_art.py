@@ -167,6 +167,46 @@ def fridge_blocks():
             "fridge_top": cut(top), "fridge_inside": cut(inside), "fridge_door_inside_top": cut(door), "fridge_door_inside_bottom": cut(door, y=16), "fridge_shelf": cut(shelf)}
 
 
+def sink():
+    """The rim and floor of the basin, one of its walls, and the parts of the tap."""
+    shine, light_, base, soft, shade, deep, slit = (solid(color) for color in ("dcdcdc", "cecece", "bebebe", "acacac", "929292", "747474", "404040"))
+    c = Canvas()
+    # The rim, seen from above, with light from the upper left as on plates.
+    c.fill(0, 0, 10, 10, light_)
+    c.frame(0, 0, 10, 10, shine, base)
+    # The floor. The walls shade its upper left, and water runs to the drain.
+    c.fill(1, 1, 9, 9, base)
+    c.frame(1, 1, 9, 9, shade, light_)
+    c.fill(2, 2, 8, 3, soft)
+    c.fill(2, 3, 3, 8, soft)
+    c.fill(3, 3, 7, 7, soft)
+    c.fill(4, 4, 6, 6, slit)
+    c.fill(4, 4, 5, 5, deep)
+    flecks(c, light_, (5, 7, 3), (7, 5, 1))
+    # A wall, darker towards the floor.
+    for y, color in enumerate((light_, base, base, soft, soft, shade)):
+        c.fill(0, 10 + y, 8, 11 + y, color)
+    flecks(c, base, (4, 13, 3))
+    flecks(c, soft, (1, 12, 3), (6, 11, 2))
+    flecks(c, shade, (3, 14, 2))
+    # The tap: its upper side, post, front, nozzle, handles, lower side and long sides.
+    c.fill(10, 0, 12, 7, light_)
+    c.fill(10, 0, 11, 7, shine)
+    c.fill(12, 0, 14, 3, base)
+    c.fill(13, 0, 14, 3, shade)
+    c.fill(12, 3, 14, 5, light_)
+    c.fill(12, 4, 14, 5, soft)
+    c.fill(12, 5, 14, 6, shade)
+    c.fill(14, 0, 16, 2, slit)
+    c.fill(14, 2, 16, 4, base)
+    c.frame(14, 2, 16, 4, shine, soft)
+    c.fill(14, 4, 16, 5, shade)
+    c.fill(14, 5, 16, 10, shade)
+    c.fill(8, 10, 15, 11, light_)
+    c.fill(8, 11, 15, 12, soft)
+    return cut(c)
+
+
 def fridge():
     """A look into the fridge: three glass shelves in a white shell, with the rubber seal of the door around them."""
     c = Canvas()

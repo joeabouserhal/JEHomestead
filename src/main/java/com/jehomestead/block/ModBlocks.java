@@ -1,5 +1,6 @@
 package com.jehomestead.block;
 
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
@@ -127,7 +128,7 @@ public final class ModBlocks {
 			JEHomestead.id("chest_freezer"), FabricBlockEntityTypeBuilder.create(FreezerBlockEntity::new, FREEZER).build());
 
 	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
-			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.concat(Counters.storageBlocks(), Stream.of(FRIDGE)).toArray(Block[]::new)).build());
+			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.of(Counters.storageBlocks(), Counters.wallCabinets(), Stream.of(FRIDGE)).flatMap(Function.identity()).toArray(Block[]::new)).build());
 
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
 			new ExtendedMenuType<>(StorageMenu::new, StorageMenu.Data.CODEC));

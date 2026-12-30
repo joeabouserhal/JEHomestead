@@ -45,6 +45,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(counter.plain(), wood + " Counter");
 			builder.add(counter.drawers(), wood + " Counter with Drawers");
 			builder.add(counter.doors(), wood + " Counter with Doors");
+			builder.add(counter.sink(), wood + " Sink");
+			builder.add(counter.wallCabinet(), wood + " Wall Cabinet");
 		}
 
 		builder.add(Counters.TOP_KEY, "Top: %s");
@@ -195,8 +197,10 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
 		builder.add("jehomestead.guidebook.blending", "Blender");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
-		builder.add("jehomestead.guidebook.countertops", "All counters can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
-		builder.add("jehomestead.furniture_workbench.furniture", "Furniture");
+		builder.add("jehomestead.guidebook.countertops", "Counters and sinks can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
+		builder.add("jehomestead.guidebook.sinks", "Fill buckets and bottles at a sink. It never runs dry.");
+		builder.add("jehomestead.furniture_workbench.dining", "Tables and Chairs");
+		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
 		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");

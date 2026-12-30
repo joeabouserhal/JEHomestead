@@ -1,6 +1,7 @@
 package com.jehomestead.client;
 
 import java.util.Arrays;
+import java.util.stream.Stream;
 import java.util.List;
 
 import com.jehomestead.JEHomestead;
@@ -70,7 +71,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		EntityRendererProvider<SeatEntity> seat = NoopRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
-		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Counters.blocks().toArray(Block[]::new));
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.concat(Counters.blocks(), Counters.wallCabinets()).toArray(Block[]::new));
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);

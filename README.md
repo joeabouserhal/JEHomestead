@@ -16,18 +16,20 @@ A small tab with eight goals leads through the mod. The first one, finding a wil
 
 ## Furniture
 
-All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has a tab for furniture and one for plates and trays. Choose a wood, a piece and, for counters, the top, or for plates the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and chairs, the kitchen, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
 
-Tables, chairs, counters, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
+Tables, chairs, counters, sinks, wall cabinets, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
 
 - **Table:** three planks. Tables of the same wood join in every direction, with legs only at the outer corners.
 - **Chair:** two planks. Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it. Chairs side by side join into a bench: sneak while placing to keep them apart. Use wool on a chair for a cushion in its color, and shears to take it off.
 - **Plates:** white, white with a rim in 15 colors, glazed in 15 colors, round or square stoneware (terracotta and deepslate), and wood. Three bricks and a dye (or bone meal for white), one block of the stone or one plank make two.
 - **Tray:** one plank. Trays of the same wood side by side join into one long tray, with feet only at its ends: sneak while placing to keep them apart. Each one holds a food.
 - **Counter:** four planks and two stripped logs make four. Where a row goes around a corner, they join by themselves, like stairs.
-- **Stone tops:** all three counters can have a top of stone instead: stone, cobblestone, smooth stone, stone bricks, bricks, granite, diorite and andesite (also polished), polished deepslate or smooth quartz. It costs two of these for four plain counters, in place of the logs, and one more for a counter with drawers or doors. Counters with the same stone join into one top, whatever their wood.
+- **Stone tops:** all counters and sinks can have a top of stone instead: stone, cobblestone, smooth stone, stone bricks, bricks, granite, diorite and andesite (also polished), polished deepslate or smooth quartz. It costs two of these for four plain counters, in place of the logs, and one more for a sink or a counter with drawers or doors. Counters with the same stone join into one top, whatever their wood.
 - **Counter with Drawers:** four planks and a chest. Holds 27 stacks.
 - **Counter with Doors:** four planks, a chest and a trapdoor of the same wood. Holds 27 stacks.
+- **Sink:** four planks and three iron ingots. It fits into a row of counters. Use a bucket or a glass bottle on it to fill it, as often as you like. A water bucket is emptied into it.
+- **Wall Cabinet:** three planks, a chest and a trapdoor of the same wood. Hangs on the side of a block and holds 27 stacks. Rows join around the corners of a room and around pillars.
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
@@ -100,6 +102,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - The blender was modelled in Blockbench: `tools/blender.bbmodel`
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
+- So were the sink and the wall cabinets: `tools/kitchen/`. `sink_basin` and `sink_tap` are exported under their own names
 - So were the plates, trays and the cutting board: `tools/tableware/`. Their textures are drawn in `tools/tableware_art.py`
 - So were the tables, chairs and cushions, and the furniture workbench: `tools/furniture/`. `Furniture.java` lists what the workbench makes and what it costs
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now

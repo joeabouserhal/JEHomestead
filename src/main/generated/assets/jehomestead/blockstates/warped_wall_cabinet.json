@@ -1,0 +1,434 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet"
+      },
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_open"
+      },
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "shape": "straight"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer"
+      },
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer"
+      },
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open"
+      },
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "shape": "outer_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_outer_open"
+      },
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "shape": "outer_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "open": "false",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner"
+      },
+      "when": {
+        "facing": "east",
+        "open": "false",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner"
+      },
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "open": "false",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "open": "false",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "north",
+        "open": "true",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 270
+      },
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open"
+      },
+      "when": {
+        "facing": "east",
+        "open": "true",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open"
+      },
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "open": "true",
+        "shape": "inner_right"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "shape": "inner_left"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/warped_wall_cabinet_inner_open",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "open": "true",
+        "shape": "inner_right"
+      }
+    }
+  ]
+}

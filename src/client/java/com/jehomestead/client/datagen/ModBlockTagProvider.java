@@ -28,6 +28,10 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		Tableware.wooden().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Counters.blocks().forEach(counter -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(counter)));
 		Counters.storageBlocks().forEach(counter -> builder(BlockTags.GUARDED_BY_PIGLINS).add(key(counter)));
+		Counters.wallCabinets().forEach(cabinet -> {
+			builder(BlockTags.MINEABLE_WITH_AXE).add(key(cabinet));
+			builder(BlockTags.GUARDED_BY_PIGLINS).add(key(cabinet));
+		});
 		builder(BlockTags.GUARDED_BY_PIGLINS).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER)).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
 		ModPlants.VEGETABLES.forEach(vegetable -> {

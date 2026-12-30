@@ -37,7 +37,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			List<String> items = List.of("jehomestead:orange_juice", "jehomestead:mixed_fruit_smoothie", "jehomestead:raw_bacon", "minecraft:porkchop",
 					"minecraft:salmon", "jehomestead:carrot_sticks", "jehomestead:salmon_roll",
 					"jehomestead:red_rose_window", "minecraft:blue_stained_glass_pane");
-			List<String> furniture = List.of("jehomestead:birch_counter_with_doors", "jehomestead:furniture_workbench", "jehomestead:fridge", "jehomestead:oak_counter[block_state={top:\"granite\"}]", "minecraft:bricks", "jehomestead:red_rimmed_plate");
+			List<String> furniture = List.of("jehomestead:birch_counter_with_doors", "jehomestead:furniture_workbench", "jehomestead:fridge", "jehomestead:oak_counter[block_state={top:\"granite\"}]", "minecraft:bricks", "jehomestead:red_rimmed_plate", "jehomestead:oak_sink", "jehomestead:birch_wall_cabinet");
 
 			for (int slot = 0; slot < items.size(); slot++) {
 				server.runCommand("item replace entity @p hotbar." + slot + " with " + items.get(slot));
@@ -66,6 +66,8 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 3, InputConstants.KEY_R, "jei_granite_counter");
 			page(context, 4, InputConstants.KEY_U, "jei_uses_of_bricks");
 			page(context, 5, InputConstants.KEY_R, "jei_plate");
+			page(context, 6, InputConstants.KEY_R, "jei_sink");
+			page(context, 7, InputConstants.KEY_R, "jei_wall_cabinet");
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
 			counter(context, world);

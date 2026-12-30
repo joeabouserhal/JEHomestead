@@ -209,9 +209,11 @@ public final class Guidebook {
 			page.icon(new ItemStack(ModBlocks.FURNITURE_WORKBENCH_ITEM), 100, y + 1);
 			piece.makes().forEach(make -> remember(make.item().asItem()));
 		});
-		paragraph(pages.getLast(), Component.translatable(KEY + "tableware"), ((pieces.size() - 1) % 4 + 1) * ROW + 4);
 		GuidebookPage page = newPage();
 		paragraph(page, Component.translatable(KEY + "countertops"), 0);
+		paragraph(page, Component.translatable(KEY + "sinks"), 2 * ROW);
+		page = newPage();
+		paragraph(page, Component.translatable(KEY + "tableware"), 0);
 		paragraph(page, Component.translatable(KEY + "cushions"), 2 * ROW);
 	}
 

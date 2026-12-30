@@ -1,5 +1,7 @@
 package com.jehomestead.client.screen;
 
+import java.util.stream.Stream;
+
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
@@ -45,9 +47,11 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, menu.getLayout().width(), menu.getLayout().height());
 		layout = menu.getLayout();
-		counter = Counters.ALL.stream().filter(entry -> entry.blocks().anyMatch(menu.getState()::is)).findFirst().orElse(null);
-		top = counter == null ? null : menu.getState().getValue(Countertop.PROPERTY).block(counter);
-		topBorder = counter != null && menu.getState().getValue(Countertop.PROPERTY).hasBorder() ? 1 : 0;
+		counter = Counters.ALL.stream().filter(entry -> Stream.concat(entry.blocks(), Stream.of(entry.wallCabinet())).anyMatch(menu.getState()::is)).findFirst().orElse(null);
+		// Cabinets on a wall have no top. They are framed with the same wood.
+		Countertop countertop = menu.getState().getValueOrElse(Countertop.PROPERTY, Countertop.WOOD);
+		top = counter == null ? null : countertop.block(counter);
+		topBorder = countertop.hasBorder() ? 1 : 0;
 		boolean stone = top != null && top != counter.strippedLog();
 		titleColor = top != null && brightness(top) < (stone ? 160 : 110) ? LIGHT_TEXT : DARK_TEXT;
 		titleShadow = stone && titleColor == LIGHT_TEXT;

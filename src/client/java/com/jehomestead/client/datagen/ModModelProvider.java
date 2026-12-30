@@ -23,6 +23,7 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TableBlock;
+import com.jehomestead.block.SinkBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Windows;
@@ -70,6 +71,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 
 public class ModModelProvider extends FabricModelProvider {
+	private static final Identifier SINK_BASIN = JEHomestead.id("block/sink_basin");
+	private static final Identifier SINK_TAP = JEHomestead.id("block/sink_tap");
 	private static final int[] STAGES = {0, 0, 1, 1, 2, 2, 2, 3};
 	/** The colors that vanilla gives its leaves in the inventory. */
 	private static final int FOLIAGE_COLOR = -12012264;
@@ -110,10 +113,12 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
 
-		Map<Countertop, Identifier> stoneTops = Countertop.stones().collect(Collectors.toMap(Function.identity(), top -> template("stone_countertop", COUNTERTOP)
-				.create(JEHomestead.id("block/" + top.getSerializedName() + "_countertop"), new TextureMapping().put(COUNTERTOP,
-						new Material(stoneTexture(top))), generators.modelOutput)));
-		Counters.ALL.forEach(counter -> counter(generators, counter, stoneTops));
+		Map<Countertop, Identifier> stoneTops = stoneTops(generators, "countertop");
+		Map<Countertop, Identifier> stoneSinkTops = stoneTops(generators, "sink_top");
+		Counters.ALL.forEach(counter -> {
+			counter(generators, counter, stoneTops, stoneSinkTops);
+			wallCabinet(generators, counter);
+		});
 		dining(generators);
 		tableware(generators);
 		fridge(generators);
@@ -175,28 +180,40 @@ public class ModModelProvider extends FabricModelProvider {
 						new Material(JEHomestead.id("block/window_item_frame"))), generators.modelOutput)));
 	}
 
+	private static Map<Countertop, Identifier> stoneTops(BlockModelGenerators generators, String name) {
+		return Countertop.stones().collect(Collectors.toMap(Function.identity(), top -> template("stone_" + name, COUNTERTOP)
+				.create(JEHomestead.id("block/" + top.getSerializedName() + "_" + name), new TextureMapping().put(COUNTERTOP,
+						new Material(stoneTexture(top))), generators.modelOutput)));
+	}
+
 	private static Identifier stoneTexture(Countertop top) {
 		return Identifier.withDefaultNamespace("block/" + Countertop.texture(top.block(Counters.ALL.getFirst())));
 	}
 
 	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */
-	private static void counter(BlockModelGenerators generators, Counters.Counter counter, Map<Countertop, Identifier> stoneTops) {
-		TextureMapping textures = new TextureMapping()
-				.put(PLANKS, TextureMapping.getBlockTexture(counter.planks()))
-				.put(COUNTERTOP, TextureMapping.getBlockTexture(counter.strippedLog()));
-		Function<String, Identifier> models = name -> template(name, PLANKS, COUNTERTOP)
-				.create(JEHomestead.id("block/" + counter.wood().name() + "_" + name), textures, generators.modelOutput);
+	private static void counter(BlockModelGenerators generators, Counters.Counter counter, Map<Countertop, Identifier> stoneTops,
+			Map<Countertop, Identifier> stoneSinkTops) {
+		Function<String, Identifier> models = models(generators, counter);
 		Identifier top = models.apply("countertop");
 		Identifier topCorner = models.apply("countertop_corner");
 		Identifier plain = models.apply("counter");
 		Identifier corner = models.apply("counter_corner");
-		counter(generators, counter.plain(), top, topCorner, stoneTops, (parts, facing) -> {
+		BiConsumer<MultiPartGenerator, Direction> body = (parts, facing) -> {
 			parts.with(straight(facing), turned(plain, facing));
 
 			for (StairsShape shape : List.of(StairsShape.OUTER_LEFT, StairsShape.OUTER_RIGHT)) {
 				parts.with(at(facing, shape), turned(corner, CounterBlock.cornerDirection(facing, shape)));
 			}
-		}, plain);
+		};
+		counter(generators, counter.plain(), top, topCorner, stoneTops, body, plain);
+		counter(generators, counter.sink(), models.apply("sink_top"), models.apply("sink_top_corner"), stoneSinkTops, body.andThen((parts, facing) -> {
+			// The light on the basin always comes from the same side, as on plates.
+			if (facing == Direction.NORTH) {
+				parts.with(BlockModelGenerators.plainVariant(SINK_BASIN));
+			}
+
+			parts.with(BlockModelGenerators.condition(CounterBlock.FACING, facing), turned(SINK_TAP, facing));
+		}), plain, SINK_BASIN, SINK_TAP);
 
 		Identifier cabinet = models.apply("counter_cabinet");
 		Identifier left = models.apply("counter_cabinet_left");
@@ -215,6 +232,38 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 	}
 
+	/** The models of one wood. */
+	private static Function<String, Identifier> models(BlockModelGenerators generators, Counters.Counter counter) {
+		TextureMapping textures = new TextureMapping()
+				.put(PLANKS, TextureMapping.getBlockTexture(counter.planks()))
+				.put(COUNTERTOP, TextureMapping.getBlockTexture(counter.strippedLog()));
+		return name -> template(name, PLANKS, COUNTERTOP).create(JEHomestead.id("block/" + counter.wood().name() + "_" + name), textures, generators.modelOutput);
+	}
+
+	/** Made in Blockbench too: tools/kitchen. */
+	private static void wallCabinet(BlockModelGenerators generators, Counters.Counter counter) {
+		Function<String, Identifier> models = models(generators, counter);
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(counter.wallCabinet());
+		Identifier closed = models.apply("wall_cabinet");
+
+		for (String kind : List.of("", "_outer", "_inner")) {
+			for (boolean open : new boolean[] {false, true}) {
+				Identifier model = kind.isEmpty() && !open ? closed : models.apply("wall_cabinet" + kind + (open ? "_open" : ""));
+
+				for (Direction facing : Direction.Plane.HORIZONTAL) {
+					for (StairsShape shape : StairsShape.values()) {
+						if (shape == StairsShape.STRAIGHT ? kind.isEmpty() : !kind.isEmpty() && shape.getSerializedName().startsWith(kind.substring(1))) {
+							parts.with(at(facing, shape).term(CabinetBlock.OPEN, open), turned(model, CounterBlock.cornerDirection(facing, shape)));
+						}
+					}
+				}
+			}
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.itemModelOutput.accept(counter.wallCabinet().asItem(), tinted(closed));
+	}
+
 	/** The top is a model of its own, because it runs around bends. Stone lies the same way everywhere, so its model is never turned. CountertopModel draws stones with a border. */
 	private static void counter(BlockModelGenerators generators, Block block, Identifier top, Identifier topCorner, Map<Countertop, Identifier> stoneTops,
 			BiConsumer<MultiPartGenerator, Direction> body, Identifier... itemBody) {
@@ -231,7 +280,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Countertop.stones().filter(stone -> !stone.hasBorder())
 				.forEach(stone -> parts.with(BlockModelGenerators.condition(Countertop.PROPERTY, stone), BlockModelGenerators.plainVariant(stoneTops.get(stone))));
 		Stream<Selector> joined = Countertop.stones().filter(Countertop::hasBorder).map(stone -> new Selector(
-				Optional.of(BlockModelGenerators.condition(Countertop.PROPERTY, stone).build()), new CountertopModel.Unbaked(stoneTexture(stone))));
+				Optional.of(BlockModelGenerators.condition(Countertop.PROPERTY, stone).build()), new CountertopModel.Unbaked(stoneTexture(stone), block instanceof SinkBlock)));
 		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
 			@Override
 			public Block block() {
@@ -264,11 +313,7 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 
 		for (Dining.Set set : Dining.ALL) {
-			TextureMapping textures = new TextureMapping()
-					.put(PLANKS, TextureMapping.getBlockTexture(set.counter().planks()))
-					.put(COUNTERTOP, TextureMapping.getBlockTexture(set.counter().strippedLog()));
-			Function<String, Identifier> models = name -> template(name, PLANKS, COUNTERTOP)
-					.create(JEHomestead.id("block/" + set.counter().wood().name() + "_" + name), textures, generators.modelOutput);
+			Function<String, Identifier> models = models(generators, set.counter());
 			table(generators, set.table(), models);
 			chair(generators, set.chair(), models, cushions);
 		}

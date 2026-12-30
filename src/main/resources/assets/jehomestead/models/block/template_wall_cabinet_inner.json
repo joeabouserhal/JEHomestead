@@ -1,0 +1,1569 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#planks",
+		"metal": "minecraft:block/iron_block"
+	},
+	"elements": [
+		{
+			"name": "cabinet",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				7
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						7,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						7
+					],
+					"texture": "#planks",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						9,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cabinet_side",
+			"from": [
+				0,
+				0,
+				7
+			],
+			"to": [
+				7,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						7,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						7,
+						16
+					],
+					"texture": "#planks",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						7,
+						9
+					],
+					"texture": "#planks",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "corner",
+			"from": [
+				7,
+				0,
+				7
+			],
+			"to": [
+				8,
+				16,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						7,
+						7,
+						8,
+						8
+					],
+					"texture": "#planks",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						7,
+						8,
+						8,
+						9
+					],
+					"texture": "#planks",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "post",
+			"from": [
+				8,
+				0,
+				7
+			],
+			"to": [
+				9,
+				16,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						0,
+						9,
+						16
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						9,
+						16
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						8,
+						7,
+						9,
+						8
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						8,
+						8,
+						9,
+						9
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "post_side",
+			"from": [
+				7,
+				0,
+				8
+			],
+			"to": [
+				8,
+				16,
+				9
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						9,
+						16
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						8,
+						8,
+						9
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						7,
+						7,
+						8,
+						8
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "stile_east",
+			"from": [
+				15,
+				0,
+				7
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						0,
+						9,
+						16
+					],
+					"texture": "#top",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						16
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						15,
+						7,
+						16,
+						8
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						15,
+						8,
+						16,
+						9
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "rail_top",
+			"from": [
+				9,
+				15,
+				7
+			],
+			"to": [
+				15,
+				16,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						9,
+						1,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						9,
+						8,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						8,
+						9,
+						9,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "rail_bottom",
+			"from": [
+				9,
+				0,
+				7
+			],
+			"to": [
+				15,
+				1,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						9,
+						16,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						9,
+						8,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						8,
+						9,
+						9,
+						15
+					],
+					"rotation": 90,
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "door_east_hinge",
+			"from": [
+				13.5,
+				1,
+				7
+			],
+			"to": [
+				15,
+				15,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						2.5,
+						15
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						9,
+						15
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						13.5,
+						1,
+						15,
+						15
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						7,
+						1,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						7,
+						15,
+						8
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						13.5,
+						8,
+						15,
+						9
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_inner",
+			"from": [
+				9,
+				1,
+				7
+			],
+			"to": [
+				10.5,
+				15,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						1,
+						7,
+						15
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						9,
+						15
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						9,
+						1,
+						10.5,
+						15
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						7,
+						1,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						9,
+						7,
+						10.5,
+						8
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						9,
+						8,
+						10.5,
+						9
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_top",
+			"from": [
+				10.5,
+				13.5,
+				7
+			],
+			"to": [
+				13.5,
+				15,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						2.5,
+						2.5,
+						5.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						1,
+						10.5,
+						2.5,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						10.5,
+						8,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						8,
+						10.5,
+						9,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_bottom",
+			"from": [
+				10.5,
+				1,
+				7
+			],
+			"to": [
+				13.5,
+				2.5,
+				8
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						2.5,
+						15,
+						5.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						13.5,
+						10.5,
+						15,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						10.5,
+						8,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						8,
+						10.5,
+						9,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel",
+			"from": [
+				10.5,
+				2.5,
+				7.25
+			],
+			"to": [
+				13.5,
+				13,
+				7.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						3,
+						5.5,
+						13.5
+					],
+					"texture": "#planks"
+				},
+				"south": {
+					"uv": [
+						10.5,
+						3,
+						13.5,
+						13.5
+					],
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel_shadow",
+			"from": [
+				10.5,
+				13,
+				7.25
+			],
+			"to": [
+				13.5,
+				13.5,
+				7.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						2.5,
+						5.5,
+						3
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"south": {
+					"uv": [
+						10.5,
+						2.5,
+						13.5,
+						3
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "door_east_handle",
+			"from": [
+				9.25,
+				2.5,
+				8
+			],
+			"to": [
+				10.25,
+				5.5,
+				8.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						12,
+						5,
+						13
+					],
+					"texture": "#metal"
+				}
+			}
+		},
+		{
+			"name": "stile_east_side",
+			"from": [
+				7,
+				0,
+				15
+			],
+			"to": [
+				8,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						9,
+						16
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#top",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						7,
+						15,
+						8,
+						16
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						7,
+						0,
+						8,
+						1
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "rail_top_side",
+			"from": [
+				7,
+				15,
+				9
+			],
+			"to": [
+				8,
+				16,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						1,
+						1,
+						7
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						9,
+						8,
+						15
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						7,
+						1,
+						8,
+						7
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "rail_bottom_side",
+			"from": [
+				7,
+				0,
+				9
+			],
+			"to": [
+				8,
+				1,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						1,
+						16,
+						7
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						9,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						7,
+						1,
+						8,
+						7
+					],
+					"texture": "#top",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "door_east_hinge_side",
+			"from": [
+				7,
+				1,
+				13.5
+			],
+			"to": [
+				8,
+				15,
+				15
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						1,
+						9,
+						15
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						1,
+						1,
+						2.5,
+						15
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						7,
+						1,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						1,
+						15,
+						15
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						13.5,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						7,
+						1,
+						8,
+						2.5
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_inner_side",
+			"from": [
+				7,
+				1,
+				9
+			],
+			"to": [
+				8,
+				15,
+				10.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						1,
+						9,
+						15
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						1,
+						7,
+						15
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						7,
+						1,
+						8,
+						15
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						9,
+						1,
+						10.5,
+						15
+					],
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						9,
+						8,
+						10.5
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						7,
+						5.5,
+						8,
+						7
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_top_side",
+			"from": [
+				7,
+				13.5,
+				10.5
+			],
+			"to": [
+				8,
+				15,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1,
+						2.5,
+						2.5,
+						5.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						1,
+						10.5,
+						2.5,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						10.5,
+						8,
+						13.5
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						7,
+						2.5,
+						8,
+						5.5
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_bottom_side",
+			"from": [
+				7,
+				1,
+				10.5
+			],
+			"to": [
+				8,
+				2.5,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						13.5,
+						2.5,
+						15,
+						5.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						10.5,
+						15,
+						13.5
+					],
+					"rotation": 90,
+					"texture": "#top"
+				},
+				"up": {
+					"uv": [
+						7,
+						10.5,
+						8,
+						13.5
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						7,
+						2.5,
+						8,
+						5.5
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel_side",
+			"from": [
+				7.25,
+				2.5,
+				10.5
+			],
+			"to": [
+				7.5,
+				13,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						2.5,
+						3,
+						5.5,
+						13.5
+					],
+					"texture": "#planks"
+				},
+				"west": {
+					"uv": [
+						10.5,
+						3,
+						13.5,
+						13.5
+					],
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel_shadow_side",
+			"from": [
+				7.25,
+				13,
+				10.5
+			],
+			"to": [
+				7.5,
+				13.5,
+				13.5
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						2.5,
+						2.5,
+						5.5,
+						3
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"west": {
+					"uv": [
+						10.5,
+						2.5,
+						13.5,
+						3
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "door_east_handle_side",
+			"from": [
+				8,
+				2.5,
+				9.25
+			],
+			"to": [
+				8.5,
+				5.5,
+				10.25
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						7
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						12,
+						5,
+						13
+					],
+					"texture": "#metal"
+				}
+			}
+		}
+	]
+}

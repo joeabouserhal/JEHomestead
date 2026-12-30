@@ -1,6 +1,7 @@
 package com.jehomestead.block;
 
 import java.util.Map;
+import java.util.function.Predicate;
 
 import org.jspecify.annotations.Nullable;
 
@@ -65,17 +66,22 @@ public class CounterBlock extends HorizontalDirectionalBlock {
 
 	/** Compares a counter with its neighbors to find out whether a row bends here. */
 	static BlockState shaped(BlockState state, LevelReader level, BlockPos pos) {
+		return shaped(state, level, pos, CounterBlock::isCounter);
+	}
+
+	/** @param joins which blocks belong to the row */
+	static BlockState shaped(BlockState state, LevelReader level, BlockPos pos, Predicate<BlockState> joins) {
 		Direction facing = state.getValue(FACING);
 		StairsShape shape = StairsShape.STRAIGHT;
-		Direction behind = sideways(level, pos.relative(facing.getOpposite()), facing);
-		Direction before = sideways(level, pos.relative(facing), facing);
+		Direction behind = sideways(level, pos.relative(facing.getOpposite()), facing, joins);
+		Direction before = sideways(level, pos.relative(facing), facing, joins);
 
-		if (behind != null && !isCounter(level.getBlockState(pos.relative(behind)))) {
+		if (behind != null && !joins.test(level.getBlockState(pos.relative(behind)))) {
 			shape = behind == facing.getClockWise() ? StairsShape.OUTER_RIGHT : StairsShape.OUTER_LEFT;
 		} else if (before != null) {
 			BlockState beside = level.getBlockState(pos.relative(before));
 
-			if (isCounter(beside) && beside.getValue(FACING) == facing) {
+			if (joins.test(beside) && beside.getValue(FACING) == facing) {
 				shape = before == facing.getClockWise() ? StairsShape.INNER_RIGHT : StairsShape.INNER_LEFT;
 			}
 		}
@@ -83,10 +89,10 @@ public class CounterBlock extends HorizontalDirectionalBlock {
 		return state.setValue(SHAPE, shape);
 	}
 
-	/** Where a neighbor faces, if it is a counter at a right angle to this one. */
-	private static @Nullable Direction sideways(LevelReader level, BlockPos pos, Direction facing) {
+	/** Where a neighbor faces, if it is part of a row at a right angle to this one. */
+	private static @Nullable Direction sideways(LevelReader level, BlockPos pos, Direction facing, Predicate<BlockState> joins) {
 		BlockState neighbor = level.getBlockState(pos);
-		return isCounter(neighbor) && neighbor.getValue(FACING).getAxis() != facing.getAxis() ? neighbor.getValue(FACING) : null;
+		return joins.test(neighbor) && neighbor.getValue(FACING).getAxis() != facing.getAxis() ? neighbor.getValue(FACING) : null;
 	}
 
 	private static boolean isCounter(BlockState state) {

@@ -73,7 +73,7 @@ public class FurnitureWorkbenchGameTests {
 			}
 		}
 
-		helper.assertValueEqual(made, 5 * 13 + 2 + 3 * 13 * 13 + 16 + 15 + 4 + 2 * 13, "pieces in all woods, counters with all stones, and all tableware");
+		helper.assertValueEqual(made, 7 * 13 + 2 + 4 * 13 * 13 + 16 + 15 + 4 + 2 * 13, "pieces in all woods, counters with all stones, and all tableware");
 		player.discard();
 		helper.succeed();
 	}
@@ -88,7 +88,7 @@ public class FurnitureWorkbenchGameTests {
 		FurnitureWorkbenchMenu menu = menu(helper, player);
 		helper.assertTrue(menu.stillValid(player), "the menu should stay open");
 		helper.assertValueEqual(menu.getWood(), 2, "starts with the wood in the inventory");
-		helper.assertTrue(!menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, 13) && !menu.clickMenuButton(player, PIECES + 12)
+		helper.assertTrue(!menu.clickMenuButton(player, -1) && !menu.clickMenuButton(player, 13) && !menu.clickMenuButton(player, PIECES + Furniture.PIECES.size())
 				&& !menu.clickMenuButton(player, STYLES + 1), "buttons that don't exist");
 
 		// 17 planks from two stacks make 5 tables, and 2 are left.

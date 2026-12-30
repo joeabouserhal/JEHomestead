@@ -1,6 +1,7 @@
 package com.jehomestead.client.datagen;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.Counters;
@@ -58,7 +59,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			dropSelf(set.table());
 			add(set.chair(), chair(set.chair()));
 		});
-		Counters.ALL.forEach(counter -> add(counter.plain(), createSingleItemTable(counter.plain()).apply(top(counter.plain()))));
+		Counters.ALL.stream().flatMap(counter -> Stream.of(counter.plain(), counter.sink())).forEach(counter -> add(counter, createSingleItemTable(counter).apply(top(counter))));
+		Counters.wallCabinets().forEach(cabinet -> add(cabinet, createNameableBlockEntityTable(cabinet)));
 		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter).apply(top(counter))));
 		Windows.ALL.forEach(window -> dropSelf(window.block()));
 		add(ModBlocks.FREEZER, createNameableBlockEntityTable(ModBlocks.FREEZER));

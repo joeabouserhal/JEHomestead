@@ -61,6 +61,7 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.FREEZER_ITEM);
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
+					Counters.wallCabinets().forEach(output::accept);
 					// Every stone once. The workbench is free in creative mode and makes all others.
 					Tableware.WOODEN.forEach(wooden -> output.accept(wooden.tray()));
 					Tableware.blocks().filter(block -> !(block instanceof TrayBlock)).forEach(output::accept);
