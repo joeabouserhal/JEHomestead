@@ -23,6 +23,7 @@ Counters come in all 13 vanilla woods, with a top of the same wood, stripped. Pl
 - **Counter with Doors:** a counter, a chest and a trapdoor of the same wood. Holds 27 stacks.
 
 - **Fridge:** six iron ingots, two chests, and a snow block or ice in the middle. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
+- **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
 Hoppers and comparators work with everything that has storage, and with both halves of the fridge. The counters use vanilla's own wood textures, so resource packs change them too.
 
@@ -85,7 +86,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
 - The blender and the plate were modelled in Blockbench: `tools/blender.bbmodel` and `tools/plate.bbmodel`
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
-- The fridge is in `tools/fridge/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
+- The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - Redraw the textures: `python tools/textures.py`
 - Rebuild the 3D foods: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 

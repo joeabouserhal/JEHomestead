@@ -1,0 +1,262 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#front",
+		"front": "jehomestead:block/chest_freezer_front_left",
+		"inside": "jehomestead:block/chest_freezer_inside",
+		"lid": "jehomestead:block/chest_freezer_lid_left",
+		"side": "jehomestead:block/fridge_side_bottom",
+		"snow": "minecraft:block/snow"
+	},
+	"elements": [
+		{
+			"name": "front",
+			"from": [
+				2,
+				0,
+				1
+			],
+			"to": [
+				16,
+				10.5,
+				3
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						14,
+						16
+					],
+					"texture": "#front"
+				},
+				"south": {
+					"uv": [
+						2,
+						5.5,
+						16,
+						16
+					],
+					"texture": "#inside"
+				},
+				"up": {
+					"uv": [
+						2,
+						1,
+						16,
+						3
+					],
+					"texture": "#lid"
+				},
+				"down": {
+					"uv": [
+						2,
+						13,
+						16,
+						15
+					],
+					"texture": "#side",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "back",
+			"from": [
+				2,
+				0,
+				14
+			],
+			"to": [
+				16,
+				10.5,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						14,
+						16
+					],
+					"texture": "#inside"
+				},
+				"south": {
+					"uv": [
+						2,
+						5.5,
+						16,
+						16
+					],
+					"texture": "#side",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						2,
+						14,
+						16,
+						16
+					],
+					"texture": "#lid"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						16,
+						2
+					],
+					"texture": "#side",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "floor",
+			"from": [
+				2,
+				0,
+				3
+			],
+			"to": [
+				16,
+				3,
+				14
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						2,
+						3,
+						16,
+						14
+					],
+					"texture": "#snow"
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						16,
+						13
+					],
+					"texture": "#side",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "wall_west",
+			"from": [
+				0,
+				0,
+				1
+			],
+			"to": [
+				2,
+				10.5,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						5.5,
+						16,
+						16
+					],
+					"texture": "#front"
+				},
+				"east": {
+					"uv": [
+						0,
+						5.5,
+						15,
+						16
+					],
+					"texture": "#inside"
+				},
+				"south": {
+					"uv": [
+						0,
+						5.5,
+						2,
+						16
+					],
+					"texture": "#side",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						1,
+						5.5,
+						16,
+						16
+					],
+					"texture": "#side",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						2,
+						16
+					],
+					"texture": "#lid"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2,
+						15
+					],
+					"texture": "#side",
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}

@@ -8,6 +8,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.FreezerBlock;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -30,6 +31,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
 
 		builder.add(ModBlocks.FRIDGE, "Fridge");
+		builder.add(ModBlocks.FREEZER, "Chest Freezer");
+		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
 
 		for (Counters.Counter counter : Counters.ALL) {
 			String wood = Arrays.stream(counter.wood().name().split("_")).map(StringUtils::capitalize).collect(Collectors.joining(" "));

@@ -39,6 +39,11 @@ class Canvas:
             self.fill(left, top, left + 18, top + 18, inside)
             self.frame(left, top, left + 18, top + 18, top_left, bottom_right)
 
+    def rounded(self, x0, y0, x1, y1, radius, color):
+        for y in range(y0, y1):
+            inset = max(0, radius - 1 - min(y - y0, y1 - 1 - y))
+            self.fill(x0 + inset, y, x1 - inset, y + 1, color)
+
     def handle(self, x0, y0, x1, y1):
         self.fill(x0 - 1, y0 - 1, x1 + 1, y1 + 1, IRON["o"])
         self.fill(x0, y0, x1, y1, IRON["m"])
@@ -115,6 +120,11 @@ def flecks(canvas, color, *places):
         canvas.fill(x, y, x + length, y + 1, color)
 
 
+def cut(canvas, x=0, y=0):
+    """One block's picture out of a larger one."""
+    return [row[x:x + 16] for row in canvas.pixels[y:y + 16]]
+
+
 def fridge_blocks():
     """Pictures that are two blocks high are cut in two."""
     front, side, inside, door = Canvas(), Canvas(), Canvas(), Canvas()
@@ -153,29 +163,21 @@ def fridge_blocks():
     shelf.frame(0, 0, 16, 16, GLASS_EDGE, GLASS_EDGE)
     flecks(shelf, GLASS_EDGE, (4, 6, 2), (6, 5, 2), (9, 11, 2), (11, 10, 2))
 
-    def cut(canvas, y=0):
-        return [row[:16] for row in canvas.pixels[y:y + 16]]
-
-    return {"fridge_front_top": cut(front), "fridge_front_bottom": cut(front, 16), "fridge_side_top": cut(side), "fridge_side_bottom": cut(side, 16),
-            "fridge_top": cut(top), "fridge_inside": cut(inside), "fridge_door_inside_top": cut(door), "fridge_door_inside_bottom": cut(door, 16), "fridge_shelf": cut(shelf)}
+    return {"fridge_front_top": cut(front), "fridge_front_bottom": cut(front, y=16), "fridge_side_top": cut(side), "fridge_side_bottom": cut(side, y=16),
+            "fridge_top": cut(top), "fridge_inside": cut(inside), "fridge_door_inside_top": cut(door), "fridge_door_inside_bottom": cut(door, y=16), "fridge_shelf": cut(shelf)}
 
 
 def fridge():
     """A look into the fridge: three glass shelves in a white shell, with the rubber seal of the door around them."""
     c = Canvas()
 
-    def rounded(x0, y0, x1, y1, radius, color):
-        for y in range(y0, y1):
-            inset = max(0, radius - 1 - min(y - y0, y1 - 1 - y))
-            c.fill(x0 + inset, y, x1 - inset, y + 1, color)
-
-    rounded(0, 0, 190, 137, 4, SLIT)
-    rounded(1, 1, 189, 136, 3, SHADE)
-    rounded(1, 1, 188, 135, 3, SHINE)
-    rounded(2, 2, 188, 135, 3, WHITE)
-    rounded(5, 13, 185, 134, 4, RUBBER_DARK)
-    rounded(6, 14, 184, 133, 3, RUBBER)
-    rounded(7, 15, 183, 132, 2, COLD)
+    c.rounded(0, 0, 190, 137, 4, SLIT)
+    c.rounded(1, 1, 189, 136, 3, SHADE)
+    c.rounded(1, 1, 188, 135, 3, SHINE)
+    c.rounded(2, 2, 188, 135, 3, WHITE)
+    c.rounded(5, 13, 185, 134, 4, RUBBER_DARK)
+    c.rounded(6, 14, 184, 133, 3, RUBBER)
+    c.rounded(7, 15, 183, 132, 2, COLD)
     c.fill(9, 15, 181, 16, COLD_SHADE)
     for row in range(6):
         c.slots(15, 17 + row * 18 + row // 2 * 3, solid("bccad1"), solid("8fa1aa"), SHINE)
@@ -186,4 +188,90 @@ def fridge():
     return c.pixels
 
 
-MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge}
+FROST = solid("ffffff"), solid("e6f4f9")
+ICE, ICE_SHADE = solid("c3e1ec"), solid("a9cfdf")
+
+
+def freezer_blocks():
+    """The front, the lid from above and from below: for one freezer, and for two joined ones, which are cut in two."""
+    pictures = {}
+
+    for width in (16, 32):
+        front, lid, inside = Canvas(), Canvas(), Canvas()
+        front.fill(0, 0, width, 16, RUBBER)
+        front.fill(0, 2, width, 5, WHITE)
+        front.frame(0, 2, width, 5, SHINE, SHADE)
+        front.fill(0, 5, width, 14, WHITE)
+        front.frame(0, 5, width, 14, SHINE, SHADE)
+        front.fill(0, 14, width, 16, GRILLE)
+        front.fill(width - 6, 10, width - 2, 11, EDGE)
+        front.fill(width - 6, 12, width - 2, 13, EDGE)
+        lid.fill(0, 0, width, 16, WHITE)
+        lid.frame(0, 0, width, 16, SOFT, SHADE)
+        inside.fill(0, 0, width, 16, RUBBER)
+        inside.fill(1, 1, width - 1, 15, WHITE)
+        inside.frame(3, 3, width - 3, 13, SHADE, SHINE)
+
+        for x in range(0, width, 16):
+            flecks(front, SHINE, (x + 3, 7, 4), (x + 2, 11, 3))
+            flecks(front, SOFT, (x + 8, 6, 4), (x + 5, 9, 4), (x + 3, 13, 4))
+            flecks(lid, SHINE, (x + 3, 4, 5), (x + 8, 9, 4), (x + 2, 12, 3))
+            flecks(lid, SOFT, (x + 9, 3, 4), (x + 3, 8, 4), (x + 7, 12, 5))
+
+        if width == 16:
+            pictures |= {"front": cut(front), "lid": cut(lid), "lid_inside": cut(inside)}
+        else:
+            # Vanilla names the halves as the chest sees them, so its left half is on the right from the front.
+            pictures |= {"front_left": cut(front, 16), "front_right": cut(front), "lid_left": cut(lid), "lid_right": cut(lid, 16),
+                         "lid_inside_left": cut(inside), "lid_inside_right": cut(inside, 16)}
+
+    # Frost hangs down from the edge, and lies in the corners below.
+    ice = Canvas()
+    ice.fill(0, 0, 16, 16, ICE)
+    flecks(ice, ICE_SHADE, (2, 9, 4), (9, 8, 4), (5, 11, 5), (12, 11, 3))
+    for x, depth in enumerate((3, 2, 2, 3, 4, 3, 2, 1, 2, 3, 3, 2, 1, 2, 4, 3)):
+        ice.fill(x, 5, x + 1, 5 + depth, FROST[0])
+        ice.fill(x, 5 + depth, x + 1, 6 + depth, FROST[1])
+    pictures["inside"] = cut(ice)
+    return {f"chest_freezer_{name}": pixels for name, pixels in pictures.items()}
+
+
+def freezer(baskets, first_row, tub, bottom):
+    """A look into the freezer from above: the open lid at the top, frost along the edge, and wire baskets."""
+    c = Canvas()
+    c.rounded(3, 0, 187, tub + 8, 4, SLIT)
+    c.rounded(4, 1, 186, tub + 7, 3, SHINE)
+    c.rounded(5, 2, 186, tub + 7, 3, WHITE)
+    if baskets == 1:
+        c.fill(5, tub - 3, 185, tub - 2, RUBBER)
+    c.rounded(0, tub - 1, 190, bottom, 4, SLIT)
+    c.rounded(1, tub, 189, bottom - 1, 3, SHADE)
+    c.rounded(1, tub, 188, bottom - 2, 3, WHITE)
+    left, top, right, low = 5, tub + 1, 185, bottom - 4
+    c.rounded(left, top, right, low, 3, EDGE)
+    c.rounded(left + 1, top + 1, right - 1, low - 1, 2, ICE)
+
+    # Uneven, but the same every time.
+    bumps = (2, 3, 3, 2, 1, 1, 2, 2, 3, 4, 3, 2, 2, 1, 2, 3, 2)
+    for y in range(top + 2, low - 2):
+        depth = bumps[y * 5 % 17]
+        c.fill(left + 1, y, left + 1 + depth, y + 1, FROST[0])
+        c.fill(right - 1 - bumps[(y * 3 + 4) % 17], y, right - 1, y + 1, FROST[0])
+    for x in range(left + 2, right - 2):
+        c.fill(x, top + 1, x + 1, top + 1 + (bumps[x // 2 % 17] + 1) // 2, FROST[0])
+        c.fill(x, low - 1 - (bumps[(x // 2 + 6) % 17] + 1) // 2, x + 1, low - 1, FROST[0])
+
+    wire, wire_light, wire_dark = solid("8d9aa1"), solid("e4ebee"), solid("5f6b72")
+    for basket in range(baskets):
+        y = first_row + basket * 58
+        c.fill(11, y - 3, 179, y + 55, wire_dark)
+        c.fill(12, y - 2, 178, y + 54, solid("a5c6d4"))
+        c.frame(12, y - 2, 178, y + 54, wire_light, wire)
+        for row in range(3):
+            c.slots(15, y + row * 18, solid("a9cbd9"), solid("7894a1"), solid("eef8fb"))
+
+    return c.pixels
+
+
+MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge,
+         "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137)}

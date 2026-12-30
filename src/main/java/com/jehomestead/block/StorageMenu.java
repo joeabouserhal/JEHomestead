@@ -1,5 +1,9 @@
 package com.jehomestead.block;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,36 +21,31 @@ public class StorageMenu extends ChestMenu {
 	/** Between the top of the inventory's panel and its first slot. */
 	private static final int PANEL_TOP = 18;
 
-	private final StorageLayout layout;
-	private final Block block;
+	private final Data data;
 
 	/** Used on the client, where the server fills it in. */
-	public StorageMenu(int containerId, Inventory inventory, Block block) {
-		this(containerId, inventory, new SimpleContainer(layout(block).slots()), block);
+	public StorageMenu(int containerId, Inventory inventory, Data data) {
+		this(containerId, inventory, new SimpleContainer(data.layout().slots()), data);
 	}
 
-	public StorageMenu(int containerId, Inventory inventory, Container container, Block block) {
+	public StorageMenu(int containerId, Inventory inventory, Container container, Data data) {
 		// Needed by addSlot, which the constructor of ChestMenu calls.
-		this.block = block;
-		layout = layout(block);
-		super(ModBlocks.STORAGE_MENU, containerId, inventory, container, layout(block).rows());
-	}
-
-	private static StorageLayout layout(Block block) {
-		return block instanceof StorageBlock storage ? storage.layout() : StorageLayout.DRAWERS;
+		this.data = data;
+		super(ModBlocks.STORAGE_MENU, containerId, inventory, container, data.layout().rows());
 	}
 
 	public StorageLayout getLayout() {
-		return layout;
+		return data.layout();
 	}
 
 	/** The furniture that this belongs to. */
 	public Block getBlock() {
-		return block;
+		return data.block();
 	}
 
 	@Override
 	protected Slot addSlot(Slot slot) {
+		StorageLayout layout = data.layout();
 		int index = slots.size();
 		int x = slot.x + layout.inventoryLeft();
 		int y = index < layout.slots()
@@ -54,5 +53,13 @@ public class StorageMenu extends ChestMenu {
 				: slot.y - layout.rows() * 18 - INVENTORY_GAP + layout.inventoryTop() + PANEL_TOP;
 		return super.addSlot(new Slot(slot.container, slot.getContainerSlot(), x, y,
 				index < layout.slots() ? Slot.Section.CONTAINER : index < layout.slots() + 27 ? Slot.Section.INVENTORY : Slot.Section.HOTBAR));
+	}
+
+	/** Tells the client which furniture to draw. */
+	public record Data(Block block, StorageLayout layout) {
+		public static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.composite(
+				ByteBufCodecs.registry(Registries.BLOCK), Data::block,
+				ByteBufCodecs.idMapper(index -> StorageLayout.values()[index], StorageLayout::ordinal), Data::layout,
+				Data::new);
 	}
 }

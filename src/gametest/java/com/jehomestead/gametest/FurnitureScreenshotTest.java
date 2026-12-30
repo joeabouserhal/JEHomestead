@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.Block;
 public class FurnitureScreenshotTest implements FabricClientGameTest {
 	private static final BlockPos FRONT = new BlockPos(0, -59, 0);
 	private static final List<String> KINDS = List.of("counter", "counter_with_drawers", "counter_with_doors");
-	private static final List<String> FOODS = List.of("minecraft:apple", "jehomestead:pizza", "minecraft:bread", "jehomestead:cheese",
+	static final List<String> FOODS = List.of("minecraft:apple", "jehomestead:pizza", "minecraft:bread", "jehomestead:cheese",
 			"minecraft:carrot", "jehomestead:orange_juice", "minecraft:egg", "jehomestead:tomato", "minecraft:cooked_beef");
 
 	@Override
@@ -84,7 +84,7 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 		clear(world);
 	}
 
-	private static void fridge(TestSingleplayerContext world, int x, int y, int z, String facing, boolean open) {
+	static void fridge(TestSingleplayerContext world, int x, int y, int z, String facing, boolean open) {
 		for (String half : List.of("lower", "upper")) {
 			// Without updates, because the first half would not stay alone.
 			world.getServer().runCommand("setblock " + x + " " + (half.equals("lower") ? y : y + 1) + " " + z
@@ -318,7 +318,7 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 		context.setScreen(() -> null);
 	}
 
-	private static void set(TestSingleplayerContext world, int x, int y, int z, String block, String facing, Boolean open) {
+	static void set(TestSingleplayerContext world, int x, int y, int z, String block, String facing, Boolean open) {
 		world.getServer().runCommand("setblock " + x + " " + y + " " + z + " jehomestead:" + block + "[facing=" + facing + (open == null ? "" : ",open=" + open) + "]");
 	}
 

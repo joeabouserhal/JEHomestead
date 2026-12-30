@@ -14,6 +14,7 @@
 			"com.jehomestead.gametest.BlenderGameTests",
 			"com.jehomestead.gametest.CounterGameTests",
 			"com.jehomestead.gametest.FridgeGameTests",
+			"com.jehomestead.gametest.FreezerGameTests",
 			"com.jehomestead.gametest.OldNameGameTests",
 			"com.jehomestead.gametest.VillageGameTests"
 		],
@@ -22,6 +23,7 @@
 			"com.jehomestead.gametest.PlantScreenshotTest",
 			"com.jehomestead.gametest.KitchenScreenshotTest",
 			"com.jehomestead.gametest.FurnitureScreenshotTest",
+			"com.jehomestead.gametest.FreezerScreenshotTest",
 			"com.jehomestead.gametest.JeiScreenshotTest"
 		]
 	},

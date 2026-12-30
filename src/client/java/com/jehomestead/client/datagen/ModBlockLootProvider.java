@@ -46,6 +46,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
 		Counters.ALL.forEach(counter -> dropSelf(counter.plain()));
 		Counters.storageBlocks().forEach(counter -> add(counter, createNameableBlockEntityTable(counter)));
+		add(ModBlocks.FREEZER, createNameableBlockEntityTable(ModBlocks.FREEZER));
 		// Only the lower half drops it.
 		add(ModBlocks.FRIDGE, LootTable.lootTable().withPool(applyExplosionCondition(ModBlocks.FRIDGE, LootPool.lootPool().add(LootItem.lootTableItem(ModBlocks.FRIDGE)
 				.when(MatchBlock.blockMatches(blocks, ModBlocks.FRIDGE, StatePropertiesPredicate.Builder.properties().hasProperty(FridgeBlock.HALF, DoubleBlockHalf.LOWER)))

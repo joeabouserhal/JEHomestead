@@ -1,0 +1,205 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#front",
+		"front": "jehomestead:block/chest_freezer_front_left",
+		"lid": "jehomestead:block/chest_freezer_lid_left",
+		"lid_inside": "jehomestead:block/chest_freezer_lid_inside_left",
+		"metal": "minecraft:block/iron_block",
+		"seal": "jehomestead:block/fridge_door_inside_top",
+		"side": "jehomestead:block/fridge_side_bottom"
+	},
+	"elements": [
+		{
+			"name": "lid",
+			"from": [
+				0,
+				11,
+				1
+			],
+			"to": [
+				16,
+				14,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						16,
+						5
+					],
+					"texture": "#front"
+				},
+				"south": {
+					"uv": [
+						0,
+						2,
+						16,
+						5
+					],
+					"texture": "#side"
+				},
+				"west": {
+					"uv": [
+						1,
+						2,
+						16,
+						5
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						16,
+						16
+					],
+					"texture": "#lid"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						15
+					],
+					"texture": "#lid_inside"
+				}
+			}
+		},
+		{
+			"name": "seal",
+			"from": [
+				0.1,
+				10.5,
+				1.1
+			],
+			"to": [
+				16,
+				11,
+				15.9
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						15.9,
+						0.5
+					],
+					"texture": "#seal"
+				},
+				"south": {
+					"uv": [
+						0.1,
+						0,
+						16,
+						0.5
+					],
+					"texture": "#seal"
+				},
+				"west": {
+					"uv": [
+						1.1,
+						0,
+						15.9,
+						0.5
+					],
+					"texture": "#seal"
+				},
+				"down": {
+					"uv": [
+						0.1,
+						0.1,
+						16,
+						14.9
+					],
+					"texture": "#lid_inside"
+				}
+			}
+		},
+		{
+			"name": "handle",
+			"from": [
+				12,
+				12,
+				0
+			],
+			"to": [
+				16,
+				13,
+				1
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						8,
+						5
+					],
+					"texture": "#metal"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						8,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						8,
+						5
+					],
+					"texture": "#metal"
+				}
+			}
+		}
+	]
+}

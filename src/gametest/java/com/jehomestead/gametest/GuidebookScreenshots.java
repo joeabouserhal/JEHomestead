@@ -64,7 +64,7 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_" + item.toString().split(":")[1]);
 		}
 
-		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors(), ModBlocks.FRIDGE)) {
+		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors(), ModBlocks.FRIDGE, ModBlocks.FREEZER)) {
 			show(context, book -> book.book().pageOf(counter.asItem()));
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.BLOCK.getKey(counter).getPath());
 		}

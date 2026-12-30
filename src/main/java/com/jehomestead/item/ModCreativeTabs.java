@@ -49,6 +49,7 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.BLENDER_ITEM);
 					output.accept(ModBlocks.PLATE_ITEM);
 					output.accept(ModBlocks.FRIDGE_ITEM);
+					output.accept(ModBlocks.FREEZER_ITEM);
 					Counters.blocks().forEach(output::accept);
 				})
 				.build());

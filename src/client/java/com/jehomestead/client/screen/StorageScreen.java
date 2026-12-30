@@ -20,6 +20,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private static final Identifier DRAWERS = JEHomestead.id("textures/gui/container/counter_with_drawers.png");
 	private static final Identifier DOORS = JEHomestead.id("textures/gui/container/counter_with_doors.png");
 	private static final Identifier FRIDGE = JEHomestead.id("textures/gui/container/fridge.png");
+	private static final Identifier FREEZER = JEHomestead.id("textures/gui/container/chest_freezer.png");
+	private static final Identifier LARGE_FREEZER = JEHomestead.id("textures/gui/container/large_chest_freezer.png");
 	/** The upper edge of a chest's screen, and where the inventory starts in it. */
 	private static final int CHEST_EDGE = 4;
 	private static final int CHEST_INVENTORY = 126;
@@ -31,15 +33,17 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private static final int LIGHT_TEXT = 0xFFF4F4F4;
 
 	private final StorageLayout layout;
-	/** Which wood to draw. Not used for the fridge. */
+	/** Which wood to draw. Not used for the fridge and the freezer. */
 	private final Counters.Counter counter;
+	private final int titleColor;
 
 	public StorageScreen(StorageMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, menu.getLayout().width(), menu.getLayout().height());
 		layout = menu.getLayout();
-		counter = Counters.ALL.stream().filter(entry -> entry.blocks().anyMatch(block -> block == menu.getBlock())).findFirst().orElse(Counters.ALL.getFirst());
+		counter = Counters.ALL.stream().filter(entry -> entry.blocks().anyMatch(block -> block == menu.getBlock())).findFirst().orElse(null);
+		titleColor = counter != null && isDark(counter.strippedLog()) ? LIGHT_TEXT : DARK_TEXT;
 		titleLabelX = layout.inventoryLeft() + 8;
-		titleLabelY = 4;
+		titleLabelY = layout == StorageLayout.LARGE_FREEZER ? 3 : 4;
 		inventoryLabelX = layout.inventoryLeft() + 8;
 		inventoryLabelY = layout.inventoryTop() + 6;
 	}
@@ -62,6 +66,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 				overlay(graphics, DOORS, bottom);
 			}
 			case FRIDGE -> overlay(graphics, FRIDGE, bottom);
+			case FREEZER -> overlay(graphics, FREEZER, bottom);
+			case LARGE_FREEZER -> overlay(graphics, LARGE_FREEZER, bottom);
 		}
 
 		int x = leftPos + layout.inventoryLeft();
@@ -89,7 +95,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics) {
-		graphics.text(font, title, titleLabelX, titleLabelY, layout != StorageLayout.FRIDGE && isDark(counter.strippedLog()) ? LIGHT_TEXT : DARK_TEXT, false);
+		graphics.text(font, title, titleLabelX, titleLabelY, titleColor, false);
 		graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, VANILLA_TEXT, false);
 	}
 

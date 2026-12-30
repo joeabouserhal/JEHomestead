@@ -22,7 +22,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +31,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 /** What is in a {@link StorageBlock}. It stays open while a player looks inside, like vanilla's barrel. */
-public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<Block> {
+public class CabinetBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, ExtendedMenuProvider<StorageMenu.Data> {
 	private NonNullList<ItemStack> items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 	private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
 		@Override
@@ -139,13 +138,16 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new StorageMenu(containerId, inventory, this, getBlockState().getBlock());
+		return new StorageMenu(containerId, inventory, this, data());
 	}
 
-	/** Tells the client which furniture to draw. */
 	@Override
-	public Block getScreenOpeningData(ServerPlayer player) {
-		return getBlockState().getBlock();
+	public StorageMenu.Data getScreenOpeningData(ServerPlayer player) {
+		return data();
+	}
+
+	private StorageMenu.Data data() {
+		return new StorageMenu.Data(getBlockState().getBlock(), ((StorageBlock) getBlockState().getBlock()).layout());
 	}
 
 	@Override

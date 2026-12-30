@@ -35,7 +35,9 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModModelProvider extends FabricModelProvider {
@@ -77,6 +79,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 		Counters.ALL.forEach(counter -> counter(generators, counter));
 		fridge(generators);
+		freezer(generators);
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
 		ModPlants.FRUITS.forEach(fruit -> {
 			fruitLeaves(generators, fruit);
@@ -101,6 +104,17 @@ public class ModModelProvider extends FabricModelProvider {
 						ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE, (half == DoubleBlockHalf.LOWER ? "_bottom" : "_top") + (open ? "_open" : "")))))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 		generators.itemModelOutput.accept(ModBlocks.FRIDGE_ITEM, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE)));
+	}
+
+	/** Made in Blockbench too: tools/chest_freezer. The lid is drawn by FreezerRenderer, except on the item. */
+	private static void freezer(BlockModelGenerators generators) {
+		Identifier body = ModelLocationUtils.getModelLocation(ModBlocks.FREEZER);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FREEZER)
+				.with(PropertyDispatch.initial(ChestBlock.TYPE).generate(type -> BlockModelGenerators.plainVariant(
+						type == ChestType.SINGLE ? body : body.withSuffix("_" + type.getSerializedName()))))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		generators.itemModelOutput.accept(ModBlocks.FREEZER_ITEM,
+				ItemModelUtils.composite(ItemModelUtils.plainModel(body), ItemModelUtils.plainModel(body.withSuffix("_lid"))));
 	}
 
 	/** The shapes are made in Blockbench: tools/counters. All of them use vanilla's own textures of the wood. */

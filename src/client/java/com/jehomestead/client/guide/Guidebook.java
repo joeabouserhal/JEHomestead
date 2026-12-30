@@ -83,7 +83,7 @@ public final class Guidebook {
 		GuidebookPage contents = newPage();
 
 		List<Map.Entry<CraftingRecipe, ItemStack>> crafting = results(recipes, CraftingRecipe.class);
-		List<Item> furniture = Stream.concat(Counters.blocks(), Stream.of(ModBlocks.FRIDGE)).map(Block::asItem).toList();
+		List<Item> furniture = Stream.concat(Counters.blocks(), Stream.of(ModBlocks.FRIDGE, ModBlocks.FREEZER)).map(Block::asItem).toList();
 
 		chapter(chapters, "crafting", () -> crafting(crafting.stream().filter(entry -> !furniture.contains(entry.getValue().getItem())).toList()));
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
@@ -201,6 +201,7 @@ public final class Guidebook {
 		kinds.put(Component.translatable(KEY + "counter_with_drawers"), Counters.ALL.stream().map(Counters.Counter::drawers).toList());
 		kinds.put(Component.translatable(KEY + "counter_with_doors"), Counters.ALL.stream().map(Counters.Counter::doors).toList());
 		kinds.put(ModBlocks.FRIDGE.getName(), List.of(ModBlocks.FRIDGE));
+		kinds.put(ModBlocks.FREEZER.getName(), List.of(ModBlocks.FREEZER));
 		GuidebookPage page = null;
 		int shown = 0;
 

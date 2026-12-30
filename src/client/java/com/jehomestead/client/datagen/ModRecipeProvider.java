@@ -79,7 +79,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			sweets();
 			kitchen();
 			counters();
-			fridge();
+			coldStorage();
 			drinks();
 		}
 
@@ -531,12 +531,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			}
 		}
 
-		private void fridge() {
+		private void coldStorage() {
+			Ingredient cold = Ingredient.of(Items.SNOW_BLOCK, Items.ICE);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.FRIDGE)
 					.define('I', Items.IRON_INGOT)
 					.define('C', Items.CHEST)
-					.define('S', Ingredient.of(Items.SNOW_BLOCK, Items.ICE))
+					.define('S', cold)
 					.pattern("ICI")
+					.pattern("ISI")
+					.pattern("ICI")
+					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+					.save(output);
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.FREEZER)
+					.define('I', Items.IRON_INGOT)
+					.define('C', Items.CHEST)
+					.define('S', cold)
 					.pattern("ISI")
 					.pattern("ICI")
 					.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))

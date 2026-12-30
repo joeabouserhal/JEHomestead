@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
@@ -109,11 +108,26 @@ public final class ModBlocks {
 	public static final Item FRIDGE_ITEM = Registry.register(BuiltInRegistries.ITEM, FRIDGE_ITEM_KEY,
 			new DoubleHighBlockItem(FRIDGE, new Item.Properties().setId(FRIDGE_ITEM_KEY).useBlockDescriptionPrefix()));
 
+	private static final ResourceKey<Block> FREEZER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("chest_freezer"));
+	private static final ResourceKey<Item> FREEZER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("chest_freezer"));
+
+	public static final FreezerBlock FREEZER = Registry.register(BuiltInRegistries.BLOCK, FREEZER_KEY, new FreezerBlock(BlockBehaviour.Properties.of()
+			.setId(FREEZER_KEY)
+			.mapColor(MapColor.QUARTZ)
+			.sound(BlockSoundSets.METAL)
+			.strength(2.5F)));
+
+	public static final Item FREEZER_ITEM = Registry.register(BuiltInRegistries.ITEM, FREEZER_ITEM_KEY,
+			new BlockItem(FREEZER, new Item.Properties().setId(FREEZER_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<FreezerBlockEntity> FREEZER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("chest_freezer"), FabricBlockEntityTypeBuilder.create(FreezerBlockEntity::new, FREEZER).build());
+
 	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.concat(Counters.storageBlocks(), Stream.of(FRIDGE)).toArray(Block[]::new)).build());
 
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
-			new ExtendedMenuType<>(StorageMenu::new, ByteBufCodecs.registry(Registries.BLOCK)));
+			new ExtendedMenuType<>(StorageMenu::new, StorageMenu.Data.CODEC));
 
 	private ModBlocks() {
 	}
