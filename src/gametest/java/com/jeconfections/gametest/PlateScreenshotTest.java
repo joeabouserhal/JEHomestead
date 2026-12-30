@@ -64,6 +64,17 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 
 			view(context, world, "0.5 -59.0 1.4 180 50", "placed");
 
+			clear(server);
+			List<String> drinks = List.of("orange_juice", "apple_juice", "pear_juice", "cherry_juice", "plum_juice", "melon_juice",
+					"sweet_berry_juice", "glow_berry_juice", "banana_smoothie", "tropical_smoothie",
+					"berry_smoothie", "orchard_smoothie", "mixed_fruit_smoothie");
+
+			for (int i = 0; i < drinks.size(); i++) {
+				server.runCommand("setblock " + (i % 5 - 2) + " -59 " + (i / 5 - 2) + " jeconfections:placed_jar{food:{id:\"jeconfections:" + drinks.get(i) + "\",count:1}}");
+			}
+
+			view(context, world, "0.5 -59.0 1.4 180 50", "drinks");
+
 			// The same food should be turned a quarter further on each plate.
 			clear(server);
 			List<String> directions = List.of("north", "east", "south", "west");

@@ -34,9 +34,9 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEConfections.MOD_ID))
 				.count();
-		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 1 drink,
+		// 9 ingredients, 13 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 23 meals, 9 sweets, 13 drinks,
 		// 10 cuts, plate, cutting board, knife and blender
-		helper.assertValueEqual(count, 107L, "number of JEConfections recipes");
+		helper.assertValueEqual(count, 119L, "number of JEConfections recipes");
 		helper.succeed();
 	}
 
@@ -198,6 +198,18 @@ public class RecipeGameTests {
 				Map.entry(ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PLUM_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.ORANGE_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.APPLE_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.PEAR_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.CHERRY_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.PLUM_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.MELON_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.SWEET_BERRY_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.GLOW_BERRY_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.BANANA_SMOOTHIE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.TROPICAL_SMOOTHIE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.BERRY_SMOOTHIE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.ORCHARD_SMOOTHIE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PUMPKIN_SOUP, Items.BOWL),
 				Map.entry(ModItems.TOMATO_SOUP, Items.BOWL),
 				Map.entry(ModItems.GARDEN_SALAD, Items.BOWL),

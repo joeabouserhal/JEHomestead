@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "jeconfections:sweet_berry_juice"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "minecraft:melon_slice"
+  ],
+  "result": {
+    "id": "jeconfections:melon_juice"
+  }
+}

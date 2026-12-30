@@ -13,6 +13,7 @@ Keep the shapes simple: a few rounded parts each, with details nearly flush.
 The models can also be opened and edited in Blockbench as Java block models.
 Rebuilding a food replaces such edits.
 """
+import kitchen_art as kitchen
 import contextlib
 import json
 import math
@@ -1368,14 +1369,26 @@ def plum_jam(m):
     jam_jar(m, "plum_jam", "plum_shine")
 
 
-@food("jeconfections", "orange_juice", folder="placed")
-def orange_juice(m):
-    with m.at(yaw=20):
-        m.box("bottle_glass", 5, 0.4, 5)
-        m.box("orange_juice", 5, 3, 5, y=0.4)
-        m.box("bottle_glass", 5, 0.5, 5, y=3.4)
-        m.box("bottle_glass", 2.4, 1.6, 2.4, y=3.9)
-        m.box("cork", 1.9, 0.8, 1.9, y=5.5)
+def drink(name, smoothie):
+    """The same bottle for every drink. Smoothies have layers in two colors."""
+    def bottle(m):
+        with m.at(yaw=20):
+            m.box("bottle_glass", 5, 0.4, 5)
+            layers = ((name, 1), (name + "_swirl", 0.5), (name, 0.7), (name + "_swirl", 0.4), (name, 0.4)) if smoothie else ((name, 3),)
+            y = 0.4
+            for surface, height in layers:
+                m.box(surface, 5, height, 5, y=y)
+                y += height
+            m.box("bottle_glass", 5, 0.5, 5, y=3.4)
+            m.box("bottle_glass", 2.4, 1.6, 2.4, y=3.9)
+            m.box("cork", 1.9, 0.8, 1.9, y=5.5)
+    food("jeconfections", name, folder="placed")(bottle)
+
+
+for juice in kitchen.JUICES:
+    drink(juice, False)
+for smoothie in kitchen.SMOOTHIES:
+    drink(smoothie, True)
 
 
 # --- Dishes with cuts of meat ------------------------------------------------

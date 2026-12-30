@@ -138,11 +138,21 @@ public final class ModItems {
 	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()
 			.food(ModFoods.MELON_POPSICLE)
 			.usingConvertsTo(Items.STICK));
-	public static final Item ORANGE_JUICE = register("orange_juice", new Item.Properties()
-			.food(ModFoods.ORANGE_JUICE, Consumables.defaultDrink().build())
-			.craftRemainder(Items.GLASS_BOTTLE)
-			.usingConvertsTo(Items.GLASS_BOTTLE)
-			.stacksTo(16));
+
+	// Drinks, made in a blender
+	public static final Item ORANGE_JUICE = registerDrink("orange_juice", ModFoods.ORANGE_JUICE);
+	public static final Item APPLE_JUICE = registerDrink("apple_juice", ModFoods.APPLE_JUICE);
+	public static final Item PEAR_JUICE = registerDrink("pear_juice", ModFoods.PEAR_JUICE);
+	public static final Item CHERRY_JUICE = registerDrink("cherry_juice", ModFoods.CHERRY_JUICE);
+	public static final Item PLUM_JUICE = registerDrink("plum_juice", ModFoods.PLUM_JUICE);
+	public static final Item MELON_JUICE = registerDrink("melon_juice", ModFoods.MELON_JUICE);
+	public static final Item SWEET_BERRY_JUICE = registerDrink("sweet_berry_juice", ModFoods.SWEET_BERRY_JUICE);
+	public static final Item GLOW_BERRY_JUICE = registerDrink("glow_berry_juice", ModFoods.GLOW_BERRY_JUICE);
+	public static final Item BANANA_SMOOTHIE = registerDrink("banana_smoothie", ModFoods.BANANA_SMOOTHIE);
+	public static final Item TROPICAL_SMOOTHIE = registerDrink("tropical_smoothie", ModFoods.TROPICAL_SMOOTHIE);
+	public static final Item BERRY_SMOOTHIE = registerDrink("berry_smoothie", ModFoods.BERRY_SMOOTHIE);
+	public static final Item ORCHARD_SMOOTHIE = registerDrink("orchard_smoothie", ModFoods.ORCHARD_SMOOTHIE);
+	public static final Item MIXED_FRUIT_SMOOTHIE = registerDrink("mixed_fruit_smoothie", ModFoods.MIXED_FRUIT_SMOOTHIE);
 
 	/** Cuts food on a cutting board. */
 	public static final Item KNIFE = create("knife", new Item.Properties()
@@ -176,6 +186,14 @@ public final class ModItems {
 	private static Item registerJam(String name, FoodProperties food) {
 		return register(name, new Item.Properties()
 				.food(food)
+				.craftRemainder(Items.GLASS_BOTTLE)
+				.usingConvertsTo(Items.GLASS_BOTTLE)
+				.stacksTo(16));
+	}
+
+	private static Item registerDrink(String name, FoodProperties food) {
+		return register(name, new Item.Properties()
+				.food(food, Consumables.defaultDrink().build())
 				.craftRemainder(Items.GLASS_BOTTLE)
 				.usingConvertsTo(Items.GLASS_BOTTLE)
 				.stacksTo(16));

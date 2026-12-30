@@ -1,6 +1,7 @@
 package com.jeconfections.gametest;
 
 import java.util.List;
+import java.util.Map;
 
 import com.jeconfections.block.BlenderBlock;
 import com.jeconfections.block.BlenderBlockEntity;
@@ -34,6 +35,21 @@ public class BlenderGameTests {
 	private static final int BOTTLE = BlenderBlockEntity.BOTTLE;
 	private static final int RESULT = BlenderBlockEntity.RESULT;
 	private static final int TIME = BlenderBlockEntity.BLENDING_TIME;
+
+	private static final Map<Item, List<Item>> DRINKS = Map.ofEntries(
+			Map.entry(ModItems.ORANGE_JUICE, List.of(ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE)),
+			Map.entry(ModItems.APPLE_JUICE, List.of(Items.APPLE, Items.APPLE, Items.APPLE)),
+			Map.entry(ModItems.PEAR_JUICE, List.of(ModItems.PEAR, ModItems.PEAR, ModItems.PEAR)),
+			Map.entry(ModItems.CHERRY_JUICE, List.of(ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES)),
+			Map.entry(ModItems.PLUM_JUICE, List.of(ModItems.PLUM, ModItems.PLUM, ModItems.PLUM)),
+			Map.entry(ModItems.MELON_JUICE, List.of(Items.MELON_SLICE, Items.MELON_SLICE, Items.MELON_SLICE)),
+			Map.entry(ModItems.SWEET_BERRY_JUICE, List.of(Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.SWEET_BERRIES)),
+			Map.entry(ModItems.GLOW_BERRY_JUICE, List.of(Items.GLOW_BERRIES, Items.GLOW_BERRIES, Items.GLOW_BERRIES)),
+			Map.entry(ModItems.BANANA_SMOOTHIE, List.of(ModItems.BANANA, ModItems.BANANA, ModItems.BANANA)),
+			Map.entry(ModItems.TROPICAL_SMOOTHIE, List.of(ModItems.ORANGE, ModItems.BANANA, Items.MELON_SLICE)),
+			Map.entry(ModItems.BERRY_SMOOTHIE, List.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES, ModItems.CHERRIES)),
+			Map.entry(ModItems.ORCHARD_SMOOTHIE, List.of(Items.APPLE, ModItems.PEAR, ModItems.PLUM)),
+			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, List.of(ModItems.ORANGE, Items.APPLE, ModItems.ORANGE)));
 
 	/** Lets the game itself run the blender. */
 	@GameTest(maxTicks = 260)
@@ -130,6 +146,53 @@ public class BlenderGameTests {
 		right.forEach(fruit -> helper.assertTrue(recipe.matches(input(fruit), helper.getLevel()), fruit + " should fit"));
 		wrong.forEach(fruit -> helper.assertTrue(!recipe.matches(input(fruit), helper.getLevel()), fruit + " should not fit"));
 		helper.succeed();
+	}
+
+	/** Blends every drink, with the fruit in another order than in its recipe. */
+	@GameTest
+	public void blendsEveryDrink(GameTestHelper helper) {
+		BlenderBlockEntity blender = place(helper);
+		DRINKS.forEach((drink, fruit) -> {
+			for (int slot = 0; slot < BlenderBlockEntity.FRUITS; slot++) {
+				blender.setItem(slot, new ItemStack(fruit.get((slot + 2) % 3)));
+			}
+
+			blender.setItem(BOTTLE, new ItemStack(Items.GLASS_BOTTLE));
+			run(helper, blender, TIME);
+			assertStack(helper, blender, RESULT, drink, 1);
+			blender.setItem(RESULT, ItemStack.EMPTY);
+			helper.assertTrue(blender.isEmpty(), "something is left after making " + drink);
+		});
+		helper.succeed();
+	}
+
+	/** Tries all 729 mixes. Those that aren't in a recipe of their own give the mixed smoothie. */
+	@GameTest
+	public void everyMixMakesADrink(GameTestHelper helper) {
+		List<Item> fruits = List.of(Items.APPLE, ModItems.PEAR, ModItems.CHERRIES, ModItems.PLUM, ModItems.ORANGE, ModItems.BANANA,
+				Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES);
+
+		for (Item first : fruits) {
+			for (Item second : fruits) {
+				for (Item third : fruits) {
+					List<Item> mix = List.of(first, second, third);
+					Item expected = DRINKS.entrySet().stream()
+							.filter(entry -> sorted(entry.getValue()).equals(sorted(mix)))
+							.map(Map.Entry::getKey)
+							.findFirst().orElse(ModItems.MIXED_FRUIT_SMOOTHIE);
+					ItemStack drink = BlendingRecipe.find(helper.getLevel(), input(mix))
+							.orElseThrow(() -> helper.assertionException("no drink from " + mix))
+							.assemble(input(mix));
+					helper.assertTrue(drink.is(expected) && drink.getCount() == 1, mix + " gave " + drink);
+				}
+			}
+		}
+
+		helper.succeed();
+	}
+
+	private static List<String> sorted(List<Item> fruit) {
+		return fruit.stream().map(Item::getDescriptionId).sorted().toList();
 	}
 
 	/** Oranges from above, bottles from the side, juice out below. */

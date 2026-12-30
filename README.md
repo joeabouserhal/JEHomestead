@@ -2,7 +2,7 @@
 
 A cooking mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 71 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 83 foods and ingredients: sandwiches, toasts, potato dishes, dairy, fish and meat meals, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Cutting board
 
@@ -12,7 +12,14 @@ Data packs can add more with recipes of the type `jeconfections:cutting` (`ingre
 
 ## Blender
 
-Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. For now it makes Orange Juice, from three oranges. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
+Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
+
+- **Juices:** three oranges, apples, pears, cherries, plums, melon slices, sweet berries or glow berries.
+- **Banana Smoothie:** three bananas.
+- **Tropical Smoothie:** orange, banana and melon slice.
+- **Berry Smoothie:** sweet berries, glow berries and cherries.
+- **Orchard Smoothie:** apple, pear and plum.
+- **Mixed Fruit Smoothie:** any other three of these fruits.
 
 Hoppers put fruit in from above and bottles in from the sides, and take drinks out below. Comparators show how full it is.
 

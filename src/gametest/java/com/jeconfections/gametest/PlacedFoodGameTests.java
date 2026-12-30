@@ -46,7 +46,19 @@ public class PlacedFoodGameTests {
 			Map.entry(ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.NETHER_WART_JAM, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.PLUM_JAM, ModBlocks.PLACED_JAR),
-			Map.entry(ModItems.ORANGE_JUICE, ModBlocks.PLACED_JAR));
+			Map.entry(ModItems.ORANGE_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.APPLE_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.PEAR_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.CHERRY_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.PLUM_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.MELON_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.SWEET_BERRY_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.GLOW_BERRY_JUICE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.BANANA_SMOOTHIE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.TROPICAL_SMOOTHIE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.BERRY_SMOOTHIE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.ORCHARD_SMOOTHIE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, ModBlocks.PLACED_JAR));
 
 	private static final BlockPos FLOOR = new BlockPos(3, 1, 3);
 	private static final BlockPos ABOVE = FLOOR.above();

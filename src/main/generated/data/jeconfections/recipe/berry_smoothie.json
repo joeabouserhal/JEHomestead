@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "jeconfections:cherries"
+  ],
+  "result": {
+    "id": "jeconfections:berry_smoothie"
+  }
+}

@@ -30,6 +30,10 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			ModItems.RAW_MUTTON_CHOP, ModItems.RAW_RABBIT_LEG);
 	private static final List<Item> COOKED_CUTS = List.of(ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP,
 			ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG);
+	private static final List<Item> JUICES = List.of(ModItems.ORANGE_JUICE, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE, ModItems.CHERRY_JUICE,
+			ModItems.PLUM_JUICE, ModItems.MELON_JUICE, ModItems.SWEET_BERRY_JUICE, ModItems.GLOW_BERRY_JUICE);
+	private static final List<Item> SMOOTHIES = List.of(ModItems.BANANA_SMOOTHIE, ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE,
+			ModItems.ORCHARD_SMOOTHIE, ModItems.MIXED_FRUIT_SMOOTHIE);
 
 	public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
@@ -72,7 +76,8 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		});
 		ModPlants.FRUITS.forEach(fruit -> builder(BlenderBlockEntity.BLENDABLE).add(key(fruit.food())));
 		builder(BlenderBlockEntity.BLENDABLE).add(key(Items.MELON_SLICE)).add(key(Items.SWEET_BERRIES)).add(key(Items.GLOW_BERRIES));
-		builder(ConventionalItemTags.JUICE_DRINKS).add(key(ModItems.ORANGE_JUICE));
+		JUICES.forEach(juice -> builder(ConventionalItemTags.JUICE_DRINKS).add(key(juice)));
+		SMOOTHIES.forEach(smoothie -> builder(ConventionalItemTags.DRINKS).add(key(smoothie)));
 	}
 
 	private static ResourceKey<Item> key(Item item) {

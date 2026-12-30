@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "jeconfections:pear",
+    "jeconfections:pear",
+    "jeconfections:pear"
+  ],
+  "result": {
+    "id": "jeconfections:pear_juice"
+  }
+}

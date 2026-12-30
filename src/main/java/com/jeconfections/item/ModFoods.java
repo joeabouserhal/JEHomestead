@@ -101,7 +101,21 @@ public final class ModFoods {
 	public static final FoodProperties BANANA_BREAD = food(7, 0.5F);
 	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
+
+	// Drinks
 	public static final FoodProperties ORANGE_JUICE = food(8, 0.2F);
+	public static final FoodProperties APPLE_JUICE = food(10, 0.2F);
+	public static final FoodProperties PEAR_JUICE = food(10, 0.2F);
+	public static final FoodProperties CHERRY_JUICE = food(6, 0.2F);
+	public static final FoodProperties PLUM_JUICE = food(6, 0.2F);
+	public static final FoodProperties MELON_JUICE = food(6, 0.2F);
+	public static final FoodProperties SWEET_BERRY_JUICE = food(6, 0.2F);
+	public static final FoodProperties GLOW_BERRY_JUICE = food(6, 0.2F);
+	public static final FoodProperties BANANA_SMOOTHIE = food(10, 0.3F);
+	public static final FoodProperties TROPICAL_SMOOTHIE = food(9, 0.3F);
+	public static final FoodProperties BERRY_SMOOTHIE = food(6, 0.3F);
+	public static final FoodProperties ORCHARD_SMOOTHIE = food(10, 0.3F);
+	public static final FoodProperties MIXED_FRUIT_SMOOTHIE = food(7, 0.3F);
 
 	private ModFoods() {
 	}

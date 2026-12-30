@@ -1,0 +1,12 @@
+{
+  "type": "jeconfections:blending",
+  "fallback": true,
+  "ingredients": [
+    "#jeconfections:blendable",
+    "#jeconfections:blendable",
+    "#jeconfections:blendable"
+  ],
+  "result": {
+    "id": "jeconfections:mixed_fruit_smoothie"
+  }
+}

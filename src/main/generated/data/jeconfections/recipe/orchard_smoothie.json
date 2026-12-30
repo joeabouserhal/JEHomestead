@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "minecraft:apple",
+    "jeconfections:pear",
+    "jeconfections:plum"
+  ],
+  "result": {
+    "id": "jeconfections:orchard_smoothie"
+  }
+}

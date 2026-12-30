@@ -110,6 +110,18 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
+		builder.add(ModItems.APPLE_JUICE, "Apple Juice");
+		builder.add(ModItems.PEAR_JUICE, "Pear Juice");
+		builder.add(ModItems.CHERRY_JUICE, "Cherry Juice");
+		builder.add(ModItems.PLUM_JUICE, "Plum Juice");
+		builder.add(ModItems.MELON_JUICE, "Melon Juice");
+		builder.add(ModItems.SWEET_BERRY_JUICE, "Sweet Berry Juice");
+		builder.add(ModItems.GLOW_BERRY_JUICE, "Glow Berry Juice");
+		builder.add(ModItems.BANANA_SMOOTHIE, "Banana Smoothie");
+		builder.add(ModItems.TROPICAL_SMOOTHIE, "Tropical Smoothie");
+		builder.add(ModItems.BERRY_SMOOTHIE, "Berry Smoothie");
+		builder.add(ModItems.ORCHARD_SMOOTHIE, "Orchard Smoothie");
+		builder.add(ModItems.MIXED_FRUIT_SMOOTHIE, "Mixed Fruit Smoothie");
 
 		builder.add(ModItems.KNIFE, "Knife");
 		builder.add(ModBlocks.PLATE, "Plate");

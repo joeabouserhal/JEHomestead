@@ -1,9 +1,12 @@
 package com.jeconfections.client.datagen;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 import com.jeconfections.JEConfections;
+import com.jeconfections.block.BlenderBlockEntity;
 import com.jeconfections.block.ModBlocks;
 import com.jeconfections.item.ModItems;
 import com.jeconfections.recipe.BlendingRecipe;
@@ -443,11 +446,28 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		private void drinks() {
 			blend(ModItems.ORANGE_JUICE, ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE);
+			blend(ModItems.APPLE_JUICE, Items.APPLE, Items.APPLE, Items.APPLE);
+			blend(ModItems.PEAR_JUICE, ModItems.PEAR, ModItems.PEAR, ModItems.PEAR);
+			blend(ModItems.CHERRY_JUICE, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES);
+			blend(ModItems.PLUM_JUICE, ModItems.PLUM, ModItems.PLUM, ModItems.PLUM);
+			blend(ModItems.MELON_JUICE, Items.MELON_SLICE, Items.MELON_SLICE, Items.MELON_SLICE);
+			blend(ModItems.SWEET_BERRY_JUICE, Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.SWEET_BERRIES);
+			blend(ModItems.GLOW_BERRY_JUICE, Items.GLOW_BERRIES, Items.GLOW_BERRIES, Items.GLOW_BERRIES);
+			blend(ModItems.BANANA_SMOOTHIE, ModItems.BANANA, ModItems.BANANA, ModItems.BANANA);
+			blend(ModItems.TROPICAL_SMOOTHIE, ModItems.ORANGE, ModItems.BANANA, Items.MELON_SLICE);
+			blend(ModItems.BERRY_SMOOTHIE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, ModItems.CHERRIES);
+			blend(ModItems.ORCHARD_SMOOTHIE, Items.APPLE, ModItems.PEAR, ModItems.PLUM);
+			// Any three fruits that don't make one of the others.
+			blend(ModItems.MIXED_FRUIT_SMOOTHIE, Collections.nCopies(BlendingRecipe.FRUITS, tag(BlenderBlockEntity.BLENDABLE)), true);
 		}
 
 		private void blend(ItemLike drink, ItemLike... fruit) {
+			blend(drink, Stream.of(fruit).map(Ingredient::of).toList(), false);
+		}
+
+		private void blend(ItemLike drink, List<Ingredient> fruit, boolean fallback) {
 			output.accept(ResourceKey.create(Registries.RECIPE, JEConfections.id(getItemName(drink))),
-					new BlendingRecipe(Stream.of(fruit).map(Ingredient::of).toList(), new ItemStackTemplate(drink.asItem()), false), null);
+					new BlendingRecipe(fruit, new ItemStackTemplate(drink.asItem()), fallback), null);
 		}
 
 		private void cook(ItemLike input, ItemLike result) {

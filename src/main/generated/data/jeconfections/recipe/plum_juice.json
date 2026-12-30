@@ -1,0 +1,11 @@
+{
+  "type": "jeconfections:blending",
+  "ingredients": [
+    "jeconfections:plum",
+    "jeconfections:plum",
+    "jeconfections:plum"
+  ],
+  "result": {
+    "id": "jeconfections:plum_juice"
+  }
+}
