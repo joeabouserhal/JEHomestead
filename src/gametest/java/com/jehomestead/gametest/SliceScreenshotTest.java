@@ -16,8 +16,12 @@ import net.minecraft.server.level.ServerPlayer;
 /** Photographs whole baked goods with every number of slices, and places, eats, cuts and picks up a pie with the real keys. */
 public class SliceScreenshotTest implements FabricClientGameTest {
 	private static final List<String> GOODS = List.of("jehomestead:apple_pie", "jehomestead:cherry_pie", "minecraft:pumpkin_pie",
-			"jehomestead:rabbit_pot_pie", "jehomestead:pizza", "jehomestead:banana_bread");
-	private static final List<String> SLICES = List.of("apple_pie", "cherry_pie", "pumpkin_pie", "rabbit_pot_pie", "pizza", "banana_bread", "cake");
+			"jehomestead:rabbit_pot_pie", "jehomestead:pizza", "jehomestead:banana_bread",
+			"jehomestead:plum_pie", "jehomestead:banana_cream_pie", "jehomestead:cornbread");
+	private static final List<String> CAKES = List.of("minecraft:cake", "jehomestead:chocolate_cake", "jehomestead:carrot_cake", "jehomestead:orange_cake", "jehomestead:berry_cheesecake");
+	private static final List<String> SLICES = List.of("apple_pie", "cherry_pie", "pumpkin_pie", "rabbit_pot_pie", "pizza", "banana_bread", "cake", "plum_pie",
+			"banana_cream_pie", "cornbread", "chocolate_cake", "carrot_cake", "orange_cake", "berry_cheesecake");
+	private static final int PER_PICTURE = 8;
 	private static final BlockPos PIE = new BlockPos(0, -59, 0);
 
 	@Override
@@ -31,34 +35,51 @@ public class SliceScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamemode spectator @p");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 
-			for (int half = 0; half < 2; half++) {
+			for (int group = 0; group < GOODS.size() / 3; group++) {
 				for (String surface : List.of("placed_good", "plate")) {
 					clear(server);
 
 					for (int row = 0; row < 3; row++) {
 						for (int taken = 0; taken < 4; taken++) {
-							set(server, taken - 2, row - 2, surface, "north", GOODS.get(half * 3 + row), taken);
+							set(server, taken - 2, row - 2, surface, "north", GOODS.get(group * 3 + row), taken);
 						}
 					}
 
-					PlateScreenshotTest.view(context, world, "0.0 -58.2 1.5 180 58", surface + "_" + (half + 1));
+					PlateScreenshotTest.view(context, world, "0.0 -58.2 1.5 180 58", surface + "_" + (group + 1));
 				}
 			}
 
-			clear(server);
+			for (String cake : CAKES) {
+				clear(server);
 
-			for (int taken = 0; taken < 7; taken++) {
-				set(server, taken % 4 - 2, taken / 4 - 1, "plate", "north", "minecraft:cake", taken);
+				for (int taken = 0; taken < 7; taken++) {
+					set(server, taken % 4 - 2, taken / 4 - 1, "plate", "north", cake, taken);
+				}
+
+				PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", cake.substring(cake.indexOf(':') + 1));
 			}
 
-			PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "cake");
+			// The big ones on a table, whole and started, with vanilla's cake for comparison.
 			clear(server);
+			server.runCommand("setblock -2 -59 -1 minecraft:cake");
+			server.runCommand("setblock -2 -59 0 minecraft:cake[bites=3]");
 
-			for (int i = 0; i < SLICES.size(); i++) {
-				set(server, i % 4 - 2, i / 4 - 1, "plate", "north", "jehomestead:" + SLICES.get(i) + "_slice", 0);
+			for (int i = 1; i < CAKES.size(); i++) {
+				set(server, i - 2, -1, "placed_good", "north", CAKES.get(i), 0);
+				set(server, i - 2, 0, "placed_good", "north", CAKES.get(i), 3);
 			}
 
-			PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "slices");
+			PlateScreenshotTest.view(context, world, "0.5 -57.9 2.2 180 48", "cakes_placed");
+
+			for (int start = 0; start < SLICES.size(); start += PER_PICTURE) {
+				clear(server);
+
+				for (int i = start; i < Math.min(start + PER_PICTURE, SLICES.size()); i++) {
+					set(server, (i - start) % 4 - 2, (i - start) / 4 - 1, "plate", "north", "jehomestead:" + SLICES.get(i) + "_slice", 0);
+				}
+
+				PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "slices_" + (start / PER_PICTURE + 1));
+			}
 
 			// A set table, with the good turned every way and vanilla's cake next to it for comparison.
 			clear(server);

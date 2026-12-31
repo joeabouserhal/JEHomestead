@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:carrot_cake"
+  ],
+  "result": {
+    "count": 7,
+    "id": "jehomestead:carrot_cake_slice"
+  }
+}

@@ -115,6 +115,10 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 		context.takeScreenshot("oven_menu_bread");
 		DiningScreenshotTest.click(context, -15, 4 + 2 * 27 + 13);
 		DiningScreenshotTest.shoot(context, 5, -20, "oven_menu_cakes");
+		// The most ingredients there are have to fit next to each other.
+		DiningScreenshotTest.click(context, 8 + 3 * 16 + 8, 17 + 9);
+		DiningScreenshotTest.shoot(context, 5, -20, "oven_menu_five_ingredients");
+		DiningScreenshotTest.click(context, 8 + 8, 17 + 9);
 		// One cake is all the milk is for, so the button must be off afterwards.
 		bake(context);
 		boolean one = context.computeOnClient(minecraft -> ((BakersOvenMenu) minecraft.player.containerMenu).getBatches() == 1

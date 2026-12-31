@@ -1174,16 +1174,71 @@ def crusted(m, crust, inside, width, height, depth, y=0, bottom=True):
     m.box(inside, width - 2 * edge, height - edge - low, depth - 2 * edge, y=y + low)
 
 
-@whole("minecraft", "cake", from_the_right, slices=7)
-def cake(m):
-    m.box("cake_sponge", 8, 2, 8)
-    crusted(m, "cake_icing", "cake_sponge", 8, 2, 8, 2, bottom=False)
+def frosted_cake(m, sponge, icing, filling=None):
+    """filling is a thin layer in the middle, which shows when it is cut."""
+    m.box(sponge, 8, 2 if filling else 2.5, 8)
+    if filling:
+        for side in (-1, 1):
+            m.box(sponge, 8, 0.5, 0.5, y=2, z=side * 3.75)
+            m.box(sponge, 0.5, 0.5, 7, side * 3.75, 2)
+        m.box(filling, 7, 0.5, 7, y=2)
+    crusted(m, icing, sponge, 8, 2, 8, 2.5, bottom=False)
     for x, drop in ((-2.5, 0.7), (0.5, 0.4), (2.75, 0.8)):
         for side in (-1, 1):
-            m.box("cake_icing", 1.5, drop + 0.3, 0.1, x * side, 2 - drop, side * 4.05)
-            m.box("cake_icing", 0.1, drop + 0.3, 1.5, side * 4.05, 2 - drop, x * side)
+            m.box(icing, 1.5, drop + 0.3, 0.1, x * side, 2.5 - drop, side * 4.05)
+            m.box(icing, 0.1, drop + 0.3, 1.5, side * 4.05, 2.5 - drop, x * side)
+
+
+@whole("minecraft", "cake", from_the_right, slices=7)
+def cake(m):
+    frosted_cake(m, "cake_sponge", "cake_icing")
     for x, z in ((-2.2, -2.2), (1.8, -2), (0, 0.2), (-2.2, 2.2), (2.3, 2)):
-        m.box("cake_cherry", 1.1, 0.3, 1.1, x, 4, z)
+        m.box("cake_cherry", 1.1, 0.3, 1.1, x, 4.5, z)
+
+
+def cake_slices():
+    """The middle of each of the seven slices, counted from the middle one, to give every slice its own topping."""
+    return [(n, n * 8 / 7) for n in range(-3, 4)]
+
+
+@whole("jehomestead", "chocolate_cake", from_the_right, slices=7, placed=1.75)
+def chocolate_cake(m):
+    frosted_cake(m, "chocolate_sponge", "chocolate_icing", "cream")
+    for n, x in cake_slices():
+        z = -2.6 if n % 2 == 0 else 2.6
+        m.box("cake_icing", 0.9, 0.4, 0.9, x, 4.5, z)
+        m.box("cake_icing", 0.5, 0.3, 0.5, x, 4.9, z)
+        m.box("chocolate", 0.9, 0.2, 1.3, x, 4.5, -z / 3)
+
+
+@whole("jehomestead", "carrot_cake", from_the_right, slices=7, placed=1.75)
+def carrot_cake(m):
+    frosted_cake(m, "carrot_sponge", "cake_icing", "cake_icing")
+    for n, x in cake_slices():
+        z = -1.8 if n % 2 == 0 else 1.6
+        m.box("carrot", 0.8, 0.4, 1.2, x, 4.5, z)
+        m.box("carrot", 0.5, 0.3, 0.7, x, 4.5, z + 0.95)
+        m.box("leaf", 0.5, 0.3, 0.6, x, 4.5, z - 0.9)
+
+
+@whole("jehomestead", "orange_cake", from_the_right, slices=7, placed=1.75)
+def orange_cake(m):
+    frosted_cake(m, "orange_sponge", "orange_icing", "orange_icing")
+    for n, x in cake_slices():
+        z = -2 if n % 2 == 0 else 2
+        m.box("orange", 0.9, 0.35, 1.3, x, 4.5, z)
+        m.box("orange", 0.5, 0.35, 2.1, x, 4.5, z)
+        m.box("orange_inside", 0.5, 0.05, 1.5, x, 4.85, z)
+
+
+@whole("jehomestead", "berry_cheesecake", from_the_right, slices=7, placed=1.75)
+def berry_cheesecake(m):
+    m.box("biscuit", 8, 0.75, 8)
+    m.box("cheesecake", 8, 2.25, 8, y=0.75)
+    m.box("berry_glaze", 7, 0.25, 7, y=3)
+    for n, x in cake_slices():
+        for z in (-2.4, 1.2) if n % 2 == 0 else (-0.8, 2.6):
+            m.box("glazed_berry", 0.8, 0.5, 0.8, max(-2.9, min(2.9, x)), 3.25, z)
 
 
 # --- Bowls, bottles and the rest ---------------------------------------------
@@ -1508,6 +1563,28 @@ def cherry_pie(m):
             m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
 
 
+@whole("jehomestead", "plum_pie", placed=1.5)
+def plum_pie(m):
+    pie(m, "plum_jam")
+    with m.at(y=1.6):
+        for n in (-2, 0, 2):
+            m.box("pastry_lid", 0.8, 0.2, 6.5 if n == 0 else 5.6, n)
+            m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
+
+
+@whole("jehomestead", "banana_cream_pie", placed=1.5)
+def banana_cream_pie(m):
+    pie(m, "banana_custard")
+    m.layer(".ccccc. ccccccc ccccccc ccccccc ccccccc ccccccc .ccccc.", {"c": "cake_icing"}, 0.5, 1.6, cell=0.9)
+    for x in (-1, 1):
+        for z in (-1, 1):
+            m.box("cake_icing", 1.1, 0.5, 1.1, x * 0.75, 2.1, z * 0.75)
+            for across, along, yaw in ((0.95, 2.5, 12), (2.5, 0.95, -12)):
+                with m.at(x * across, 2.1, z * along, yaw=yaw):
+                    m.box("banana", 1.2, 0.2, 1.2)
+                    m.box("banana_slice", 0.9, 0.05, 0.9, y=0.2)
+
+
 @whole("jehomestead", "banana_bread", from_the_right, placed=1.5)
 def banana_bread(m):
     crusted(m, "banana_bread", "banana_bread_inside", 8, 2.5, 4.5)
@@ -1769,6 +1846,14 @@ def beef_tacos(m):
     tacos(m, "beef_patty", "lettuce")
 
 
+@whole("jehomestead", "cornbread", placed=1.6)
+def cornbread(m):
+    crusted(m, "cornbread_crust", "cornbread", 8, 2.5, 8)
+    m.box("butter", 2.4, 0.4, 2.4, y=2.5)
+    for x, z in ((-2.6, -2.2), (-1.2, -3), (2.4, -2.7), (3, -1), (-3, 1.2), (-1.9, 2.8), (1.3, 2.9), (2.8, 1.9)):
+        m.box("corn", 0.6, 0.15, 0.6, x, 2.5, z)
+
+
 @whole("jehomestead", "pizza", placed=1.375)
 def pizza(m):
     m.layer("""
@@ -1815,7 +1900,8 @@ def quarter(m, build):
         build(m)
 
 
-for name, build in (("apple_pie", apple_pie), ("cherry_pie", cherry_pie), ("pumpkin_pie", pumpkin_pie), ("rabbit_pot_pie", rabbit_pot_pie), ("pizza", pizza)):
+for name, build in (("apple_pie", apple_pie), ("cherry_pie", cherry_pie), ("pumpkin_pie", pumpkin_pie), ("rabbit_pot_pie", rabbit_pot_pie), ("plum_pie", plum_pie),
+                    ("banana_cream_pie", banana_cream_pie), ("pizza", pizza), ("cornbread", cornbread)):
     food("jehomestead", name + "_slice")(functools.partial(quarter, build=build))
 
 
@@ -1823,6 +1909,16 @@ for name, build in (("apple_pie", apple_pie), ("cherry_pie", cherry_pie), ("pump
 def cake_slice(m):
     with m.at(yaw=25), m.cut([(-1.2, 1.2, -FAR, FAR)]):
         cake(m)
+
+
+def two_slices(m, build):
+    """One real slice would look lost on a plate."""
+    with m.at(yaw=25), m.at(x=4 / 7), m.cut([(-12 / 7, 4 / 7, -FAR, FAR)]):
+        build(m)
+
+
+for name, build in (("chocolate_cake", chocolate_cake), ("carrot_cake", carrot_cake), ("orange_cake", orange_cake), ("berry_cheesecake", berry_cheesecake)):
+    food("jehomestead", name + "_slice")(functools.partial(two_slices, build=build))
 
 
 @food("jehomestead", "banana_bread_slice")

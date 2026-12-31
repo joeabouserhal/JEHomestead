@@ -223,17 +223,19 @@ public class BakersOvenScreen extends AbstractContainerScreen<BakersOvenMenu> {
 		}
 
 		int width = Math.min(COST_WIDTH, COSTS_WIDTH / recipe.ingredients().size());
+		// Five in a row need every pixel.
+		int saved = width < COST_WIDTH ? 1 : 0;
 
 		for (int i = 0; i < recipe.ingredients().size(); i++) {
 			BakingRecipe.Portion portion = recipe.ingredients().get(i);
-			int x = COSTS_X + i * width;
+			int x = COSTS_X - 4 * saved + i * width;
 			int owned = minecraft.player.hasInfiniteMaterials() ? portion.count()
 					: Math.min(portion.count(), Payment.owned(minecraft.player.getInventory(), portion.ingredient()));
 			// When any of several items will do, they take turns.
 			List<ItemStack> stacks = portion.stacks();
 			ItemStack shown = stacks.get((int) (Util.getMillis() / 1000 % stacks.size())).copyWithCount(1);
 			graphics.item(shown, leftPos + x, topPos + COSTS_Y);
-			graphics.text(font, Component.literal(owned + "/" + portion.count()), leftPos + x + ITEM + 1, topPos + COSTS_Y + 5,
+			graphics.text(font, Component.literal(owned + "/" + portion.count()), leftPos + x + ITEM + 1 - saved, topPos + COSTS_Y + 5,
 					owned < portion.count() ? MISSING : ENOUGH, false);
 
 			if (isHovering(x, COSTS_Y, ITEM, ITEM, graphics.mouseX(), graphics.mouseY())) {

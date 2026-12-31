@@ -1,0 +1,23 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pie_crust"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:banana"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:banana_cream_pie"
+  },
+  "tab": "pies"
+}

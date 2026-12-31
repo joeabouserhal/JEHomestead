@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plum_pie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:plum_pie"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:plum_pie_slice"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plum_pie"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:plum_pie_slice"
+    ]
+  }
+}

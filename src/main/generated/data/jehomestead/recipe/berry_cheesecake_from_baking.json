@@ -1,0 +1,28 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:cheese"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "count": 3,
+      "ingredient": "minecraft:sweet_berries"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:berry_cheesecake"
+  },
+  "tab": "cakes"
+}

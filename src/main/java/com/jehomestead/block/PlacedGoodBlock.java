@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A pie, pizza or loaf standing on its own. It gets smaller with every slice. */
+/** A pie, pizza, cake or loaf standing on its own. It gets smaller with every slice. */
 public class PlacedGoodBlock extends PlacedFoodBlock {
 	/** By how many slices are left, starting with one. */
 	private static final Map<Sliceable.Form, List<Map<Direction, VoxelShape>>> SHAPES = new EnumMap<>(Sliceable.Form.class);
@@ -28,7 +28,7 @@ public class PlacedGoodBlock extends PlacedFoodBlock {
 				List<Map<Direction, VoxelShape>> shapes = new ArrayList<>();
 
 				for (int left = 1; left <= good.slices(); left++) {
-					shapes.add(Shapes.rotateHorizontal(form.isRound() ? quarters(left, form.height()) : loaf((double) left / good.slices(), form.height())));
+					shapes.add(Shapes.rotateHorizontal(form.isQuartered() ? quarters(left, form.height()) : fromTheRight((double) left / good.slices(), form)));
 				}
 
 				return shapes;
@@ -48,8 +48,9 @@ public class PlacedGoodBlock extends PlacedFoodBlock {
 		return left > 3 ? Shapes.or(shape, Block.box(8, 0, 8, 14.5, height, 14.5)) : shape;
 	}
 
-	private static VoxelShape loaf(double part, int height) {
-		return Block.box(2, 0, 4.5, 2 + 12 * part, height, 11.5);
+	private static VoxelShape fromTheRight(double part, Sliceable.Form form) {
+		double west = 8 - form.width() / 2.0;
+		return Block.box(west, 0, 8 - form.depth() / 2.0, west + form.width() * part, form.height(), 8 + form.depth() / 2.0);
 	}
 
 	@Override

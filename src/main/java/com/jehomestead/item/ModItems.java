@@ -161,7 +161,19 @@ public final class ModItems {
 	public static final Item CHERRY_PIE = registerWhole("cherry_pie");
 	public static final Item CHERRY_PIE_SLICE = registerFood("cherry_pie_slice", ModFoods.CHERRY_PIE_SLICE);
 	public static final Item PUMPKIN_PIE_SLICE = registerFood("pumpkin_pie_slice", ModFoods.PUMPKIN_PIE_SLICE);
+	public static final Item PLUM_PIE = registerWhole("plum_pie");
+	public static final Item PLUM_PIE_SLICE = registerFood("plum_pie_slice", ModFoods.PLUM_PIE_SLICE);
+	public static final Item BANANA_CREAM_PIE = registerWhole("banana_cream_pie");
+	public static final Item BANANA_CREAM_PIE_SLICE = registerFood("banana_cream_pie_slice", ModFoods.BANANA_CREAM_PIE_SLICE);
 	public static final Item CAKE_SLICE = registerFood("cake_slice", ModFoods.CAKE_SLICE);
+	public static final Item CHOCOLATE_CAKE = registerWhole("chocolate_cake");
+	public static final Item CHOCOLATE_CAKE_SLICE = registerFood("chocolate_cake_slice", ModFoods.CHOCOLATE_CAKE_SLICE);
+	public static final Item CARROT_CAKE = registerWhole("carrot_cake");
+	public static final Item CARROT_CAKE_SLICE = registerFood("carrot_cake_slice", ModFoods.CARROT_CAKE_SLICE);
+	public static final Item ORANGE_CAKE = registerWhole("orange_cake");
+	public static final Item ORANGE_CAKE_SLICE = registerFood("orange_cake_slice", ModFoods.ORANGE_CAKE_SLICE);
+	public static final Item BERRY_CHEESECAKE = registerWhole("berry_cheesecake");
+	public static final Item BERRY_CHEESECAKE_SLICE = registerFood("berry_cheesecake_slice", ModFoods.BERRY_CHEESECAKE_SLICE);
 	public static final Item CHORUS_TART = register("chorus_tart", new Item.Properties()
 			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
 	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
@@ -171,6 +183,8 @@ public final class ModItems {
 			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));
 	public static final Item BANANA_BREAD = registerWhole("banana_bread");
 	public static final Item BANANA_BREAD_SLICE = registerFood("banana_bread_slice", ModFoods.BANANA_BREAD_SLICE);
+	public static final Item CORNBREAD = registerWhole("cornbread");
+	public static final Item CORNBREAD_SLICE = registerFood("cornbread_slice", ModFoods.CORNBREAD_SLICE);
 	public static final Item CHOCOLATE_BAR = register("chocolate_bar", new Item.Properties()
 			.food(ModFoods.CHOCOLATE_BAR, givesEffect(MobEffects.SPEED, 10)));
 	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()

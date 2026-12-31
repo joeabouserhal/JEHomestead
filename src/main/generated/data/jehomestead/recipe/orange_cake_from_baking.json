@@ -1,0 +1,28 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:orange"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:orange_cake"
+  },
+  "tab": "cakes"
+}

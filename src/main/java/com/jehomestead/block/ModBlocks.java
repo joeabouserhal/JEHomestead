@@ -56,7 +56,7 @@ public final class ModBlocks {
 	/** Honey and jam. */
 	public static final Block PLACED_JAR = placedFood("placed_jar", Block.box(5, 0, 5, 11, 6, 11), MapColor.NONE, BlockSoundSets.GLASS);
 
-	/** Pies, pizza and loaves. */
+	/** Pies, pizza, cakes and loaves. */
 	public static final Block PLACED_GOOD = placedFood("placed_good", PlacedGoodBlock::new, MapColor.COLOR_ORANGE, BlockSoundSets.WOOL);
 
 	public static final BlockEntityType<FoodBlockEntity> PLACED_FOOD_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,

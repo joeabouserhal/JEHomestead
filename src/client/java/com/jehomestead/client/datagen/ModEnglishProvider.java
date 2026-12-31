@@ -189,7 +189,19 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHERRY_PIE, "Cherry Pie");
 		builder.add(ModItems.CHERRY_PIE_SLICE, "Slice of Cherry Pie");
 		builder.add(ModItems.PUMPKIN_PIE_SLICE, "Slice of Pumpkin Pie");
+		builder.add(ModItems.PLUM_PIE, "Plum Pie");
+		builder.add(ModItems.PLUM_PIE_SLICE, "Slice of Plum Pie");
+		builder.add(ModItems.BANANA_CREAM_PIE, "Banana Cream Pie");
+		builder.add(ModItems.BANANA_CREAM_PIE_SLICE, "Slice of Banana Cream Pie");
 		builder.add(ModItems.CAKE_SLICE, "Slice of Cake");
+		builder.add(ModItems.CHOCOLATE_CAKE, "Chocolate Cake");
+		builder.add(ModItems.CHOCOLATE_CAKE_SLICE, "Slice of Chocolate Cake");
+		builder.add(ModItems.CARROT_CAKE, "Carrot Cake");
+		builder.add(ModItems.CARROT_CAKE_SLICE, "Slice of Carrot Cake");
+		builder.add(ModItems.ORANGE_CAKE, "Orange Cake");
+		builder.add(ModItems.ORANGE_CAKE_SLICE, "Slice of Orange Cake");
+		builder.add(ModItems.BERRY_CHEESECAKE, "Berry Cheesecake");
+		builder.add(ModItems.BERRY_CHEESECAKE_SLICE, "Slice of Berry Cheesecake");
 		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
 		builder.add(ModItems.PANCAKES, "Pancakes");
 		builder.add(ModItems.RICE_PUDDING, "Rice Pudding");
@@ -197,6 +209,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
 		builder.add(ModItems.BANANA_BREAD, "Banana Bread");
 		builder.add(ModItems.BANANA_BREAD_SLICE, "Slice of Banana Bread");
+		builder.add(ModItems.CORNBREAD, "Cornbread");
+		builder.add(ModItems.CORNBREAD_SLICE, "Slice of Cornbread");
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");

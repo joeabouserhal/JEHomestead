@@ -1,0 +1,443 @@
+{
+	"textures": {
+		"food": "jehomestead:block/placed/jehomestead/cornbread_1",
+		"particle": "jehomestead:block/placed/jehomestead/cornbread_1"
+	},
+	"elements": [
+		{
+			"name": "cornbread_crust",
+			"from": [
+				1.6,
+				0.0,
+				1.6
+			],
+			"to": [
+				8.0,
+				0.8,
+				8.0
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.5,
+						4.5,
+						4.75,
+						5.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						4.75,
+						4.5,
+						8.0,
+						5.0
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						0.0,
+						0.0,
+						3.25,
+						3.25
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						3.25,
+						0.0,
+						6.5,
+						3.25
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						8.0,
+						4.5,
+						11.25,
+						5.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						11.25,
+						4.5,
+						14.5,
+						5.0
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "cornbread_crust",
+			"from": [
+				1.6,
+				3.2,
+				1.6
+			],
+			"to": [
+				8.0,
+				4.0,
+				8.0
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						5.75,
+						3.25,
+						6.25
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						3.25,
+						5.75,
+						6.5,
+						6.25
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						0.0,
+						9.75,
+						3.25
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						9.75,
+						0.0,
+						13.0,
+						3.25
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						6.5,
+						5.75,
+						9.75,
+						6.25
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						9.75,
+						5.75,
+						13.0,
+						6.25
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "cornbread_crust",
+			"from": [
+				1.6,
+				0.8,
+				1.6
+			],
+			"to": [
+				8.0,
+				3.2,
+				2.4
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						14.75,
+						3.25,
+						15.25,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						15.25,
+						3.25,
+						15.75,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						3.25,
+						3.25,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						3.25,
+						3.25,
+						6.5,
+						4.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "cornbread_crust",
+			"from": [
+				1.6,
+				0.8,
+				2.4
+			],
+			"to": [
+				2.4,
+				3.2,
+				8.0
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						6.5,
+						3.25,
+						9.25,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						4.5,
+						0.5,
+						5.75
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "cornbread",
+			"from": [
+				2.4,
+				0.8,
+				2.4
+			],
+			"to": [
+				8.0,
+				3.2,
+				8.0
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						9.25,
+						3.25,
+						12.0,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						12.0,
+						3.25,
+						14.75,
+						4.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "butter",
+			"from": [
+				6.08,
+				4.0,
+				6.08
+			],
+			"to": [
+				8.0,
+				4.64,
+				8.0
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						14.0,
+						5.75,
+						15.0,
+						6.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						15.0,
+						5.75,
+						16.0,
+						6.0
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						4.5,
+						1.5,
+						5.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						6.25,
+						1.0,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						1.0,
+						6.25,
+						2.0,
+						6.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "corn",
+			"from": [
+				3.36,
+				4.0,
+				4.0
+			],
+			"to": [
+				4.32,
+				4.24,
+				4.96
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						2.0,
+						6.25,
+						2.5,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						6.25,
+						3.0,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						13.0,
+						5.75,
+						13.5,
+						6.25
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						3.0,
+						6.25,
+						3.5,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						6.25,
+						4.0,
+						6.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "corn",
+			"from": [
+				5.6,
+				4.0,
+				2.72
+			],
+			"to": [
+				6.56,
+				4.24,
+				3.68
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						4.0,
+						6.25,
+						4.5,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						6.25,
+						5.0,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						5.75,
+						14.0,
+						6.25
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						5.0,
+						6.25,
+						5.5,
+						6.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						4.5,
+						6.25,
+						5.0,
+						6.5
+					],
+					"texture": "#food"
+				}
+			}
+		}
+	]
+}

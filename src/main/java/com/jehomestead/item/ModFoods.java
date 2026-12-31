@@ -121,14 +121,21 @@ public final class ModFoods {
 	public static final FoodProperties CHERRY_PIE_SLICE = food(2, 0.4F);
 	/** Four are worth the same as vanilla's whole pie. */
 	public static final FoodProperties PUMPKIN_PIE_SLICE = food(2, 0.3F);
-	/** The same as a bite of vanilla's cake. */
+	public static final FoodProperties PLUM_PIE_SLICE = food(2, 0.4F);
+	public static final FoodProperties BANANA_CREAM_PIE_SLICE = food(3, 0.4F);
+	/** The same as a bite of vanilla's cake. The other cakes also have seven slices. */
 	public static final FoodProperties CAKE_SLICE = food(2, 0.1F);
+	public static final FoodProperties CHOCOLATE_CAKE_SLICE = food(2, 0.3F);
+	public static final FoodProperties CARROT_CAKE_SLICE = food(3, 0.3F);
+	public static final FoodProperties ORANGE_CAKE_SLICE = food(3, 0.2F);
+	public static final FoodProperties BERRY_CHEESECAKE_SLICE = food(3, 0.3F);
 	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
 	public static final FoodProperties PANCAKES = food(7, 0.5F);
 	public static final FoodProperties RICE_PUDDING = food(7, 0.5F);
 	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
 	public static final FoodProperties BANANA_BREAD_SLICE = food(3, 0.5F);
+	public static final FoodProperties CORNBREAD_SLICE = food(3, 0.5F);
 	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
 
