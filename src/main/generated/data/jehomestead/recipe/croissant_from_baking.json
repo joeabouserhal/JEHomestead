@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:croissant"
+  },
+  "tab": "pastries"
+}

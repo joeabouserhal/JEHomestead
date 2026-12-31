@@ -178,6 +178,16 @@ public final class ModItems {
 			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
 	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
 	public static final Item RICE_PUDDING = registerBowl("rice_pudding", ModFoods.RICE_PUDDING);
+	public static final Item BAGUETTE = registerFood("baguette", ModFoods.BAGUETTE);
+	public static final Item PRETZEL = registerFood("pretzel", ModFoods.PRETZEL);
+	public static final Item CHEESE_ROLL = registerFood("cheese_roll", ModFoods.CHEESE_ROLL);
+	public static final Item JAM_COOKIE = registerFood("jam_cookie", ModFoods.JAM_COOKIE);
+	public static final Item CROISSANT = registerFood("croissant", ModFoods.CROISSANT);
+	public static final Item DOUGHNUT = registerFood("doughnut", ModFoods.DOUGHNUT);
+	public static final Item CHOCOLATE_DOUGHNUT = registerFood("chocolate_doughnut", ModFoods.CHOCOLATE_DOUGHNUT);
+	public static final Item CHERRY_CUPCAKE = registerFood("cherry_cupcake", ModFoods.CHERRY_CUPCAKE);
+	public static final Item BROWNIE = registerFood("brownie", ModFoods.BROWNIE);
+	public static final Item ECLAIR = registerFood("eclair", ModFoods.ECLAIR);
 	public static final Item HONEY_BUN = registerFood("honey_bun", ModFoods.HONEY_BUN);
 	public static final Item GLOW_BERRY_MUFFIN = register("glow_berry_muffin", new Item.Properties()
 			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));

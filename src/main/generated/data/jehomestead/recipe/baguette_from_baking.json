@@ -1,0 +1,15 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:flour"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:baguette"
+  },
+  "tab": "bread"
+}

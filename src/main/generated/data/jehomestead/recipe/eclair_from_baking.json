@@ -1,0 +1,24 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:cocoa_beans"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:eclair"
+  },
+  "tab": "pastries"
+}

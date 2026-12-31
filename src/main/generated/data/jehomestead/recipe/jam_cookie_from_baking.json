@@ -1,0 +1,25 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    },
+    {
+      "ingredient": [
+        "jehomestead:sweet_berry_jam",
+        "jehomestead:plum_jam",
+        "jehomestead:nether_wart_jam"
+      ]
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "jehomestead:jam_cookie"
+  },
+  "tab": "pastries"
+}

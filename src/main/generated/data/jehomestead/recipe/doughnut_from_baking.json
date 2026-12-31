@@ -1,0 +1,21 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:doughnut"
+  },
+  "tab": "pastries"
+}

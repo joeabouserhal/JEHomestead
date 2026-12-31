@@ -22,6 +22,9 @@ public class SliceScreenshotTest implements FabricClientGameTest {
 	private static final List<String> SLICES = List.of("apple_pie", "cherry_pie", "pumpkin_pie", "rabbit_pot_pie", "pizza", "banana_bread", "cake", "plum_pie",
 			"banana_cream_pie", "cornbread", "chocolate_cake", "carrot_cake", "orange_cake", "berry_cheesecake");
 	private static final int PER_PICTURE = 8;
+	private static final List<String> SMALL_GOODS = List.of("baguette", "pretzel", "cheese_roll", "jam_cookie", "croissant", "doughnut",
+			"chocolate_doughnut", "cherry_cupcake", "brownie", "eclair", "honey_bun", "glow_berry_muffin");
+	private static final int SMALL_PER_PICTURE = 6;
 	private static final BlockPos PIE = new BlockPos(0, -59, 0);
 
 	@Override
@@ -79,6 +82,16 @@ public class SliceScreenshotTest implements FabricClientGameTest {
 				}
 
 				PlateScreenshotTest.view(context, world, "0.0 -58.9 1.05 180 56", "slices_" + (start / PER_PICTURE + 1));
+			}
+
+			for (int start = 0; start < SMALL_GOODS.size(); start += SMALL_PER_PICTURE) {
+				clear(server);
+
+				for (int i = 0; i < SMALL_PER_PICTURE; i++) {
+					set(server, i % 3 - 1, i / 3 - 1, "plate", "north", "jehomestead:" + SMALL_GOODS.get(start + i), 0);
+				}
+
+				PlateScreenshotTest.view(context, world, "0.5 -58.9 1.05 180 56", "small_goods_" + (start / SMALL_PER_PICTURE + 1));
 			}
 
 			// A set table, with the good turned every way and vanilla's cake next to it for comparison.

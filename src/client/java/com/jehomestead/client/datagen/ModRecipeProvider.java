@@ -470,15 +470,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			Portion sugar = some(Items.SUGAR, 1);
 			Portion butter = some(ModItems.BUTTER, 1);
 			Portion crust = some(ModItems.PIE_CRUST, 1);
+			Portion milk = some(Items.MILK_BUCKET, 1);
 			bake(Tab.BREAD, Items.BREAD, 1, flour(2));
+			bake(Tab.BREAD, ModItems.BAGUETTE, 2, flour(3));
 			bake(Tab.BREAD, ModItems.BURGER_BUN, 2, flour(2), butter);
+			bake(Tab.BREAD, ModItems.PRETZEL, 2, flour(2), butter);
+			bake(Tab.BREAD, ModItems.CHEESE_ROLL, 2, flour(2), some(ModItems.CHEESE, 1));
 			bake(Tab.BREAD, ModItems.BANANA_BREAD, 1, flour(2), some(ModItems.BANANA, 2), egg, sugar);
 			bake(Tab.BREAD, ModItems.CORNBREAD, 1, flour(2), some(ModItems.CORN, 2), egg);
 			bake(Tab.BREAD, ModItems.PIZZA, 1, flour(3), some(ModItems.TOMATO_SLICES, 1), some(ModItems.CHEESE, 1));
 			bake(Tab.PASTRIES, Items.COOKIE, 10, flour(2), some(Items.COCOA_BEANS, 1));
+			bake(Tab.PASTRIES, ModItems.JAM_COOKIE, 8, flour(2), butter,
+					new Portion(Ingredient.of(ModItems.SWEET_BERRY_JAM, ModItems.PLUM_JAM, ModItems.NETHER_WART_JAM), 1));
+			bake(Tab.PASTRIES, ModItems.CROISSANT, 3, flour(3), butter);
 			bake(Tab.PASTRIES, ModItems.HONEY_BUN, 2, flour(2), some(Items.HONEY_BOTTLE, 1));
+			bake(Tab.PASTRIES, ModItems.DOUGHNUT, 3, flour(2), sugar, egg);
+			bake(Tab.PASTRIES, ModItems.CHOCOLATE_DOUGHNUT, 3, flour(2), sugar, egg, some(Items.COCOA_BEANS, 1));
 			bake(Tab.PASTRIES, ModItems.GLOW_BERRY_MUFFIN, 2, flour(2), egg, some(Items.GLOW_BERRIES, 2));
-			Portion milk = some(Items.MILK_BUCKET, 1);
+			bake(Tab.PASTRIES, ModItems.CHERRY_CUPCAKE, 2, flour(2), sugar, egg, some(ModItems.CHERRIES, 2));
+			bake(Tab.PASTRIES, ModItems.BROWNIE, 3, flour(1), some(Items.COCOA_BEANS, 2), butter, sugar);
+			bake(Tab.PASTRIES, ModItems.ECLAIR, 3, flour(2), egg, milk, some(Items.COCOA_BEANS, 1));
 			bake(Tab.CAKES, Items.CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk);
 			bake(Tab.CAKES, ModItems.CHOCOLATE_CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk, some(Items.COCOA_BEANS, 2));
 			bake(Tab.CAKES, ModItems.CARROT_CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk, some(Items.CARROT, 2));

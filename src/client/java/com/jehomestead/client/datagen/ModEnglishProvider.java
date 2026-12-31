@@ -205,6 +205,16 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
 		builder.add(ModItems.PANCAKES, "Pancakes");
 		builder.add(ModItems.RICE_PUDDING, "Rice Pudding");
+		builder.add(ModItems.BAGUETTE, "Baguette");
+		builder.add(ModItems.PRETZEL, "Pretzel");
+		builder.add(ModItems.CHEESE_ROLL, "Cheese Roll");
+		builder.add(ModItems.JAM_COOKIE, "Jam Cookie");
+		builder.add(ModItems.CROISSANT, "Croissant");
+		builder.add(ModItems.DOUGHNUT, "Doughnut");
+		builder.add(ModItems.CHOCOLATE_DOUGHNUT, "Chocolate Doughnut");
+		builder.add(ModItems.CHERRY_CUPCAKE, "Cherry Cupcake");
+		builder.add(ModItems.BROWNIE, "Brownie");
+		builder.add(ModItems.ECLAIR, "Éclair");
 		builder.add(ModItems.HONEY_BUN, "Honey Bun");
 		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
 		builder.add(ModItems.BANANA_BREAD, "Banana Bread");

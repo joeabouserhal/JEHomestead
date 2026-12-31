@@ -132,6 +132,16 @@ public final class ModFoods {
 	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
 	public static final FoodProperties PANCAKES = food(7, 0.5F);
 	public static final FoodProperties RICE_PUDDING = food(7, 0.5F);
+	public static final FoodProperties BAGUETTE = food(4, 0.6F);
+	public static final FoodProperties PRETZEL = food(4, 0.5F);
+	public static final FoodProperties CHEESE_ROLL = food(5, 0.6F);
+	public static final FoodProperties JAM_COOKIE = food(2, 0.3F);
+	public static final FoodProperties CROISSANT = food(4, 0.5F);
+	public static final FoodProperties DOUGHNUT = food(3, 0.3F);
+	public static final FoodProperties CHOCOLATE_DOUGHNUT = food(4, 0.3F);
+	public static final FoodProperties CHERRY_CUPCAKE = food(5, 0.3F);
+	public static final FoodProperties BROWNIE = food(4, 0.3F);
+	public static final FoodProperties ECLAIR = food(5, 0.3F);
 	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
 	public static final FoodProperties BANANA_BREAD_SLICE = food(3, 0.5F);

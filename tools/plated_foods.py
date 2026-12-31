@@ -402,6 +402,48 @@ def bread(m):
             m.box("bread_crumb", 0.8, 0.2, 3, x, 2.9, yaw=-25)
 
 
+@food("jehomestead", "baguette")
+def baguette(m):
+    with m.at(yaw=28):
+        m.box("baguette_crust", 10, 1.8, 2.8)
+        m.box("baguette_crust", 11, 1.2, 2, y=0.3)
+        m.box("baguette_crust", 9.5, 0.5, 2, y=1.8)
+        for x in (-3.6, -1.8, 0, 1.8, 3.6):
+            m.box("bread_crumb", 1.5, 0.2, 0.6, x, 2.2, yaw=35)
+
+
+@food("jehomestead", "pretzel")
+def pretzel(m):
+    with m.at(yaw=12):
+        m.layer("""
+            ..pppp..pppp..
+            .pppppppppppp.
+            ppp..pppp..ppp
+            pp....pp....pp
+            pp....pp....pp
+            pp...pppp...pp
+            pp..pp..pp..pp
+            pppppp..pppppp
+            .ppppp..ppppp.
+            ..pppppppppp..
+            ...pppppppp...""", {"p": "pretzel_crust"}, 1.1, cell=0.62)
+        for side in (-1, 1):
+            m.box("pretzel_crust", 1.1, 0.5, 2.6, side * 1.5, 1, 1.3, yaw=side * 30)
+            for x, z in ((3.7, -0.5), (3.3, 1.9), (2.2, -2.8), (0.5, -1.4), (1.2, 2.8)):
+                m.box("salt", 0.4, 0.2, 0.4, side * x, 1.1, z + side * 0.3)
+
+
+@food("jehomestead", "cheese_roll")
+def cheese_roll(m):
+    disc = "..bbbb.. .bbbbbb. bbbbbbbb bbbbbbbb bbbbbbbb bbbbbbbb .bbbbbb. ..bbbb.."
+    with m.at(yaw=-12):
+        m.layer(disc, {"b": "bun"}, 2.2, cell=0.95)
+        m.layer(".bbbb. bbbbbb bbbbbb bbbbbb bbbbbb .bbbb.", {"b": "bun"}, 0.6, 2.2, cell=0.95)
+        m.layer(".cccc. ccccc. cccccc .ccccc cccccc .ccc..", {"c": "melted_cheese"}, 0.35, 2.8, cell=0.8)
+        for x, z, width, depth in ((-0.9, 2.55, 1.6, 0.9), (2.55, 0.8, 0.9, 1.4), (-2.55, -0.6, 0.9, 1.7), (1.1, -2.55, 1.4, 0.9)):
+            m.box("melted_cheese", width, 0.85, depth, x * 1.06, 2.2, z * 1.06)
+
+
 # --- Dairy, eggs and spreads -------------------------------------------------
 
 @food("jehomestead", "cheese")
@@ -1055,6 +1097,82 @@ def cookie(m):
             m.box("chocolate", 1, 0.15, 1, x, 1.2, z)
 
 
+@food("jehomestead", "jam_cookie")
+def jam_cookie(m):
+    with m.at(yaw=-15):
+        m.layer("..cccc.. .cccccc. cccccccc cccccccc cccccccc cccccccc .cccccc. ..cccc..", {"c": "cookie_dough"}, 1.2, cell=0.9)
+        m.layer("""
+            .cccc.
+            cc..cc
+            c....c
+            c....c
+            cc..cc
+            .cccc.""", {"c": "cookie_dough"}, 0.4, 1.2, cell=0.9)
+        m.layer(".jj. jjjj jjjj .jj.", {"j": "berry_glaze"}, 0.25, 1.2, cell=0.9)
+        m.box("glazed_berry", 0.9, 0.05, 0.5, -0.6, 1.45, -0.7)
+
+
+@food("jehomestead", "croissant")
+def croissant(m):
+    """Rolled up from the middle to the tips, which bend towards the player."""
+    with m.at(z=-0.9, yaw=10):
+        m.box("croissant", 2.6, 2.8, 3.2)
+        m.box("croissant", 1.8, 0.4, 2.2, y=2.8)
+        for side in (-1, 1):
+            for x, z, yaw, width, height, depth in ((1.9, 0.35, 22, 2, 2.3, 2.8), (3.2, 1.35, 48, 1.9, 1.8, 2.3), (3.9, 2.8, 74, 1.7, 1.3, 1.6)):
+                with m.at(side * x, 0, z, yaw=-side * yaw):
+                    m.box("croissant_dark", width + 0.3, height - 0.5, depth - 0.4, y=0.1)
+                    m.box("croissant", width - 0.4, height, depth, side * 0.2)
+
+
+def doughnut_ring(m, surface, height, y=0, cell=0.95):
+    m.layer("..dddd.. .dddddd. dddddddd ddd..ddd ddd..ddd dddddddd .dddddd. ..dddd..", {"d": surface}, height, y, cell=cell)
+
+
+def on_the_ring(m, surface, y):
+    """Little pieces all around a doughnut."""
+    for i in range(11):
+        angle = math.radians(i * 360 / 11 + 8)
+        reach = (1.9, 2.9, 2.4)[i % 3]
+        m.box(surface, 0.7, 0.15, 0.35, reach * math.cos(angle), y, reach * math.sin(angle), yaw=i * 67)
+
+
+@food("jehomestead", "doughnut")
+def doughnut(m):
+    with m.at(yaw=15):
+        doughnut_ring(m, "doughnut", 1.9)
+        doughnut_ring(m, "doughnut", 0.4, 1.9, 0.86)
+        on_the_ring(m, "salt", 2.3)
+
+
+@food("jehomestead", "chocolate_doughnut")
+def chocolate_doughnut(m):
+    with m.at(yaw=-15):
+        doughnut_ring(m, "doughnut", 1.6)
+        doughnut_ring(m, "chocolate_icing", 0.5, 1.6)
+        doughnut_ring(m, "chocolate_icing", 0.3, 2.1, 0.86)
+        on_the_ring(m, "pink_icing", 2.4)
+
+
+@food("jehomestead", "brownie")
+def brownie(m):
+    with m.at(yaw=20):
+        m.box("brownie", 6, 2.1, 6)
+        m.box("brownie_top", 6, 0.5, 6, y=2.1)
+        for x, z, yaw in ((-1.8, -1.7, 20), (0.9, -2, 65), (2, 0.3, -15), (-0.5, 0.2, 40), (-2, 1.8, -30), (0.9, 2, 10)):
+            m.box("walnut", 0.9, 0.3, 0.6, x, 2.55, z, yaw=yaw)
+
+
+@food("jehomestead", "eclair")
+def eclair(m):
+    with m.at(yaw=24):
+        for surface, height, y, size in (("cookie_dough", 1.3, 0, 0), ("cream", 0.4, 1.3, 0.2), ("cookie_dough", 0.7, 1.7, 0), ("chocolate_icing", 0.5, 2.4, -0.3)):
+            m.box(surface, 8.2 + size, height, 3.4 + size, y=y)
+            for side in (-1, 1):
+                m.box(surface, 0.8, height, 2.2 + size, side * (4.5 + size / 2), y)
+        m.box("chocolate_icing", 7.6, 0.3, 2.2, y=2.9)
+
+
 def pie(m, filling):
     m.layer("""
         ..ccccc..
@@ -1142,6 +1260,21 @@ def glow_berry_muffin(m):
         for x, y, z in ((-1.1, 4, -0.8), (1, 4, 0.5), (-0.7, 4, 1.2)):
             m.box("glow_berry", 1, 0.35, 1, x, y, z, glow=10)
         m.box("glow_berry", 1, 0.8, 0.2, 1.1, 2.75, 2.76, glow=10)
+
+
+@food("jehomestead", "cherry_cupcake")
+def cherry_cupcake(m):
+    """Leans back like the muffin."""
+    with m.at(y=0.7, z=0.6, yaw=-12, pitch=-18):
+        m.box("muffin_cup", 4.6, 2.5, 4.6)
+        for x in (-1.5, 0, 1.5):
+            m.box("wrapper_paper", 0.7, 2.4, 0.1, x, 0.05, 2.3)
+        m.layer(".mmmm. mmmmmm mmmmmm mmmmmm mmmmmm .mmmm.", {"m": "pink_icing"}, 1, 2.5, cell=0.92)
+        m.layer(".mmm. mmmmm mmmmm mmmmm .mmm.", {"m": "pink_icing"}, 0.9, 3.5, cell=0.8)
+        m.box("pink_icing", 2.4, 0.6, 2.4, y=4.4)
+        m.box("cherry", 1.5, 1.3, 1.5, y=4.9)
+        m.box("cherry_shine", 0.4, 0.1, 0.4, -0.35, 6.15, -0.35)
+        m.box("cherry_stem", 0.25, 1, 0.25, 0.15, 6.2, 0.1, roll=-15)
 
 
 @food("jehomestead", "chocolate_bar")
