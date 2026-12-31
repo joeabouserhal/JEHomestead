@@ -8,21 +8,12 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -32,26 +23,22 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Four smokers over one fire: every burner cooks its own food, and one piece of fuel heats all of them.
  *
- * <p>Vanilla's class can only cook one food, so the cooking is done here. The value of fuel and the experience are vanilla's.
+ * <p>Vanilla's class can only cook one food, so the cooking is done here.
  */
-public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
+public class StoveBlockEntity extends FireBlockEntity {
 	public static final int BURNERS = 4;
 	/** The first slots are the burners. The finished food of each comes after the fuel, in the same order. */
 	public static final int FUEL = BURNERS;
 	public static final int RESULTS = FUEL + 1;
 	public static final int SLOTS = RESULTS + BURNERS;
-	/** What the menu needs to know: how long the fire still burns and how long it did at first, then the progress and the time of each burner. */
-	static final int FIRE = 0;
-	static final int FIRE_AT_FIRST = 1;
-	static final int PROGRESS = 2;
+	/** What the menu needs to know after the fire: the progress and the time of each burner. */
+	static final int PROGRESS = FIRE_DATA;
 	static final int TIME = PROGRESS + BURNERS;
 	static final int DATA = TIME + BURNERS;
 
@@ -60,52 +47,24 @@ public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
 	private static final int[] LOWER_SLOTS = {5, 6, 7, 8, FUEL};
 	/** Without fire, food cools down this much faster than it cooks. */
 	private static final int COOLING = 2;
-	private static final String DATA_KEY = "stove";
-	private static final String SPEED_KEY = "stove_speed";
 
-	private final int[] data = new int[DATA];
-	/** Depends on the fuel. */
-	private float speed = 1;
 	/** What clients see in the pans. */
 	private Item[] shown = new Item[0];
 	/** Each only remembers its last recipe, so every burner has its own. */
 	private final List<RecipeManager.CachedCheck<SingleRecipeInput, SmokingRecipe>> recipes =
 			Stream.generate(() -> RecipeManager.createCheck(RecipeType.SMOKING)).limit(BURNERS).toList();
 
-	/** Sends the fire and the progress to players who have the menu open. */
-	private final ContainerData menuData = new ContainerData() {
-		@Override
-		public int get(int index) {
-			return data[index];
-		}
-
-		@Override
-		public void set(int index, int value) {
-			data[index] = value;
-		}
-
-		@Override
-		public int getCount() {
-			return DATA;
-		}
-	};
-
 	public StoveBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlocks.STOVE_ENTITY, pos, state, RecipeType.SMOKING);
-		items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+		super(ModBlocks.STOVE_ENTITY, pos, state, SLOTS, FUEL, DATA, "stove");
 	}
 
 	public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, StoveBlockEntity stove) {
-		boolean burned = stove.data[FIRE] > 0;
-
-		if (burned) {
-			stove.data[FIRE]--;
-		}
+		boolean burned = stove.burnDown();
 
 		List<@Nullable RecipeHolder<SmokingRecipe>> next = Arrays.stream(BURNER_SLOTS).mapToObj(burner -> stove.nextRecipe(level, burner)).toList();
 
 		if (stove.data[FIRE] == 0 && next.stream().anyMatch(recipe -> recipe != null)) {
-			stove.lightFire(level, pos);
+			stove.lightFire(level, pos, PROGRESS, BURNERS);
 		}
 
 		boolean burns = stove.data[FIRE] > 0;
@@ -132,11 +91,7 @@ public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
 			changed |= progress != stove.data[PROGRESS + burner];
 		}
 
-		if (state.getValue(StoveBlock.LIT) != burns) {
-			state = state.setValue(StoveBlock.LIT, burns);
-			level.setBlock(pos, state, Block.UPDATE_ALL);
-		}
-
+		state = setLit(level, pos, state, burns);
 		Item[] shown = stove.currentFood();
 
 		if (!Arrays.equals(shown, stove.shown)) {
@@ -180,36 +135,6 @@ public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
 		setRecipeUsed(recipe);
 	}
 
-	/** Uses up one piece of fuel, if there is any. */
-	private void lightFire(ServerLevel level, BlockPos pos) {
-		ItemStack fuel = items.get(FUEL);
-		int time = fuel.isEmpty() ? 0 : getBurnDuration(level, fuel);
-
-		if (time <= 0) {
-			return;
-		}
-
-		float newSpeed = getSpeedMultiplier(level, fuel);
-		newSpeed = newSpeed > 0 ? newSpeed : 1;
-
-		// Food that is half done stays half done.
-		for (int burner = 0; burner < BURNERS; burner++) {
-			data[PROGRESS + burner] = Math.round(data[PROGRESS + burner] * speed / newSpeed);
-		}
-
-		speed = newSpeed;
-		data[FIRE] = time;
-		data[FIRE_AT_FIRST] = time;
-		ItemStackTemplate remainder = fuel.getItem().getCraftingRemainder();
-		fuel.shrink(1);
-
-		if (remainder != null && fuel.isEmpty()) {
-			items.set(FUEL, remainder.create());
-		} else if (remainder != null) {
-			Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainder.create());
-		}
-	}
-
 	private int cookingTime(AbstractCookingRecipe recipe) {
 		return (int) Math.ceil(recipe.cookingTime() / speed);
 	}
@@ -227,23 +152,9 @@ public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
 		return level != null && level.recipeAccess().propertySet(RecipePropertySet.SMOKER_INPUT).test(stack);
 	}
 
-	static boolean isFuel(ItemStack stack) {
-		return stack.has(DataComponents.COOKING_FUEL);
-	}
-
-	@Override
-	protected Component getDefaultName() {
-		return getBlockState().getBlock().getName();
-	}
-
-	@Override
-	public int getContainerSize() {
-		return SLOTS;
-	}
-
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new StoveMenu(containerId, inventory, this, menuData);
+		return new StoveMenu(containerId, inventory, this, menuData());
 	}
 
 	/** Another food on a burner starts over. */
@@ -287,26 +198,6 @@ public class StoveBlockEntity extends AbstractFurnaceBlockEntity {
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
-		int[] saved = input.getIntArray(DATA_KEY).orElse(new int[0]);
-		System.arraycopy(Arrays.copyOf(saved, DATA), 0, data, 0, DATA);
-		speed = input.getFloatOr(SPEED_KEY, 1);
 		shown = currentFood();
-	}
-
-	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putIntArray(DATA_KEY, data);
-		output.putFloat(SPEED_KEY, speed);
-	}
-
-	@Override
-	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
-		return saveCustomOnly(registries);
-	}
-
-	@Override
-	public ClientboundBlockEntityDataPacket getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
 	}
 }

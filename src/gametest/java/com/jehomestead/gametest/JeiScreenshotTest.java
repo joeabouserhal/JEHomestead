@@ -9,6 +9,7 @@ import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.StoveMenu;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
+import com.jehomestead.client.screen.BakersOvenScreen;
 import com.jehomestead.client.screen.StoveScreen;
 import com.jehomestead.item.ModItems;
 
@@ -71,6 +72,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 6, InputConstants.KEY_R, "jei_sink");
 			page(context, 7, InputConstants.KEY_R, "jei_wall_cabinet");
 			stove(context, world);
+			oven(context, world);
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
 			counter(context, world);
@@ -88,6 +90,29 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		context.takeScreenshot(name);
 		context.setScreen(() -> null);
 		context.waitTicks(5);
+	}
+
+	/** What an oven bakes, by clicking the arrow in its menu, and what flour is for. */
+	static void oven(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		server.runCommand("clear @p");
+		server.runCommand("item replace entity @p hotbar.0 with jehomestead:flour");
+		server.runCommand("item replace entity @p hotbar.1 with minecraft:cake");
+		server.runCommand("tp @p 0.5 -59 1.7 180 55");
+		server.runCommand("setblock 0 -59 0 jehomestead:bakers_oven[facing=south]");
+		context.waitTicks(20);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(BakersOvenScreen.class);
+		KitchenScreenshotTest.point(context, BakersOvenScreen.ARROW_X + 5, BakersOvenScreen.ARROW_Y + 7 - 35);
+		context.waitTicks(5);
+		context.takeScreenshot("jei_oven_menu");
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(10);
+		context.takeScreenshot("jei_oven");
+		context.setScreen(() -> null);
+		context.waitTicks(5);
+		page(context, 0, InputConstants.KEY_U, "jei_flour");
+		page(context, 1, InputConstants.KEY_R, "jei_cake");
 	}
 
 	/** The arrows in a stove's menu show what it cooks. */

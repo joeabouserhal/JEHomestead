@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.BakersOvenBlock;
 import com.jehomestead.block.BlenderBlock;
 import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.ChairBlock;
@@ -98,6 +99,7 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot WOOL = TextureSlot.create("wool");
 	private static final TextureSlot PLATE = TextureSlot.create("plate");
 	private static final TextureSlot TRAY = TextureSlot.create("tray");
+	private static final TextureSlot FIRE = TextureSlot.create("fire");
 
 	private static ModelTemplate template(String name, TextureSlot... slots) {
 		return new ModelTemplate(Optional.of(JEHomestead.id("block/template_" + name)), Optional.empty(), slots);
@@ -127,6 +129,7 @@ public class ModModelProvider extends FabricModelProvider {
 		dining(generators);
 		tableware(generators);
 		stove(generators);
+		bakersOven(generators);
 		fridge(generators);
 		freezer(generators);
 		Chests.ALL.forEach(chest -> chest(generators, chest));
@@ -156,6 +159,17 @@ public class ModModelProvider extends FabricModelProvider {
 						.put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.STOVE, "_top_on")), generators.modelOutput);
 		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.STOVE)
 				.with(BlockModelGenerators.createBooleanModelDispatch(StoveBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+	}
+
+	/** The model opens in Blockbench. While the oven burns, its inside glows. What it bakes is drawn by BakersOvenRenderer. */
+	private static void bakersOven(BlockModelGenerators generators) {
+		Identifier off = ModelLocationUtils.getModelLocation(ModBlocks.BAKERS_OVEN);
+		Identifier on = new ModelTemplate(Optional.of(off), Optional.empty(), TextureSlot.INSIDE, FIRE).createWithSuffix(ModBlocks.BAKERS_OVEN, "_on",
+				new TextureMapping().put(TextureSlot.INSIDE, TextureMapping.getBlockTexture(ModBlocks.BAKERS_OVEN, "_inside_on"))
+						.put(FIRE, TextureMapping.getBlockTexture(ModBlocks.BAKERS_OVEN, "_fire")), generators.modelOutput);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BAKERS_OVEN)
+				.with(BlockModelGenerators.createBooleanModelDispatch(BakersOvenBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 

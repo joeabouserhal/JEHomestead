@@ -57,6 +57,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		// Keeps a name given on an anvil. The contents drop by themselves.
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
 		add(ModBlocks.STOVE, createNameableBlockEntityTable(ModBlocks.STOVE));
+		add(ModBlocks.BAKERS_OVEN, createNameableBlockEntityTable(ModBlocks.BAKERS_OVEN));
 		Dining.ALL.forEach(set -> {
 			dropSelf(set.table());
 			add(set.chair(), chair(set.chair()));

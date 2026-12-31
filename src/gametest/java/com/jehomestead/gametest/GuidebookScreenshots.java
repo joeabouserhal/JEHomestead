@@ -51,7 +51,7 @@ final class GuidebookScreenshots {
 		});
 
 		// The first chapter's first picture, then the chapter itself.
-		click(context, 40, 50);
+		click(context, 40, 48);
 		int index = context.computeOnClient(minecraft -> book(minecraft).page());
 		check(index == 1, "the first chapter should be on page 1, not " + index);
 		context.takeScreenshot("guidebook_crafting");
@@ -101,6 +101,24 @@ final class GuidebookScreenshots {
 	}
 
 	/** The chapter about furniture. */
+	/** The chapter about baking. */
+	static void baking(ClientGameTestContext context, TestSingleplayerContext world) {
+		world.getServer().runCommand("setblock 0 -59 0 minecraft:air");
+		world.getServer().runCommand("clear @p");
+		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
+		context.waitTicks(10);
+		open(context);
+		context.takeScreenshot("guidebook_contents_baking");
+		context.runOnClient(minecraft -> ModItems.ALL.forEach(item -> check(book(minecraft).book().pageOf(item) > 0, item + " has no page")));
+
+		for (Item item : List.of(Items.BREAD, Items.CAKE, Items.PUMPKIN_PIE)) {
+			show(context, book -> book.book().pageOf(item));
+			context.takeScreenshot("guidebook_baking_" + BuiltInRegistries.ITEM.getKey(item).getPath());
+		}
+
+		context.setScreen(() -> null);
+	}
+
 	static void furniture(ClientGameTestContext context, TestSingleplayerContext world) {
 		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
 		context.waitTicks(10);

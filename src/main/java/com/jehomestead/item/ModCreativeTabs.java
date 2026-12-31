@@ -59,6 +59,7 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.CUTTING_BOARD_ITEM);
 					output.accept(ModBlocks.BLENDER_ITEM);
 					output.accept(ModBlocks.STOVE_ITEM);
+					output.accept(ModBlocks.BAKERS_OVEN_ITEM);
 					output.accept(ModBlocks.FRIDGE_ITEM);
 					output.accept(ModBlocks.FREEZER_ITEM);
 					Dining.blocks().forEach(output::accept);

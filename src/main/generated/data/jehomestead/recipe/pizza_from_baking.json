@@ -1,0 +1,20 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices"
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:pizza"
+  },
+  "tab": "bread"
+}

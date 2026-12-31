@@ -158,6 +158,26 @@ public final class ModBlocks {
 	public static final MenuType<StoveMenu> STOVE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("stove"),
 			new MenuType<>(StoveMenu::new, FeatureFlags.VANILLA_SET));
 
+	private static final ResourceKey<Block> BAKERS_OVEN_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("bakers_oven"));
+	private static final ResourceKey<Item> BAKERS_OVEN_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("bakers_oven"));
+
+	public static final Block BAKERS_OVEN = Registry.register(BuiltInRegistries.BLOCK, BAKERS_OVEN_KEY, new BakersOvenBlock(BlockBehaviour.Properties.of()
+			.setId(BAKERS_OVEN_KEY)
+			.mapColor(MapColor.COLOR_RED)
+			.sound(BlockSoundSets.STONE)
+			.strength(2.5F)
+			.noOcclusion()
+			.lightLevel(state -> state.getValue(BakersOvenBlock.LIT) ? 13 : 0)));
+
+	public static final Item BAKERS_OVEN_ITEM = Registry.register(BuiltInRegistries.ITEM, BAKERS_OVEN_ITEM_KEY,
+			new BlockItem(BAKERS_OVEN, new Item.Properties().setId(BAKERS_OVEN_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<BakersOvenBlockEntity> BAKERS_OVEN_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("bakers_oven"), FabricBlockEntityTypeBuilder.create(BakersOvenBlockEntity::new, BAKERS_OVEN).build());
+
+	public static final MenuType<BakersOvenMenu> BAKERS_OVEN_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("bakers_oven"),
+			new MenuType<>(BakersOvenMenu::new, FeatureFlags.VANILLA_SET));
+
 	private static final ResourceKey<Block> GLASS_CUTTER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("glass_cutter"));
 	private static final ResourceKey<Item> GLASS_CUTTER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("glass_cutter"));
 

@@ -1,0 +1,782 @@
+{
+	"format_version": "26.3",
+	"parent": "block/block",
+	"textures": {
+		"particle": "minecraft:block/bricks",
+		"brick": "minecraft:block/bricks",
+		"top": "jehomestead:block/bakers_oven_top",
+		"parts": "jehomestead:block/bakers_oven_parts",
+		"inside": "jehomestead:block/bakers_oven_inside",
+		"fire": "jehomestead:block/bakers_oven_inside",
+		"glass": "jehomestead:block/bakers_oven_glass"
+	},
+	"elements": [
+		{
+			"name": "left_wall",
+			"from": [
+				0,
+				0,
+				1
+			],
+			"to": [
+				4,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#brick"
+				},
+				"south": {
+					"texture": "#brick",
+					"cullface": "south"
+				},
+				"west": {
+					"texture": "#brick",
+					"cullface": "west"
+				},
+				"down": {
+					"texture": "#brick",
+					"cullface": "down"
+				},
+				"east": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "right_wall",
+			"from": [
+				12,
+				0,
+				1
+			],
+			"to": [
+				16,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#brick"
+				},
+				"south": {
+					"texture": "#brick",
+					"cullface": "south"
+				},
+				"east": {
+					"texture": "#brick",
+					"cullface": "east"
+				},
+				"down": {
+					"texture": "#brick",
+					"cullface": "down"
+				},
+				"west": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "floor",
+			"from": [
+				4,
+				0,
+				1
+			],
+			"to": [
+				12,
+				3,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#brick"
+				},
+				"south": {
+					"texture": "#brick",
+					"cullface": "south"
+				},
+				"down": {
+					"texture": "#brick",
+					"cullface": "down"
+				},
+				"up": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "ceiling",
+			"from": [
+				4,
+				9,
+				1
+			],
+			"to": [
+				12,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#brick"
+				},
+				"south": {
+					"texture": "#brick",
+					"cullface": "south"
+				},
+				"down": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"name": "back",
+			"from": [
+				4,
+				3,
+				10
+			],
+			"to": [
+				12,
+				9,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#fire"
+				},
+				"south": {
+					"texture": "#brick",
+					"cullface": "south"
+				}
+			}
+		},
+		{
+			"name": "worktop",
+			"from": [
+				0,
+				14,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#parts",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#parts",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#parts",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#parts",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						16,
+						2
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "door_top",
+			"from": [
+				3,
+				9,
+				0.5
+			],
+			"to": [
+				13,
+				11,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						2,
+						13,
+						4
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						3,
+						2,
+						13,
+						3
+					],
+					"texture": "#parts"
+				},
+				"down": {
+					"uv": [
+						3,
+						5,
+						13,
+						6
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						0.5,
+						4
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						0.5,
+						4
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "door_bottom",
+			"from": [
+				3,
+				2,
+				0.5
+			],
+			"to": [
+				13,
+				3,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						3,
+						13,
+						4
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						3,
+						3,
+						13,
+						4
+					],
+					"texture": "#parts"
+				},
+				"down": {
+					"uv": [
+						3,
+						6,
+						13,
+						7
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						0,
+						3,
+						0.5,
+						4
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						0,
+						3,
+						0.5,
+						4
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "door_left",
+			"from": [
+				3,
+				3,
+				0.5
+			],
+			"to": [
+				4,
+				9,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						3,
+						7,
+						4
+					],
+					"texture": "#parts",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						1,
+						4,
+						7,
+						4.5
+					],
+					"texture": "#parts",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						4,
+						7,
+						4.5
+					],
+					"texture": "#parts",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "door_right",
+			"from": [
+				12,
+				3,
+				0.5
+			],
+			"to": [
+				13,
+				9,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						3,
+						7,
+						4
+					],
+					"texture": "#parts",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						1,
+						4,
+						7,
+						4.5
+					],
+					"texture": "#parts",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						4,
+						7,
+						4.5
+					],
+					"texture": "#parts",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "handle",
+			"from": [
+				4,
+				9.5,
+				0
+			],
+			"to": [
+				12,
+				10.5,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						6,
+						12,
+						7.0
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						4,
+						6,
+						12,
+						7
+					],
+					"texture": "#parts"
+				},
+				"down": {
+					"uv": [
+						4,
+						9,
+						12,
+						10
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						0,
+						6,
+						0.5,
+						7.0
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						0,
+						6,
+						0.5,
+						7.0
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "window",
+			"from": [
+				4,
+				3,
+				1
+			],
+			"to": [
+				12,
+				9,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						7,
+						12,
+						13
+					],
+					"texture": "#glass"
+				}
+			}
+		},
+		{
+			"name": "tray",
+			"from": [
+				4.5,
+				3,
+				2
+			],
+			"to": [
+				11.5,
+				3.5,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						7,
+						2.5
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						7,
+						4
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						0,
+						3,
+						7,
+						3.5
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						0,
+						3,
+						7,
+						3.5
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "rolling_pin",
+			"from": [
+				4,
+				16,
+				12.5
+			],
+			"to": [
+				12,
+				17.5,
+				14
+			],
+			"rotation": {
+				"origin": [
+					8,
+					16,
+					13.25
+				],
+				"axis": "y",
+				"angle": -5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						11,
+						12,
+						12.5
+					],
+					"texture": "#parts"
+				},
+				"south": {
+					"uv": [
+						4,
+						11,
+						12,
+						12.5
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						4,
+						10,
+						12,
+						11.5
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						2,
+						10,
+						3.5,
+						11.5
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						2,
+						10,
+						3.5,
+						11.5
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "pin_handle_1",
+			"from": [
+				2.5,
+				16.25,
+				12.75
+			],
+			"to": [
+				4.0,
+				17.25,
+				13.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					16,
+					13.25
+				],
+				"axis": "y",
+				"angle": -5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"south": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"down": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"west": {
+					"uv": [
+						1,
+						13,
+						2,
+						14
+					],
+					"texture": "#parts"
+				}
+			}
+		},
+		{
+			"name": "pin_handle_2",
+			"from": [
+				12,
+				16.25,
+				12.75
+			],
+			"to": [
+				13.5,
+				17.25,
+				13.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					16,
+					13.25
+				],
+				"axis": "y",
+				"angle": -5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"south": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"up": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"down": {
+					"uv": [
+						1,
+						13,
+						2.5,
+						14
+					],
+					"texture": "#parts"
+				},
+				"east": {
+					"uv": [
+						1,
+						13,
+						2,
+						14
+					],
+					"texture": "#parts"
+				}
+			}
+		}
+	]
+}

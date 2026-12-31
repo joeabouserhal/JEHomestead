@@ -1,0 +1,22 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pie_crust"
+    },
+    {
+      "ingredient": "minecraft:cooked_rabbit"
+    },
+    {
+      "ingredient": "minecraft:carrot"
+    },
+    {
+      "ingredient": "#minecraft:mushrooms"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:rabbit_pot_pie"
+  },
+  "tab": "pies"
+}

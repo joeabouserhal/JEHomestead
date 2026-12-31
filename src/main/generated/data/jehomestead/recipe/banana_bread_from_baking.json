@@ -1,0 +1,25 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:banana"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:banana_bread"
+  },
+  "tab": "bread"
+}

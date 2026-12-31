@@ -12,6 +12,7 @@ import pathlib
 import struct
 import zlib
 
+import bakery_art
 import chest_art
 import furniture_art as furniture
 import kitchen_art as kitchen
@@ -31,6 +32,7 @@ TOASTED_CRUMB = {"h": "#e6b860", "w": "#d09a45", "x": "#b57c2f", "v": "#8f5a1c"}
 
 EGG = {"O": "#93865f", "P": "#665d45", "W": "#f7f1dc", "V": "#dfd3ae",
        "Y": "#ffd95e", "y": "#f4b52c", "z": "#d48a1e"}
+FLOUR = {"o": "#6e5637", "c": "#cbb083", "l": "#e2cda5", "d": "#a98c5e", "w": "#fbf9f3", "s": "#e3ddd0", "g": "#8f7145"}
 BUTTER = {"o": "#94701f", "p": "#6a4e12", "l": "#fce891", "m": "#f3d25e", "s": "#dfb743", "d": "#c4972f"}
 CHEESE = {"o": "#9c6c18", "p": "#6d460f", "l": "#ffdf78", "m": "#f8c647", "s": "#eaae30", "d": "#cf9124", "h": "#b8761b", "k": "#8f5a14", "H": "#fff0a8"}
 RAW_POTATO = {"o": "#8d7738", "p": "#64531f", "l": "#f2e6ab", "m": "#dfcc83", "s": "#c5ad60", "d": "#a88f47"}
@@ -617,6 +619,24 @@ SPRITES = {
 .....PPPPP......
 ................
 """, EGG),
+    "flour": ("""
+................
+......oooo......
+....oowwwwoo....
+...owwwwwwwso...
+..owwwwwwwwsso..
+..olwwwwwwssdo..
+..olllccccddgo..
+...ogggggggoo...
+..olllccccccgo..
+.olllcccccccdgo.
+.ollccwwwwccdgo.
+.olccwwwwwwcdgo.
+.olcccwwwwccdgo.
+.occcccccccddgo.
+..oggdddddggoo..
+...oooooooooo...
+""", FLOUR),
     "butter": ("""
 ................
 ................
@@ -1101,7 +1121,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | {"sink": furniture.sink()} | tableware.textures()
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | {"sink": furniture.sink()} | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()
@@ -1120,9 +1140,11 @@ def main():
     gui = {"container/blender": menu(BLENDER_SLOTS, BLENDER_RESULT, BLENDER_ARROW),
            "container/glass_cutter": menu([CUTTER_PANE], CUTTER_RESULT, areas=CUTTER_AREAS),
            "container/furniture_workbench": menu([], WORKBENCH_RESULT, areas=WORKBENCH_AREAS, height=WORKBENCH_HEIGHT),
+           "container/bakers_oven": bakery_art.menu(),
            "sprites/container/blender/blend_progress": filled_arrow()}
     gui |= {name: draw() for name, draw in furniture.MENUS.items()}
     gui |= {f"sprites/container/stove/{name}": pixels for name, pixels in furniture.stove_sprites().items()}
+    gui |= {f"sprites/container/bakers_oven/{name}": pixels for name, pixels in bakery_art.sprites().items()}
     for name, pixels in gui.items():
         file = ASSETS / f"textures/gui/{name}.png"
         file.parent.mkdir(parents=True, exist_ok=True)

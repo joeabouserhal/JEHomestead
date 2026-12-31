@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:wheat",
-    "minecraft:wheat",
-    "minecraft:wheat",
+    "jehomestead:flour",
+    "jehomestead:flour",
+    "jehomestead:flour",
     "jehomestead:butter"
   ],
   "result": {

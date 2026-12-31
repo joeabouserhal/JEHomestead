@@ -1,0 +1,22 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pie_crust"
+    },
+    {
+      "ingredient": "minecraft:pumpkin"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    }
+  ],
+  "result": {
+    "id": "minecraft:pumpkin_pie"
+  },
+  "tab": "pies"
+}

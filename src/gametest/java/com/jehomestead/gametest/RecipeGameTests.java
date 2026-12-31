@@ -33,22 +33,23 @@ import net.minecraft.world.entity.player.Player;
 
 public class RecipeGameTests {
 	private static final List<Item> MUSHROOMS = List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.SHELF_MUSHROOM);
-	static final List<Item> NOT_EDIBLE = List.of(ModItems.BUTTER, ModItems.RICE);
+	static final List<Item> NOT_EDIBLE = List.of(ModItems.FLOUR, ModItems.BUTTER, ModItems.RICE);
 
 	@GameTest
 	public void everyRecipeLoads(GameTestHelper helper) {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 9 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 36 meals, 9 sweets, 13 drinks,
+		// 10 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 33 meals, 3 sweets, 13 baked goods, 13 drinks,
 		// 19 cuts, plate, cutting board, knife, blender, glass cutter, furniture workbench, guidebook,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 163L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 168L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
 	@GameTest
 	public void ingredients(GameTestHelper helper) {
+		craft(helper, ModItems.FLOUR, 1, List.of(), Items.WHEAT);
 		craft(helper, ModItems.BREAD_SLICE, 2, List.of(), Items.BREAD);
 		craft(helper, ModItems.BUTTER, 2, List.of(Items.BUCKET), Items.MILK_BUCKET);
 		craft(helper, ModItems.CHEESE, 3, List.of(Items.BUCKET), Items.MILK_BUCKET, Items.BROWN_MUSHROOM);
@@ -58,7 +59,7 @@ public class RecipeGameTests {
 		craft(helper, ModItems.RAW_HASH_BROWN, 2, List.of(), Items.POTATO, Items.POTATO, ModItems.BUTTER);
 		craft(helper, ModItems.NETHER_WART_JAM, 1, List.of(),
 				Items.NETHER_WART, Items.NETHER_WART, Items.NETHER_WART, Items.SUGAR, Items.GLASS_BOTTLE);
-		craft(helper, ModItems.PIE_CRUST, 2, List.of(), Items.WHEAT, Items.WHEAT, Items.WHEAT, ModItems.BUTTER);
+		craft(helper, ModItems.PIE_CRUST, 2, List.of(), ModItems.FLOUR, ModItems.FLOUR, ModItems.FLOUR, ModItems.BUTTER);
 		craft(helper, ModItems.PLUM_JAM, 1, List.of(), ModItems.PLUM, ModItems.PLUM, ModItems.PLUM, Items.SUGAR, Items.GLASS_BOTTLE);
 		helper.succeed();
 	}
@@ -81,7 +82,6 @@ public class RecipeGameTests {
 
 	@GameTest
 	public void mealsFromCuts(GameTestHelper helper) {
-		craft(helper, ModItems.BURGER_BUN, 2, List.of(), Items.BREAD, ModItems.BUTTER);
 		craft(helper, ModItems.BACON_AND_EGGS, 1, List.of(), ModItems.BACON, ModItems.BACON, ModItems.FRIED_EGG);
 		craft(helper, ModItems.FULL_BREAKFAST, 1, List.of(), ModItems.BACON, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.HASH_BROWN);
 		craft(helper, ModItems.LOADED_POTATO, 1, List.of(), Items.BAKED_POTATO, ModItems.BACON, ModItems.CHEESE);
@@ -102,7 +102,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 163, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 168, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -135,7 +135,6 @@ public class RecipeGameTests {
 
 	@GameTest
 	public void pizzaTacosAndMore(GameTestHelper helper) {
-		craft(helper, ModItems.PIZZA, 1, List.of(), Items.WHEAT, Items.WHEAT, Items.WHEAT, ModItems.TOMATO_SLICES, ModItems.CHEESE);
 		craft(helper, ModItems.OMELETTE, 1, List.of(), Items.BROWN_EGG, ModItems.CHEESE, ModItems.BELL_PEPPER);
 		craft(helper, ModItems.BEEF_TACOS, 1, List.of(), ModItems.CORN, ModItems.BEEF_PATTY, ModItems.LETTUCE, ModItems.TOMATO_SLICES);
 		craft(helper, ModItems.ORANGE_CHICKEN, 1, List.of(), ModItems.COOKED_RICE, ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.ORANGE, Items.BOWL);
@@ -161,26 +160,13 @@ public class RecipeGameTests {
 		craft(helper, ModItems.FRUIT_SALAD, 1, List.of(), ModItems.PEAR, ModItems.ORANGE, ModItems.BANANA, ModItems.CHERRIES, Items.BOWL);
 		craft(helper, ModItems.TOMATO_SOUP, 1, List.of(), ModItems.TOMATO, ModItems.TOMATO, ModItems.TOMATO, ModItems.ONION, Items.BOWL);
 		craft(helper, ModItems.PUMPKIN_SOUP, 1, List.of(), Items.PUMPKIN, ModItems.BUTTER, Items.BOWL);
-
-		for (Item mushroom : MUSHROOMS) {
-			craft(helper, ModItems.RABBIT_POT_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.COOKED_RABBIT, Items.CARROT, mushroom);
-		}
-
 		helper.succeed();
 	}
 
 	@GameTest
 	public void sweets(GameTestHelper helper) {
-		craft(helper, ModItems.APPLE_PIE, 1, List.of(), ModItems.PIE_CRUST, Items.APPLE, Items.APPLE, Items.SUGAR);
-		craft(helper, ModItems.CHERRY_PIE, 1, List.of(), ModItems.PIE_CRUST, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES, Items.SUGAR);
-		craft(helper, ModItems.BANANA_BREAD, 2, List.of(), ModItems.BANANA, ModItems.BANANA, Items.WHEAT, Items.WHEAT, Items.BLUE_EGG, Items.SUGAR);
-		craft(helper, ModItems.CHORUS_TART, 1, List.of(),
-				ModItems.PIE_CRUST, Items.POPPED_CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT, Items.SUGAR);
 		craft(helper, ModItems.PANCAKES, 2, List.of(Items.BUCKET, Items.GLASS_BOTTLE),
-				Items.WHEAT, Items.WHEAT, Items.EGG, Items.MILK_BUCKET, Items.HONEY_BOTTLE);
-		craft(helper, ModItems.HONEY_BUN, 2, List.of(Items.GLASS_BOTTLE), Items.BREAD, Items.HONEY_BOTTLE);
-		craft(helper, ModItems.GLOW_BERRY_MUFFIN, 2, List.of(),
-				Items.WHEAT, Items.WHEAT, Items.BROWN_EGG, Items.GLOW_BERRIES, Items.GLOW_BERRIES);
+				ModItems.FLOUR, ModItems.FLOUR, Items.EGG, Items.MILK_BUCKET, Items.HONEY_BOTTLE);
 		craft(helper, ModItems.CHOCOLATE_BAR, 3, List.of(Items.BUCKET),
 				Items.COCOA_BEANS, Items.COCOA_BEANS, Items.COCOA_BEANS, Items.SUGAR, Items.MILK_BUCKET);
 		craft(helper, ModItems.MELON_POPSICLE, 1, List.of(), Items.MELON_SLICE, Items.MELON_SLICE, Items.SNOWBALL, Items.STICK);

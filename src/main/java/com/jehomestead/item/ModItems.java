@@ -47,6 +47,8 @@ public final class ModItems {
 	public static final Item BANANA = registerProduce("banana", ModFoods.BANANA);
 
 	// Ingredients
+	/** For everything that is baked. */
+	public static final Item FLOUR = register("flour", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item BREAD_SLICE = registerFood("bread_slice", ModFoods.BREAD_SLICE);
 	public static final Item BUTTER = register("butter", new Item.Properties());
 	public static final Item CHEESE = registerFood("cheese", ModFoods.CHEESE);

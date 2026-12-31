@@ -1,0 +1,20 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pie_crust"
+    },
+    {
+      "count": 3,
+      "ingredient": "jehomestead:cherries"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:cherry_pie"
+  },
+  "tab": "pies"
+}

@@ -13,10 +13,12 @@ import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
 import com.jehomestead.block.WindowDesign;
+import com.jehomestead.client.screen.BakersOvenScreen;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.client.screen.StoveScreen;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.recipe.BakingRecipe;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
 import com.jehomestead.recipe.ModRecipes;
@@ -44,9 +46,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/** Shows the cutting board, the blender, the glass cutter and the furniture workbench in Just Enough Items. Only JEI loads this class, so the mod works without it. */
+/** Shows the cutting board, the blender, the baker's oven, the glass cutter and the furniture workbench in Just Enough Items. Only JEI loads this class, so the mod works without it. */
 public class JeiPages implements IModPlugin {
 	static final IRecipeHolderType<CuttingRecipe> CUTTING = IRecipeHolderType.create(ModRecipes.CUTTING);
+	static final IRecipeHolderType<BakingRecipe> BAKING = IRecipeHolderType.create(ModRecipes.BAKING);
 	static final IRecipeHolderType<BlendingRecipe> BLENDING = IRecipeHolderType.create(ModRecipes.BLENDING);
 
 	/** Not from recipes: the glass cutter and the furniture workbench know by themselves what they make. */
@@ -69,7 +72,7 @@ public class JeiPages implements IModPlugin {
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
-		registration.addRecipeCategories(new CuttingPage(helper), new BlendingPage(helper), new GlassCuttingPage(helper), new FurniturePage(helper));
+		registration.addRecipeCategories(new CuttingPage(helper), new BlendingPage(helper), new BakingPage(helper), new GlassCuttingPage(helper), new FurniturePage(helper));
 	}
 
 	@Override
@@ -80,6 +83,7 @@ public class JeiPages implements IModPlugin {
 		registration.addRecipes(BLENDING, recipes(ModRecipes.BLENDING).stream()
 				.sorted(Comparator.<RecipeHolder<BlendingRecipe>, Boolean>comparing(recipe -> recipe.value().fallback()).thenComparing(byName))
 				.toList());
+		registration.addRecipes(BAKING, Minecraft.getInstance().level == null ? List.of() : BakingRecipe.all(Minecraft.getInstance().level));
 		registration.addRecipes(GLASS_CUTTING, List.of(WindowDesign.values()));
 		registration.addRecipes(FURNITURE, Furniture.PIECES.stream().flatMap(piece -> Stream.concat(Stream.of(piece), piece.withStoneTop())).toList());
 	}
@@ -94,6 +98,7 @@ public class JeiPages implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addCraftingStation(CUTTING, ModBlocks.CUTTING_BOARD_ITEM, ModItems.KNIFE);
 		registration.addCraftingStation(BLENDING, ModBlocks.BLENDER_ITEM);
+		registration.addCraftingStation(BAKING, ModBlocks.BAKERS_OVEN_ITEM);
 		registration.addCraftingStation(RecipeTypes.SMOKING, ModBlocks.STOVE_ITEM);
 		registration.addCraftingStation(GLASS_CUTTING, ModBlocks.GLASS_CUTTER_ITEM);
 		registration.addCraftingStation(FURNITURE, ModBlocks.FURNITURE_WORKBENCH_ITEM);
@@ -106,11 +111,13 @@ public class JeiPages implements IModPlugin {
 				0, BlenderBlockEntity.RESULT, BlenderBlockEntity.SLOTS, PLAYER_SLOTS);
 	}
 
-	/** Clicking the arrow in the blender's menu shows all drinks. JEI's list keeps away from scroll bars. */
+	/** Clicking the arrow in a menu shows all its recipes. JEI's list keeps away from scroll bars. */
 	@Override
 	public void registerGuiHandlers(IGuiHandlerRegistration registration) {
 		registration.addRecipeClickArea(BlenderScreen.class, BlenderScreen.ARROW_X, BlenderScreen.ARROW_Y,
 				BlenderScreen.ARROW_WIDTH, BlenderScreen.ARROW_HEIGHT, BLENDING);
+		registration.addRecipeClickArea(BakersOvenScreen.class, BakersOvenScreen.ARROW_X, BakersOvenScreen.ARROW_Y,
+				BakersOvenScreen.ARROW_WIDTH, BakersOvenScreen.ARROW_HEIGHT, BAKING);
 
 		for (int burner = 0; burner < StoveBlockEntity.BURNERS; burner++) {
 			registration.addRecipeClickArea(StoveScreen.class, StoveScreen.ARROWS_X + burner * StoveMenu.BURNER_DISTANCE, StoveScreen.ARROWS_Y,

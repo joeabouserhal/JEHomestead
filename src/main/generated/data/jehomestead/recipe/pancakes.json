@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:wheat",
-    "minecraft:wheat",
+    "jehomestead:flour",
+    "jehomestead:flour",
     "#minecraft:eggs",
     "minecraft:milk_bucket",
     "minecraft:honey_bottle"

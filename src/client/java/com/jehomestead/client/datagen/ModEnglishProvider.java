@@ -41,6 +41,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModCreativeTabs.WINDOWS_TITLE_KEY, "JEHomestead Windows");
 
 		builder.add(ModBlocks.STOVE, "Stove");
+		builder.add(ModBlocks.BAKERS_OVEN, "Baker's Oven");
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
@@ -94,6 +95,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.BANANA, "Banana");
 
 		builder.add(ModItems.BREAD_SLICE, "Bread Slice");
+		builder.add(ModItems.FLOUR, "Flour");
 		builder.add(ModItems.BUTTER, "Butter");
 		builder.add(ModItems.CHEESE, "Cheese");
 		builder.add(ModItems.SWEET_BERRY_JAM, "Sweet Berry Jam");
@@ -211,13 +213,23 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.cooking", "Cooking");
 		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
 		builder.add("jehomestead.guidebook.blending", "Blender");
+		builder.add("jehomestead.guidebook.baking", "Baking");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
 		builder.add("jehomestead.guidebook.countertops", "Counters and sinks can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
 		builder.add("jehomestead.guidebook.sinks", "Fill buckets and bottles at a sink. It never runs dry.");
 		builder.add("jehomestead.guidebook.stove", "A stove cooks four foods at once on one fire. Its burners cook what a smoker does.");
 		builder.add("jehomestead.furniture_workbench.dining", "Tables and Chairs");
 		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
+		builder.add("jehomestead.furniture_workbench.bakery", "Bakery");
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
+		builder.add("jehomestead.bakers_oven.bread", "Bread");
+		builder.add("jehomestead.bakers_oven.pastries", "Pastries");
+		builder.add("jehomestead.bakers_oven.cakes", "Cakes");
+		builder.add("jehomestead.bakers_oven.pies", "Pies");
+		builder.add("jehomestead.bakers_oven.bake", "Bake");
+		builder.add("jehomestead.bakers_oven.bake_all", "Hold Shift to bake as many as possible");
+		builder.add("jehomestead.bakers_oven.batches", "In the oven: %s of %s");
+		builder.add("jehomestead.bakers_oven.give_back", "Click to take back what hasn't started");
 		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
 		builder.add("jehomestead.guidebook.storage", "Storage");
@@ -258,6 +270,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.FURNITURE_WORKBENCH, "Furniture Workbench");
 		builder.add("jehomestead.jei.cutting", "Cutting");
 		builder.add("jehomestead.jei.blending", "Blending");
+		builder.add("jehomestead.jei.baking", "Baking");
 		builder.add("jehomestead.jei.glass_cutting", "Glass Cutting");
 		builder.add("jehomestead.jei.furniture", "Furniture");
 		builder.add("jehomestead.jei.any_other_mix", "Any other mix of fruit");

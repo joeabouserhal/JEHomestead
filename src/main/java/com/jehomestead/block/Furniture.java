@@ -34,6 +34,8 @@ public final class Furniture {
 					List.of(cost(6, Items.IRON_INGOT), cost(2, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
 			new Piece("chest_freezer", List.of(new Make(ModBlocks.FREEZER_ITEM, 1,
 					List.of(cost(4, Items.IRON_INGOT), cost(1, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))));
+	private static final List<Piece> BAKERY = List.of(
+			new Piece("bakers_oven", List.of(new Make(ModBlocks.BAKERS_OVEN_ITEM, 1, List.of(cost(4, Items.BRICKS), cost(2, Items.IRON_INGOT), cost(1, Items.FURNACE))))));
 	private static final List<Piece> TABLEWARE = List.of(
 			colored("plate", Tableware.RIMMED),
 			colored("glazed_plate", Tableware.GLAZED),
@@ -43,11 +45,12 @@ public final class Furniture {
 			tableware("tray", wooden -> new Make(wooden.tray(), 1, List.of(cost(1, wooden.counter().planks())))));
 	/** Each group has its own tab on the workbench. */
 	public static final Map<String, List<Piece>> GROUPS = new LinkedHashMap<>();
-	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, TABLEWARE).flatMap(List::stream).toList();
+	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, BAKERY, TABLEWARE).flatMap(List::stream).toList();
 
 	static {
 		GROUPS.put("dining", DINING);
 		GROUPS.put("kitchen", KITCHEN);
+		GROUPS.put("bakery", BAKERY);
 		GROUPS.put("tableware", TABLEWARE);
 	}
 
@@ -115,15 +118,7 @@ public final class Furniture {
 			}
 
 			for (Cost cost : costs) {
-				int left = cost.count();
-
-				for (ItemStack stack : inventory.getNonEquipmentItems()) {
-					if (cost.fits(stack)) {
-						int taken = Math.min(left, stack.getCount());
-						stack.shrink(taken);
-						left -= taken;
-					}
-				}
+				Payment.take(inventory.getNonEquipmentItems(), cost::fits, cost.count());
 			}
 
 			inventory.setChanged();
@@ -137,7 +132,7 @@ public final class Furniture {
 		}
 
 		public int owned(Inventory inventory) {
-			return inventory.getNonEquipmentItems().stream().filter(this::fits).mapToInt(ItemStack::getCount).sum();
+			return Payment.owned(inventory, this::fits);
 		}
 
 		private boolean fits(ItemStack stack) {

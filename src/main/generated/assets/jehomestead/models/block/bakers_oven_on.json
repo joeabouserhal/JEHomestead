@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/bakers_oven",
+  "textures": {
+    "fire": "jehomestead:block/bakers_oven_fire",
+    "inside": "jehomestead:block/bakers_oven_inside_on"
+  }
+}

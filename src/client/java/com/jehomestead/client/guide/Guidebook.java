@@ -21,6 +21,7 @@ import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
 import com.jehomestead.plant.Vegetable.Rarity;
+import com.jehomestead.recipe.BakingRecipe;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
 
@@ -88,6 +89,7 @@ public final class Guidebook {
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
+		chapter(chapters, "baking", () -> baking(results(recipes, BakingRecipe.class)));
 		chapter(chapters, "furniture", this::furniture);
 		chapter(chapters, "storage", this::storage);
 		chapter(chapters, "windows", this::windows);
@@ -96,14 +98,14 @@ public final class Guidebook {
 		chapter(chapters, "biomes", this::biomes);
 
 		contents.text(Component.translatable(KEY + "title"), 0, 0, BLACK);
-		int y = 14;
+		int y = 12;
 
 		for (Map.Entry<String, Integer> chapter : chapters.entrySet()) {
 			contents.link(Component.translatable(KEY + chapter.getKey()), 0, y, LINK, chapter::getValue);
 			y += GuidebookPage.LINE;
 		}
 
-		paragraph(contents, Component.translatable(KEY + "hint"), y + 4);
+		paragraph(contents, Component.translatable(KEY + "hint"), y + 1);
 	}
 
 	public List<GuidebookPage> pages() {
@@ -164,6 +166,7 @@ public final class Guidebook {
 	private ItemStack result(Recipe<?> recipe) {
 		return switch (recipe) {
 			case BlendingRecipe blending -> blending.result().create();
+			case BakingRecipe baking -> baking.result().create();
 			case CuttingRecipe cutting -> cutting.assemble(new SingleRecipeInput(ItemStack.EMPTY));
 			default -> recipe.display().isEmpty() ? ItemStack.EMPTY : recipe.display().getFirst().result().resolveForFirstStack(context);
 		};
@@ -322,6 +325,25 @@ public final class Guidebook {
 			if (entry.getKey().fallback()) {
 				page.text(Component.translatable("jehomestead.jei.any_other_mix"), 0, y + 20, GRAY);
 			}
+		});
+	}
+
+	/** Tab by tab, as in the oven. */
+	private void baking(List<Map.Entry<BakingRecipe, ItemStack>> recipes) {
+		List<Map.Entry<BakingRecipe, ItemStack>> sorted = recipes.stream().sorted(Comparator.comparing(entry -> entry.getKey().tab())).toList();
+		rows(sorted, entry -> entry.getValue().getItem(), (page, y, entry) -> {
+			List<BakingRecipe.Portion> portions = entry.getKey().ingredients();
+
+			for (int i = 0; i < portions.size(); i++) {
+				page.slot(portions.get(i).stacks(), i * GuidebookPage.SLOT, y);
+			}
+
+			// Five ingredients leave no room for the arrow.
+			if (portions.size() < BakingRecipe.MAX_INGREDIENTS) {
+				page.arrow(76, y + 4);
+			}
+
+			page.slot(List.of(entry.getValue()), 98, y);
 		});
 	}
 

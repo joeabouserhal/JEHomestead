@@ -21,6 +21,10 @@ public final class ModRecipes {
 	public static final RecipeSerializer<BlendingRecipe> BLENDING_SERIALIZER = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
 			JEHomestead.id("blending"), new RecipeSerializer<>(BlendingRecipe.MAP_CODEC, BlendingRecipe.STREAM_CODEC));
 
+	public static final RecipeType<BakingRecipe> BAKING = type("baking");
+	public static final RecipeSerializer<BakingRecipe> BAKING_SERIALIZER = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
+			JEHomestead.id("baking"), new RecipeSerializer<>(BakingRecipe.MAP_CODEC, BakingRecipe.STREAM_CODEC));
+
 	private ModRecipes() {
 	}
 
@@ -28,6 +32,7 @@ public final class ModRecipes {
 	public static void initialize() {
 		RecipeSynchronization.synchronizeRecipeSerializer(CUTTING_SERIALIZER);
 		RecipeSynchronization.synchronizeRecipeSerializer(BLENDING_SERIALIZER);
+		RecipeSynchronization.synchronizeRecipeSerializer(BAKING_SERIALIZER);
 	}
 
 	private static <T extends Recipe<?>> RecipeType<T> type(String name) {
