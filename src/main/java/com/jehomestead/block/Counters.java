@@ -40,7 +40,7 @@ public final class Counters {
 			counter(WoodType.WARPED, Blocks.WARPED_PLANKS, Blocks.STRIPPED_WARPED_STEM, Blocks.WARPED_TRAPDOOR));
 
 	/** @param strippedLog what the top is made of */
-	public record Counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor, Block plain, Block drawers, Block doors, Block sink, Block wallCabinet) {
+	public record Counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor, Block plain, Block drawers, Block doors, Block sink, Block wallCabinet, Block displayCase) {
 		/** All that have a top. */
 		public Stream<Block> blocks() {
 			return Stream.of(plain, drawers, doors, sink);
@@ -62,6 +62,10 @@ public final class Counters {
 		return ALL.stream().map(Counter::wallCabinet);
 	}
 
+	public static Stream<Block> displayCases() {
+		return ALL.stream().map(Counter::displayCase);
+	}
+
 	private static Counter counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor) {
 		String name = wood.name() + "_counter";
 		return new Counter(wood, planks, strippedLog, trapdoor,
@@ -72,7 +76,8 @@ public final class Counters {
 						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties), CounterItem::new),
 				register(wood.name() + "_sink", planks, SinkBlock::new, CounterItem::new),
 				register(wood.name() + "_wall_cabinet", planks, properties -> new WallCabinetBlock(StorageLayout.DOORS,
-						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties)));
+						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties)),
+				register(wood.name() + "_display_case", planks, DisplayCaseBlock::new));
 	}
 
 	/** As hard as the planks, and burns like them, if they do. */

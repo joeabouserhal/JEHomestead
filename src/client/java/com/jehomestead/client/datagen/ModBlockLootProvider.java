@@ -53,6 +53,9 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		Tableware.blocks().forEach(this::dropSelf);
 		dropSelf(ModBlocks.CUTTING_BOARD);
 		dropSelf(ModBlocks.GLASS_CUTTER);
+		dropSelf(ModBlocks.CAKE_STAND);
+		dropSelf(ModBlocks.BREAD_BASKET);
+		Counters.displayCases().forEach(this::dropSelf);
 		dropSelf(ModBlocks.FURNITURE_WORKBENCH);
 		// Keeps a name given on an anvil. The contents drop by themselves.
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));

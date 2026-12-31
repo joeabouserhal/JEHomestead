@@ -1,6 +1,7 @@
 package com.jehomestead.client.render;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.CakeStandBlock;
 import com.jehomestead.block.FoodHolderBlock;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.FoodBlockEntity;
@@ -15,7 +16,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -34,10 +34,13 @@ import net.minecraft.world.phys.Vec3;
  * replace these models.
  */
 public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRenderState> {
-	/** Fits a 16 pixel sprite into the plate's 10 pixel wide hollow. */
-	private static final float SPRITE_SCALE = 10 / 16.0F;
-	/** Sprites are 1 pixel thick before scaling. The rest avoids flickering. */
-	private static final float SPRITE_HEIGHT = SPRITE_SCALE / 2 / 16.0F + 0.001F;
+	/** On a cake stand, big goods are larger, and several small ones lie side by side. */
+	private static final float STAND_SCALE = 1.2F;
+	private static final float PILE_SCALE = 0.6F;
+	private static final float PILE_DISTANCE = 2.5F;
+	/** The space under the dome in pixels. */
+	private static final float DOME_WIDTH = 9.8F;
+	private static final float DOME_HEIGHT = 6.4F;
 
 	private final ItemModelResolver itemModelResolver;
 	private final String folder;
@@ -49,7 +52,7 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 	 */
 	public FoodRenderer(BlockEntityRendererProvider.Context context, String folder, float surface) {
 		this.folder = folder;
-		this.surface = surface / 16.0F;
+		this.surface = surface;
 		itemModelResolver = context.itemModelResolver();
 	}
 
@@ -67,7 +70,11 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 	public void extractRenderState(FoodBlockEntity plate, FoodRenderState state, float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
 		BlockEntityRenderer.super.extractRenderState(plate, state, partialTick, cameraPos, crumbling);
 		state.facing = plate.getBlockState().getValue(FoodHolderBlock.FACING);
-		state.raised = plate.getBlockState().getBlock() instanceof TrayBlock ? TrayBlock.RAISED / 16.0F : 0;
+		state.base = surface;
+		state.onStand = plate.getBlockState().getBlock() instanceof CakeStandBlock;
+		state.raised = state.onStand ? CakeStandBlock.RAISED : plate.getBlockState().getBlock() instanceof TrayBlock ? TrayBlock.RAISED : 0;
+		state.count = plate.getFood().getCount();
+		state.whole = plate.getSliceable() != null;
 
 		String slices = plate.isSliced() ? "_" + plate.getSlicesLeft() : "";
 		extractFood(itemModelResolver, state, plate.getFood(), folder, slices, plate, 0);
@@ -99,20 +106,23 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		}
 
 		poseStack.pushPose();
-		poseStack.translate(0.0F, state.raised, 0.0F);
+		poseStack.translate(0.5F, 0, 0.5F);
+		poseStack.rotateDegrees(Axis.YP, 180.0F - state.facing.toYRot());
+		float y = state.base + state.raised;
 
-		if (state.hasModel) {
-			// Item models are drawn around their center, so this puts them exactly in the block's space.
-			poseStack.translate(0.5F, 0.5F, 0.5F);
-			poseStack.rotateDegrees(Axis.YP, 180.0F - state.facing.toYRot());
+		if (!state.onStand || state.count == 1) {
+			state.submit(poseStack, collector, 0, y, 0, state.onStand ? state.fit(state.whole ? STAND_SCALE : 1, DOME_WIDTH, DOME_HEIGHT, DOME_WIDTH) : 1);
 		} else {
-			poseStack.translate(0.5F, surface + SPRITE_HEIGHT, 0.5F);
-			poseStack.rotateDegrees(Axis.YP, -state.facing.toYRot());
-			poseStack.rotateDegrees(Axis.XP, 90.0F);
-			poseStack.scale(SPRITE_SCALE, SPRITE_SCALE, SPRITE_SCALE);
+			float scale = state.fit(PILE_SCALE, DOME_WIDTH / 2, DOME_HEIGHT, DOME_WIDTH / 2);
+
+			for (int i = 0; i < state.count; i++) {
+				// The third of three lies behind the other two.
+				float x = state.count == 3 && i == 2 ? 0 : i % 2 * 2 - 1;
+				float z = state.count == 2 ? 0 : i < 2 ? 1 : -1;
+				state.submit(poseStack, collector, x * PILE_DISTANCE, y, z * PILE_DISTANCE, scale);
+			}
 		}
 
-		state.food.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();
 	}
 }

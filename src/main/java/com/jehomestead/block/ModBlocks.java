@@ -24,6 +24,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -181,6 +182,40 @@ public final class ModBlocks {
 	public static final MenuType<BakersOvenMenu> BAKERS_OVEN_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("bakers_oven"),
 			new MenuType<>(BakersOvenMenu::new, FeatureFlags.VANILLA_SET));
 
+	private static final ResourceKey<Block> CAKE_STAND_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("cake_stand"));
+	private static final ResourceKey<Item> CAKE_STAND_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("cake_stand"));
+
+	public static final Block CAKE_STAND = Registry.register(BuiltInRegistries.BLOCK, CAKE_STAND_KEY, new CakeStandBlock(BlockBehaviour.Properties.of()
+			.setId(CAKE_STAND_KEY)
+			.mapColor(MapColor.QUARTZ)
+			.sound(BlockSoundSets.DECORATED_POT)
+			.strength(0.3F)
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED)));
+
+	public static final Item CAKE_STAND_ITEM = Registry.register(BuiltInRegistries.ITEM, CAKE_STAND_ITEM_KEY,
+			new BlockItem(CAKE_STAND, new Item.Properties().setId(CAKE_STAND_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	private static final ResourceKey<Block> BREAD_BASKET_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("bread_basket"));
+	private static final ResourceKey<Item> BREAD_BASKET_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("bread_basket"));
+
+	public static final Block BREAD_BASKET = Registry.register(BuiltInRegistries.BLOCK, BREAD_BASKET_KEY, new BreadBasketBlock(BlockBehaviour.Properties.of()
+			.setId(BREAD_BASKET_KEY)
+			.mapColor(MapColor.WOOD)
+			.sound(BlockSoundSets.SCAFFOLDING)
+			.strength(0.3F)
+			.ignitedByLava()
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED)));
+
+	public static final Item BREAD_BASKET_ITEM = Registry.register(BuiltInRegistries.ITEM, BREAD_BASKET_ITEM_KEY,
+			new BlockItem(BREAD_BASKET, new Item.Properties().setId(BREAD_BASKET_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<DisplayBlockEntity> BREAD_BASKET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("bread_basket"), displayEntity(BREAD_BASKET));
+	public static final BlockEntityType<DisplayBlockEntity> DISPLAY_CASE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("display_case"), displayEntity(Counters.displayCases().toArray(Block[]::new)));
+
 	private static final ResourceKey<Block> GLASS_CUTTER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("glass_cutter"));
 	private static final ResourceKey<Item> GLASS_CUTTER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("glass_cutter"));
 
@@ -227,6 +262,11 @@ public final class ModBlocks {
 	private ModBlocks() {
 	}
 
+	/** The blocks know what fits in them. */
+	private static BlockEntityType<DisplayBlockEntity> displayEntity(Block... blocks) {
+		return FabricBlockEntityTypeBuilder.create((pos, state) -> (DisplayBlockEntity) ((EntityBlock) state.getBlock()).newBlockEntity(pos, state), blocks).build();
+	}
+
 	private static Block placedFood(String name, VoxelShape shape, MapColor color, ResourceKey<BlockSoundSet> sounds) {
 		return placedFood(name, properties -> new PlacedFoodBlock(shape, properties), color, sounds);
 	}
@@ -250,6 +290,7 @@ public final class ModBlocks {
 		Windows.initialize();
 		Dining.initialize();
 		Tableware.initialize();
+		PLATE_ENTITY.addValidBlock(CAKE_STAND);
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::cutCake);
 		ItemComponentTooltipProviderRegistry.addLast(STORAGE_TIER);

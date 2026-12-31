@@ -22,6 +22,7 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
+import com.jehomestead.block.DisplayCaseBlock;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TableBlock;
@@ -115,6 +116,10 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createNonTemplateHorizontalBlock(ModBlocks.CUTTING_BOARD);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.GLASS_CUTTER);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.FURNITURE_WORKBENCH);
+		generators.createNonTemplateHorizontalBlock(ModBlocks.BREAD_BASKET);
+		// The light on it always comes from the same side, as on plates.
+		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.CAKE_STAND,
+				BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.CAKE_STAND))));
 		blender(generators);
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
@@ -127,6 +132,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Counters.ALL.forEach(counter -> {
 			counter(generators, counter, stoneTops, stoneSinkTops);
 			wallCabinet(generators, counter);
+			displayCase(generators, counter);
 		});
 		dining(generators);
 		tableware(generators);
@@ -305,6 +311,24 @@ public class ModModelProvider extends FabricModelProvider {
 
 		generators.blockStateOutput.accept(parts);
 		generators.itemModelOutput.accept(counter.wallCabinet().asItem(), tinted(closed));
+	}
+
+	/** The models open in Blockbench. The food is drawn by DisplayRenderer. */
+	private static void displayCase(BlockModelGenerators generators, Counters.Counter counter) {
+		Function<String, Identifier> models = models(generators, counter);
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(counter.displayCase());
+		Identifier middle = models.apply("display_case");
+		Identifier left = models.apply("display_case_left");
+		Identifier right = models.apply("display_case_right");
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			parts.with(BlockModelGenerators.condition(DisplayCaseBlock.FACING, facing), turned(middle, facing))
+					.with(BlockModelGenerators.condition(DisplayCaseBlock.FACING, facing).term(DisplayCaseBlock.LEFT, false), turned(left, facing))
+					.with(BlockModelGenerators.condition(DisplayCaseBlock.FACING, facing).term(DisplayCaseBlock.RIGHT, false), turned(right, facing));
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.itemModelOutput.accept(counter.displayCase().asItem(), ItemModelUtils.composite(tinted(middle), tinted(left), tinted(right)));
 	}
 
 	/** The top is a model of its own, because it runs around bends. Stone lies the same way everywhere, so its model is never turned. CountertopModel draws stones with a border. */

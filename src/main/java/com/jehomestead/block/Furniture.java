@@ -35,7 +35,10 @@ public final class Furniture {
 			new Piece("chest_freezer", List.of(new Make(ModBlocks.FREEZER_ITEM, 1,
 					List.of(cost(4, Items.IRON_INGOT), cost(1, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))));
 	private static final List<Piece> BAKERY = List.of(
-			new Piece("bakers_oven", List.of(new Make(ModBlocks.BAKERS_OVEN_ITEM, 1, List.of(cost(4, Items.BRICKS), cost(2, Items.IRON_INGOT), cost(1, Items.FURNACE))))));
+			new Piece("bakers_oven", List.of(new Make(ModBlocks.BAKERS_OVEN_ITEM, 1, List.of(cost(4, Items.BRICKS), cost(2, Items.IRON_INGOT), cost(1, Items.FURNACE))))),
+			wooden("display_case", (counter, set) -> new Make(counter.displayCase(), 1, List.of(cost(3, counter.planks()), cost(2, Items.GLASS)))),
+			new Piece("cake_stand", List.of(new Make(ModBlocks.CAKE_STAND_ITEM, 1, List.of(cost(3, Items.BRICK), cost(1, Items.GLASS))))),
+			new Piece("bread_basket", List.of(new Make(ModBlocks.BREAD_BASKET_ITEM, 1, List.of(cost(4, Items.STICK), cost(2, Items.WHEAT))))));
 	private static final List<Piece> TABLEWARE = List.of(
 			colored("plate", Tableware.RIMMED),
 			colored("glazed_plate", Tableware.GLAZED),

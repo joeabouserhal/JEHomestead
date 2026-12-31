@@ -1,13 +1,15 @@
 package com.jehomestead.client;
 
 import java.util.Arrays;
-import java.util.stream.Stream;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.DisplayBlockEntity;
 import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.FurnitureWorkbenchMenu;
 import com.jehomestead.block.GlassCutterMenu;
@@ -22,6 +24,8 @@ import com.jehomestead.client.guide.Guidebook;
 import com.jehomestead.client.guide.GuidebookScreen;
 import com.jehomestead.client.render.BlenderRenderState;
 import com.jehomestead.client.render.BlenderRenderer;
+import com.jehomestead.client.render.DisplayRenderState;
+import com.jehomestead.client.render.DisplayRenderer;
 import com.jehomestead.client.render.FoodRenderState;
 import com.jehomestead.client.render.FoodRenderer;
 import com.jehomestead.client.render.FreezerRenderState;
@@ -77,6 +81,8 @@ public class JEHomesteadClient implements ClientModInitializer {
 		// The board is as high as the plate's hollow, so the same models fit on both.
 		foodRenderer("cutting_board", "plated", 1);
 		foodRenderer("placed_food", "placed", 0);
+		displayRenderer("display_case", false);
+		displayRenderer("bread_basket", true);
 		BlockEntityRendererProvider<BlenderBlockEntity, BlenderRenderState> blender = BlenderRenderer::new;
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id("blender"), blender);
 		BlockEntityRendererProvider<StoveBlockEntity, StoveRenderState> stove = StoveRenderer::new;
@@ -97,7 +103,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		EntityRendererProvider<SeatEntity> seat = NoopRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
-		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.concat(Counters.blocks(), Counters.wallCabinets()).toArray(Block[]::new));
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases()).flatMap(Function.identity()).toArray(Block[]::new));
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
@@ -108,6 +114,11 @@ public class JEHomesteadClient implements ClientModInitializer {
 	/** Renderers are looked up by the id of their block entity type. */
 	private static void foodRenderer(String blockEntity, String folder, float surface) {
 		BlockEntityRendererProvider<FoodBlockEntity, FoodRenderState> renderer = context -> new FoodRenderer(context, folder, surface);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id(blockEntity), renderer);
+	}
+
+	private static void displayRenderer(String blockEntity, boolean basket) {
+		BlockEntityRendererProvider<DisplayBlockEntity, DisplayRenderState> renderer = context -> new DisplayRenderer(context, basket);
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id(blockEntity), renderer);
 	}
 

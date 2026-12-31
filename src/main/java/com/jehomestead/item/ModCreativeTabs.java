@@ -65,6 +65,9 @@ public final class ModCreativeTabs {
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
 					Counters.wallCabinets().forEach(output::accept);
+					Counters.displayCases().forEach(output::accept);
+					output.accept(ModBlocks.CAKE_STAND_ITEM);
+					output.accept(ModBlocks.BREAD_BASKET_ITEM);
 					Chests.blocks().forEach(output::accept);
 					Chests.ALL.forEach(chest -> output.accept(chest.upgrade()));
 					// Every stone once. The workbench is free in creative mode and makes all others.

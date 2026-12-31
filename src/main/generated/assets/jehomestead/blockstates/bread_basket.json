@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jehomestead:block/bread_basket",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jehomestead:block/bread_basket"
+    },
+    "facing=south": {
+      "model": "jehomestead:block/bread_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jehomestead:block/bread_basket",
+      "y": 270
+    }
+  }
+}

@@ -42,6 +42,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 
 		builder.add(ModBlocks.STOVE, "Stove");
 		builder.add(ModBlocks.BAKERS_OVEN, "Baker's Oven");
+		builder.add(ModBlocks.CAKE_STAND, "Cake Stand");
+		builder.add(ModBlocks.BREAD_BASKET, "Bread Basket");
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
@@ -63,6 +65,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(counter.doors(), wood + " Counter with Doors");
 			builder.add(counter.sink(), wood + " Sink");
 			builder.add(counter.wallCabinet(), wood + " Wall Cabinet");
+			builder.add(counter.displayCase(), wood + " Display Case");
 		}
 
 		builder.add(Counters.TOP_KEY, "Top: %s");

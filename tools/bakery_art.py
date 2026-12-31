@@ -1,4 +1,4 @@
-"""The baker's oven and its menu. Used by textures.py.
+"""The baker's oven and its menu, the display case, the cake stand and the bread basket. Used by textures.py.
 
 The bricks are vanilla's own texture, in the world and in the menu, so resource packs change them too.
 """
@@ -71,7 +71,57 @@ def blocks():
     for x, y in ((5, 8), (4, 9), (11, 11)):
         glass.fill(x, y, x + 1, y + 1, shine)
     pictures = {"top": top, "parts": parts, "inside": inside, "inside_on": glow, "fire": fire, "glass": glass}
-    return {f"bakers_oven_{name}": cut(canvas) for name, canvas in pictures.items()}
+    return {f"bakers_oven_{name}": cut(canvas) for name, canvas in pictures.items()} | {
+        "display_case_glass": cut(pane()), "cake_stand_dome": cut(dome()), "bread_basket": cut(basket())}
+
+
+GLASS, GLASS_EDGE, SHINE = ((0xd6, 0xee, 0xf2, alpha) for alpha in (30, 110, 120))
+
+
+def pane():
+    """Without a border, so that cases side by side look like one. The lowest rows are free."""
+    glass = Canvas()
+    glass.fill(0, 0, 16, 16, GLASS)
+    for x, y in ((3, 1), (2, 2), (1, 3), (4, 1)):
+        glass.fill(x, y, x + 1, y + 1, SHINE)
+    return glass
+
+
+def dome():
+    """Its wide side, its narrow sides, and its roof with the knob next to it."""
+    glass = Canvas()
+    glass.fill(0, 0, 16, 16, GLASS)
+    glass.fill(0, 0, 10, 1, GLASS_EDGE)
+    glass.fill(0, 6, 10, 7, GLASS_EDGE)
+    for x, y in ((3, 2), (2, 3), (1, 4)):
+        glass.fill(x, y, x + 1, y + 1, SHINE)
+    glass.fill(11, 0, 12, 7, GLASS_EDGE)
+    glass.fill(12, 0, 16, 4, solid("e4f2f5"))
+    glass.fill(12, 2, 16, 4, solid("bcd4da"))
+    return glass
+
+
+WICKER_LIGHT, WICKER, WICKER_SHADE, WICKER_DARK = (solid(color) for color in ("cfa566", "bd9159", "a87d49", "8e6639"))
+CLOTH_LIGHT, CLOTH, CLOTH_SHADE, CLOTH_LINE = (solid(color) for color in ("f4ecdc", "e9dfcb", "d6c9b0", "d8928a"))
+
+
+def basket():
+    """Rows 0 to 3 are woven for the outside, 4 to 6 the same in the shade for the inside, 7 is the rim, and below is the cloth."""
+    c = Canvas()
+    for y in range(7):
+        light, middle, shade = (WICKER_LIGHT, WICKER, WICKER_DARK) if y < 4 else (WICKER_SHADE, WICKER_SHADE, WICKER_DARK)
+        for x in range(16):
+            step = (x + (y % 2) * 2) % 4
+            c.fill(x, y, x + 1, y + 1, (light, middle, middle, shade)[step])
+    for x in range(16):
+        c.fill(x, 7, x + 1, 8, (WICKER_LIGHT, WICKER, WICKER_SHADE)[x % 3])
+    c.fill(0, 8, 16, 16, CLOTH)
+    flecks(c, CLOTH_LIGHT, (1, 9, 3), (8, 10, 4), (3, 13, 3), (11, 14, 3))
+    flecks(c, CLOTH_SHADE, (5, 9, 2), (12, 12, 3), (0, 15, 5), (7, 15, 4))
+    c.fill(0, 11, 16, 12, CLOTH_LINE)
+    for x in (4, 11):
+        c.fill(x, 8, x + 1, 16, CLOTH_LINE)
+    return c
 
 
 # The menu, which BakersOvenMenu and BakersOvenScreen describe.
