@@ -40,6 +40,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
 		builder.add(ModCreativeTabs.WINDOWS_TITLE_KEY, "JEHomestead Windows");
 
+		builder.add(ModBlocks.STOVE, "Stove");
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
 		builder.add(FreezerBlock.LARGE_TITLE_KEY, "Large Chest Freezer");
@@ -213,6 +214,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
 		builder.add("jehomestead.guidebook.countertops", "Counters and sinks can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
 		builder.add("jehomestead.guidebook.sinks", "Fill buckets and bottles at a sink. It never runs dry.");
+		builder.add("jehomestead.guidebook.stove", "A stove cooks four foods at once on one fire. Its burners cook what a smoker does.");
 		builder.add("jehomestead.furniture_workbench.dining", "Tables and Chairs");
 		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");

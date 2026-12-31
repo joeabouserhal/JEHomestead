@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/stove",
+  "textures": {
+    "front": "jehomestead:block/stove_front_on",
+    "top": "jehomestead:block/stove_top_on"
+  }
+}

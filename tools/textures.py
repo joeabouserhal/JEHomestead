@@ -1025,7 +1025,7 @@ ARROW = """
 BLENDER_SLOTS = [(30, 24), (48, 24), (66, 24), (48, 50)]
 BLENDER_RESULT, BLENDER_ARROW = (124, 37), (89, 37)
 # The furniture workbench: woods, pieces, tops and a picture. The buttons are drawn by FurnitureWorkbenchScreen.
-WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (145, 88), 232, [(8, 17, 112, 36), (8, 57, 112, 18), (8, 79, 128, 36), (128, 30, 40, 40)]
+WORKBENCH_RESULT, WORKBENCH_HEIGHT, WORKBENCH_AREAS = (145, 88), 232, [(8, 17, 112, 36), (8, 57, 128, 18), (8, 79, 128, 36), (128, 14, 40, 40)]
 # Two rows of three designs, and the finished window.
 CUTTER_PANE, CUTTER_RESULT, CUTTER_AREAS = (24, 34), (136, 57), [(60, 24, 48, 36), (128, 14, 32, 32)]
 
@@ -1101,7 +1101,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | {"sink": furniture.sink()} | tableware.textures()
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | {"sink": furniture.sink()} | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()
@@ -1122,6 +1122,7 @@ def main():
            "container/furniture_workbench": menu([], WORKBENCH_RESULT, areas=WORKBENCH_AREAS, height=WORKBENCH_HEIGHT),
            "sprites/container/blender/blend_progress": filled_arrow()}
     gui |= {name: draw() for name, draw in furniture.MENUS.items()}
+    gui |= {f"sprites/container/stove/{name}": pixels for name, pixels in furniture.stove_sprites().items()}
     for name, pixels in gui.items():
         file = ASSETS / f"textures/gui/{name}.png"
         file.parent.mkdir(parents=True, exist_ok=True)

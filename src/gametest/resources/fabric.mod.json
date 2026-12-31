@@ -12,6 +12,7 @@
 			"com.jehomestead.gametest.PlantGameTests",
 			"com.jehomestead.gametest.CuttingBoardGameTests",
 			"com.jehomestead.gametest.BlenderGameTests",
+			"com.jehomestead.gametest.StoveGameTests",
 			"com.jehomestead.gametest.CounterGameTests",
 			"com.jehomestead.gametest.DiningGameTests",
 			"com.jehomestead.gametest.FurnitureWorkbenchGameTests",
@@ -39,6 +40,7 @@
 			"com.jehomestead.gametest.JeiScreenshotTest",
 			"com.jehomestead.gametest.TablewareScreenshotTest",
 			"com.jehomestead.gametest.SinkScreenshotTest",
+			"com.jehomestead.gametest.StoveScreenshotTest",
 			"com.jehomestead.gametest.TierChestScreenshotTest",
 			"com.jehomestead.gametest.StorageUpgradeScreenshotTest",
 			"com.jehomestead.gametest.StorageSortScreenshotTest"

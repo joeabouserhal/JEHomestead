@@ -139,6 +139,25 @@ public final class ModBlocks {
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
 			new ExtendedMenuType<>(StorageMenu::new, StorageMenu.Data.CODEC));
 
+	private static final ResourceKey<Block> STOVE_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("stove"));
+	private static final ResourceKey<Item> STOVE_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("stove"));
+
+	public static final Block STOVE = Registry.register(BuiltInRegistries.BLOCK, STOVE_KEY, new StoveBlock(BlockBehaviour.Properties.of()
+			.setId(STOVE_KEY)
+			.mapColor(MapColor.QUARTZ)
+			.sound(BlockSoundSets.METAL)
+			.strength(2.5F)
+			.lightLevel(state -> state.getValue(StoveBlock.LIT) ? 13 : 0)));
+
+	public static final Item STOVE_ITEM = Registry.register(BuiltInRegistries.ITEM, STOVE_ITEM_KEY,
+			new BlockItem(STOVE, new Item.Properties().setId(STOVE_ITEM_KEY).useBlockDescriptionPrefix()));
+
+	public static final BlockEntityType<StoveBlockEntity> STOVE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("stove"), FabricBlockEntityTypeBuilder.create(StoveBlockEntity::new, STOVE).build());
+
+	public static final MenuType<StoveMenu> STOVE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("stove"),
+			new MenuType<>(StoveMenu::new, FeatureFlags.VANILLA_SET));
+
 	private static final ResourceKey<Block> GLASS_CUTTER_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("glass_cutter"));
 	private static final ResourceKey<Item> GLASS_CUTTER_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("glass_cutter"));
 

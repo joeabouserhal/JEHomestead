@@ -30,6 +30,7 @@ Tables, chairs, counters, sinks, wall cabinets, wooden plates and trays come in 
 - **Counter with Doors:** four planks, a chest and a trapdoor of the same wood. Holds 27 stacks.
 - **Sink:** four planks and three iron ingots. It fits into a row of counters. Use a bucket or a glass bottle on it to fill it, as often as you like. A water bucket is emptied into it.
 - **Wall Cabinet:** three planks, a chest and a trapdoor of the same wood. Hangs on the side of a block and holds 27 stacks. Rows join around the corners of a room and around pillars.
+- **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
@@ -75,6 +76,12 @@ Raw meat and fish give raw pieces, and cooked ones give cooked pieces.
 
 Data packs can add more with recipes of the type `jehomestead:cutting` (`ingredient` and `result`, like a stonecutter's). Anything in the item tags `jehomestead:knives` or `c:tools/knife` can cut.
 
+## Stove
+
+Four smokers over one fire. Every burner cooks its own stack at the speed of a smoker and has its own place for the finished food, and one piece of fuel heats all four. So a piece of coal cooks up to 32 foods instead of 8. It cooks everything that a smoker does, also from other mods, and gives the same experience. What is cooking lies in pans on top.
+
+Shift-clicking puts each food on a burner of its own. Drag a stack over the burners to spread it. Hoppers put food in from above, spread over the burners, and fuel in from the sides, and take the finished food out below. Comparators show how full it is.
+
 ## Blender
 
 Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
@@ -92,7 +99,7 @@ Data packs can add drinks with recipes of the type `jehomestead:blending` (three
 
 ## Just Enough Items
 
-With JEI installed, the cutting board, the blender, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
+With JEI installed, the stove is shown with the smoking recipes, and the arrows in its menu open them. The cutting board, the blender, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
 
 ## Plants
 
@@ -127,6 +134,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - So were the plates, trays and the cutting board: `tools/tableware/`. Their textures are drawn in `tools/tableware_art.py`
 - So were the tables, chairs and cushions, and the furniture workbench: `tools/furniture/`. `Furniture.java` lists what the workbench makes and what it costs
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
+- The stove and its pan are `stove.json` and `stove_pan.json` in `src/main/resources/assets/jehomestead/models/block/`. Both open in Blockbench
 - Redraw the textures: `python tools/textures.py`
 - The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)
 - Rebuild the 3D foods and their textures: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)

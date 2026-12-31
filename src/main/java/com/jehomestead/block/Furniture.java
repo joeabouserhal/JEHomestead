@@ -29,6 +29,7 @@ public final class Furniture {
 			counter("sink", 0, 1, counter -> new Make(counter.sink(), 1, List.of(cost(4, counter.planks()), cost(3, Items.IRON_INGOT)))),
 			wooden("wall_cabinet", (counter, set) -> new Make(counter.wallCabinet(), 1,
 					List.of(cost(3, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
+			new Piece("stove", List.of(new Make(ModBlocks.STOVE_ITEM, 1, List.of(cost(6, Items.IRON_INGOT), cost(1, Items.SMOKER))))),
 			new Piece("fridge", List.of(new Make(ModBlocks.FRIDGE_ITEM, 1,
 					List.of(cost(6, Items.IRON_INGOT), cost(2, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
 			new Piece("chest_freezer", List.of(new Make(ModBlocks.FREEZER_ITEM, 1,

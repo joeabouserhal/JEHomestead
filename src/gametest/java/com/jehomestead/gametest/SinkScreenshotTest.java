@@ -186,7 +186,7 @@ public class SinkScreenshotTest implements FabricClientGameTest {
 		DiningScreenshotTest.shoot(context, 5, -20, "sink_menu_sink");
 		DiningScreenshotTest.click(context, 8 + 4 * 16 + 8, 57 + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "sink_menu_cabinet");
-		DiningScreenshotTest.click(context, 8 + 6 * 16 + 8, 57 + 9);
+		DiningScreenshotTest.click(context, 8 + 7 * 16 + 8, 57 + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "sink_menu_freezer");
 		context.setScreen(() -> null);
 		context.waitTicks(5);

@@ -27,10 +27,10 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	private static final int WOODS_Y = 17;
 	private static final int PIECES_Y = 57;
 	private static final int STYLES_Y = 79;
-	private static final int COLUMNS = 7;
-	private static final int STYLE_COLUMNS = 8;
+	private static final int WOOD_COLUMNS = 7;
+	private static final int COLUMNS = 8;
 	private static final int PICTURE_X = 132;
-	private static final int PICTURE_Y = 34;
+	private static final int PICTURE_Y = 18;
 	private static final int PICTURE_SCALE = 2;
 	private static final int COSTS_Y = 119;
 	private static final int COST_WIDTH = 40;
@@ -75,14 +75,14 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 
 		for (int i = 0; i < Counters.ALL.size() && chosen.wooden(); i++) {
 			int wood = i;
-			addRenderableWidget(RecipeButton.create(new ItemStack(Counters.ALL.get(i).planks()), leftPos + BUTTONS_X, topPos + WOODS_Y, i, COLUMNS,
+			addRenderableWidget(RecipeButton.create(new ItemStack(Counters.ALL.get(i).planks()), leftPos + BUTTONS_X, topPos + WOODS_Y, i, WOOD_COLUMNS,
 					() -> choose(wood, 0), () -> menu.getWood() == wood));
 		}
 
 		for (int i = 0; i < chosen.styles() && chosen.styles() > 1; i++) {
 			int style = i;
 			ItemStack icon = chosen.hasTops() ? new ItemStack(Countertop.values()[i].block(Counters.ALL.get(shownWood))) : chosen.in(shownWood, i).result().copyWithCount(1);
-			addRenderableWidget(RecipeButton.create(icon, leftPos + BUTTONS_X, topPos + STYLES_Y, i, STYLE_COLUMNS,
+			addRenderableWidget(RecipeButton.create(icon, leftPos + BUTTONS_X, topPos + STYLES_Y, i, COLUMNS,
 					() -> choose(style, FurnitureWorkbenchMenu.STYLE_BUTTONS), () -> menu.getStyle() == style));
 		}
 	}

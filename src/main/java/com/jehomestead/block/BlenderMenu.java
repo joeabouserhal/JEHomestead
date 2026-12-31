@@ -98,7 +98,7 @@ public class BlenderMenu extends AbstractContainerMenu {
 		boolean moved = false;
 
 		while (!stack.isEmpty()) {
-			int target = BlenderBlockEntity.emptiestFruitSlot(getItems().subList(0, BlenderBlockEntity.FRUITS), stack);
+			int target = BlenderBlockEntity.emptiestSlot(getItems().subList(0, BlenderBlockEntity.FRUITS), stack);
 
 			if (target < 0) {
 				break;

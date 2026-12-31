@@ -25,6 +25,7 @@ import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TableBlock;
 import com.jehomestead.block.SinkBlock;
+import com.jehomestead.block.StoveBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Windows;
@@ -125,6 +126,7 @@ public class ModModelProvider extends FabricModelProvider {
 		});
 		dining(generators);
 		tableware(generators);
+		stove(generators);
 		fridge(generators);
 		freezer(generators);
 		Chests.ALL.forEach(chest -> chest(generators, chest));
@@ -143,6 +145,17 @@ public class ModModelProvider extends FabricModelProvider {
 				new TextureMapping().put(BLENDER_BASE, TextureMapping.getBlockTexture(ModBlocks.BLENDER, "_base_on")), generators.modelOutput);
 		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.BLENDER)
 				.with(BlockModelGenerators.createBooleanModelDispatch(BlenderBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+	}
+
+	/** The model opens in Blockbench. While the stove burns, its burners and the oven glow. The pans are drawn by StoveRenderer. */
+	private static void stove(BlockModelGenerators generators) {
+		Identifier off = ModelLocationUtils.getModelLocation(ModBlocks.STOVE);
+		Identifier on = new ModelTemplate(Optional.of(off), Optional.empty(), TextureSlot.FRONT, TextureSlot.TOP).createWithSuffix(ModBlocks.STOVE, "_on",
+				new TextureMapping().put(TextureSlot.FRONT, TextureMapping.getBlockTexture(ModBlocks.STOVE, "_front_on"))
+						.put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.STOVE, "_top_on")), generators.modelOutput);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.STOVE)
+				.with(BlockModelGenerators.createBooleanModelDispatch(StoveBlock.LIT, BlockModelGenerators.plainVariant(on), BlockModelGenerators.plainVariant(off)))
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 

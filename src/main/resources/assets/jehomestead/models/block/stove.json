@@ -1,0 +1,453 @@
+{
+	"format_version": "26.3",
+	"parent": "block/block",
+	"textures": {
+		"particle": "#side",
+		"front": "jehomestead:block/stove_front",
+		"side": "jehomestead:block/stove_side",
+		"top": "jehomestead:block/stove_top",
+		"pan": "jehomestead:block/stove_pan",
+		"metal": "minecraft:block/iron_block"
+	},
+	"elements": [
+		{
+			"name": "body",
+			"from": [
+				0,
+				0,
+				1
+			],
+			"to": [
+				16,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						16,
+						16
+					],
+					"texture": "#front"
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						15,
+						16
+					],
+					"texture": "#side",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						0,
+						2,
+						16,
+						16
+					],
+					"texture": "#side",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						1,
+						2,
+						16,
+						16
+					],
+					"texture": "#side",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						3,
+						16,
+						4
+					],
+					"texture": "#side",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cooktop",
+			"from": [
+				0,
+				14,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#front",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#side",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#side",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#side",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#top",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						16,
+						15
+					],
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"name": "handle",
+			"from": [
+				3,
+				9,
+				0
+			],
+			"to": [
+				13,
+				10,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						4,
+						13,
+						5
+					],
+					"texture": "#metal",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						3,
+						4,
+						13,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						3,
+						11,
+						13,
+						12
+					],
+					"texture": "#metal"
+				}
+			}
+		},
+		{
+			"name": "knob_1",
+			"from": [
+				2,
+				12,
+				0.5
+			],
+			"to": [
+				3,
+				13,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						10,
+						1
+					],
+					"texture": "#pan"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"west": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9,
+						0.5
+					],
+					"texture": "#pan"
+				},
+				"down": {
+					"uv": [
+						8,
+						1,
+						9,
+						1.5
+					],
+					"texture": "#pan"
+				}
+			}
+		},
+		{
+			"name": "knob_2",
+			"from": [
+				5,
+				12,
+				0.5
+			],
+			"to": [
+				6,
+				13,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						10,
+						1
+					],
+					"texture": "#pan"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"west": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9,
+						0.5
+					],
+					"texture": "#pan"
+				},
+				"down": {
+					"uv": [
+						8,
+						1,
+						9,
+						1.5
+					],
+					"texture": "#pan"
+				}
+			}
+		},
+		{
+			"name": "knob_3",
+			"from": [
+				10,
+				12,
+				0.5
+			],
+			"to": [
+				11,
+				13,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						10,
+						1
+					],
+					"texture": "#pan"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"west": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9,
+						0.5
+					],
+					"texture": "#pan"
+				},
+				"down": {
+					"uv": [
+						8,
+						1,
+						9,
+						1.5
+					],
+					"texture": "#pan"
+				}
+			}
+		},
+		{
+			"name": "knob_4",
+			"from": [
+				13,
+				12,
+				0.5
+			],
+			"to": [
+				14,
+				13,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						10,
+						1
+					],
+					"texture": "#pan"
+				},
+				"east": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"west": {
+					"uv": [
+						8,
+						1,
+						8.5,
+						2
+					],
+					"texture": "#pan"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						9,
+						0.5
+					],
+					"texture": "#pan"
+				},
+				"down": {
+					"uv": [
+						8,
+						1,
+						9,
+						1.5
+					],
+					"texture": "#pan"
+				}
+			}
+		}
+	]
+}

@@ -6,8 +6,10 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.CabinetBlockEntity;
+import com.jehomestead.block.StoveMenu;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
+import com.jehomestead.client.screen.StoveScreen;
 import com.jehomestead.item.ModItems;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -68,6 +70,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 5, InputConstants.KEY_R, "jei_plate");
 			page(context, 6, InputConstants.KEY_R, "jei_sink");
 			page(context, 7, InputConstants.KEY_R, "jei_wall_cabinet");
+			stove(context, world);
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
 			counter(context, world);
@@ -83,6 +86,24 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		context.getInput().pressKey(key);
 		context.waitTicks(10);
 		context.takeScreenshot(name);
+		context.setScreen(() -> null);
+		context.waitTicks(5);
+	}
+
+	/** The arrows in a stove's menu show what it cooks. */
+	static void stove(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		server.runCommand("item replace entity @p hotbar.0 with minecraft:beef");
+		server.runCommand("tp @p 0.5 -59 1.7 180 55");
+		server.runCommand("setblock 0 -59 0 jehomestead:stove[facing=south]");
+		context.waitTicks(20);
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(StoveScreen.class);
+		KitchenScreenshotTest.point(context, StoveScreen.ARROWS_X + StoveMenu.BURNER_DISTANCE + 5, StoveScreen.ARROWS_Y + 4 - 10);
+		context.waitTick();
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(10);
+		context.takeScreenshot("jei_stove");
 		context.setScreen(() -> null);
 		context.waitTicks(5);
 	}

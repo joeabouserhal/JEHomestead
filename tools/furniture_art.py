@@ -316,8 +316,145 @@ def freezer(baskets, first_row, tub, bottom, rim=None):
     return c.pixels
 
 
+def stove_blocks():
+    """The front with the oven, cold and burning, the side, the top with its burners, and a pan."""
+    iron, iron_light, iron_dark, black = (solid(color) for color in ("4a4e52", "5f6468", "36393c", "242628"))
+    steel, steel_light, steel_dark = (solid(color) for color in ("c4c8ca", "dfe2e3", "9a9fa2"))
+    pictures = {}
+
+    for lit in (False, True):
+        c = Canvas()
+        # The edge of the top is on the slab above, so the first two rows are only seen on the slab.
+        c.fill(0, 0, 16, 2, steel)
+        c.fill(0, 0, 16, 1, steel_light)
+        c.fill(0, 1, 16, 2, steel_dark)
+        c.fill(0, 2, 16, 5, WHITE)
+        c.fill(0, 2, 16, 3, SOFT)
+        c.fill(0, 5, 16, 6, EDGE)
+        c.fill(0, 6, 16, 14, WHITE)
+        c.frame(0, 6, 16, 14, SHINE, SHADE)
+        flecks(c, SOFT, (1, 4, 1), (7, 4, 2), (12, 4, 1))
+        # The window: dark glass with a rack in it, or the fire behind it.
+        c.fill(3, 8, 13, 13, black)
+        c.frame(3, 8, 13, 13, EDGE, SOFT)
+        if lit:
+            red, orange, yellow, pale = (solid(color) for color in ("8f3310", "d8641a", "f3a52f", "ffdf7a"))
+            c.fill(4, 9, 12, 12, red)
+            for x, height in enumerate((1, 2, 1, 3, 2, 1, 2, 1)):
+                c.fill(4 + x, 12 - height, 5 + x, 12, orange)
+            for x, height in ((1, 1), (3, 2), (4, 1), (6, 1)):
+                c.fill(4 + x, 12 - height, 5 + x, 12, yellow)
+            c.fill(7, 11, 8, 12, pale)
+        else:
+            c.fill(4, 10, 12, 11, iron_dark)
+            c.fill(4, 9, 6, 10, iron)
+        c.fill(0, 14, 16, 16, GRILLE)
+        for x in range(1, 16, 3):
+            c.fill(x, 14, x + 2, 15, SLIT)
+        pictures["front_on" if lit else "front"] = cut(c)
+
+        top = Canvas()
+        top.fill(0, 0, 16, 16, iron)
+        top.frame(0, 0, 16, 16, steel, steel_dark)
+        top.fill(0, 0, 16, 1, steel_light)
+        flecks(top, iron_light, (7, 2, 2), (2, 7, 3), (10, 8, 3), (7, 12, 2))
+        flecks(top, iron_dark, (7, 5, 2), (5, 8, 3), (11, 7, 3), (7, 10, 1))
+        ring, middle = (solid("c4501a"), solid("f0912c")) if lit else (black, iron_light)
+        for x in (2, 9):
+            for y in (2, 9):
+                top.fill(x + 1, y, x + 4, y + 5, ring)
+                top.fill(x, y + 1, x + 5, y + 4, ring)
+                top.fill(x + 1, y + 1, x + 4, y + 4, iron_dark)
+                top.fill(x + 2, y + 2, x + 3, y + 3, middle)
+        pictures["top_on" if lit else "top"] = cut(top)
+
+    side = Canvas()
+    side.fill(0, 0, 16, 2, steel)
+    side.fill(0, 0, 16, 1, steel_light)
+    side.fill(0, 1, 16, 2, steel_dark)
+    side.fill(0, 2, 16, 14, WHITE)
+    side.frame(0, 2, 16, 14, SOFT, SOFT)
+    flecks(side, SHINE, (3, 5, 4), (9, 9, 4), (2, 12, 3))
+    flecks(side, SOFT, (8, 4, 4), (3, 8, 4), (7, 11, 4))
+    side.fill(0, 14, 16, 16, GRILLE)
+    pictures["side"] = cut(side)
+
+    # The pan: its floor, below that its wall, and on the right its handle and knobs of the stove.
+    pan = Canvas()
+    pan.fill(0, 0, 6, 6, iron)
+    pan.frame(0, 0, 6, 6, iron_light, iron_light)
+    pan.fill(1, 1, 5, 2, iron_dark)
+    pan.fill(1, 1, 2, 5, iron_dark)
+    pan.fill(0, 6, 6, 7, iron_light)
+    pan.fill(0, 7, 6, 8, iron_dark)
+    pan.fill(8, 0, 12, 2, iron_dark)
+    pan.fill(8, 0, 12, 1, iron)
+    pan.fill(0, 8, 6, 14, black)
+    pictures["pan"] = cut(pan)
+    return {f"stove_{name}": pixels for name, pixels in pictures.items()}
+
+
+# The menu of the stove, which StoveMenu describes: the first burner, the way to the next one, and the finished food.
+STOVE_BURNERS, STOVE_RESULTS_Y, STOVE_HEIGHT = [(54 + 30 * i, 22) for i in range(4)], 60, 84
+COOK_ARROW = ("...#####...", "...#####...", "...#####...", "###########", ".#########.", "..#######..", "...#####...", "....###....", ".....#.....")
+
+
+def burner_ring(canvas, x, y, ring, inner):
+    """A round burner with a middle of 18 pixels, around a slot."""
+    for row in range(28):
+        for column in range(28):
+            distance = ((row - 13.5) ** 2 + (column - 13.5) ** 2) ** 0.5
+            if distance < 14:
+                canvas.pixels[y + row][x + column] = ring if distance >= 12 else inner
+    canvas.fill(x + 5, y + 5, x + 23, y + 23, HOLE)
+
+
+def stove():
+    """The cooktop from above, the finished food in front of it, and the oven with the fire at the left."""
+    iron, iron_light, iron_dark, black = (solid(color) for color in ("4a4e52", "5f6468", "36393c", "242628"))
+    c = Canvas()
+    c.rounded(0, 0, 176, STOVE_HEIGHT, 4, SLIT)
+    c.rounded(1, 1, 175, STOVE_HEIGHT - 1, 3, SHADE)
+    c.rounded(1, 1, 174, STOVE_HEIGHT - 2, 3, SHINE)
+    c.rounded(2, 2, 174, STOVE_HEIGHT - 2, 3, WHITE)
+
+    # The oven's window with a rack behind the glass.
+    c.rounded(9, 14, 39, 47, 3, RUBBER_DARK)
+    c.rounded(10, 15, 38, 46, 2, black)
+    c.fill(10, 29, 38, 30, iron_dark)
+    c.fill(13, 17, 16, 18, iron)
+    c.fill(12, 18, 14, 20, iron)
+
+    c.rounded(45, 14, 171, 47, 3, SLIT)
+    c.rounded(46, 15, 170, 46, 2, iron)
+    c.fill(48, 15, 168, 16, iron_light)
+    for x, y in STOVE_BURNERS:
+        burner_ring(c, x - 6, y - 6, black, iron_dark)
+        c.fill(x - 1, y - 1, x + 17, y + 17, iron_light)
+        c.frame(x - 1, y - 1, x + 17, y + 17, black, solid("8a9094"))
+    for x, _ in STOVE_BURNERS:
+        for row, line in enumerate(COOK_ARROW):
+            for column, char in enumerate(line):
+                if char == "#":
+                    c.fill(x + 3 + column, 49 + row, x + 4 + column, 50 + row, EDGE)
+    for x in [16] + [x for x, _ in STOVE_BURNERS]:
+        c.fill(x - 1, STOVE_RESULTS_Y - 1, x + 17, STOVE_RESULTS_Y + 17, solid("bccad1"))
+        c.frame(x - 1, STOVE_RESULTS_Y - 1, x + 17, STOVE_RESULTS_Y + 17, solid("8fa1aa"), SHINE)
+    return c.pixels
+
+
+def stove_sprites():
+    """What moves in the menu: the arrow that fills up, and a burner that glows."""
+    arrow, ring = Canvas(), Canvas()
+    for row, line in enumerate(COOK_ARROW):
+        for column, char in enumerate(line):
+            if char == "#":
+                arrow.fill(column, row, column + 1, row + 1, solid("e07a1f" if column < 7 else "b85a14"))
+    burner_ring(ring, 0, 0, solid("d9601c"), solid("6b2f16"))
+    return {"cook_progress": [row[:11] for row in arrow.pixels[:9]], "burner_on": [row[:28] for row in ring.pixels[:28]]}
+
 MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge,
-         "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137)}
+         "container/stove": stove, "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137)}
 
 
 # The top of the furniture workbench: a saw, a ruler and nails on vanilla's oak planks.

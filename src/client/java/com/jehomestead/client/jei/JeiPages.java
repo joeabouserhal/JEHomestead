@@ -10,9 +10,12 @@ import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.StoveBlockEntity;
+import com.jehomestead.block.StoveMenu;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
+import com.jehomestead.client.screen.StoveScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
@@ -20,6 +23,7 @@ import com.jehomestead.recipe.ModRecipes;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -90,6 +94,7 @@ public class JeiPages implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addCraftingStation(CUTTING, ModBlocks.CUTTING_BOARD_ITEM, ModItems.KNIFE);
 		registration.addCraftingStation(BLENDING, ModBlocks.BLENDER_ITEM);
+		registration.addCraftingStation(RecipeTypes.SMOKING, ModBlocks.STOVE_ITEM);
 		registration.addCraftingStation(GLASS_CUTTING, ModBlocks.GLASS_CUTTER_ITEM);
 		registration.addCraftingStation(FURNITURE, ModBlocks.FURNITURE_WORKBENCH_ITEM);
 	}
@@ -106,6 +111,12 @@ public class JeiPages implements IModPlugin {
 	public void registerGuiHandlers(IGuiHandlerRegistration registration) {
 		registration.addRecipeClickArea(BlenderScreen.class, BlenderScreen.ARROW_X, BlenderScreen.ARROW_Y,
 				BlenderScreen.ARROW_WIDTH, BlenderScreen.ARROW_HEIGHT, BLENDING);
+
+		for (int burner = 0; burner < StoveBlockEntity.BURNERS; burner++) {
+			registration.addRecipeClickArea(StoveScreen.class, StoveScreen.ARROWS_X + burner * StoveMenu.BURNER_DISTANCE, StoveScreen.ARROWS_Y,
+					StoveScreen.ARROW_WIDTH, StoveScreen.ARROW_HEIGHT, RecipeTypes.SMOKING);
+		}
+
 		registration.addGuiContainerHandler(StorageScreen.class, new IGuiContainerHandler<>() {
 			@Override
 			public List<Rect2i> getGuiExtraAreas(StorageScreen screen) {

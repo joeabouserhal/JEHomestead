@@ -213,7 +213,8 @@ public final class Guidebook {
 		});
 		GuidebookPage page = newPage();
 		paragraph(page, Component.translatable(KEY + "countertops"), 0);
-		paragraph(page, Component.translatable(KEY + "sinks"), 2 * ROW);
+		int below = paragraph(page, Component.translatable(KEY + "sinks"), 2 * ROW);
+		paragraph(page, Component.translatable(KEY + "stove"), below + 5);
 		page = newPage();
 		paragraph(page, Component.translatable(KEY + "tableware"), 0);
 		paragraph(page, Component.translatable(KEY + "cushions"), 2 * ROW);
@@ -287,7 +288,10 @@ public final class Guidebook {
 			page.slot(List.of(new ItemStack(entry.getKey().result())), 40, y);
 
 			for (int i = 0; i < entry.getValue().size(); i++) {
-				page.icon(entry.getValue().get(i), 63 + i * 17, y + 1);
+				ItemStack station = entry.getValue().get(i);
+				// A stove cooks everything that a smoker does.
+				List<ItemStack> shown = station.is(Items.SMOKER) ? List.of(station, new ItemStack(ModBlocks.STOVE_ITEM)) : List.of(station);
+				page.icons().add(new GuidebookPage.Icon(shown, 63 + i * 17, y + 1, false));
 			}
 		});
 	}

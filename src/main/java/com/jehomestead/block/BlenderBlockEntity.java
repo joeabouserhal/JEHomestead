@@ -206,7 +206,7 @@ public class BlenderBlockEntity extends BaseContainerBlockEntity implements Worl
 
 	@Override
 	public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
-		return canPlaceItem(slot, stack) && (slot >= FRUITS || slot == emptiestFruitSlot(items, stack));
+		return canPlaceItem(slot, stack) && (slot >= FRUITS || slot == emptiestSlot(items.subList(0, FRUITS), stack));
 	}
 
 	@Override
@@ -215,14 +215,14 @@ public class BlenderBlockEntity extends BaseContainerBlockEntity implements Worl
 	}
 
 	/** Fruit is spread over the slots, because every drink needs one from each. Returns -1 if there is no room. */
-	static int emptiestFruitSlot(List<ItemStack> items, ItemStack fruit) {
+	static int emptiestSlot(List<ItemStack> slots, ItemStack added) {
 		int emptiest = -1;
 
-		for (int slot = 0; slot < FRUITS; slot++) {
-			ItemStack stack = items.get(slot);
-			boolean room = stack.isEmpty() || ItemStack.isSameItemSameComponents(stack, fruit) && stack.getCount() < stack.getMaxStackSize();
+		for (int slot = 0; slot < slots.size(); slot++) {
+			ItemStack stack = slots.get(slot);
+			boolean room = stack.isEmpty() || ItemStack.isSameItemSameComponents(stack, added) && stack.getCount() < stack.getMaxStackSize();
 
-			if (room && (emptiest < 0 || stack.getCount() < items.get(emptiest).getCount())) {
+			if (room && (emptiest < 0 || stack.getCount() < slots.get(emptiest).getCount())) {
 				emptiest = slot;
 			}
 		}
