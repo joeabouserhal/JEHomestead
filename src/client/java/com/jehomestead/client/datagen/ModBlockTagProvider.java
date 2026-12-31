@@ -59,6 +59,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		ModPlants.FRUITS.forEach(fruit -> {
 			builder(BlockTags.LEAVES).add(key(fruit.leaves()));
 			builder(BlockTags.SAPLINGS).add(key(fruit.sapling()));
+			builder(BlockTags.FLOWER_POTS).add(key(fruit.pottedSapling()));
 		});
 	}
 

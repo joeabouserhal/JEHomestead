@@ -163,7 +163,10 @@ public class BakersOvenMenu extends AbstractContainerMenu {
 	@Override
 	public void broadcastChanges() {
 		if (oven != null) {
-			oven.giveEmpties(player);
+			if (!player.isSpectator()) {
+				oven.giveEmpties(player);
+			}
+
 			baking.set(findBaking());
 		}
 

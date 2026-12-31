@@ -7,15 +7,7 @@ import java.util.stream.Stream;
 
 import org.jspecify.annotations.Nullable;
 
-import com.jehomestead.JEHomestead;
-
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -65,12 +57,9 @@ public final class Windows {
 	private static Window register(WindowDesign design, @Nullable DyeColor color) {
 		String name = (color == null ? "" : color.getSerializedName() + "_") + design.getSerializedName() + "_window";
 		Block pane = color == null ? Blocks.GLASS_PANE : Blocks.STAINED_GLASS_PANE.pick(color);
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
-		BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(pane).setId(key);
-		WindowBlock block = Registry.register(BuiltInRegistries.BLOCK, key,
-				color == null ? new WindowBlock(design, properties) : new WindowBlock.Stained(design, color, properties));
-		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(name));
-		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+		WindowBlock block = Registering.block(name, properties -> color == null ? new WindowBlock(design, properties) : new WindowBlock.Stained(design, color, properties),
+				BlockBehaviour.Properties.ofFullCopy(pane));
+		Registering.item(block);
 		return new Window(design, color, pane, block);
 	}
 }

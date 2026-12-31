@@ -85,6 +85,17 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 
 			PlateScreenshotTest.view(context, world, "0.5 -58.6 3.6 180 14", "fruit_leaves");
 
+			// In pots, next to vanilla's.
+			server.runCommand("fill -9 -60 -5 9 -57 0 minecraft:air");
+
+			for (int i = 0; i < ModPlants.FRUITS.size(); i++) {
+				Fruit fruit = ModPlants.FRUITS.get(i);
+				set(server, i - 2, -60, -1, id(fruit.pottedSapling()));
+				set(server, i - 2, -60, -2, "minecraft:potted_" + BuiltInRegistries.BLOCK.getKey(fruit.treeSapling()).getPath());
+			}
+
+			PlateScreenshotTest.view(context, world, "1.0 -58.4 1.6 180 30", "potted_saplings");
+
 			// One grown tree of each kind.
 			server.runCommand("fill -9 -60 -5 9 -57 0 minecraft:air");
 

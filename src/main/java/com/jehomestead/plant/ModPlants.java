@@ -2,9 +2,9 @@ package com.jehomestead.plant;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.Registering;
 import com.jehomestead.item.ModItems;
 
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -61,14 +62,14 @@ public final class ModPlants {
 	}
 
 	private static Vegetable vegetable(String name, Item food) {
-		Block crop = block(name + "_crop", VegetableCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
-		Block wild = block("wild_" + name, properties -> new WildPlantBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).ignitedByLava());
+		Block crop = Registering.block(name + "_crop", VegetableCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
+		Block wild = Registering.block("wild_" + name, properties -> new WildPlantBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).ignitedByLava());
 		return vegetable(name, food, crop, wild);
 	}
 
 	private static Vegetable rice() {
-		Block crop = block("rice_crop", RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
-		Block wild = block("wild_rice", properties -> new WildRiceBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
+		Block crop = Registering.block("rice_crop", RiceCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS));
+		Block wild = Registering.block("wild_rice", properties -> new WildRiceBlock(crop, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
 		return vegetable("rice", ModItems.RICE, crop, wild);
 	}
 
@@ -83,11 +84,12 @@ public final class ModPlants {
 	private static Fruit fruit(String name, Item food, Block log, Block treeLeaves, Block treeSapling, ResourceKey<Feature> smallestTree) {
 		boolean cherry = treeLeaves == Blocks.CHERRY_LEAVES;
 		Optional<ParticleOptions> fallingLeaf = cherry ? Optional.of(ParticleTypes.CHERRY_LEAVES) : Optional.empty();
-		FruitLeavesBlock leaves = block(name + "_leaves",
-				properties -> new FruitLeavesBlock(food, cherry ? 0.1F : 0.01F, fallingLeaf, properties),
+		FruitLeavesBlock leaves = Registering.block(name + "_leaves",
+				properties -> new FruitLeavesBlock(Fruit.harvest(name), cherry ? 0.1F : 0.01F, fallingLeaf, properties),
 				BlockBehaviour.Properties.ofFullCopy(treeLeaves));
 		TreeGrower grower = new TreeGrower(WeightedList.of(Fruit.tree(name)), WeightedList.of(), WeightedList.of(), smallestTree);
-		Block sapling = block(name + "_sapling", properties -> new SaplingBlock(grower, properties), BlockBehaviour.Properties.ofFullCopy(treeSapling));
+		Block sapling = Registering.block(name + "_sapling", properties -> new SaplingBlock(grower, properties), BlockBehaviour.Properties.ofFullCopy(treeSapling));
+		Block pottedSapling = Registering.block("potted_" + name + "_sapling", properties -> new FlowerPotBlock(sapling, properties), Blocks.flowerPotProperties());
 		item(name + "_leaves", leaves, new Item.Properties()
 				.useBlockDescriptionPrefix()
 				.compostable(ContextIntProviders.COMPOSTABLE_LOW));
@@ -95,12 +97,7 @@ public final class ModPlants {
 				.useBlockDescriptionPrefix()
 				.compostable(ContextIntProviders.COMPOSTABLE_LOW)
 				.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
-		return new Fruit(name, food, log, treeLeaves, leaves, treeSapling, sapling);
-	}
-
-	private static <T extends Block> T block(String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties) {
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
-		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
+		return new Fruit(name, food, log, treeLeaves, leaves, treeSapling, sapling, pottedSapling);
 	}
 
 	private static Item item(String name, Block block, Item.Properties properties) {

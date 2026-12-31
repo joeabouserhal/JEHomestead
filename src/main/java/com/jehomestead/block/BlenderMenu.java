@@ -88,7 +88,7 @@ public class BlenderMenu extends AbstractContainerMenu {
 			slot.setChanged();
 		}
 
-		slot.onTake(player, before);
+		slot.onTake(player, before.copyWithCount(before.getCount() - stack.getCount()));
 		// Everything that fits has moved already, so there is no need to try again.
 		return ItemStack.EMPTY;
 	}
@@ -139,6 +139,15 @@ public class BlenderMenu extends AbstractContainerMenu {
 				case BlenderBlockEntity.RESULT -> false;
 				default -> stack.is(BlenderBlockEntity.BLENDABLE);
 			};
+		}
+
+		@Override
+		public void onTake(Player player, ItemStack taken) {
+			if (slot == BlenderBlockEntity.RESULT) {
+				taken.onCraftedBy(player, taken.getCount());
+			}
+
+			super.onTake(player, taken);
 		}
 
 		@Override

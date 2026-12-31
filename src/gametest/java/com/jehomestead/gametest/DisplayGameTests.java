@@ -166,6 +166,7 @@ public class DisplayGameTests {
 	@GameTest
 	public void basketsHoldAMix(GameTestHelper helper) {
 		DisplayBlockEntity basket = basket(helper);
+		assertSignal(helper, 0);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		List<Item> foods = List.of(Items.BREAD, ModItems.CROISSANT, Items.BREAD, ModItems.BANANA_BREAD, Items.COOKIE, Items.APPLE);
 
@@ -187,6 +188,7 @@ public class DisplayGameTests {
 
 		helper.useBlock(POS, player);
 		helper.assertTrue(basket.count() == BreadBasketBlock.PLACES, "there is no room for a seventh");
+		assertSignal(helper, 15);
 		player.getInventory().clearContent();
 		helper.useBlock(POS, player);
 		assertStack(helper, player.getMainHandItem(), Items.APPLE, 1);

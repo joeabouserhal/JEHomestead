@@ -22,11 +22,15 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -34,11 +38,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A chair to sit on. Chairs of the same wood side by side become a bench. Wool makes a cushion, and shears take it off. */
-public class ChairBlock extends HorizontalDirectionalBlock {
+public class ChairBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
 	/** Whether the bench goes on there, seen by someone who sits on it. */
 	public static final BooleanProperty LEFT = BooleanProperty.create("left");
 	public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 	public static final EnumProperty<Cushion> CUSHION = EnumProperty.create("cushion", Cushion.class);
+	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
 	private static final Map<Direction, VoxelShape> SINGLE = shape(2, 14);
 	private static final Map<Direction, VoxelShape> LEFT_END = shape(2, 16);
@@ -47,7 +52,8 @@ public class ChairBlock extends HorizontalDirectionalBlock {
 
 	public ChairBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LEFT, false).setValue(RIGHT, false).setValue(CUSHION, Cushion.NONE));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LEFT, false).setValue(RIGHT, false).setValue(CUSHION, Cushion.NONE)
+				.setValue(WATERLOGGED, false));
 	}
 
 	private static Map<Direction, VoxelShape> shape(double west, double east) {
@@ -75,7 +81,7 @@ public class ChairBlock extends HorizontalDirectionalBlock {
 			}
 		}
 
-		BlockState state = defaultBlockState().setValue(FACING, facing);
+		BlockState state = defaultBlockState().setValue(FACING, facing).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
 		return context.isSecondaryUseActive() ? state : state
 				.setValue(LEFT, fits(state, level.getBlockState(pos.relative(facing.getCounterClockWise()))))
 				.setValue(RIGHT, fits(state, level.getBlockState(pos.relative(facing.getClockWise()))));
@@ -89,6 +95,10 @@ public class ChairBlock extends HorizontalDirectionalBlock {
 	@Override
 	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side,
 			BlockPos neighborPos, BlockState neighbor, RandomSource random) {
+		if (state.getValue(WATERLOGGED)) {
+			ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+		}
+
 		Direction facing = state.getValue(FACING);
 
 		if (side == facing.getCounterClockWise()) {
@@ -99,7 +109,16 @@ public class ChairBlock extends HorizontalDirectionalBlock {
 	}
 
 	@Override
+	protected FluidState getFluidState(BlockState state) {
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
+	}
+
+	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!player.mayBuild()) {
+			return super.useItemOn(stack, state, level, pos, player, hand, hit);
+		}
+
 		Cushion old = state.getValue(CUSHION);
 		Cushion cushion = Cushion.of(stack);
 
@@ -164,6 +183,6 @@ public class ChairBlock extends HorizontalDirectionalBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, LEFT, RIGHT, CUSHION);
+		builder.add(FACING, LEFT, RIGHT, CUSHION, WATERLOGGED);
 	}
 }

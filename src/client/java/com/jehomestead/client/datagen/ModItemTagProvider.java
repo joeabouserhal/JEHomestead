@@ -2,12 +2,15 @@ package com.jehomestead.client.datagen;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
+import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.PlateBlock;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -37,6 +40,10 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 	private static final List<Item> SMOOTHIES = List.of(ModItems.BANANA_SMOOTHIE, ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE,
 			ModItems.ORCHARD_SMOOTHIE, ModItems.MIXED_FRUIT_SMOOTHIE);
 
+	private static final List<Item> BREADS = List.of(ModItems.BREAD_SLICE, ModItems.TOAST, ModItems.BURGER_BUN, ModItems.BAGUETTE, ModItems.PRETZEL,
+			ModItems.CHEESE_ROLL, ModItems.CROISSANT, ModItems.BANANA_BREAD, ModItems.CORNBREAD);
+	private static final List<Item> SOUPS = List.of(ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW);
+
 	public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
@@ -61,6 +68,21 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ConventionalItemTags.RAW_FISH_FOODS).add(key(ModItems.RAW_COD_FILLET)).add(key(ModItems.RAW_SALMON_SLICE));
 		builder(ConventionalItemTags.COOKED_FISH_FOODS).add(key(ModItems.COD_FILLET)).add(key(ModItems.SALMON_SLICE));
 		List.of(ItemTags.CAT_FOOD, ItemTags.OCELOT_FOOD).forEach(food -> builder(food).add(key(ModItems.RAW_COD_FILLET)).add(key(ModItems.RAW_SALMON_SLICE)));
+		// Whole fish are in these too.
+		Stream.of(ModItems.RAW_COD_FILLET, ModItems.RAW_SALMON_SLICE, ModItems.COD_FILLET, ModItems.SALMON_SLICE).forEach(cut -> {
+			builder(ItemTags.FISHES).add(key(cut));
+			builder(ItemTags.WOLF_FOOD).add(key(cut));
+		});
+		BREADS.forEach(bread -> builder(ConventionalItemTags.BREAD_FOODS).add(key(bread)));
+		SOUPS.forEach(soup -> builder(ConventionalItemTags.SOUP_FOODS).add(key(soup)));
+		builder(ConventionalItemTags.COOKIE_FOODS).add(key(ModItems.JAM_COOKIE));
+		Sliceable.ALL.stream().filter(good -> BuiltInRegistries.ITEM.getKey(good.whole()).getNamespace().equals(JEHomestead.MOD_ID)).forEach(good -> {
+			builder(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS).add(key(good.whole()));
+
+			if (good.form() == Sliceable.Form.PIE) {
+				builder(ConventionalItemTags.PIE_FOODS).add(key(good.whole()));
+			}
+		});
 		CUT_VEGETABLES.forEach(cut -> builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(cut)));
 
 		ModPlants.VEGETABLES.forEach(vegetable -> {
@@ -79,6 +101,8 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(vegetable.food()));
 			}
 		});
+		// Like wheat, which they don't eat either. The other vegetables are food to them.
+		builder(ItemTags.VILLAGER_PICKS_UP).add(key(ModItems.RICE));
 		builder(ItemTags.PIG_FOOD).add(key(ModItems.TOMATO)).add(key(ModItems.LETTUCE)).add(key(ModItems.CORN)).add(key(ModItems.CUCUMBER));
 		builder(ItemTags.RABBIT_FOOD).add(key(ModItems.LETTUCE));
 
@@ -92,6 +116,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		});
 		ModPlants.FRUITS.forEach(fruit -> builder(BlenderBlockEntity.BLENDABLE).add(key(fruit.food())));
 		builder(BlenderBlockEntity.BLENDABLE).add(key(Items.MELON_SLICE)).add(key(Items.SWEET_BERRIES)).add(key(Items.GLOW_BERRIES));
+		Stream.concat(JUICES.stream(), SMOOTHIES.stream()).forEach(drink -> builder(ConventionalItemTags.DRINK_CONTAINING_BOTTLE).add(key(drink)));
 		JUICES.forEach(juice -> builder(ConventionalItemTags.JUICE_DRINKS).add(key(juice)));
 		SMOOTHIES.forEach(smoothie -> builder(ConventionalItemTags.DRINKS).add(key(smoothie)));
 	}

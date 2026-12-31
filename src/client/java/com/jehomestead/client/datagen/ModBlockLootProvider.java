@@ -84,6 +84,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		ModPlants.FRUITS.forEach(fruit -> {
 			add(fruit.leaves(), leaves(fruit));
 			dropSelf(fruit.sapling());
+			dropPottedContents(fruit.pottedSapling());
 		});
 	}
 

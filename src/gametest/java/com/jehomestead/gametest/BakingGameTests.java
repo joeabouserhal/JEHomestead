@@ -207,6 +207,9 @@ public class BakingGameTests {
 		menu.clickMenuButton(player, BakersOvenMenu.BAKE);
 		run(helper, oven, TIME);
 		helper.assertTrue(player.getInventory().isEmpty(), "nobody has the menu open");
+		Player spectator = helper.makeMockPlayer(GameType.SPECTATOR);
+		open(oven, spectator).broadcastChanges();
+		helper.assertTrue(spectator.getInventory().isEmpty(), "spectators only look");
 		IntStream.range(0, 36).forEach(slot -> player.getInventory().setItem(slot, some(Items.DIRT, 64)));
 		open(oven, player).broadcastChanges();
 		assertDropped(helper, Items.BUCKET, 1);

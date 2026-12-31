@@ -32,12 +32,12 @@ public final class ModItems {
 	public static final List<Item> ALL = Collections.unmodifiableList(REGISTERED);
 
 	// Vegetables and fruits
-	public static final Item TOMATO = registerProduce("tomato", ModFoods.TOMATO);
-	public static final Item LETTUCE = registerProduce("lettuce", ModFoods.LETTUCE);
-	public static final Item ONION = registerProduce("onion", ModFoods.ONION);
-	public static final Item CORN = registerProduce("corn", ModFoods.CORN);
-	public static final Item BELL_PEPPER = registerProduce("bell_pepper", ModFoods.BELL_PEPPER);
-	public static final Item CUCUMBER = registerProduce("cucumber", ModFoods.CUCUMBER);
+	public static final Item TOMATO = registerVegetable("tomato", ModFoods.TOMATO);
+	public static final Item LETTUCE = registerVegetable("lettuce", ModFoods.LETTUCE);
+	public static final Item ONION = registerVegetable("onion", ModFoods.ONION);
+	public static final Item CORN = registerVegetable("corn", ModFoods.CORN);
+	public static final Item BELL_PEPPER = registerVegetable("bell_pepper", ModFoods.BELL_PEPPER);
+	public static final Item CUCUMBER = registerVegetable("cucumber", ModFoods.CUCUMBER);
 	/** Has to be cooked before it can be eaten. */
 	public static final Item RICE = register("rice", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item PEAR = registerProduce("pear", ModFoods.PEAR);
@@ -49,28 +49,28 @@ public final class ModItems {
 	// Ingredients
 	/** For everything that is baked. */
 	public static final Item FLOUR = register("flour", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
-	public static final Item BREAD_SLICE = registerFood("bread_slice", ModFoods.BREAD_SLICE);
+	public static final Item BREAD_SLICE = registerBaked("bread_slice", ModFoods.BREAD_SLICE);
 	public static final Item BUTTER = register("butter", new Item.Properties());
 	public static final Item CHEESE = registerFood("cheese", ModFoods.CHEESE);
 	public static final Item SWEET_BERRY_JAM = registerJam("sweet_berry_jam", ModFoods.SWEET_BERRY_JAM);
 	public static final Item NETHER_WART_JAM = registerJam("nether_wart_jam", ModFoods.NETHER_WART_JAM);
 	public static final Item PLUM_JAM = registerJam("plum_jam", ModFoods.PLUM_JAM);
-	public static final Item PIE_CRUST = registerFood("pie_crust", ModFoods.PIE_CRUST);
-	public static final Item RAW_FRIES = registerFood("raw_fries", ModFoods.RAW_FRIES);
-	public static final Item RAW_HASH_BROWN = registerFood("raw_hash_brown", ModFoods.RAW_HASH_BROWN);
+	public static final Item PIE_CRUST = registerBaked("pie_crust", ModFoods.PIE_CRUST);
+	public static final Item RAW_FRIES = registerProduce("raw_fries", ModFoods.RAW_FRIES);
+	public static final Item RAW_HASH_BROWN = registerProduce("raw_hash_brown", ModFoods.RAW_HASH_BROWN);
 
 	// Cooked
 	public static final Item FRIED_EGG = registerFood("fried_egg", ModFoods.FRIED_EGG);
-	public static final Item TOAST = registerFood("toast", ModFoods.TOAST);
-	public static final Item FRIES = registerFood("fries", ModFoods.FRIES);
-	public static final Item HASH_BROWN = registerFood("hash_brown", ModFoods.HASH_BROWN);
+	public static final Item TOAST = registerBaked("toast", ModFoods.TOAST);
+	public static final Item FRIES = registerBaked("fries", ModFoods.FRIES);
+	public static final Item HASH_BROWN = registerBaked("hash_brown", ModFoods.HASH_BROWN);
 
-	public static final Item ROASTED_CARROT = registerFood("roasted_carrot", ModFoods.ROASTED_CARROT);
-	public static final Item GRILLED_CACTUS = registerFood("grilled_cactus", ModFoods.GRILLED_CACTUS);
-	public static final Item GRILLED_CORN = registerFood("grilled_corn", ModFoods.GRILLED_CORN);
-	public static final Item POPCORN = registerFood("popcorn", ModFoods.POPCORN);
-	public static final Item COOKED_RICE = registerFood("cooked_rice", ModFoods.COOKED_RICE);
-	public static final Item BAKED_PEAR = registerFood("baked_pear", ModFoods.BAKED_PEAR);
+	public static final Item ROASTED_CARROT = registerBaked("roasted_carrot", ModFoods.ROASTED_CARROT);
+	public static final Item GRILLED_CACTUS = registerBaked("grilled_cactus", ModFoods.GRILLED_CACTUS);
+	public static final Item GRILLED_CORN = registerBaked("grilled_corn", ModFoods.GRILLED_CORN);
+	public static final Item POPCORN = registerBaked("popcorn", ModFoods.POPCORN);
+	public static final Item COOKED_RICE = registerBaked("cooked_rice", ModFoods.COOKED_RICE);
+	public static final Item BAKED_PEAR = registerBaked("baked_pear", ModFoods.BAKED_PEAR);
 
 	// Cuts of meat, made on a cutting board
 	public static final Item RAW_BACON = registerFood("raw_bacon", ModFoods.RAW_BACON);
@@ -96,8 +96,8 @@ public final class ModItems {
 	public static final Item CARROT_STICKS = registerProduce("carrot_sticks", ModFoods.CARROT_STICKS);
 
 	// Assembled
-	public static final Item BUTTERED_TOAST = registerFood("buttered_toast", ModFoods.BUTTERED_TOAST);
-	public static final Item JAM_ON_TOAST = registerFood("jam_on_toast", ModFoods.JAM_ON_TOAST);
+	public static final Item BUTTERED_TOAST = registerBaked("buttered_toast", ModFoods.BUTTERED_TOAST);
+	public static final Item JAM_ON_TOAST = registerBaked("jam_on_toast", ModFoods.JAM_ON_TOAST);
 	public static final Item EGG_ON_TOAST = registerFood("egg_on_toast", ModFoods.EGG_ON_TOAST);
 	public static final Item FRIED_EGG_SANDWICH = registerFood("fried_egg_sandwich", ModFoods.FRIED_EGG_SANDWICH);
 	public static final Item CHICKEN_SANDWICH = registerFood("chicken_sandwich", ModFoods.CHICKEN_SANDWICH);
@@ -107,10 +107,10 @@ public final class ModItems {
 	public static final Item CHEESE_SANDWICH = registerFood("cheese_sandwich", ModFoods.CHEESE_SANDWICH);
 	public static final Item GRILLED_CHEESE = registerFood("grilled_cheese", ModFoods.GRILLED_CHEESE);
 
-	public static final Item MUSHROOMS_ON_TOAST = registerFood("mushrooms_on_toast", ModFoods.MUSHROOMS_ON_TOAST);
+	public static final Item MUSHROOMS_ON_TOAST = registerBaked("mushrooms_on_toast", ModFoods.MUSHROOMS_ON_TOAST);
 	public static final Item FISH_SANDWICH = registerFood("fish_sandwich", ModFoods.FISH_SANDWICH);
 	public static final Item FISH_AND_CHIPS = registerFood("fish_and_chips", ModFoods.FISH_AND_CHIPS);
-	public static final Item BURGER_BUN = registerFood("burger_bun", ModFoods.BURGER_BUN);
+	public static final Item BURGER_BUN = registerBaked("burger_bun", ModFoods.BURGER_BUN);
 	public static final Item BACON_AND_EGGS = registerFood("bacon_and_eggs", ModFoods.BACON_AND_EGGS);
 	public static final Item OMELETTE = registerFood("omelette", ModFoods.OMELETTE);
 	public static final Item FULL_BREAKFAST = registerFood("full_breakfast", ModFoods.FULL_BREAKFAST);
@@ -120,7 +120,7 @@ public final class ModItems {
 	public static final Item CHICKEN_AND_FRIES = registerFood("chicken_and_fries", ModFoods.CHICKEN_AND_FRIES);
 	public static final Item MUTTON_CHOPS_AND_CORN = registerFood("mutton_chops_and_corn", ModFoods.MUTTON_CHOPS_AND_CORN);
 	public static final Item RABBIT_AND_CARROTS = registerFood("rabbit_and_carrots", ModFoods.RABBIT_AND_CARROTS);
-	public static final Item KELP_ROLL = registerFood("kelp_roll", ModFoods.KELP_ROLL);
+	public static final Item KELP_ROLL = registerBaked("kelp_roll", ModFoods.KELP_ROLL);
 	public static final Item MUTTON_SKEWER = register("mutton_skewer", new Item.Properties()
 			.food(ModFoods.MUTTON_SKEWER)
 			.usingConvertsTo(Items.STICK));
@@ -135,7 +135,7 @@ public final class ModItems {
 	public static final Item FRESH_SALAD = registerBowl("fresh_salad", ModFoods.FRESH_SALAD);
 	public static final Item CHICKEN_SALAD = registerBowl("chicken_salad", ModFoods.CHICKEN_SALAD);
 	public static final Item SALMON_ROLL = registerFood("salmon_roll", ModFoods.SALMON_ROLL);
-	public static final Item GARDEN_ROLL = registerFood("garden_roll", ModFoods.GARDEN_ROLL);
+	public static final Item GARDEN_ROLL = registerBaked("garden_roll", ModFoods.GARDEN_ROLL);
 	public static final Item SALMON_NIGIRI = registerFood("salmon_nigiri", ModFoods.SALMON_NIGIRI);
 	public static final Item SALMON_RICE_BOWL = registerBowl("salmon_rice_bowl", ModFoods.SALMON_RICE_BOWL);
 	public static final Item FRIED_RICE = registerBowl("fried_rice", ModFoods.FRIED_RICE);
@@ -145,56 +145,58 @@ public final class ModItems {
 	public static final Item FISH_TACOS = registerFood("fish_tacos", ModFoods.FISH_TACOS);
 	public static final Item BEEF_TACOS = registerFood("beef_tacos", ModFoods.BEEF_TACOS);
 	public static final Item PIZZA = registerWhole("pizza");
-	public static final Item PIZZA_SLICE = registerFood("pizza_slice", ModFoods.PIZZA_SLICE);
+	public static final Item PIZZA_SLICE = registerBaked("pizza_slice", ModFoods.PIZZA_SLICE);
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
 			.food(ModFoods.PUMPKIN_SOUP, givesEffect(MobEffects.REGENERATION, 5))
 			.usingConvertsTo(Items.BOWL)
 			.stacksTo(1));
-	public static final Item RABBIT_POT_PIE = registerWhole("rabbit_pot_pie");
+	public static final Item RABBIT_POT_PIE = register("rabbit_pot_pie", WholeGoodItem::new, new Item.Properties());
 	public static final Item RABBIT_POT_PIE_SLICE = registerFood("rabbit_pot_pie_slice", ModFoods.RABBIT_POT_PIE_SLICE);
 
 	// Sweets
 	public static final Item APPLE_PIE = registerWhole("apple_pie");
-	public static final Item APPLE_PIE_SLICE = registerFood("apple_pie_slice", ModFoods.APPLE_PIE_SLICE);
+	public static final Item APPLE_PIE_SLICE = registerBaked("apple_pie_slice", ModFoods.APPLE_PIE_SLICE);
 	public static final Item CHERRY_PIE = registerWhole("cherry_pie");
-	public static final Item CHERRY_PIE_SLICE = registerFood("cherry_pie_slice", ModFoods.CHERRY_PIE_SLICE);
-	public static final Item PUMPKIN_PIE_SLICE = registerFood("pumpkin_pie_slice", ModFoods.PUMPKIN_PIE_SLICE);
+	public static final Item CHERRY_PIE_SLICE = registerBaked("cherry_pie_slice", ModFoods.CHERRY_PIE_SLICE);
+	public static final Item PUMPKIN_PIE_SLICE = registerBaked("pumpkin_pie_slice", ModFoods.PUMPKIN_PIE_SLICE);
 	public static final Item PLUM_PIE = registerWhole("plum_pie");
-	public static final Item PLUM_PIE_SLICE = registerFood("plum_pie_slice", ModFoods.PLUM_PIE_SLICE);
+	public static final Item PLUM_PIE_SLICE = registerBaked("plum_pie_slice", ModFoods.PLUM_PIE_SLICE);
 	public static final Item BANANA_CREAM_PIE = registerWhole("banana_cream_pie");
-	public static final Item BANANA_CREAM_PIE_SLICE = registerFood("banana_cream_pie_slice", ModFoods.BANANA_CREAM_PIE_SLICE);
-	public static final Item CAKE_SLICE = registerFood("cake_slice", ModFoods.CAKE_SLICE);
+	public static final Item BANANA_CREAM_PIE_SLICE = registerBaked("banana_cream_pie_slice", ModFoods.BANANA_CREAM_PIE_SLICE);
+	public static final Item CAKE_SLICE = registerBaked("cake_slice", ModFoods.CAKE_SLICE);
 	public static final Item CHOCOLATE_CAKE = registerWhole("chocolate_cake");
-	public static final Item CHOCOLATE_CAKE_SLICE = registerFood("chocolate_cake_slice", ModFoods.CHOCOLATE_CAKE_SLICE);
+	public static final Item CHOCOLATE_CAKE_SLICE = registerBaked("chocolate_cake_slice", ModFoods.CHOCOLATE_CAKE_SLICE);
 	public static final Item CARROT_CAKE = registerWhole("carrot_cake");
-	public static final Item CARROT_CAKE_SLICE = registerFood("carrot_cake_slice", ModFoods.CARROT_CAKE_SLICE);
+	public static final Item CARROT_CAKE_SLICE = registerBaked("carrot_cake_slice", ModFoods.CARROT_CAKE_SLICE);
 	public static final Item ORANGE_CAKE = registerWhole("orange_cake");
-	public static final Item ORANGE_CAKE_SLICE = registerFood("orange_cake_slice", ModFoods.ORANGE_CAKE_SLICE);
+	public static final Item ORANGE_CAKE_SLICE = registerBaked("orange_cake_slice", ModFoods.ORANGE_CAKE_SLICE);
 	public static final Item BERRY_CHEESECAKE = registerWhole("berry_cheesecake");
-	public static final Item BERRY_CHEESECAKE_SLICE = registerFood("berry_cheesecake_slice", ModFoods.BERRY_CHEESECAKE_SLICE);
+	public static final Item BERRY_CHEESECAKE_SLICE = registerBaked("berry_cheesecake_slice", ModFoods.BERRY_CHEESECAKE_SLICE);
 	public static final Item CHORUS_TART = register("chorus_tart", new Item.Properties()
-			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
-	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
+			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10))
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
+	public static final Item PANCAKES = registerBaked("pancakes", ModFoods.PANCAKES);
 	public static final Item RICE_PUDDING = registerBowl("rice_pudding", ModFoods.RICE_PUDDING);
-	public static final Item BAGUETTE = registerFood("baguette", ModFoods.BAGUETTE);
-	public static final Item PRETZEL = registerFood("pretzel", ModFoods.PRETZEL);
-	public static final Item CHEESE_ROLL = registerFood("cheese_roll", ModFoods.CHEESE_ROLL);
-	public static final Item JAM_COOKIE = registerFood("jam_cookie", ModFoods.JAM_COOKIE);
-	public static final Item CROISSANT = registerFood("croissant", ModFoods.CROISSANT);
-	public static final Item DOUGHNUT = registerFood("doughnut", ModFoods.DOUGHNUT);
-	public static final Item CHOCOLATE_DOUGHNUT = registerFood("chocolate_doughnut", ModFoods.CHOCOLATE_DOUGHNUT);
-	public static final Item CHERRY_CUPCAKE = registerFood("cherry_cupcake", ModFoods.CHERRY_CUPCAKE);
-	public static final Item BROWNIE = registerFood("brownie", ModFoods.BROWNIE);
-	public static final Item ECLAIR = registerFood("eclair", ModFoods.ECLAIR);
-	public static final Item HONEY_BUN = registerFood("honey_bun", ModFoods.HONEY_BUN);
+	public static final Item BAGUETTE = registerBaked("baguette", ModFoods.BAGUETTE);
+	public static final Item PRETZEL = registerBaked("pretzel", ModFoods.PRETZEL);
+	public static final Item CHEESE_ROLL = registerBaked("cheese_roll", ModFoods.CHEESE_ROLL);
+	public static final Item JAM_COOKIE = registerBaked("jam_cookie", ModFoods.JAM_COOKIE);
+	public static final Item CROISSANT = registerBaked("croissant", ModFoods.CROISSANT);
+	public static final Item DOUGHNUT = registerBaked("doughnut", ModFoods.DOUGHNUT);
+	public static final Item CHOCOLATE_DOUGHNUT = registerBaked("chocolate_doughnut", ModFoods.CHOCOLATE_DOUGHNUT);
+	public static final Item CHERRY_CUPCAKE = registerBaked("cherry_cupcake", ModFoods.CHERRY_CUPCAKE);
+	public static final Item BROWNIE = registerBaked("brownie", ModFoods.BROWNIE);
+	public static final Item ECLAIR = registerBaked("eclair", ModFoods.ECLAIR);
+	public static final Item HONEY_BUN = registerBaked("honey_bun", ModFoods.HONEY_BUN);
 	public static final Item GLOW_BERRY_MUFFIN = register("glow_berry_muffin", new Item.Properties()
-			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));
+			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10))
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 	public static final Item BANANA_BREAD = registerWhole("banana_bread");
-	public static final Item BANANA_BREAD_SLICE = registerFood("banana_bread_slice", ModFoods.BANANA_BREAD_SLICE);
+	public static final Item BANANA_BREAD_SLICE = registerBaked("banana_bread_slice", ModFoods.BANANA_BREAD_SLICE);
 	public static final Item CORNBREAD = registerWhole("cornbread");
-	public static final Item CORNBREAD_SLICE = registerFood("cornbread_slice", ModFoods.CORNBREAD_SLICE);
+	public static final Item CORNBREAD_SLICE = registerBaked("cornbread_slice", ModFoods.CORNBREAD_SLICE);
 	public static final Item CHOCOLATE_BAR = register("chocolate_bar", new Item.Properties()
 			.food(ModFoods.CHOCOLATE_BAR, givesEffect(MobEffects.SPEED, 10)));
 	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()
@@ -232,9 +234,9 @@ public final class ModItems {
 	public static void initialize() {
 	}
 
-	/** See {@link Sliceable}. */
+	/** See {@link Sliceable}. Composted like vanilla's cake. */
 	private static Item registerWhole(String name) {
-		return register(name, WholeGoodItem::new, new Item.Properties());
+		return register(name, WholeGoodItem::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE));
 	}
 
 	private static Item registerFood(String name, FoodProperties food) {
@@ -244,6 +246,16 @@ public final class ModItems {
 	/** Picked from a plant, so it can be composted like vanilla's crops. */
 	private static Item registerProduce(String name, FoodProperties food) {
 		return register(name, new Item.Properties().food(food).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+	}
+
+	/** Eaten and shared by villagers, like vanilla's carrots. */
+	private static Item registerVegetable(String name, FoodProperties food) {
+		return register(name, new Item.Properties().food(food).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM).villagerFood(1));
+	}
+
+	/** Made from plants, so it can be composted like vanilla's bread. */
+	private static Item registerBaked(String name, FoodProperties food) {
+		return register(name, new Item.Properties().food(food).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 	}
 
 	private static Item registerBowl(String name, FoodProperties food) {

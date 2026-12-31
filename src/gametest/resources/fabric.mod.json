@@ -27,7 +27,8 @@
 			"com.jehomestead.gametest.SinkGameTests",
 			"com.jehomestead.gametest.WindowGameTests",
 			"com.jehomestead.gametest.OldNameGameTests",
-			"com.jehomestead.gametest.VillageGameTests"
+			"com.jehomestead.gametest.VillageGameTests",
+			"com.jehomestead.gametest.VanillaRulesGameTests"
 		],
 		"fabric-client-gametest": [
 			"com.jehomestead.gametest.PlateScreenshotTest",

@@ -26,7 +26,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -173,6 +176,56 @@ public class DiningGameTests {
 		helper.assertBlockProperty(MIDDLE, ChairBlock.CUSHION, Cushion.NONE);
 		helper.assertItemEntityCountIs(Items.WOOL.pick(DyeColor.BLUE), MIDDLE, 2, 1);
 		helper.assertValueEqual(shears.getDamageValue(), 1, "wear of the shears");
+		player.setGameMode(GameType.ADVENTURE);
+		use(helper, player, wool, MIDDLE);
+		helper.assertBlockProperty(MIDDLE, ChairBlock.CUSHION, Cushion.NONE);
+		helper.assertValueEqual(wool.getCount(), 4, "wool left in adventure mode");
+		helper.setBlock(MIDDLE.east(), CHAIR);
+		use(helper, player, wool, MIDDLE.east());
+		helper.assertTrue(player.isPassenger(), "sitting works in adventure mode");
+		player.stopRiding();
+		player.discard();
+		helper.succeed();
+	}
+
+	/** They keep the water when they join, and leave it behind when they break. */
+	@GameTest
+	public void standInWater(GameTestHelper helper) {
+		ServerPlayer player = player(helper, Direction.NORTH);
+
+		for (Block block : List.of(TABLE, CHAIR)) {
+			BlockPos east = MIDDLE.east();
+
+			for (BlockPos pos : List.of(MIDDLE, east)) {
+				helper.setBlock(pos.below(), Blocks.STONE);
+				helper.setBlock(pos, Blocks.WATER);
+				use(helper, player, new ItemStack(block), pos.below());
+				helper.assertBlockPresent(block, pos);
+			}
+
+			BooleanProperty joined = block == TABLE ? TableBlock.SIDES.get(Direction.EAST) : ChairBlock.LEFT;
+			helper.assertBlockProperty(MIDDLE, joined, true);
+			helper.assertBlockProperty(MIDDLE, BlockStateProperties.WATERLOGGED, true);
+			helper.assertTrue(helper.getBlockState(MIDDLE).getFluidState().isSource(), block + " should be in water");
+			helper.setBlock(east, Blocks.AIR);
+			helper.assertBlockProperty(MIDDLE, joined, false);
+			helper.assertBlockProperty(MIDDLE, BlockStateProperties.WATERLOGGED, true);
+
+			if (block == CHAIR) {
+				use(helper, player, ItemStack.EMPTY, MIDDLE);
+				helper.assertTrue(player.getVehicle() instanceof SeatEntity, "the player should sit in water");
+				player.stopRiding();
+			}
+
+			ItemStack bucket = ((SimpleWaterloggedBlock) block).pickupBlock(player, helper.getLevel(), helper.absolutePos(MIDDLE), helper.getBlockState(MIDDLE));
+			helper.assertTrue(bucket.is(Items.WATER_BUCKET), "a bucket should take the water");
+			helper.assertBlockProperty(MIDDLE, BlockStateProperties.WATERLOGGED, false);
+			helper.setBlock(MIDDLE, helper.getBlockState(MIDDLE).setValue(BlockStateProperties.WATERLOGGED, true));
+			helper.getLevel().destroyBlock(helper.absolutePos(MIDDLE), false);
+			helper.assertBlockPresent(Blocks.WATER, MIDDLE);
+			helper.setBlock(MIDDLE, Blocks.AIR);
+		}
+
 		player.discard();
 		helper.succeed();
 	}

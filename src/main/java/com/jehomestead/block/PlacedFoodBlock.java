@@ -3,9 +3,12 @@ package com.jehomestead.block;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -80,6 +83,11 @@ public class PlacedFoodBlock extends FoodHolderBlock {
 				|| !state.canSurvive(level, pos) || !level.isUnobstructed(state, pos, CollisionContext.placementContext(player))
 				|| !level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE)) {
 			return InteractionResult.PASS;
+		}
+
+		if (player instanceof ServerPlayer serverPlayer) {
+			CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, pos, stack);
+			player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
 		}
 
 		if (level.getBlockEntity(pos) instanceof FoodBlockEntity holder) {

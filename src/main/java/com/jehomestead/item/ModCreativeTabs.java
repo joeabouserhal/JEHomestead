@@ -70,9 +70,9 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.BREAD_BASKET_ITEM);
 					Chests.blocks().forEach(output::accept);
 					Chests.ALL.forEach(chest -> output.accept(chest.upgrade()));
-					// Every stone once. The workbench is free in creative mode and makes all others.
 					Tableware.WOODEN.forEach(wooden -> output.accept(wooden.tray()));
 					Tableware.blocks().filter(block -> !(block instanceof TrayBlock)).forEach(output::accept);
+					// Every stone once. The workbench is free in creative mode and makes all others.
 					Countertop.stones().forEach(top -> output.accept(top.on(new ItemStack(Counters.ALL.getFirst().plain()))));
 				})
 				.build());

@@ -5,12 +5,6 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import com.jehomestead.JEHomestead;
-
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -44,6 +38,10 @@ public final class Counters {
 		/** All that have a top. */
 		public Stream<Block> blocks() {
 			return Stream.of(plain, drawers, doors, sink);
+		}
+
+		boolean isFlammable() {
+			return planks.defaultBlockState().ignitedByLava();
 		}
 	}
 
@@ -87,16 +85,14 @@ public final class Counters {
 
 	private static <T extends Block> T register(String name, Block planks, Function<BlockBehaviour.Properties, T> factory,
 			BiFunction<Block, Item.Properties, Item> item) {
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
-		T block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(BlockBehaviour.Properties.ofFullCopy(planks).setId(key)));
-		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(name));
-		Item.Properties properties = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+		T block = Registering.block(name, factory, BlockBehaviour.Properties.ofFullCopy(planks));
+		Item.Properties properties = new Item.Properties();
 
 		if (planks.defaultBlockState().ignitedByLava()) {
 			properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 		}
 
-		Registry.register(BuiltInRegistries.ITEM, itemKey, item.apply(block, properties));
+		Registering.item(block, item, properties);
 		return block;
 	}
 }

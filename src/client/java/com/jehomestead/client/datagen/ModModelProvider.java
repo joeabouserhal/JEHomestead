@@ -94,6 +94,7 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final ModelTemplate TALL_CROSS = template("tall_cross", BOTTOM, TOP);
 	private static final ModelTemplate FRUIT_LEAVES = template("fruit_leaves", TextureSlot.ALL, OVERLAY);
 	private static final ModelTemplate FRUIT_SAPLING = template("fruit_sapling", TextureSlot.CROSS, OVERLAY);
+	private static final ModelTemplate POTTED_FRUIT_SAPLING = template("potted_fruit_sapling", TextureSlot.PLANT, OVERLAY);
 
 	private static final TextureSlot PLANKS = TextureSlot.create("planks");
 	private static final TextureSlot COUNTERTOP = TextureSlot.create("top");
@@ -569,6 +570,10 @@ public class ModModelProvider extends FabricModelProvider {
 				.put(TextureSlot.CROSS, sapling)
 				.put(OVERLAY, drawnFruit), generators.modelOutput);
 		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(fruit.sapling(), BlockModelGenerators.plainVariant(model)));
+		Identifier potted = POTTED_FRUIT_SAPLING.create(fruit.pottedSapling(), new TextureMapping()
+				.put(TextureSlot.PLANT, sapling)
+				.put(OVERLAY, drawnFruit), generators.modelOutput);
+		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(fruit.pottedSapling(), BlockModelGenerators.plainVariant(potted)));
 		generators.registerSimpleItemModel(fruit.sapling().asItem(), generators.createTwoLayeredItemModel(fruit.sapling().asItem(), sapling, drawnFruit));
 	}
 

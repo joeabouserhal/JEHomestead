@@ -36,6 +36,7 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			tables(context, world);
 			chairs(context, world);
+			water(context, world);
 			room(context, world);
 			bench(context, world);
 			context.getInput().pressKey(options -> options.keyToggleGui);
@@ -57,6 +58,24 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 			context.takeScreenshot("sitting_after_rejoining");
 			standUp(context);
 		}
+	}
+
+	/** In a pool, from above and from inside. */
+	private static void water(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		clear(world);
+		server.runCommand("fill -4 -59 -4 4 -59 1 minecraft:stone_bricks");
+		server.runCommand("fill -3 -59 -3 3 -59 0 minecraft:water");
+		server.runCommand("fill -1 -59 -2 0 -59 -1 jehomestead:oak_table[waterlogged=true]");
+		server.runCommand("setblock 1 -59 -1 jehomestead:oak_chair[facing=west,cushion=red,waterlogged=true]");
+		server.runCommand("setblock -1 -59 0 jehomestead:oak_chair[facing=north,left=true,waterlogged=true]");
+		server.runCommand("setblock 0 -59 0 jehomestead:oak_chair[facing=north,right=true,waterlogged=true]");
+		// Without water, as those in older worlds.
+		server.runCommand("setblock 2 -59 -3 jehomestead:oak_chair[facing=south]");
+		context.waitTicks(20);
+		PlateScreenshotTest.view(context, world, "0.5 -56.6 3.6 180 36", "furniture_in_water");
+		clear(world);
+		server.runCommand("fill -4 -59 -4 4 -59 1 minecraft:air");
 	}
 
 	private static void tables(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -209,15 +228,18 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		context.waitForScreen(FurnitureWorkbenchScreen.class);
 		shoot(context, 5, -20, "workbench_menu_table");
 
+		// The kitchen.
+		click(context, -15, 4 + 27 + 13);
+
 		for (int piece = 1; piece < 7; piece++) {
 			click(context, 8 + piece * 16 + 8, 57 + 9);
 			shoot(context, 5, -20, "workbench_menu_" + piece);
 		}
 
 		// The missing trapdoor, and then drawers in cherry, for which the planks are too few.
-		click(context, 8 + 4 * 16 + 8, 57 + 9);
+		click(context, 8 + 2 * 16 + 8, 57 + 9);
 		shoot(context, 8 + 88, 127, "workbench_menu_tooltip");
-		click(context, 8 + 3 * 16 + 8, 57 + 9);
+		click(context, 8 + 16 + 8, 57 + 9);
 		quickMove(context, FurnitureWorkbenchMenu.RESULT);
 		shoot(context, 148, 96, "workbench_menu_made");
 		click(context, 8 + 8, 17 + 18 + 9);

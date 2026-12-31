@@ -357,5 +357,6 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		Fruit fruit = ModPlants.FRUITS.stream().filter(entry -> entry.name().equals(name)).findFirst().orElseThrow();
 		builder.add(fruit.leaves(), title + " Leaves");
 		builder.add(fruit.sapling(), title + " Sapling");
+		builder.add(fruit.pottedSapling(), "Potted " + title + " Sapling");
 	}
 }

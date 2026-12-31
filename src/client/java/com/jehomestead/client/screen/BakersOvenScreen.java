@@ -233,12 +233,13 @@ public class BakersOvenScreen extends AbstractContainerScreen<BakersOvenMenu> {
 					: Math.min(portion.count(), Payment.owned(minecraft.player.getInventory(), portion.ingredient()));
 			// When any of several items will do, they take turns.
 			List<ItemStack> stacks = portion.stacks();
-			ItemStack shown = stacks.get((int) (Util.getMillis() / 1000 % stacks.size())).copyWithCount(1);
+			// A data pack can leave none.
+			ItemStack shown = stacks.isEmpty() ? ItemStack.EMPTY : stacks.get((int) (Util.getMillis() / 1000 % stacks.size())).copyWithCount(1);
 			graphics.item(shown, leftPos + x, topPos + COSTS_Y);
 			graphics.text(font, Component.literal(owned + "/" + portion.count()), leftPos + x + ITEM + 1 - saved, topPos + COSTS_Y + 5,
 					owned < portion.count() ? MISSING : ENOUGH, false);
 
-			if (isHovering(x, COSTS_Y, ITEM, ITEM, graphics.mouseX(), graphics.mouseY())) {
+			if (!shown.isEmpty() && isHovering(x, COSTS_Y, ITEM, ITEM, graphics.mouseX(), graphics.mouseY())) {
 				graphics.setTooltipForNextFrame(font, shown, graphics.mouseX(), graphics.mouseY());
 			}
 		}

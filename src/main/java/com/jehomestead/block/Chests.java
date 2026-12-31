@@ -11,7 +11,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -50,22 +49,19 @@ public final class Chests {
 	private static Chest register(StorageTier tier) {
 		boolean netherite = tier == StorageTier.NETHERITE;
 		String name = (tier == StorageTier.GOLD ? "golden" : tier.getSerializedName()) + "_chest";
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
-		TierChestBlock block = Registry.register(BuiltInRegistries.BLOCK, key, new TierChestBlock(tier, BlockBehaviour.Properties.of()
-				.setId(key)
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
 				.mapColor(MapColor.WOOD)
 				.instrument(NoteBlockInstrument.BASS)
 				.strength(2.5F, netherite ? BLAST_PROOF : 2.5F)
-				.sound(BlockSoundSets.WOOD)));
-		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, key.identifier());
-		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, properties(itemKey, netherite).useBlockDescriptionPrefix()));
+				.sound(BlockSoundSets.WOOD);
+		TierChestBlock block = Registering.block(name, settings -> new TierChestBlock(tier, settings), netherite ? properties : properties.ignitedByLava());
+		Registering.item(block, properties(netherite));
 		ResourceKey<Item> upgradeKey = ResourceKey.create(Registries.ITEM, JEHomestead.id(tier.getSerializedName() + "_storage_upgrade"));
-		Item upgrade = Registry.register(BuiltInRegistries.ITEM, upgradeKey, new StorageUpgradeItem(tier, properties(upgradeKey, netherite)));
+		Item upgrade = Registry.register(BuiltInRegistries.ITEM, upgradeKey, new StorageUpgradeItem(tier, properties(netherite).setId(upgradeKey)));
 		return new Chest(tier, block, upgrade);
 	}
 
-	private static Item.Properties properties(ResourceKey<Item> key, boolean fireResistant) {
-		Item.Properties properties = new Item.Properties().setId(key);
-		return fireResistant ? properties.fireResistant() : properties;
+	private static Item.Properties properties(boolean fireResistant) {
+		return fireResistant ? new Item.Properties().fireResistant() : new Item.Properties();
 	}
 }
