@@ -11,6 +11,7 @@ import com.jehomestead.block.Chests;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.recipe.BakingRecipe;
 import com.jehomestead.recipe.BakingRecipe.Portion;
@@ -84,6 +85,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			sweets();
 			baking();
+			slices();
 			kitchen();
 			storage();
 			drinks();
@@ -470,7 +472,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			Portion crust = some(ModItems.PIE_CRUST, 1);
 			bake(Tab.BREAD, Items.BREAD, 1, flour(2));
 			bake(Tab.BREAD, ModItems.BURGER_BUN, 2, flour(2), butter);
-			bake(Tab.BREAD, ModItems.BANANA_BREAD, 2, flour(2), some(ModItems.BANANA, 2), egg, sugar);
+			bake(Tab.BREAD, ModItems.BANANA_BREAD, 1, flour(2), some(ModItems.BANANA, 2), egg, sugar);
 			bake(Tab.BREAD, ModItems.PIZZA, 1, flour(3), some(ModItems.TOMATO_SLICES, 1), some(ModItems.CHEESE, 1));
 			bake(Tab.PASTRIES, Items.COOKIE, 10, flour(2), some(Items.COCOA_BEANS, 1));
 			bake(Tab.PASTRIES, ModItems.HONEY_BUN, 2, flour(2), some(Items.HONEY_BOTTLE, 1));
@@ -481,6 +483,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.PIES, Items.PUMPKIN_PIE, 1, crust, some(Items.PUMPKIN, 1), sugar, egg);
 			bake(Tab.PIES, ModItems.RABBIT_POT_PIE, 1, crust, some(Items.COOKED_RABBIT, 1), some(Items.CARROT, 1), new Portion(tag(ItemTags.MUSHROOMS), 1));
 			bake(Tab.PIES, ModItems.CHORUS_TART, 1, crust, some(Items.POPPED_CHORUS_FRUIT, 2), sugar);
+		}
+
+		private void slices() {
+			Sliceable.ALL.forEach(good -> shapeless(RecipeCategory.FOOD, good.slice(), good.slices())
+					.requires(good.whole())
+					.unlockedBy(getHasName(good.whole()), has(good.whole()))
+					.save(output));
 		}
 
 		private static Portion flour(int count) {

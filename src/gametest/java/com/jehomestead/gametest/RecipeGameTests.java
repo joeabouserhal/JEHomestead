@@ -8,6 +8,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
 
 import io.netty.buffer.Unpooled;
@@ -41,9 +42,9 @@ public class RecipeGameTests {
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
 		// 10 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 33 meals, 3 sweets, 13 baked goods, 13 drinks,
-		// 19 cuts, plate, cutting board, knife, blender, glass cutter, furniture workbench, guidebook,
+		// 19 cuts, 7 goods split into slices, plate, cutting board, knife, blender, glass cutter, furniture workbench, guidebook,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 168L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 175L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -102,7 +103,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 168, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 175, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -213,10 +214,10 @@ public class RecipeGameTests {
 	}
 
 	@GameTest
-	public void onlyButterAndRawRiceAreInedible(GameTestHelper helper) {
+	public void onlyIngredientsAndWholeGoodsAreInedible(GameTestHelper helper) {
 		for (Item item : ModItems.ALL) {
 			boolean edible = new ItemStack(item).has(DataComponents.FOOD);
-			helper.assertTrue(edible != NOT_EDIBLE.contains(item), "unexpected edibility for " + item);
+			helper.assertTrue(edible != (NOT_EDIBLE.contains(item) || Sliceable.of(new ItemStack(item)) != null), "unexpected edibility for " + item);
 		}
 
 		helper.succeed();
@@ -268,7 +269,7 @@ public class RecipeGameTests {
 				Map.entry(ModItems.MELON_POPSICLE, Items.STICK));
 
 		for (Item food : ModItems.ALL) {
-			if (!NOT_EDIBLE.contains(food)) {
+			if (new ItemStack(food).has(DataComponents.FOOD)) {
 				ItemStack rest = new ItemStack(food).finishUsingItem(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL));
 				helper.assertTrue(rest.is(left.getOrDefault(food, Items.AIR)), "eating " + food + " left " + rest);
 			}

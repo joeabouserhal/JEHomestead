@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -35,7 +36,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A block that shows one food item, which can be picked up with an empty hand. */
+/**
+ * A block that shows one food item, which can be picked up with an empty hand.
+ *
+ * <p>Big baked goods are eaten slice by slice instead. A knife cuts off a slice to keep, and sneaking picks up the rest.
+ */
 public abstract class FoodHolderBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 	/** The direction the player was looking, which is where the top of the food points. */
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
@@ -60,7 +65,58 @@ public abstract class FoodHolderBlock extends BaseEntityBlock implements SimpleW
 
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (level.getBlockEntity(pos) instanceof FoodBlockEntity holder && holder.getSliceable() != null) {
+			return stack.is(CuttingBoardBlock.KNIVES) ? cutSlice(holder, stack, level, pos, player, hand) : InteractionResult.TRY_WITH_EMPTY_HAND;
+		}
+
 		return stack.isEmpty() ? InteractionResult.TRY_WITH_EMPTY_HAND : InteractionResult.PASS;
+	}
+
+	private InteractionResult cutSlice(FoodBlockEntity holder, ItemStack knife, Level level, BlockPos pos, Player player, InteractionHand hand) {
+		if (!level.isClientSide()) {
+			give(player, takeSlice(holder, level, pos));
+			useKnife(knife, level, pos, player, hand);
+		}
+
+		return InteractionResult.SUCCESS;
+	}
+
+	/** On the server, after something was cut off. */
+	static void useKnife(ItemStack knife, Level level, BlockPos pos, Player player, InteractionHand hand) {
+		level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8F, 1.3F);
+		level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+		player.awardStat(Stats.ITEM_USED.get(knife.getItem()));
+		knife.hurtAndBreak(1, player, hand);
+	}
+
+	static void give(Player player, ItemStack stack) {
+		if (!player.getInventory().add(stack)) {
+			player.drop(stack, false, Prediction.SERVER_ONLY);
+		}
+	}
+
+	private ItemStack takeSlice(FoodBlockEntity holder, Level level, BlockPos pos) {
+		ItemStack slice = holder.takeSlice();
+
+		if (holder.getFood().isEmpty()) {
+			onFoodTaken(level, pos);
+		}
+
+		return slice;
+	}
+
+	/** Does the same as eating the slice from the hand, but at once, like cake. */
+	private InteractionResult eatSlice(FoodBlockEntity holder, Level level, BlockPos pos, Player player) {
+		if (!player.canEat(false)) {
+			return InteractionResult.PASS;
+		}
+
+		if (!level.isClientSide()) {
+			ItemStack slice = takeSlice(holder, level, pos);
+			slice.get(DataComponents.CONSUMABLE).onConsume(level, player, slice);
+		}
+
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -69,14 +125,14 @@ public abstract class FoodHolderBlock extends BaseEntityBlock implements SimpleW
 			return InteractionResult.PASS;
 		}
 
+		if (holder.getSliceable() != null && !player.isSecondaryUseActive()) {
+			return eatSlice(holder, level, pos, player);
+		}
+
 		if (!level.isClientSide()) {
-			ItemStack food = holder.getFood();
+			ItemStack food = holder.getRemains();
 			holder.setFood(ItemStack.EMPTY);
-
-			if (!player.getInventory().add(food)) {
-				player.drop(food, false, Prediction.SERVER_ONLY);
-			}
-
+			give(player, food);
 			onFoodTaken(level, pos);
 			level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS);
 			level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);

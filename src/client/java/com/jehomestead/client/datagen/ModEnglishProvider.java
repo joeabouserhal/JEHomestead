@@ -177,19 +177,26 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.FISH_TACOS, "Fish Tacos");
 		builder.add(ModItems.BEEF_TACOS, "Beef Tacos");
 		builder.add(ModItems.PIZZA, "Pizza");
+		builder.add(ModItems.PIZZA_SLICE, "Pizza Slice");
 		builder.add(ModItems.FRUIT_SALAD, "Fruit Salad");
 		builder.add(ModItems.TOMATO_SOUP, "Tomato Soup");
 		builder.add(ModItems.PUMPKIN_SOUP, "Pumpkin Soup");
 		builder.add(ModItems.RABBIT_POT_PIE, "Rabbit Pot Pie");
+		builder.add(ModItems.RABBIT_POT_PIE_SLICE, "Slice of Rabbit Pot Pie");
 
 		builder.add(ModItems.APPLE_PIE, "Apple Pie");
+		builder.add(ModItems.APPLE_PIE_SLICE, "Slice of Apple Pie");
 		builder.add(ModItems.CHERRY_PIE, "Cherry Pie");
+		builder.add(ModItems.CHERRY_PIE_SLICE, "Slice of Cherry Pie");
+		builder.add(ModItems.PUMPKIN_PIE_SLICE, "Slice of Pumpkin Pie");
+		builder.add(ModItems.CAKE_SLICE, "Slice of Cake");
 		builder.add(ModItems.CHORUS_TART, "Chorus Tart");
 		builder.add(ModItems.PANCAKES, "Pancakes");
 		builder.add(ModItems.RICE_PUDDING, "Rice Pudding");
 		builder.add(ModItems.HONEY_BUN, "Honey Bun");
 		builder.add(ModItems.GLOW_BERRY_MUFFIN, "Glow Berry Muffin");
 		builder.add(ModItems.BANANA_BREAD, "Banana Bread");
+		builder.add(ModItems.BANANA_BREAD_SLICE, "Slice of Banana Bread");
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
@@ -214,6 +221,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.cutting", "Cutting Board");
 		builder.add("jehomestead.guidebook.blending", "Blender");
 		builder.add("jehomestead.guidebook.baking", "Baking");
+		builder.add("jehomestead.guidebook.whole_goods", "Cakes, pies, loaves and pizza are for sharing. Place them, also on a plate or tray, and use them to eat a slice.");
+		builder.add("jehomestead.guidebook.slices", "Use a knife to cut off a slice to keep. Sneak and use an empty hand to pick up the rest. In a crafting grid, they split into slices.");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");
 		builder.add("jehomestead.guidebook.countertops", "Counters and sinks can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
 		builder.add("jehomestead.guidebook.sinks", "Fill buckets and bottles at a sink. It never runs dry.");
@@ -277,6 +286,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("subtitles.jehomestead.block.blender.blend", "Blender whirs");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");
 		builder.add(ModBlocks.PLACED_JAR, "Jar of Food");
+		builder.add(ModBlocks.PLACED_GOOD, "Baked Good");
 
 		vegetable(builder, "tomato", "Tomato Seeds", "Tomatoes");
 		vegetable(builder, "lettuce", "Lettuce Seeds", "Lettuce");

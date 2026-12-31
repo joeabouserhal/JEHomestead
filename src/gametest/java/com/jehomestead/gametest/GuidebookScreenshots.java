@@ -100,7 +100,6 @@ final class GuidebookScreenshots {
 		context.setScreen(() -> null);
 	}
 
-	/** The chapter about furniture. */
 	/** The chapter about baking. */
 	static void baking(ClientGameTestContext context, TestSingleplayerContext world) {
 		world.getServer().runCommand("setblock 0 -59 0 minecraft:air");
@@ -111,14 +110,18 @@ final class GuidebookScreenshots {
 		context.takeScreenshot("guidebook_contents_baking");
 		context.runOnClient(minecraft -> ModItems.ALL.forEach(item -> check(book(minecraft).book().pageOf(item) > 0, item + " has no page")));
 
-		for (Item item : List.of(Items.BREAD, Items.CAKE, Items.PUMPKIN_PIE)) {
+		for (Item item : List.of(Items.BREAD, Items.CAKE, Items.PUMPKIN_PIE, ModItems.APPLE_PIE_SLICE)) {
 			show(context, book -> book.book().pageOf(item));
 			context.takeScreenshot("guidebook_baking_" + BuiltInRegistries.ITEM.getKey(item).getPath());
 		}
 
+		show(context, book -> book.book().pageOf(Items.BREAD) - 1);
+		context.takeScreenshot("guidebook_slices");
+
 		context.setScreen(() -> null);
 	}
 
+	/** The chapter about furniture. */
 	static void furniture(ClientGameTestContext context, TestSingleplayerContext world) {
 		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
 		context.waitTicks(10);

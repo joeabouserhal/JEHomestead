@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jehomestead:item/rabbit_pot_pie_slice"
+  }
+}

@@ -1,0 +1,512 @@
+{
+	"textures": {
+		"food": "jehomestead:block/plated/jehomestead/banana_bread_2",
+		"particle": "jehomestead:block/plated/jehomestead/banana_bread_2"
+	},
+	"elements": [
+		{
+			"name": "banana_bread",
+			"from": [
+				4.0,
+				1.0,
+				5.75
+			],
+			"to": [
+				8.0,
+				1.5,
+				10.25
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						9.5,
+						4.5,
+						10.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						9.5,
+						9.0,
+						10.0
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						0.0,
+						0.0,
+						4.0,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						4.0,
+						0.0,
+						8.0,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						4.5,
+						10.0,
+						8.5,
+						10.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						10.0,
+						12.5,
+						10.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.0,
+				3.0,
+				5.75
+			],
+			"to": [
+				8.0,
+				3.5,
+				10.25
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						9.0,
+						9.5,
+						13.5,
+						10.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						10.0,
+						4.5,
+						10.5
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						8.0,
+						0.0,
+						12.0,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						12.0,
+						0.0,
+						16.0,
+						4.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						10.5,
+						4.0,
+						11.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						4.0,
+						10.5,
+						8.0,
+						11.0
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.0,
+				1.5,
+				5.75
+			],
+			"to": [
+				8.0,
+				3.0,
+				6.25
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						14.0,
+						8.0,
+						14.5,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						8.0,
+						15.0,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						3.5,
+						4.5,
+						7.5,
+						6.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						7.5,
+						4.5,
+						11.5,
+						6.0
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.0,
+				1.5,
+				6.25
+			],
+			"to": [
+				4.5,
+				3.0,
+				9.75
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						4.0,
+						8.0,
+						7.5,
+						9.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.0,
+				1.5,
+				9.75
+			],
+			"to": [
+				8.0,
+				3.0,
+				10.25
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						15.0,
+						8.0,
+						15.5,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						15.5,
+						8.0,
+						16.0,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						11.5,
+						4.5,
+						15.5,
+						6.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						8.0,
+						4.0,
+						9.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread_inside",
+			"from": [
+				4.5,
+				1.5,
+				6.25
+			],
+			"to": [
+				8.0,
+				3.0,
+				9.75
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						7.5,
+						8.0,
+						11.0,
+						9.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_bread",
+			"from": [
+				4.5,
+				3.5,
+				6.25
+			],
+			"to": [
+				8.0,
+				4.0,
+				9.75
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8.0,
+						10.5,
+						11.5,
+						11.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						11.5,
+						10.5,
+						15.0,
+						11.0
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						4.5,
+						3.5,
+						8.0
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						11.0,
+						3.5,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						11.0,
+						7.0,
+						11.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_slice",
+			"from": [
+				4.6,
+				4.0,
+				7.6
+			],
+			"to": [
+				6.0,
+				4.2,
+				9.0
+			],
+			"rotation": {
+				"angle": 10.0,
+				"axis": "y",
+				"origin": [
+					5.3,
+					4.1,
+					8.3
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						7.0,
+						11.0,
+						8.5,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						8.5,
+						11.0,
+						10.0,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						8.0,
+						12.5,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						12.5,
+						8.0,
+						14.0,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						10.0,
+						11.0,
+						11.5,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						11.5,
+						11.0,
+						13.0,
+						11.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "banana_slice",
+			"from": [
+				6.3,
+				4.0,
+				6.9
+			],
+			"to": [
+				7.7,
+				4.2,
+				8.3
+			],
+			"rotation": {
+				"angle": -8.0,
+				"axis": "y",
+				"origin": [
+					7.0,
+					4.1,
+					7.6
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.0,
+						11.0,
+						14.5,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						8.5,
+						11.0,
+						10.0,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						8.0,
+						12.5,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						12.5,
+						8.0,
+						14.0,
+						9.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						7.0,
+						11.0,
+						8.5,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						14.5,
+						11.0,
+						16.0,
+						11.5
+					],
+					"texture": "#food"
+				}
+			}
+		}
+	]
+}

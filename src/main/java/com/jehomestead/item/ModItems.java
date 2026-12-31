@@ -144,18 +144,24 @@ public final class ModItems {
 	public static final Item FISH_BURGER = registerFood("fish_burger", ModFoods.FISH_BURGER);
 	public static final Item FISH_TACOS = registerFood("fish_tacos", ModFoods.FISH_TACOS);
 	public static final Item BEEF_TACOS = registerFood("beef_tacos", ModFoods.BEEF_TACOS);
-	public static final Item PIZZA = registerFood("pizza", ModFoods.PIZZA);
+	public static final Item PIZZA = registerWhole("pizza");
+	public static final Item PIZZA_SLICE = registerFood("pizza_slice", ModFoods.PIZZA_SLICE);
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
 			.food(ModFoods.PUMPKIN_SOUP, givesEffect(MobEffects.REGENERATION, 5))
 			.usingConvertsTo(Items.BOWL)
 			.stacksTo(1));
-	public static final Item RABBIT_POT_PIE = registerFood("rabbit_pot_pie", ModFoods.RABBIT_POT_PIE);
+	public static final Item RABBIT_POT_PIE = registerWhole("rabbit_pot_pie");
+	public static final Item RABBIT_POT_PIE_SLICE = registerFood("rabbit_pot_pie_slice", ModFoods.RABBIT_POT_PIE_SLICE);
 
 	// Sweets
-	public static final Item APPLE_PIE = registerFood("apple_pie", ModFoods.APPLE_PIE);
-	public static final Item CHERRY_PIE = registerFood("cherry_pie", ModFoods.CHERRY_PIE);
+	public static final Item APPLE_PIE = registerWhole("apple_pie");
+	public static final Item APPLE_PIE_SLICE = registerFood("apple_pie_slice", ModFoods.APPLE_PIE_SLICE);
+	public static final Item CHERRY_PIE = registerWhole("cherry_pie");
+	public static final Item CHERRY_PIE_SLICE = registerFood("cherry_pie_slice", ModFoods.CHERRY_PIE_SLICE);
+	public static final Item PUMPKIN_PIE_SLICE = registerFood("pumpkin_pie_slice", ModFoods.PUMPKIN_PIE_SLICE);
+	public static final Item CAKE_SLICE = registerFood("cake_slice", ModFoods.CAKE_SLICE);
 	public static final Item CHORUS_TART = register("chorus_tart", new Item.Properties()
 			.food(ModFoods.CHORUS_TART, givesEffect(MobEffects.SLOW_FALLING, 10)));
 	public static final Item PANCAKES = registerFood("pancakes", ModFoods.PANCAKES);
@@ -163,7 +169,8 @@ public final class ModItems {
 	public static final Item HONEY_BUN = registerFood("honey_bun", ModFoods.HONEY_BUN);
 	public static final Item GLOW_BERRY_MUFFIN = register("glow_berry_muffin", new Item.Properties()
 			.food(ModFoods.GLOW_BERRY_MUFFIN, givesEffect(MobEffects.GLOWING, 10)));
-	public static final Item BANANA_BREAD = registerFood("banana_bread", ModFoods.BANANA_BREAD);
+	public static final Item BANANA_BREAD = registerWhole("banana_bread");
+	public static final Item BANANA_BREAD_SLICE = registerFood("banana_bread_slice", ModFoods.BANANA_BREAD_SLICE);
 	public static final Item CHOCOLATE_BAR = register("chocolate_bar", new Item.Properties()
 			.food(ModFoods.CHOCOLATE_BAR, givesEffect(MobEffects.SPEED, 10)));
 	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()
@@ -199,6 +206,11 @@ public final class ModItems {
 
 	/** Loads this class, which registers every item above. */
 	public static void initialize() {
+	}
+
+	/** See {@link Sliceable}. */
+	private static Item registerWhole(String name) {
+		return register(name, WholeGoodItem::new, new Item.Properties());
 	}
 
 	private static Item registerFood(String name, FoodProperties food) {
@@ -241,7 +253,11 @@ public final class ModItems {
 	}
 
 	private static Item register(String name, Item.Properties properties) {
-		Item item = create(name, properties);
+		return register(name, Item::new, properties);
+	}
+
+	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+		Item item = create(name, factory, properties);
 		REGISTERED.add(item);
 		return item;
 	}

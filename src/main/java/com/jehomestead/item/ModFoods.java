@@ -109,21 +109,26 @@ public final class ModFoods {
 	public static final FoodProperties FISH_BURGER = food(8, 0.7F);
 	public static final FoodProperties FISH_TACOS = food(7, 0.6F);
 	public static final FoodProperties BEEF_TACOS = food(8, 0.7F);
-	public static final FoodProperties PIZZA = food(9, 0.7F);
+	/** All four slices together are worth about as much as the ingredients. The same goes for the other slices. */
+	public static final FoodProperties PIZZA_SLICE = food(2, 0.7F);
 	public static final FoodProperties FRUIT_SALAD = food(12, 0.4F);
 	public static final FoodProperties TOMATO_SOUP = food(7, 0.6F);
 	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);
-	public static final FoodProperties RABBIT_POT_PIE = food(11, 0.7F);
+	public static final FoodProperties RABBIT_POT_PIE_SLICE = food(3, 0.7F);
 
 	// Sweets
-	public static final FoodProperties APPLE_PIE = food(10, 0.4F);
-	public static final FoodProperties CHERRY_PIE = food(8, 0.4F);
+	public static final FoodProperties APPLE_PIE_SLICE = food(3, 0.4F);
+	public static final FoodProperties CHERRY_PIE_SLICE = food(2, 0.4F);
+	/** Four are worth the same as vanilla's whole pie. */
+	public static final FoodProperties PUMPKIN_PIE_SLICE = food(2, 0.3F);
+	/** The same as a bite of vanilla's cake. */
+	public static final FoodProperties CAKE_SLICE = food(2, 0.1F);
 	public static final FoodProperties CHORUS_TART = food(8, 0.4F);
 	public static final FoodProperties PANCAKES = food(7, 0.5F);
 	public static final FoodProperties RICE_PUDDING = food(7, 0.5F);
 	public static final FoodProperties HONEY_BUN = food(5, 0.5F);
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
-	public static final FoodProperties BANANA_BREAD = food(7, 0.5F);
+	public static final FoodProperties BANANA_BREAD_SLICE = food(3, 0.5F);
 	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
 

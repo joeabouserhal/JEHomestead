@@ -43,7 +43,7 @@ public class BakingGameTests {
 		return List.of(
 				new Baked(Items.BREAD, 1, List.of(flour(2)), List.of()),
 				new Baked(ModItems.BURGER_BUN, 2, List.of(flour(2), some(ModItems.BUTTER, 1)), List.of()),
-				new Baked(ModItems.BANANA_BREAD, 2, List.of(flour(2), some(ModItems.BANANA, 2), some(Items.BLUE_EGG, 1), some(Items.SUGAR, 1)), List.of()),
+				new Baked(ModItems.BANANA_BREAD, 1, List.of(flour(2), some(ModItems.BANANA, 2), some(Items.BLUE_EGG, 1), some(Items.SUGAR, 1)), List.of()),
 				new Baked(ModItems.PIZZA, 1, List.of(flour(3), some(ModItems.TOMATO_SLICES, 1), some(ModItems.CHEESE, 1)), List.of()),
 				new Baked(Items.COOKIE, 10, List.of(flour(2), some(Items.COCOA_BEANS, 1)), List.of()),
 				new Baked(ModItems.HONEY_BUN, 2, List.of(flour(2), some(Items.HONEY_BOTTLE, 1)), List.of(Items.GLASS_BOTTLE)),

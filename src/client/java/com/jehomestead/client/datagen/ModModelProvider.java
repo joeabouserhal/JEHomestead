@@ -119,6 +119,8 @@ public class ModModelProvider extends FabricModelProvider {
 		// The food is drawn by FoodRenderer. These only give the breaking particles.
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_BOWL, Blocks.OAK_PLANKS);
 		generators.createParticleOnlyBlock(ModBlocks.PLACED_JAR, Blocks.GLASS);
+		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.PLACED_GOOD, BlockModelGenerators.plainVariant(ModelTemplates.PARTICLE_ONLY.create(ModBlocks.PLACED_GOOD,
+				TextureMapping.particle(new Material(JEHomestead.id("block/plated/jehomestead/pie_crust"))), generators.modelOutput))));
 
 		Map<Countertop, Identifier> stoneTops = stoneTops(generators, "countertop");
 		Map<Countertop, Identifier> stoneSinkTops = stoneTops(generators, "sink_top");

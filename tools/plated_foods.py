@@ -3,6 +3,8 @@
     python tools/plated_foods.py              rebuild every model
     python tools/plated_foods.py toast bread  rebuild only these
 
+Big baked goods are drawn whole. Their models with fewer slices are cut from that, for plates and larger for tables.
+
 Each function below builds one food, measured in model units (16 to a block)
 from the middle of the plate's hollow. x goes right, z goes towards the player
 who placed it, and y goes up from the surface it stands on. The hollow is 10
@@ -15,6 +17,7 @@ The models can also be opened and edited in Blockbench as Java block models.
 Rebuilding a food replaces such edits.
 """
 import contextlib
+import functools
 import json
 import math
 import multiprocessing
@@ -36,7 +39,34 @@ def food(namespace, *names, folder="plated"):
     """Foods in the folder "placed" stand on the ground without a plate."""
     def add(build):
         for name in names:
-            FOODS[name] = (namespace, build, folder)
+            FOODS.setdefault(name, []).append((namespace, name, build, folder))
+        return build
+    return add
+
+
+# What is left when that many slices of a good are left: areas from low x to high x and from low z to high z.
+# These have to fit the shapes in PlacedGoodBlock.
+FAR = 99
+
+
+def quarters(left, slices):
+    back, front_left = (-FAR, FAR if left > 1 else 0, -FAR, 0), (-FAR, 0, 0, FAR)
+    return [back] if left <= 2 else [back, front_left]
+
+
+def from_the_right(left, slices, width=8):
+    return [(-FAR, width * (left / slices - 0.5), -FAR, FAR)]
+
+
+def whole(namespace, name, cut=quarters, slices=4, placed=None):
+    """A good that is eaten in slices. placed is how much bigger it is on a table than on a plate."""
+    def add(build):
+        for folder, scale in (("plated", 1), ("placed", placed)):
+            for left in range(1, slices + 1) if scale else ():
+                def sliced(m, left=left, scale=scale):
+                    with m.at(scale=scale), m.cut(cut(left, slices) if left < slices else None):
+                        build(m)
+                FOODS.setdefault(name, []).append((namespace, name if left == slices else f"{name}_{left}", sliced, folder))
         return build
     return add
 
@@ -67,6 +97,14 @@ class Model:
         self.group = self.groups[0]
         self.ground = center[1]
         self.scale = 1
+        self.kept = None
+
+    @contextlib.contextmanager
+    def cut(self, areas):
+        """Leaves out what is not in these areas. Things that are turned inside of it are never cut through."""
+        self.kept = areas and (self.group, [[n * self.scale for n in area] for area in areas])
+        yield
+        self.kept = None
 
     @contextlib.contextmanager
     def at(self, x=0, y=0, z=0, pitch=0, yaw=0, roll=0, scale=1):
@@ -88,8 +126,20 @@ class Model:
                 self.box(surface, width, height, depth, y=-height / 2, glow=glow)
             return
         x, y, z, width, height, depth = (n * self.scale for n in (x, y, z, width, height, depth))
-        low = (x - width / 2, y, z - depth / 2)
-        self.group[2].append((surface, low, (low[0] + width, low[1] + height, low[2] + depth), glow))
+        for left, right, back, front in self.pieces(x - width / 2, x + width / 2, z - depth / 2, z + depth / 2):
+            self.group[2].append((surface, (left, y, back), (right, y + height, front), glow))
+
+    def pieces(self, left, right, back, front):
+        """The parts of a box that are not cut away."""
+        if not self.kept:
+            return [(left, right, back, front)]
+        (matrix, origin, _), areas = self.kept
+        away = [a - b for a, b in zip(self.group[1], origin)]
+        x, z = (sum(matrix[i][n] * away[i] for i in range(3)) for n in (0, 2))
+        if any(abs(a - b) > 0.001 for ours, theirs in zip(self.group[0], matrix) for a, b in zip(ours, theirs)):
+            return [(left, right, back, front)] if any(a < x < b and c < z < d for a, b, c, d in areas) else []
+        cut = [(max(left, a - x), min(right, b - x), max(back, c - z), min(front, d - z)) for a, b, c, d in areas]
+        return [piece for piece in cut if piece[1] - piece[0] > 0.05 and piece[3] - piece[2] > 0.05]
 
     def layer(self, rows, key, height, y=0, x=0, z=0, cell=1):
         """A flat layer drawn as seen from above, one character per cell. Dots are empty."""
@@ -1008,6 +1058,16 @@ def cookie(m):
 def pie(m, filling):
     m.layer("""
         ..ccccc..
+        .ccccccc.
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        .ccccccc.
+        ..ccccc..""", {"c": "pie_crust"}, 0.5, cell=0.95)
+    m.layer("""
+        ..ccccc..
         .cfffffc.
         cfffffffc
         cfffffffc
@@ -1015,7 +1075,7 @@ def pie(m, filling):
         cfffffffc
         cfffffffc
         .cfffffc.
-        ..ccccc..""", {"c": "pie_crust", "f": filling}, 1.6, cell=0.95)
+        ..ccccc..""", {"c": "pie_crust", "f": filling}, 1.1, 0.5, cell=0.95)
     m.layer("""
         ..ccccc..
         .c.....c.
@@ -1033,7 +1093,7 @@ def pie_crust(m):
     pie(m, "crust_inside")
 
 
-@food("jehomestead", "apple_pie")
+@whole("jehomestead", "apple_pie", placed=1.5)
 def apple_pie(m):
     pie(m, "apple_filling")
     with m.at(y=1.6):
@@ -1049,12 +1109,13 @@ def chorus_tart(m):
         m.box("chorus_light", 1.4, 0.35, 1.4, x, 1.6, z, yaw=yaw)
 
 
-@food("jehomestead", "rabbit_pot_pie")
+@whole("jehomestead", "rabbit_pot_pie", placed=1.5)
 def rabbit_pot_pie(m):
     pie(m, "gravy")
     m.layer(".ppppp. ppppppp ppppppp ppppppp ppppppp ppppppp .ppppp.", {"p": "pastry_lid"}, 0.7, 1.6, cell=0.95)
-    for x in (-1.5, 0, 1.5):
-        m.box("gravy", 0.5, 0.05, 2.4, x, 2.3, 0, yaw=-20)
+    for x in (-1.4, 1.4):
+        for z in (-1.4, 1.4):
+            m.box("gravy", 0.5, 0.05, 1.7, x, 2.3, z, yaw=-20)
 
 
 @food("jehomestead", "pancakes")
@@ -1094,39 +1155,33 @@ def chocolate_bar(m):
         m.box("wrapper_paper", 6.3, 1.15, 0.5, y=0.05, z=-0.1)
 
 
-@food("minecraft", "pumpkin_pie")
+@whole("minecraft", "pumpkin_pie", placed=1.5)
 def pumpkin_pie(m):
-    m.layer("""
-        ..ccccc..
-        .cfffffc.
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        .cfffffc.
-        ..ccccc..""", {"c": "pie_crust", "f": "pie_filling"}, 1.6, cell=0.95)
-    m.layer("""
-        ..ccccc..
-        .c.....c.
-        c.......c
-        c.......c
-        c.......c
-        c.......c
-        c.......c
-        .c.....c.
-        ..ccccc..""", {"c": "pie_crust"}, 0.4, 1.6, cell=0.95)
-    m.layer(".sss. s...s s.s.s s.ss. .s...", {"s": "pie_swirl"}, 0.05, 1.6)
+    pie(m, "pie_filling")
+    m.layer(".sss. s...s s...s s...s .sss.", {"s": "pie_swirl"}, 0.05, 1.6)
 
 
-@food("minecraft", "cake")
+def crusted(m, crust, inside, width, height, depth, y=0, bottom=True):
+    """A box with something else inside, which shows when it is cut."""
+    edge = 0.5
+    low = edge if bottom else 0
+    if bottom:
+        m.box(crust, width, edge, depth, y=y)
+    m.box(crust, width, edge, depth, y=y + height - edge)
+    for side in (-1, 1):
+        m.box(crust, width, height - edge - low, edge, y=y + low, z=side * (depth - edge) / 2)
+        m.box(crust, edge, height - edge - low, depth - 2 * edge, side * (width - edge) / 2, y + low)
+    m.box(inside, width - 2 * edge, height - edge - low, depth - 2 * edge, y=y + low)
+
+
+@whole("minecraft", "cake", from_the_right, slices=7)
 def cake(m):
     m.box("cake_sponge", 8, 2, 8)
-    m.box("cake_icing", 8, 2, 8, y=2)
+    crusted(m, "cake_icing", "cake_sponge", 8, 2, 8, 2, bottom=False)
     for x, drop in ((-2.5, 0.7), (0.5, 0.4), (2.75, 0.8)):
         for side in (-1, 1):
-            m.box("cake_icing", 1.5, drop + 0.3, 0.1, x * side, 2 - drop, side * 4)
-            m.box("cake_icing", 0.1, drop + 0.3, 1.5, side * 4, 2 - drop, x * side)
+            m.box("cake_icing", 1.5, drop + 0.3, 0.1, x * side, 2 - drop, side * 4.05)
+            m.box("cake_icing", 0.1, drop + 0.3, 1.5, side * 4.05, 2 - drop, x * side)
     for x, z in ((-2.2, -2.2), (1.8, -2), (0, 0.2), (-2.2, 2.2), (2.3, 2)):
         m.box("cake_cherry", 1.1, 0.3, 1.1, x, 4, z)
 
@@ -1444,7 +1499,7 @@ def banana(m):
     m.box("banana_tip", 1.4, 1.2, 1.4, -4, 0.4, -1.3, yaw=10)
 
 
-@food("jehomestead", "cherry_pie")
+@whole("jehomestead", "cherry_pie", placed=1.5)
 def cherry_pie(m):
     pie(m, "cherry_filling")
     with m.at(y=1.6):
@@ -1453,17 +1508,12 @@ def cherry_pie(m):
             m.box("pastry_lid", 6.5 if n == 0 else 5.6, 0.3, 0.8, z=n)
 
 
-@food("jehomestead", "banana_bread")
+@whole("jehomestead", "banana_bread", from_the_right, placed=1.5)
 def banana_bread(m):
-    with m.at(yaw=20):
-        m.box("banana_bread", 7.5, 2.6, 4.5, 0.6)
-        m.box("banana_bread", 6.75, 0.6, 3.75, 0.6, 2.6)
-        for x in (-1.4, 0.6, 2.6):
-            m.box("banana_slice", 1.5, 0.2, 1.5, x, 3.2, yaw=20 * x)
-        # The first slice leans against the loaf.
-        with m.at(-4, 0.1, 0, roll=-14):
-            m.box("banana_bread", 0.9, 2.8, 4.5)
-            m.box("banana_bread_inside", 0.05, 2.2, 3.7, -0.47, 0.3)
+    crusted(m, "banana_bread", "banana_bread_inside", 8, 2.5, 4.5)
+    m.box("banana_bread", 7, 0.5, 3.5, y=2.5)
+    for x, z, yaw in ((-2.7, 0.3, 10), (-1, -0.4, -8), (1, 0.4, 6), (2.7, -0.3, -10)):
+        m.box("banana_slice", 1.4, 0.2, 1.4, x, 3, z, yaw=yaw)
 
 
 @food("jehomestead", "fruit_salad", folder="placed")
@@ -1719,33 +1769,71 @@ def beef_tacos(m):
     tacos(m, "beef_patty", "lettuce")
 
 
-@food("jehomestead", "pizza")
+@whole("jehomestead", "pizza", placed=1.375)
 def pizza(m):
+    m.layer("""
+        ..ccccc..
+        .ccccccc.
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        ccccccccc
+        .ccccccc.
+        ..ccccc..""", {"c": "pie_crust"}, 0.5, cell=1.05)
+    m.layer("""
+        ..ccccc..
+        .cfffffc.
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        cfffffffc
+        .cfffffc.
+        ..ccccc..""", {"c": "pie_crust", "f": "cheese"}, 0.4, 0.5, cell=1.05)
+    m.layer("""
+        ..ccccc..
+        .c.....c.
+        c.......c
+        c.......c
+        c.......c
+        c.......c
+        c.......c
+        .c.....c.
+        ..ccccc..""", {"c": "pie_crust"}, 0.5, 0.9, cell=1.05)
+    for x, z, yaw in ((-1.1, -2.6, 15), (-2.6, -1.1, 40), (1.7, -1.8, 5), (-1.7, 1.6, 60), (1.1, 2.6, 30), (2.6, 1.1, 75)):
+        with m.at(x, 0.9, z, yaw=yaw):
+            disc(m, "tomato", 1.7, 0.25)
+            disc(m, "tomato_inside", 1.2, 0.05, 0.25)
+
+
+# --- Slices -------------------------------------------------------------------
+
+def quarter(m, build):
+    """One of four slices, with its tip towards the player."""
+    with m.at(yaw=-30, scale=1.35), m.at(2, 0, 2), m.cut(quarters(1, 4)):
+        build(m)
+
+
+for name, build in (("apple_pie", apple_pie), ("cherry_pie", cherry_pie), ("pumpkin_pie", pumpkin_pie), ("rabbit_pot_pie", rabbit_pot_pie), ("pizza", pizza)):
+    food("jehomestead", name + "_slice")(functools.partial(quarter, build=build))
+
+
+@food("jehomestead", "cake_slice")
+def cake_slice(m):
+    with m.at(yaw=25), m.cut([(-1.2, 1.2, -FAR, FAR)]):
+        cake(m)
+
+
+@food("jehomestead", "banana_bread_slice")
+def banana_bread_slice(m):
     with m.at(yaw=20):
-        m.layer("""
-            ..ccccc..
-            .cfffffc.
-            cfffffffc
-            cfffffffc
-            cfffffffc
-            cfffffffc
-            cfffffffc
-            .cfffffc.
-            ..ccccc..""", {"c": "pie_crust", "f": "cheese"}, 0.9, cell=1.05)
-        m.layer("""
-            ..ccccc..
-            .c.....c.
-            c.......c
-            c.......c
-            c.......c
-            c.......c
-            c.......c
-            .c.....c.
-            ..ccccc..""", {"c": "pie_crust"}, 0.5, 0.9, cell=1.05)
-        for x, z, yaw in ((-2, -1.3, 15), (0.9, -2.2, 40), (2.2, 0.6, 5), (-0.1, 0.4, 60), (-1.9, 1.9, 30), (0.9, 2.6, 75)):
-            with m.at(x, 0.9, z, yaw=yaw):
-                disc(m, "tomato", 1.9, 0.25)
-                disc(m, "tomato_inside", 1.4, 0.05, 0.25)
+        m.box("banana_bread", 6, 1.2, 4.5, z=0.4)
+        m.box("banana_bread", 5, 1.2, 0.8, z=-2.25)
+        m.box("banana_bread_inside", 5, 0.05, 3.5, y=1.2, z=0.4)
+        m.box("banana_bread_inside", 4, 0.05, 0.6, y=1.2, z=-1.65)
+        for x, z in ((-1.2, 0.9), (1.1, -0.3)):
+            m.box("banana_slice", 1.4, 0.05, 1.4, x, 1.25, z, yaw=15 * x)
 
 
 @food("jehomestead", "omelette")
@@ -1801,27 +1889,29 @@ def write(path, content):
     path.write_text(json.dumps(content, indent="\t") + "\n", newline="\n")
 
 
-def make(name):
-    """Writes one food. Returns its number of boxes and its problems."""
-    namespace, build, folder = FOODS[name]
+def make(food):
+    """Writes one model. Returns its number of boxes and its problems."""
+    name, number = food
+    namespace, file_name, build, folder = FOODS[name][number]
     model = Model(CENTERS[folder])
     build(model)
-    path = f"{folder}/{namespace}/{name}"
+    path = f"{folder}/{namespace}/{file_name}"
     built, texture = model.build(f"jehomestead:block/{path}")
     file = ASSETS / f"textures/block/{path}.png"
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_bytes(png(texture))
     write(ASSETS / f"models/block/{path}.json", built)
     write(ASSETS / f"items/{path}.json", {"model": {"type": "minecraft:model", "model": f"jehomestead:block/{path}"}})
-    return len(built["elements"]), [f"{name}: {problem}" for problem in model.problems()]
+    return len(built["elements"]), [f"{path}: {problem}" for problem in model.problems()]
 
 
 def main(names):
     unknown = [name for name in names if name not in FOODS]
     if unknown:
         raise SystemExit(f"No such food: {', '.join(unknown)}")
+    foods = [(name, number) for name in names or FOODS for number in range(len(FOODS[name]))]
     with multiprocessing.Pool(min(8, multiprocessing.cpu_count())) as pool:
-        results = pool.map(make, names or FOODS, chunksize=1)
+        results = pool.map(make, foods, chunksize=1)
     problems = [problem for _, found in results for problem in found]
     print(*problems, sep="\n", end="\n" if problems else "")
     print(f"Wrote {len(results)} models of at most {max(boxes for boxes, _ in results)} boxes, with {len(problems)} flickering surfaces")

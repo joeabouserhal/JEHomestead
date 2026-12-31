@@ -26,7 +26,7 @@ SURFACES = {
     "grilled_crumb": (GRAIN, "8f5a1c:2 b57c2f:4 cc9440:5"),
     "pie_crust": (PATCHES, "c08a48:2 d59f4b:4 eab563:4"),
     "pie_filling": (PATCHES, "d88b50:2 ea9e60:5 f1b87b:2"),
-    "pie_swirl": (SPECKLE, "a45413:2 b75c12:4 db7422:3"),
+    "pie_swirl": (SPECKLE, "c9692c:3 d67a38:5 e08a48:3"),
     "cookie": (PATCHES, "b97335:3 d9833e:5 e89850:5"),
     "chocolate": (SPECKLE, "452a13:4 572f1a:3"),
     "cake_sponge": (SPECKLE, "8d4324:2 a75320:4 b85d27:5"),

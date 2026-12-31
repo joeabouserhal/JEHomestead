@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:rabbit_pot_pie"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:rabbit_pot_pie_slice"
+  }
+}

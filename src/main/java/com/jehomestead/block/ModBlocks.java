@@ -56,9 +56,12 @@ public final class ModBlocks {
 	/** Honey and jam. */
 	public static final Block PLACED_JAR = placedFood("placed_jar", Block.box(5, 0, 5, 11, 6, 11), MapColor.NONE, BlockSoundSets.GLASS);
 
+	/** Pies, pizza and loaves. */
+	public static final Block PLACED_GOOD = placedFood("placed_good", PlacedGoodBlock::new, MapColor.COLOR_ORANGE, BlockSoundSets.WOOL);
+
 	public static final BlockEntityType<FoodBlockEntity> PLACED_FOOD_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			JEHomestead.id("placed_food"), FabricBlockEntityTypeBuilder.create(
-					(pos, state) -> new FoodBlockEntity(ModBlocks.PLACED_FOOD_ENTITY, pos, state), PLACED_BOWL, PLACED_JAR).build());
+					(pos, state) -> new FoodBlockEntity(ModBlocks.PLACED_FOOD_ENTITY, pos, state), PLACED_BOWL, PLACED_JAR, PLACED_GOOD).build());
 
 	private static final ResourceKey<Block> CUTTING_BOARD_KEY = ResourceKey.create(Registries.BLOCK, JEHomestead.id("cutting_board"));
 	private static final ResourceKey<Item> CUTTING_BOARD_ITEM_KEY = ResourceKey.create(Registries.ITEM, JEHomestead.id("cutting_board"));
@@ -225,14 +228,19 @@ public final class ModBlocks {
 	}
 
 	private static Block placedFood(String name, VoxelShape shape, MapColor color, ResourceKey<BlockSoundSet> sounds) {
+		return placedFood(name, properties -> new PlacedFoodBlock(shape, properties), color, sounds);
+	}
+
+	private static Block placedFood(String name, Function<BlockBehaviour.Properties, Block> block, MapColor color, ResourceKey<BlockSoundSet> sounds) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, JEHomestead.id(name));
 		// No loot table: the block entity drops the food.
-		return Registry.register(BuiltInRegistries.BLOCK, key, new PlacedFoodBlock(shape, BlockBehaviour.Properties.of()
+		return Registry.register(BuiltInRegistries.BLOCK, key, block.apply(BlockBehaviour.Properties.of()
 				.setId(key)
 				.mapColor(color)
 				.sound(sounds)
 				.instabreak()
 				.noOcclusion()
+				.dynamicShape()
 				.noLootTable()
 				.pushReaction(PushReaction.POPPED)));
 	}
@@ -243,6 +251,7 @@ public final class ModBlocks {
 		Dining.initialize();
 		Tableware.initialize();
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);
+		UseBlockCallback.EVENT.register(PlacedFoodBlock::cutCake);
 		ItemComponentTooltipProviderRegistry.addLast(STORAGE_TIER);
 	}
 }

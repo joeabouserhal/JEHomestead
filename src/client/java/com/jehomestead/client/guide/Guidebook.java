@@ -328,8 +328,14 @@ public final class Guidebook {
 		});
 	}
 
-	/** Tab by tab, as in the oven. */
+	/** How whole goods are eaten, then the recipes tab by tab, as in the oven. */
 	private void baking(List<Map.Entry<BakingRecipe, ItemStack>> recipes) {
+		if (recipes.isEmpty()) {
+			return;
+		}
+
+		GuidebookPage about = newPage();
+		paragraph(about, Component.translatable(KEY + "slices"), paragraph(about, Component.translatable(KEY + "whole_goods"), 0) + 5);
 		List<Map.Entry<BakingRecipe, ItemStack>> sorted = recipes.stream().sorted(Comparator.comparing(entry -> entry.getKey().tab())).toList();
 		rows(sorted, entry -> entry.getValue().getItem(), (page, y, entry) -> {
 			List<BakingRecipe.Portion> portions = entry.getKey().ingredients();

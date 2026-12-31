@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -109,10 +108,7 @@ public class CuttingBoardBlock extends FoodHolderBlock {
 					pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 8, 0.15, 0.05, 0.15, 0.05);
 			board.setFood(ItemStack.EMPTY);
 			Block.popResource(level, pos, pieces);
-			level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8F, 1.3F);
-			level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-			player.awardStat(Stats.ITEM_USED.get(knife.getItem()));
-			knife.hurtAndBreak(1, player, hand);
+			useKnife(knife, level, pos, player, hand);
 		}
 
 		return InteractionResult.SUCCESS;

@@ -26,10 +26,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Draws the food on a plate, or a placed bowl or jar of food. The plate itself is an ordinary block model.
+ * Draws the food on a plate, or food that was placed without one. The plate itself is an ordinary block model.
  *
  * <p>A food named {@code mod:name} is drawn with the item model {@code jehomestead:plated/mod/name}, or
- * {@code jehomestead:placed/mod/name} without a plate. Their coordinates are those of the block. Foods without
+ * {@code jehomestead:placed/mod/name} without a plate. {@code _3} is added when three slices are left. Their coordinates are those of the block. Foods without
  * one, such as those from other mods, are drawn as their usual sprite lying flat. Resource packs can add or
  * replace these models.
  */
@@ -53,9 +53,9 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		itemModelResolver = context.itemModelResolver();
 	}
 
-	private static Identifier modelId(String folder, Item item) {
+	private static Identifier modelId(String folder, Item item, String state) {
 		Identifier id = BuiltInRegistries.ITEM.getKey(item);
-		return JEHomestead.id(folder + "/" + id.getNamespace() + "/" + id.getPath());
+		return JEHomestead.id(folder + "/" + id.getNamespace() + "/" + id.getPath() + state);
 	}
 
 	@Override
@@ -69,12 +69,17 @@ public class FoodRenderer implements BlockEntityRenderer<FoodBlockEntity, FoodRe
 		state.facing = plate.getBlockState().getValue(FoodHolderBlock.FACING);
 		state.raised = plate.getBlockState().getBlock() instanceof TrayBlock ? TrayBlock.RAISED / 16.0F : 0;
 
-		extractFood(itemModelResolver, state, plate.getFood(), folder, plate, 0);
+		String slices = plate.isSliced() ? "_" + plate.getSlicesLeft() : "";
+		extractFood(itemModelResolver, state, plate.getFood(), folder, slices, plate, 0);
 	}
 
 	/** Finds the 3D model of a food, or else its sprite. */
 	static void extractFood(ItemModelResolver resolver, FoodRenderState state, ItemStack shown, String folder, BlockEntity holder, int slot) {
-		Identifier model = modelId(folder, shown.getItem());
+		extractFood(resolver, state, shown, folder, "", holder, slot);
+	}
+
+	private static void extractFood(ItemModelResolver resolver, FoodRenderState state, ItemStack shown, String folder, String slices, BlockEntity holder, int slot) {
+		Identifier model = modelId(folder, shown.getItem(), slices);
 		state.hasModel = !shown.isEmpty()
 				&& !(Minecraft.getInstance().getModelManager().getItemModel(model) instanceof MissingItemModel);
 

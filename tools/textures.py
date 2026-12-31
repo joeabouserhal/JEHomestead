@@ -47,6 +47,27 @@ PIE = {"o": "#8a5a22", "p": "#5a3813", "h": "#fecc7e", "g": "#eab563", "f": "#d5
 
 # --- Shared shapes ---
 
+# 1 2 are the top of the filling, 3 the lattice or lid on it, i j the cut side.
+PIE_SLICE = """
+................
+................
+.........oo.....
+.......oo3hgo...
+.....oo1132hgo..
+...oo3112311hgfp
+.oo113112332hgfp
+o11321133211hgfp
+oii3331123113gep
+oijii3333123hgep
+odjiiijii3333gep
+.ddfiijiiijiigep
+..pddffiijiifedp
+....ppdddffefdp.
+.......pppdddp..
+..........ppp...
+"""
+
+
 SLICE = """
 ................
 ...ooooooooo....
@@ -728,6 +749,7 @@ KkkkkkkqqqQ.....
 """, {"K": "#3f4a26", "Q": "#181c0f", "k": "#36401f", "q": "#272f18", "r": "#e8816e", "R": "#c75a4c", "a": "#f79a32"}),
     "mutton_skewer": (SKEWER, {**STICK, "o": "#6b3a2a", "p": "#3f2116", "a": "#b57a58", "b": "#8f5340",
                       "O": "#b4590c", "P": "#7a3a08", "A": "#ffa73f", "B": "#ee7f12"}),
+    "rabbit_pot_pie_slice": (PIE_SLICE, {**PIE, "1": "#eab563", "2": "#f2c274", "3": "#9a5528", "i": "#7d4020", "j": "#b5713c"}),
     "rabbit_pot_pie": (overlay(PIE_SHAPE, PIE_LID), {**PIE, "1": "#8c4a22", "2": "#8c4a22"}),
     # Garden and soups
     "roasted_carrot": ("""
@@ -772,6 +794,28 @@ KkkkkkkqqqQ.....
     "pumpkin_soup": (BOWL_SHAPE, {**BOWL, "1": "#e38a1d", "2": "#f6b04a"}),
     # Bakery and sweets
     "pie_crust": (PIE_SHAPE, {**PIE, "1": "#c08a48", "2": "#cf9b58"}),
+    "apple_pie_slice": (PIE_SLICE, {**PIE, "1": "#d9822b", "2": "#eda850", "3": "#fecc7e", "i": "#c8701f", "j": "#e59038"}),
+    "cherry_pie_slice": (PIE_SLICE, {**PIE, "1": "#c21f33", "2": "#e8505c", "3": "#fecc7e", "i": "#a81a2c", "j": "#d33a4a"}),
+    "pumpkin_pie_slice": (PIE_SLICE, {**PIE, "1": "#e07b2c", "2": "#ec9040", "3": "#e8873a", "i": "#c4621c", "j": "#d97428"}),
+    "cake_slice": ("""
+................
+.........RR.....
+........RrrQ....
+......oohrqoo...
+....oohwwwwhwo..
+..oohwwwwhwwwxp.
+.ohwwwhwwwwxxvp.
+.owhwwwwwxxvvvp.
+.owwwwxxxvvvhsp.
+.oxwxxxhvvhssdp.
+.oxvxhhlhlssmdp.
+.plhlllmlsmsddp.
+.plllmllssmddp..
+.psmlslmddpp....
+..ppsmddpp......
+....pppp........
+""", {"o": "#b3a184", "p": "#5b2c12", "h": "#ffffff", "w": "#fbf3e4", "x": "#eadcc2", "v": "#d3c1a3",
+      "l": "#c97a3d", "m": "#b0632b", "s": "#97501f", "d": "#7a3d16", "R": "#ff6a63", "r": "#dc2b2f", "q": "#a81a22", "Q": "#7d1018"}),
     "apple_pie": (overlay(PIE_SHAPE, LATTICE), {**PIE, "1": "#c8701f", "2": "#e59038"}),
     "pancakes": ("""
 ................
@@ -914,6 +958,25 @@ KkkkkkkqqqQ.....
                   "T": "#e8352a", "t": "#b8231c", "O": "#ffa73f", "o": "#d36a0d", "N": "#fbf6ee", "n": "#d9c3d4", "M": "#e39a68", "m": "#b8683a"}),
     "tomato_soup": (BOWL_SHAPE, {**BOWL, "1": "#cf3a1e", "2": "#ec6a42"}),
     "cherry_pie": (overlay(PIE_SHAPE, LATTICE), {**PIE, "1": "#c21f33", "2": "#e8505c"}),
+    "banana_bread_slice": ("""
+................
+................
+....ooooooo.....
+..ooggggggfoo...
+.oggwhhwwwxffo..
+.oghwwwwYYwxfep.
+.oghwYYwyYwwfep.
+.oggwyYwwwwxfep.
+..ogwwwwwxwxfep.
+..ogwxwwwwwxfep.
+..ogwwwYYwwxfep.
+..ogwwwyYwxvfep.
+..offxwwxxvvedp.
+...oefffeeeddp..
+....ppppppppp...
+................
+""", {"o": "#6b3d14", "p": "#40230a", "g": "#b57430", "f": "#9a5f24", "e": "#7d4a1b", "d": "#643713", "h": "#f6dba0", "w": "#e6bf78", "x": "#c99a52", "v": "#a87838",
+      "Y": "#fff1b4", "y": "#d9a94a"}),
     "banana_bread": ("""
 ................
 ................

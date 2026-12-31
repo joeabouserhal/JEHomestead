@@ -36,7 +36,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
 				.add(stack(ModItems.CHEESE, 3, 1, 3))
 				.add(stack(ModItems.SWEET_BERRY_JAM, 3, 1, 2))
 				.add(stack(ModItems.APPLE_PIE, 3, 1, 1))
-				.add(stack(ModItems.BANANA_BREAD, 3, 1, 2));
+				.add(stack(ModItems.BANANA_BREAD, 3, 1, 1));
 		ModPlants.VEGETABLES.forEach(vegetable -> house
 				.add(stack(vegetable.food(), 2, 1, 4))
 				.add(stack(vegetable.seeds(), 2, 1, 3)));

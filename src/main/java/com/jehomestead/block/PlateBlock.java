@@ -1,6 +1,7 @@
 package com.jehomestead.block;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.item.Sliceable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -28,9 +29,9 @@ public class PlateBlock extends FoodHolderBlock {
 		super(Block.box(1, 0, 1, 15, 1.5, 15), properties);
 	}
 
-	/** Anything edible, except what comes in its own bowl or jar. */
+	/** Anything edible and whole baked goods, but not what comes in its own bowl or jar. */
 	public static boolean canHold(ItemStack stack) {
-		return isEdible(stack) && PlacedFoodBlock.forItem(stack) == null || stack.is(PLATE_FOODS);
+		return isEdible(stack) && PlacedFoodBlock.forItem(stack) == null || Sliceable.of(stack) != null || stack.is(PLATE_FOODS);
 	}
 
 	@Override

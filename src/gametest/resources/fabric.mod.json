@@ -9,6 +9,7 @@
 			"com.jehomestead.gametest.RecipeGameTests",
 			"com.jehomestead.gametest.PlateGameTests",
 			"com.jehomestead.gametest.PlacedFoodGameTests",
+			"com.jehomestead.gametest.SliceGameTests",
 			"com.jehomestead.gametest.PlantGameTests",
 			"com.jehomestead.gametest.CuttingBoardGameTests",
 			"com.jehomestead.gametest.BlenderGameTests",
@@ -29,6 +30,7 @@
 		],
 		"fabric-client-gametest": [
 			"com.jehomestead.gametest.PlateScreenshotTest",
+			"com.jehomestead.gametest.SliceScreenshotTest",
 			"com.jehomestead.gametest.PlantScreenshotTest",
 			"com.jehomestead.gametest.KitchenScreenshotTest",
 			"com.jehomestead.gametest.FurnitureScreenshotTest",

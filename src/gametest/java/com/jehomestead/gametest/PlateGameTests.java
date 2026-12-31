@@ -9,6 +9,7 @@ import com.jehomestead.block.PlateBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.Sliceable;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
@@ -40,7 +41,7 @@ public class PlateGameTests {
 	public void everyFoodCanBeServedAndTaken(GameTestHelper helper) {
 		FoodBlockEntity plate = placePlate(helper);
 		List<Item> foods = BuiltInRegistries.ITEM.stream()
-				.filter(item -> new ItemStack(item).has(DataComponents.FOOD) && new ItemStack(item).has(DataComponents.CONSUMABLE) || item == Items.CAKE)
+				.filter(item -> new ItemStack(item).has(DataComponents.FOOD) && new ItemStack(item).has(DataComponents.CONSUMABLE) || Sliceable.of(new ItemStack(item)) != null)
 				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item))
 				.toList();
 		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || RecipeGameTests.NOT_EDIBLE.contains(item) || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEHomestead item without a bowl or jar should be plate food");
@@ -53,6 +54,8 @@ public class PlateGameTests {
 			helper.useBlock(PLATE, player);
 			helper.assertTrue(plate.getFood().is(food) && plate.getFood().getCount() == 1, food + " was not served, plate has " + plate.getFood());
 			helper.assertTrue(player.getMainHandItem().isEmpty(), food + " was not used up");
+			// Without sneaking, whole goods are eaten in slices.
+			player.setShiftKeyDown(Sliceable.of(plate.getFood()) != null);
 			helper.useBlock(PLATE, player);
 			helper.assertTrue(plate.getFood().isEmpty(), food + " was not taken");
 			helper.assertValueEqual(player.getInventory().countItem(food), 1, "count of returned " + food);
