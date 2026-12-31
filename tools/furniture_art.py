@@ -168,8 +168,8 @@ def fridge_blocks():
 
 
 def sink():
-    """The rim and floor of the basin, one of its walls, and the parts of the tap."""
-    shine, light_, base, soft, shade, deep, slit = (solid(color) for color in ("dcdcdc", "cecece", "bebebe", "acacac", "929292", "747474", "404040"))
+    """The rim and floor of the basin, one of its walls, and the parts of the tap. In the colors of vanilla's block of iron, like all handles."""
+    shine, light_, base, soft, shade, deep, slit = (solid(color) for color in ("f2f2f2", "e6e6e6", "d6d6d6", "c1c1c1", "a9a8a8", "7c7c7c", "404040"))
     c = Canvas()
     # The rim, seen from above, with light from the upper left as on plates.
     c.fill(0, 0, 10, 10, light_)

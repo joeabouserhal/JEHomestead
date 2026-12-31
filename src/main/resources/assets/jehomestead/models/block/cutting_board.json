@@ -6,6 +6,25 @@
 		"particle": "jehomestead:block/cutting_board",
 		"board": "jehomestead:block/cutting_board"
 	},
+	"display": {
+		"gui": {
+			"rotation": [
+				45,
+				225,
+				0
+			],
+			"translation": [
+				-0.0,
+				4.93,
+				0
+			],
+			"scale": [
+				0.93,
+				0.93,
+				0.93
+			]
+		}
+	},
 	"elements": [
 		{
 			"name": "board",

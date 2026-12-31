@@ -251,7 +251,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.oven", "Make flour from wheat. The oven takes all ingredients from your inventory. Click Bake again for more.");
 		builder.add("jehomestead.guidebook.oven_fuel", "It burns what a furnace does. Click its window to take back what hasn't started.");
 		builder.add("jehomestead.guidebook.display_case", "A display case has four places. Point at one to fill or empty it. Cases of the same wood join.");
-		builder.add("jehomestead.guidebook.cake_stand", "A cake stand holds a cake, a pie or four small foods, and a bread basket holds six.");
+		builder.add("jehomestead.guidebook.cake_stand", "A cake stand holds a cake, a pie or four small foods. A bread basket fits six.");
 		builder.add("jehomestead.guidebook.whole_goods", "Cakes, pies, loaves and pizza are for sharing. Place them, also on a plate or tray, and use them to eat a slice.");
 		builder.add("jehomestead.guidebook.slices", "Use a knife to cut off a slice to keep. Sneak and use an empty hand to pick up the rest. In a crafting grid, they split into slices.");
 		builder.add("jehomestead.guidebook.furniture", "Furniture");

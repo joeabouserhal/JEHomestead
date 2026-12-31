@@ -1502,10 +1502,9 @@ SPRITES["chicken_salad"] = (SPRITES["fresh_salad"][0], {**SPRITES["fresh_salad"]
 
 BLOCKS = {
     "cutting_board": tableware.BOARD,
-    "blender_base": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_OFF),
-    "blender_base_on": (kitchen.BLENDER_BASE, kitchen.STONE | kitchen.BUTTON_ON),
+    "blender_base": (kitchen.BLENDER_BASE, kitchen.IRON | kitchen.BUTTON_OFF),
+    "blender_base_on": (kitchen.BLENDER_BASE, kitchen.IRON | kitchen.BUTTON_ON),
     "blender_copper": kitchen.BLENDER_COPPER,
-    "blender_jar": kitchen.BLENDER_JAR,
     **window_art.CUTTER,
     "furniture_workbench_top": furniture.WORKBENCH_TOP,
     **plants.CROPS,

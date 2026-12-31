@@ -5,6 +5,25 @@
 		"particle": "jehomestead:block/bread_basket",
 		"basket": "jehomestead:block/bread_basket"
 	},
+	"display": {
+		"gui": {
+			"rotation": [
+				45,
+				225,
+				0
+			],
+			"translation": [
+				-0.0,
+				3.06,
+				0
+			],
+			"scale": [
+				0.8,
+				0.8,
+				0.8
+			]
+		}
+	},
 	"elements": [
 		{
 			"name": "bottom",

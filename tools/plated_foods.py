@@ -1173,7 +1173,8 @@ def eclair(m):
         m.box("chocolate_icing", 7.6, 0.3, 2.2, y=2.9)
 
 
-def pie(m, filling):
+def pie(m, filling, edge=None):
+    """The filling can be browned where it meets the crust."""
     m.layer("""
         ..ccccc..
         .ccccccc.
@@ -1186,14 +1187,14 @@ def pie(m, filling):
         ..ccccc..""", {"c": "pie_crust"}, 0.5, cell=0.95)
     m.layer("""
         ..ccccc..
-        .cfffffc.
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        cfffffffc
-        .cfffffc.
-        ..ccccc..""", {"c": "pie_crust", "f": filling}, 1.1, 0.5, cell=0.95)
+        .ceeeeec.
+        ceefffeec
+        cefffffec
+        cefffffec
+        cefffffec
+        ceefffeec
+        .ceeeeec.
+        ..ccccc..""", {"c": "pie_crust", "f": filling, "e": edge or filling}, 1.1, 0.5, cell=0.95)
     m.layer("""
         ..ccccc..
         .c.....c.
@@ -1290,8 +1291,7 @@ def chocolate_bar(m):
 
 @whole("minecraft", "pumpkin_pie", placed=1.5)
 def pumpkin_pie(m):
-    pie(m, "pie_filling")
-    m.layer(".sss. s...s s...s s...s .sss.", {"s": "pie_swirl"}, 0.05, 1.6)
+    pie(m, "pie_filling", "pie_filling_edge")
 
 
 def crusted(m, crust, inside, width, height, depth, y=0, bottom=True):
