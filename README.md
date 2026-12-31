@@ -2,7 +2,7 @@
 
 A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 107 foods and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 150 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Guidebook
 
@@ -12,13 +12,13 @@ It is written from the world's recipes and biome tags, so it also shows what dat
 
 ## Advancements
 
-A small tab with eleven goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
+A small tab with thirteen goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
 
 ## Furniture
 
-All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and chairs, the kitchen, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and chairs, the kitchen, the bakery, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
 
-Tables, chairs, counters, sinks, wall cabinets, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
+Tables, chairs, counters, sinks, wall cabinets, display cases, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
 
 - **Table:** three planks. Tables of the same wood join in every direction, with legs only at the outer corners.
 - **Chair:** two planks. Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it. Chairs side by side join into a bench: sneak while placing to keep them apart. Use wool on a chair for a cushion in its color, and shears to take it off.
@@ -32,6 +32,10 @@ Tables, chairs, counters, sinks, wall cabinets, wooden plates and trays come in 
 - **Wall Cabinet:** three planks, a chest and a trapdoor of the same wood. Hangs on the side of a block and holds 27 stacks. Rows join around the corners of a room and around pillars.
 - **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
+- **Baker's Oven:** four brick blocks, two iron ingots and a furnace. It fits into a row of counters. See [Baking](#baking).
+- **Display Case:** three planks and two glass. As high as a counter, with four places on two shelves, each for a stack of food. Point at a place and use food to put it in, or an empty hand to take it out. Cases of the same wood side by side join into one.
+- **Cake Stand:** three bricks and a glass. Holds a whole cake or pie, with the same rules as a plate, or up to four small foods of one kind.
+- **Bread Basket:** four sticks and two wheat. Holds six small foods or loaves of any kind. An empty hand takes out the last one, or all of them when sneaking.
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
 Hoppers and comparators work with everything that has storage, and with both halves of the fridge. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
@@ -82,6 +86,27 @@ Four smokers over one fire. Every burner cooks its own stack at the speed of a s
 
 Shift-clicking puts each food on a burner of its own. Drag a stack over the burners to spread it. Hoppers put food in from above, spread over the burners, and fuel in from the sides, and take the finished food out below. Comparators show how full it is.
 
+## Baking
+
+Make flour from wheat in the crafting grid, and a Baker's Oven at the Furniture Workbench. It takes the ingredients straight from your inventory.
+
+1. Choose a recipe in one of the four tabs: Bread, Pastries, Cakes and Pies.
+2. Click **Bake**, again for more, or shift-click for as many as possible (up to 8). Empty buckets and bottles come back to you.
+3. It bakes each batch in 10 seconds on any furnace fuel. Click the food in the window to take back the ingredients of what hasn't started yet.
+4. What is done cools on top until you take it out of the menu.
+
+It bakes one kind at a time. Hoppers bring fuel from the sides and take the finished food out below. Comparators show how full it is. Breaking the oven drops everything in it.
+
+**Whole goods:** cakes have seven slices. Pies, pizza, banana bread and cornbread have four. Use one on a table, the ground, a plate, a tray or a cake stand to place it. Pumpkin pie can still be eaten from the hand, so sneak to place it. Vanilla's cake is placed as always. Then:
+
+- Use it to eat a slice.
+- Use a knife on it to cut off a slice to keep.
+- Sneak and use an empty hand to pick it up: whole if it is untouched, and otherwise the slices that are left.
+
+In the crafting grid, a whole good splits into all its slices, without a knife.
+
+Data packs can add more with recipes of the type `jehomestead:baking`: a `tab` (`bread`, `pastries`, `cakes` or `pies`), up to five `ingredients` (each with an `ingredient` and optionally a `count`), a `result`, and optionally a `time` in ticks and `experience`.
+
 ## Blender
 
 Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
@@ -99,7 +124,7 @@ Data packs can add drinks with recipes of the type `jehomestead:blending` (three
 
 ## Just Enough Items
 
-With JEI installed, the stove is shown with the smoking recipes, and the arrows in its menu open them. The cutting board, the blender, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
+With JEI installed, the stove is shown with the smoking recipes, and the arrows in its menu open them. The cutting board, the blender, the baker's oven, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
 
 ## Plants
 
@@ -134,6 +159,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - So were the plates, trays and the cutting board: `tools/tableware/`. Their textures are drawn in `tools/tableware_art.py`
 - So were the tables, chairs and cushions, and the furniture workbench: `tools/furniture/`. `Furniture.java` lists what the workbench makes and what it costs
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
+- The baker's oven, the display case, the cake stand and the bread basket are `bakers_oven.json`, `template_display_case*.json`, `cake_stand.json` and `bread_basket.json` in the same folder as the stove below. Their textures are drawn in `tools/bakery_art.py`
 - The stove and its pan are `stove.json` and `stove_pan.json` in `src/main/resources/assets/jehomestead/models/block/`. Both open in Blockbench
 - Redraw the textures: `python tools/textures.py`
 - The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)

@@ -23,6 +23,7 @@ import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -39,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
 /** Reaches every goal with a real player, checks what does not count, and takes pictures of the tab. */
 final class AdvancementScreenshots {
 	private static final BlockPos POS = new BlockPos(0, -59, 0);
-	private static final List<String> GOALS = List.of("root", "cut_food", "serve_food", "full_breakfast", "plant_rice", "sushi", "blend_drink", "all_fruits",
+	private static final List<String> GOALS = List.of("root", "cut_food", "serve_food", "full_breakfast", "plant_rice", "sushi", "blend_drink", "all_fruits", "bake", "all_cakes",
 			"sit_down", "cut_window", "upgrade_storage");
 
 	private AdvancementScreenshots() {
@@ -92,6 +93,15 @@ final class AdvancementScreenshots {
 		step(context, world, "all_fruits", player -> ModPlants.FRUITS.stream().skip(1).forEach(fruit -> eat(player, fruit.food())),
 				player -> eat(player, ModPlants.FRUITS.getFirst().food()));
 
+		// Vanilla's bread from the crafting grid isn't baked.
+		step(context, world, "bake", player -> {
+			give(player, ModItems.CROISSANT);
+			player.triggerRecipeCrafted(player.level().getServer().getRecipeManager()
+					.byKey(ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace("bread"))).orElseThrow(), List.of());
+		}, player -> craft(player, "pretzel_from_baking"));
+		step(context, world, "all_cakes", player -> List.of("cake", "chocolate_cake", "carrot_cake", "orange_cake").forEach(cake -> craft(player, cake + "_from_baking")),
+				player -> craft(player, "berry_cheesecake_from_baking"));
+
 		step(context, world, "sit_down", player -> {
 			Pig pig = new Pig(EntityTypes.PIG, player.level());
 			player.startRiding(pig);
@@ -137,6 +147,10 @@ final class AdvancementScreenshots {
 		context.runOnClient(minecraft -> minecraft.gui.toastManager().clear());
 		context.waitTicks(1);
 		context.takeScreenshot(picture);
+		// The rows below don't fit in the window.
+		context.getInput().scroll(-6);
+		context.waitTicks(2);
+		context.takeScreenshot(picture + "_below");
 		context.setScreen(() -> null);
 	}
 

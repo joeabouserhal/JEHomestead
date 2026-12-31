@@ -11,6 +11,7 @@ import java.util.function.IntSupplier;
 import java.util.stream.Stream;
 
 import com.jehomestead.block.Chests;
+import com.jehomestead.block.Counters;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
@@ -62,7 +63,7 @@ public final class Guidebook {
 	static final int LINK = 0xFF7A3B0E;
 
 	private static final int ROW = 31;
-	private static final int PLANT_TITLE = 19;
+	private static final int TITLE = 19;
 	private static final int ICONS_PER_ROW = GuidebookPage.WIDTH / GuidebookPage.SLOT;
 	private static final String KEY = "jehomestead.guidebook.";
 
@@ -328,28 +329,42 @@ public final class Guidebook {
 		});
 	}
 
-	/** How whole goods are eaten, then the recipes tab by tab, as in the oven. */
+	/** The oven, how whole goods are eaten and where to show them, then the recipes tab by tab, as in the oven. */
 	private void baking(List<Map.Entry<BakingRecipe, ItemStack>> recipes) {
 		if (recipes.isEmpty()) {
 			return;
 		}
 
-		GuidebookPage about = newPage();
-		paragraph(about, Component.translatable(KEY + "slices"), paragraph(about, Component.translatable(KEY + "whole_goods"), 0) + 5);
+		GuidebookPage page = titledPage(ModBlocks.BAKERS_OVEN_ITEM);
+		page.icon(new ItemStack(ModItems.FLOUR), GuidebookPage.WIDTH - GuidebookPage.SLOT, 0);
+		int below = paragraph(page, Component.translatable(KEY + "oven"), TITLE);
+		paragraph(page, Component.translatable(KEY + "oven_fuel"), below + 5);
+		page = newPage();
+		below = paragraph(page, Component.translatable(KEY + "whole_goods"), 0);
+		paragraph(page, Component.translatable(KEY + "slices"), below + 5);
+		page = newPage();
+		List<Item> shown = List.of(Counters.ALL.getFirst().displayCase().asItem(), ModBlocks.CAKE_STAND_ITEM, ModBlocks.BREAD_BASKET_ITEM);
+
+		for (int i = 0; i < shown.size(); i++) {
+			page.icon(new ItemStack(shown.get(i)), i * GuidebookPage.SLOT, 0);
+		}
+
+		below = paragraph(page, Component.translatable(KEY + "display_case"), TITLE);
+		paragraph(page, Component.translatable(KEY + "cake_stand"), below + 5);
 		List<Map.Entry<BakingRecipe, ItemStack>> sorted = recipes.stream().sorted(Comparator.comparing(entry -> entry.getKey().tab())).toList();
-		rows(sorted, entry -> entry.getValue().getItem(), (page, y, entry) -> {
+		rows(sorted, entry -> entry.getValue().getItem(), (recipePage, y, entry) -> {
 			List<BakingRecipe.Portion> portions = entry.getKey().ingredients();
 
 			for (int i = 0; i < portions.size(); i++) {
-				page.slot(portions.get(i).stacks(), i * GuidebookPage.SLOT, y);
+				recipePage.slot(portions.get(i).stacks(), i * GuidebookPage.SLOT, y);
 			}
 
 			// Five ingredients leave no room for the arrow.
 			if (portions.size() < BakingRecipe.MAX_INGREDIENTS) {
-				page.arrow(76, y + 4);
+				recipePage.arrow(76, y + 4);
 			}
 
-			page.slot(List.of(entry.getValue()), 98, y);
+			recipePage.slot(List.of(entry.getValue()), 98, y);
 		});
 	}
 
@@ -423,14 +438,14 @@ public final class Guidebook {
 				.sorted(Comparator.comparing(entry -> -entry.getKey().order()))
 				.forEach(entry -> places.computeIfAbsent(entry.getKey().chance(), key -> new ArrayList<>()).add(entry.getValue()));
 
-		GuidebookPage page = plantPage(food);
+		GuidebookPage page = titledPage(food);
 		remember(food);
-		int y = paragraph(page, about, PLANT_TITLE) + 4;
+		int y = paragraph(page, about, TITLE) + 4;
 
 		for (Map.Entry<Component, List<Holder<Biome>>> place : places.entrySet()) {
 			if (y + 2 * GuidebookPage.LINE > GuidebookPage.HEIGHT) {
-				page = plantPage(food);
-				y = PLANT_TITLE;
+				page = titledPage(food);
+				y = TITLE;
 			}
 
 			page.text(place.getKey(), 0, y, BLACK);
@@ -438,8 +453,8 @@ public final class Guidebook {
 
 			for (Holder<Biome> biome : place.getValue()) {
 				if (y + GuidebookPage.LINE > GuidebookPage.HEIGHT) {
-					page = plantPage(food);
-					y = PLANT_TITLE;
+					page = titledPage(food);
+					y = TITLE;
 				}
 
 				page.link(name(biome), 0, y, LINK, pageOf(biome));
@@ -450,10 +465,10 @@ public final class Guidebook {
 		}
 	}
 
-	private GuidebookPage plantPage(Item food) {
+	private GuidebookPage titledPage(Item item) {
 		GuidebookPage page = newPage();
-		page.icon(new ItemStack(food), 0, 0);
-		page.text(new ItemStack(food).getHoverName(), 20, 4, BLACK);
+		page.icon(new ItemStack(item), 0, 0);
+		page.text(new ItemStack(item).getHoverName(), 20, 4, BLACK);
 		return page;
 	}
 

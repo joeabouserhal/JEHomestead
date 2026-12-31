@@ -3,8 +3,11 @@ package com.jehomestead.gametest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BakersOvenBlock;
 import com.jehomestead.block.BakersOvenBlockEntity;
 import com.jehomestead.block.BakersOvenMenu;
@@ -13,16 +16,23 @@ import com.jehomestead.item.ModItems;
 import com.jehomestead.recipe.BakingRecipe;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.triggers.RecipeCraftedTrigger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
@@ -347,6 +357,36 @@ public class BakingGameTests {
 		helper.assertTrue(oven.isEmpty() && oven.getRecipesToAwardAndPopExperience(helper.getLevel(), player.position()).isEmpty(), "the experience should be used up");
 		player.discard();
 		helper.succeed();
+	}
+
+	/** The goals count what is taken out of the oven, and know every recipe. */
+	@GameTest
+	public void bakingReachesGoals(GameTestHelper helper) {
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		Set<ResourceKey<Recipe<?>>> recipes = BakingRecipe.all(helper.getLevel()).stream().map(RecipeHolder::id).collect(Collectors.toSet());
+		AdvancementHolder bake = goal(player, "bake");
+		RecipeCraftedTrigger.TriggerInstance baked = (RecipeCraftedTrigger.TriggerInstance) bake.value().criteria().get("baked").triggerInstance();
+		helper.assertValueEqual(baked.recipes().stream().map(recipe -> recipe.unwrapKey().orElseThrow()).collect(Collectors.toSet()), recipes, "recipes that count");
+
+		BakersOvenBlockEntity oven = place(helper);
+		oven.setItem(FUEL, some(Items.COAL, 1));
+		BakersOvenMenu menu = open(oven, player);
+		Baked cake = find(ModItems.CARROT_CAKE);
+		choose(helper, menu, player, cake.result());
+		give(player, cake);
+		menu.clickMenuButton(player, BakersOvenMenu.BAKE);
+		run(helper, oven, TIME);
+		helper.assertTrue(!player.getAdvancements().getOrStartProgress(bake).isDone(), "nothing was taken out yet");
+		menu.clicked(RESULTS, 0, ContainerInput.QUICK_MOVE, player);
+		helper.assertTrue(player.getInventory().countItem(cake.result()) == 1 && player.getAdvancements().getOrStartProgress(bake).isDone(), "the goal should be reached");
+		helper.assertTrue(player.getAdvancements().getOrStartProgress(goal(player, "all_cakes")).getCriterion("carrot_cake").isDone(), "the carrot cake should count");
+		player.discard();
+		helper.succeed();
+	}
+
+	private static AdvancementHolder goal(ServerPlayer player, String name) {
+		return player.level().getServer().getAdvancements().get(JEHomestead.id(name));
 	}
 
 	private static Player creative(GameTestHelper helper) {

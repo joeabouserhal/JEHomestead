@@ -1,0 +1,59 @@
+{
+  "parent": "jehomestead:root",
+  "criteria": {
+    "baked": {
+      "conditions": {
+        "recipes": [
+          "jehomestead:cake_from_baking",
+          "jehomestead:chocolate_cake_from_baking",
+          "jehomestead:carrot_cake_from_baking",
+          "jehomestead:orange_cake_from_baking",
+          "jehomestead:berry_cheesecake_from_baking",
+          "jehomestead:bread_from_baking",
+          "jehomestead:baguette_from_baking",
+          "jehomestead:burger_bun_from_baking",
+          "jehomestead:pretzel_from_baking",
+          "jehomestead:cheese_roll_from_baking",
+          "jehomestead:banana_bread_from_baking",
+          "jehomestead:cornbread_from_baking",
+          "jehomestead:pizza_from_baking",
+          "jehomestead:cookie_from_baking",
+          "jehomestead:jam_cookie_from_baking",
+          "jehomestead:croissant_from_baking",
+          "jehomestead:honey_bun_from_baking",
+          "jehomestead:doughnut_from_baking",
+          "jehomestead:chocolate_doughnut_from_baking",
+          "jehomestead:glow_berry_muffin_from_baking",
+          "jehomestead:cherry_cupcake_from_baking",
+          "jehomestead:brownie_from_baking",
+          "jehomestead:eclair_from_baking",
+          "jehomestead:apple_pie_from_baking",
+          "jehomestead:cherry_pie_from_baking",
+          "jehomestead:plum_pie_from_baking",
+          "jehomestead:banana_cream_pie_from_baking",
+          "jehomestead:pumpkin_pie_from_baking",
+          "jehomestead:rabbit_pot_pie_from_baking",
+          "jehomestead:chorus_tart_from_baking"
+        ]
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.bake.description"
+    },
+    "icon": {
+      "id": "jehomestead:croissant"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.bake.title"
+    }
+  },
+  "requirements": [
+    [
+      "baked"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

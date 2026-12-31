@@ -45,6 +45,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -55,6 +56,12 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
 /** A few goals that show what there is to do. The first one gives the guidebook. */
 public class ModAdvancementProvider extends FabricAdvancementProvider {
+	private static final List<Item> CAKES = List.of(Items.CAKE, ModItems.CHOCOLATE_CAKE, ModItems.CARROT_CAKE, ModItems.ORANGE_CAKE, ModItems.BERRY_CHEESECAKE);
+	/** Everything else from the oven. A test compares them with the recipes. */
+	private static final List<Item> BAKED = List.of(Items.BREAD, ModItems.BAGUETTE, ModItems.BURGER_BUN, ModItems.PRETZEL, ModItems.CHEESE_ROLL,
+			ModItems.BANANA_BREAD, ModItems.CORNBREAD, ModItems.PIZZA, Items.COOKIE, ModItems.JAM_COOKIE, ModItems.CROISSANT, ModItems.HONEY_BUN,
+			ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.GLOW_BERRY_MUFFIN, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,
+			ModItems.APPLE_PIE, ModItems.CHERRY_PIE, ModItems.PLUM_PIE, ModItems.BANANA_CREAM_PIE, Items.PUMPKIN_PIE, ModItems.RABBIT_POT_PIE, ModItems.CHORUS_TART);
 	private static final ResourceKey<LootTable> GUIDEBOOK = ResourceKey.create(Registries.LOOT_TABLE, JEHomestead.id("advancements/guidebook"));
 
 	public ModAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -106,6 +113,12 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 		ModPlants.FRUITS.forEach(fruit -> fruits.addCriterion(fruit.name(), ConsumeItemTrigger.TriggerInstance.usedItem(items, fruit.food())));
 		save(output, "all_fruits", fruits);
 
+		AdvancementHolder bake = save(output, "bake", goal(root, "bake", ModItems.CROISSANT, AdvancementType.TASK)
+				.addCriterion("baked", baked(registries, Stream.concat(CAKES.stream(), BAKED.stream()))));
+		Advancement.Builder cakes = goal(bake, "all_cakes", ModItems.CHOCOLATE_CAKE, AdvancementType.GOAL);
+		CAKES.forEach(cake -> cakes.addCriterion(name(cake), baked(registries, Stream.of(cake))));
+		save(output, "all_cakes", cakes);
+
 		AdvancementHolder sit = save(output, "sit_down", goal(root, "sit_down", Dining.ALL.getFirst().chair().asItem(), AdvancementType.TASK)
 				.addCriterion("sat", StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity()
 						.vehicle(EntityPredicate.Builder.entity().of(registries.lookupOrThrow(Registries.ENTITY_TYPE), ModBlocks.SEAT)))));
@@ -138,8 +151,16 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 
 	/** Made by the player, so food from chests and villagers does not count. */
 	private static Criterion<RecipeCraftedTrigger.TriggerInstance> crafted(HolderLookup.Provider registries, Item item) {
-		Holder<Recipe<?>> recipe = reference(registries, ResourceKey.create(Registries.RECIPE, JEHomestead.id(name(item))));
-		return RecipeCraftedTrigger.TriggerInstance.craftedItem(HolderSet.direct(recipe));
+		return RecipeCraftedTrigger.TriggerInstance.craftedItem(HolderSet.direct(recipe(registries, name(item))));
+	}
+
+	/** Taken out of an oven by the player. Any one of these counts. */
+	private static Criterion<RecipeCraftedTrigger.TriggerInstance> baked(HolderLookup.Provider registries, Stream<Item> goods) {
+		return RecipeCraftedTrigger.TriggerInstance.craftedItem(HolderSet.direct(goods.map(good -> recipe(registries, name(good) + "_from_baking")).toList()));
+	}
+
+	private static Holder<Recipe<?>> recipe(HolderLookup.Provider registries, String name) {
+		return reference(registries, ResourceKey.create(Registries.RECIPE, JEHomestead.id(name)));
 	}
 
 	/** Recipes and loot tables are made at the same time as this, so they can only be named here. */

@@ -115,8 +115,14 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_baking_" + BuiltInRegistries.ITEM.getKey(item).getPath());
 		}
 
-		show(context, book -> book.book().pageOf(Items.BREAD) - 1);
-		context.takeScreenshot("guidebook_slices");
+		// These come right before the first recipe.
+		List<String> about = List.of("display", "slices", "oven");
+
+		for (int i = 0; i < about.size(); i++) {
+			int before = i + 1;
+			show(context, book -> book.book().pageOf(ModItems.BURGER_BUN) - before);
+			context.takeScreenshot("guidebook_" + about.get(i));
+		}
 
 		context.setScreen(() -> null);
 	}

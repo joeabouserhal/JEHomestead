@@ -1,0 +1,65 @@
+{
+  "parent": "jehomestead:bake",
+  "criteria": {
+    "berry_cheesecake": {
+      "conditions": {
+        "recipes": "jehomestead:berry_cheesecake_from_baking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "cake": {
+      "conditions": {
+        "recipes": "jehomestead:cake_from_baking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "carrot_cake": {
+      "conditions": {
+        "recipes": "jehomestead:carrot_cake_from_baking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "chocolate_cake": {
+      "conditions": {
+        "recipes": "jehomestead:chocolate_cake_from_baking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    },
+    "orange_cake": {
+      "conditions": {
+        "recipes": "jehomestead:orange_cake_from_baking"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.jehomestead.all_cakes.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "jehomestead:chocolate_cake"
+    },
+    "title": {
+      "translate": "advancements.jehomestead.all_cakes.title"
+    }
+  },
+  "requirements": [
+    [
+      "cake"
+    ],
+    [
+      "chocolate_cake"
+    ],
+    [
+      "carrot_cake"
+    ],
+    [
+      "orange_cake"
+    ],
+    [
+      "berry_cheesecake"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
