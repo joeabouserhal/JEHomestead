@@ -243,6 +243,35 @@ FROST = solid("ffffff"), solid("e6f4f9")
 ICE, ICE_SHADE = solid("c3e1ec"), solid("a9cfdf")
 
 
+def pendant_lamps(frames):
+    """The shade in every trim, and what glows in it. The sides of the shade are in the lower rows, its top is above them."""
+    pictures = {}
+    for trim, colors in frames.items():
+        light_edge, middle, shaded, grain = ((*color, 255) for color in colors)
+        c = Canvas()
+        c.fill(0, 0, 16, 16, middle)
+        for x, y in ((1, 2), (6, 1), (3, 5), (8, 4), (5, 8), (1, 8), (9, 7), (12, 6), (4, 13), (9, 14), (12, 13), (6, 11)):
+            c.fill(x, y, x + 2, y + 1, grain)
+        for y, color in ((9, light_edge), (10, light_edge), (12, light_edge), (15, shaded)):
+            c.fill(0 if y > 9 else 11, y, 16, y + 1, color)
+        pictures[f"pendant_lamp_{trim}"] = cut(c)
+    glow = {"": ("8f8a7e", "a39e92", "b5b0a4", "d9d5c9", "efece2", "c4bfb2"), "_on": ("f2a93b", "ffc65a", "ffdc8a", "fff0b8", "fffdf0", "ffe08a")}
+    for name, colors in glow.items():
+        edge, outer, inner, shine, bulb, bulb_edge = map(solid, colors)
+        c = Canvas()
+        c.fill(0, 0, 16, 16, edge)
+        c.fill(1, 1, 9, 9, outer)
+        c.fill(2, 2, 8, 8, inner)
+        c.fill(0, 10, 12, 11, inner)
+        c.fill(0, 11, 12, 13, outer)
+        c.fill(12, 0, 16, 9, bulb_edge)
+        c.fill(13, 0, 15, 4, shine)
+        c.fill(13, 1, 15, 3, bulb)
+        c.fill(13, 6, 15, 8, bulb)
+        pictures[f"pendant_lamp_light{name}"] = cut(c)
+    return pictures
+
+
 def freezer_blocks():
     """The front, the lid from above and from below: for one freezer, and for two joined ones, which are cut in two."""
     pictures = {}

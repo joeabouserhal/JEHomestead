@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "lit=false,trim=copper": {
+      "model": "jehomestead:block/pendant_lamp_copper"
+    },
+    "lit=false,trim=false": {
+      "model": "jehomestead:block/pendant_lamp_black"
+    },
+    "lit=false,trim=gold": {
+      "model": "jehomestead:block/pendant_lamp_gold"
+    },
+    "lit=false,trim=oxidized_copper": {
+      "model": "jehomestead:block/pendant_lamp_oxidized_copper"
+    },
+    "lit=false,trim=true": {
+      "model": "jehomestead:block/pendant_lamp_white"
+    },
+    "lit=true,trim=copper": {
+      "model": "jehomestead:block/pendant_lamp_copper_on"
+    },
+    "lit=true,trim=false": {
+      "model": "jehomestead:block/pendant_lamp_black_on"
+    },
+    "lit=true,trim=gold": {
+      "model": "jehomestead:block/pendant_lamp_gold_on"
+    },
+    "lit=true,trim=oxidized_copper": {
+      "model": "jehomestead:block/pendant_lamp_oxidized_copper_on"
+    },
+    "lit=true,trim=true": {
+      "model": "jehomestead:block/pendant_lamp_white_on"
+    }
+  }
+}

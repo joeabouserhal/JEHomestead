@@ -1,0 +1,167 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/jungle_bar_stool"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/jungle_bar_stool",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/jungle_bar_stool",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/jungle_bar_stool",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/white_stool_cushion"
+      },
+      "when": {
+        "cushion": "white"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_gray_stool_cushion"
+      },
+      "when": {
+        "cushion": "light_gray"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/gray_stool_cushion"
+      },
+      "when": {
+        "cushion": "gray"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/black_stool_cushion"
+      },
+      "when": {
+        "cushion": "black"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/brown_stool_cushion"
+      },
+      "when": {
+        "cushion": "brown"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/red_stool_cushion"
+      },
+      "when": {
+        "cushion": "red"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/orange_stool_cushion"
+      },
+      "when": {
+        "cushion": "orange"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/yellow_stool_cushion"
+      },
+      "when": {
+        "cushion": "yellow"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/lime_stool_cushion"
+      },
+      "when": {
+        "cushion": "lime"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/green_stool_cushion"
+      },
+      "when": {
+        "cushion": "green"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/cyan_stool_cushion"
+      },
+      "when": {
+        "cushion": "cyan"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/light_blue_stool_cushion"
+      },
+      "when": {
+        "cushion": "light_blue"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/blue_stool_cushion"
+      },
+      "when": {
+        "cushion": "blue"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/purple_stool_cushion"
+      },
+      "when": {
+        "cushion": "purple"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/magenta_stool_cushion"
+      },
+      "when": {
+        "cushion": "magenta"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/pink_stool_cushion"
+      },
+      "when": {
+        "cushion": "pink"
+      }
+    }
+  ]
+}

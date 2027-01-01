@@ -117,7 +117,7 @@ public final class Windows {
 	}
 
 	private static Block withItem(Block block) {
-		Registering.item(block, TrimItem::new, new Item.Properties());
+		Registering.item(block, (made, itemProperties) -> new TrimItem(Trim.PROPERTY, made, itemProperties), new Item.Properties());
 		return block;
 	}
 }

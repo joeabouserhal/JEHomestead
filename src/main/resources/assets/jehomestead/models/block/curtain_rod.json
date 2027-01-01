@@ -1,0 +1,64 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "minecraft:block/stripped_spruce_log",
+		"rod": "minecraft:block/stripped_spruce_log"
+	},
+	"elements": [
+		{
+			"name": "rod",
+			"from": [
+				0,
+				14,
+				13.5
+			],
+			"to": [
+				16,
+				15,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5,
+						16
+					],
+					"texture": "#rod",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						7,
+						16
+					],
+					"texture": "#rod",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						5,
+						0,
+						6,
+						16
+					],
+					"texture": "#rod",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						7,
+						0,
+						8,
+						16
+					],
+					"texture": "#rod",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

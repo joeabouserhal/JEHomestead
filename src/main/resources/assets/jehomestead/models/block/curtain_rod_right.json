@@ -1,0 +1,129 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "minecraft:block/stripped_spruce_log",
+		"rod": "minecraft:block/stripped_spruce_log"
+	},
+	"elements": [
+		{
+			"name": "knob",
+			"from": [
+				15.0,
+				13.9,
+				12.9
+			],
+			"to": [
+				16.1,
+				15.5,
+				15.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						6
+					],
+					"texture": "#rod"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						6
+					],
+					"texture": "#rod"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						6,
+						6
+					],
+					"texture": "#rod"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						6,
+						6
+					],
+					"texture": "#rod"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						5,
+						6
+					],
+					"texture": "#rod"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						5,
+						6
+					],
+					"texture": "#rod"
+				}
+			}
+		},
+		{
+			"name": "bracket",
+			"from": [
+				15,
+				14,
+				15.1
+			],
+			"to": [
+				16,
+				15,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						1,
+						0.9,
+						2
+					],
+					"texture": "#rod"
+				},
+				"west": {
+					"uv": [
+						15.1,
+						1,
+						16,
+						2
+					],
+					"texture": "#rod"
+				},
+				"up": {
+					"uv": [
+						15,
+						15.1,
+						16,
+						16
+					],
+					"texture": "#rod"
+				},
+				"down": {
+					"uv": [
+						15,
+						0,
+						16,
+						0.9
+					],
+					"texture": "#rod"
+				}
+			}
+		}
+	]
+}

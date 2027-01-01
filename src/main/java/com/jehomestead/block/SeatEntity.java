@@ -24,8 +24,6 @@ import net.minecraft.world.phys.Vec3;
 public class SeatEntity extends Entity {
 	/** As far as players can turn their heads in a boat. */
 	private static final float MAX_TURN = 105;
-	private static final double SEAT = 0.5;
-	private static final double CUSHION = 1.5 / 16;
 
 	public SeatEntity(EntityType<?> type, Level level) {
 		super(type, level);
@@ -33,14 +31,14 @@ public class SeatEntity extends Entity {
 	}
 
 	/** @return false if the chair is taken */
-	static boolean sit(ServerLevel level, BlockPos pos, BlockState state, Player player) {
+	static boolean sit(ServerLevel level, BlockPos pos, BlockState state, SeatBlock block, Player player) {
 		if (!level.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty()) {
 			return false;
 		}
 
 		SeatEntity seat = new SeatEntity(ModBlocks.SEAT, level);
-		float facing = state.getValue(ChairBlock.FACING).toYRot();
-		seat.snapTo(pos.getX() + 0.5, pos.getY() + SEAT + (state.getValue(ChairBlock.CUSHION) == Cushion.NONE ? 0 : CUSHION), pos.getZ() + 0.5, facing, 0);
+		float facing = state.getValue(SeatBlock.FACING).toYRot();
+		seat.snapTo(pos.getX() + 0.5, pos.getY() + block.seatHeight(state), pos.getZ() + 0.5, facing, 0);
 		level.addFreshEntity(seat);
 
 		if (!player.startRiding(seat)) {
@@ -53,7 +51,7 @@ public class SeatEntity extends Entity {
 
 	@Override
 	public void tick() {
-		if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof ChairBlock))) {
+		if (!level().isClientSide() && (getPassengers().isEmpty() || !(level().getBlockState(blockPosition()).getBlock() instanceof SeatBlock))) {
 			discard();
 		}
 	}
@@ -94,7 +92,7 @@ public class SeatEntity extends Entity {
 			}
 		}
 
-		// On top of the chair's back, where there is always room if somebody could sit there.
+		// On top of the chair, where there is always room if somebody could sit there.
 		return Vec3.upFromBottomCenterOf(blockPosition(), 1);
 	}
 

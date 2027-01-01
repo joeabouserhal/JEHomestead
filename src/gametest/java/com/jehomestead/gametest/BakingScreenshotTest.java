@@ -183,7 +183,7 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(10);
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(FurnitureWorkbenchScreen.class);
-		DiningScreenshotTest.click(context, -15, 4 + 2 * 27 + 13);
+		DiningScreenshotTest.click(context, -15, 4 + 3 * 27 + 13);
 		DiningScreenshotTest.shoot(context, 5, -20, "oven_workbench");
 		context.setScreen(() -> null);
 	}

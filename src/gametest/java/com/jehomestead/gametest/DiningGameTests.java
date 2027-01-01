@@ -4,19 +4,28 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 
 import com.jehomestead.block.ChairBlock;
+import com.jehomestead.block.Counters;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
+import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.SeatBlock;
 import com.jehomestead.block.SeatEntity;
 import com.jehomestead.block.TableBlock;
+import com.jehomestead.block.TableclothBlockEntity;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -30,22 +39,24 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Tables and chairs. */
+/** Tables with cloths, chairs and bar stools. */
 public class DiningGameTests {
 	private static final BlockPos MIDDLE = new BlockPos(3, 2, 3);
 	private static final Block TABLE = Dining.ALL.getFirst().table();
 	private static final Block CHAIR = Dining.ALL.getFirst().chair();
+	private static final Block STOOL = Dining.ALL.getFirst().stool();
 
 	@GameTest
 	public void everyWoodIsComplete(GameTestHelper helper) {
 		helper.assertValueEqual(Dining.ALL.size(), 13, "number of woods");
 
 		for (Dining.Set set : Dining.ALL) {
-			for (Block block : List.of(set.table(), set.chair())) {
+			for (Block block : List.of(set.table(), set.chair(), set.stool())) {
 				BlockState state = block.defaultBlockState();
 				helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_AXE), block + " should be broken with an axe");
 				helper.assertValueEqual(state.ignitedByLava(), set.counter().planks().defaultBlockState().ignitedByLava(), block + " burns");
@@ -56,8 +67,10 @@ public class DiningGameTests {
 
 			for (Cushion cushion : Cushion.values()) {
 				if (cushion != Cushion.NONE) {
-					List<ItemStack> drops = drops(helper, set.chair().defaultBlockState().setValue(ChairBlock.CUSHION, cushion));
-					helper.assertTrue(drops.size() == 2 && drops.get(0).is(set.chair().asItem()) && drops.get(1).is(cushion.wool()), cushion + " drops " + drops);
+					for (Block seat : List.of(set.chair(), set.stool())) {
+						List<ItemStack> drops = drops(helper, seat.defaultBlockState().setValue(SeatBlock.CUSHION, cushion));
+						helper.assertTrue(drops.size() == 2 && drops.get(0).is(seat.asItem()) && drops.get(1).is(cushion.wool()), cushion + " drops " + drops);
+					}
 				}
 			}
 		}
@@ -186,6 +199,120 @@ public class DiningGameTests {
 		player.stopRiding();
 		player.discard();
 		helper.succeed();
+	}
+
+	/** Stools turn to every kind of counter, and someone on them sits higher than on a chair. */
+	@GameTest
+	public void barStools(GameTestHelper helper) {
+		ServerPlayer player = player(helper, Direction.NORTH);
+		helper.setBlock(MIDDLE.below(), Blocks.STONE);
+		Counters.Counter wood = Counters.ALL.getFirst();
+
+		for (Block counter : List.of(wood.plain(), wood.drawers(), wood.sink(), TABLE)) {
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				helper.setBlock(MIDDLE.relative(side), counter);
+				use(helper, player, new ItemStack(STOOL), MIDDLE.below());
+				helper.assertBlockProperty(MIDDLE, SeatBlock.FACING, side);
+				helper.setBlock(MIDDLE, Blocks.AIR);
+				helper.setBlock(MIDDLE.relative(side), Blocks.AIR);
+			}
+		}
+
+		use(helper, player, new ItemStack(STOOL), MIDDLE.below());
+		helper.assertBlockProperty(MIDDLE, SeatBlock.FACING, Direction.SOUTH);
+		use(helper, player, new ItemStack(Items.WOOL.pick(DyeColor.RED)), MIDDLE);
+		helper.assertBlockProperty(MIDDLE, SeatBlock.CUSHION, Cushion.RED);
+		use(helper, player, ItemStack.EMPTY, MIDDLE);
+		helper.assertTrue(player.getVehicle() instanceof SeatEntity, "the player should sit");
+		helper.assertValueEqual(player.getVehicle().getY() - helper.absolutePos(MIDDLE).getY(), 13.5 / 16, "height of the seat");
+		player.stopRiding();
+		use(helper, player, new ItemStack(Items.SHEARS), MIDDLE);
+		helper.assertBlockProperty(MIDDLE, SeatBlock.CUSHION, Cushion.NONE);
+		player.discard();
+		helper.succeed();
+	}
+
+	/** Every carpet comes back exactly once. */
+	@GameTest
+	public void tablecloths(GameTestHelper helper) {
+		ServerPlayer player = player(helper, Direction.NORTH);
+		BlockPos east = MIDDLE.east();
+		Item red = Items.CARPET.pick(DyeColor.RED);
+		Item blue = Items.CARPET.pick(DyeColor.BLUE);
+		helper.setBlock(MIDDLE, TABLE);
+		helper.setBlock(east, TABLE);
+		helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(MIDDLE)) == null, "a bare table needs no block entity");
+		ItemStack carpet = new ItemStack(red, 5);
+		use(helper, player, carpet, MIDDLE);
+		checkCloth(helper, MIDDLE, DyeColor.RED);
+		checkCloth(helper, east, null);
+		helper.assertValueEqual(carpet.getCount(), 4, "carpets left");
+		use(helper, player, carpet, MIDDLE);
+		helper.assertValueEqual(carpet.getCount(), 4, "carpets left after the same color");
+		helper.assertBlockPresent(Blocks.AIR, MIDDLE.above());
+
+		use(helper, player, new ItemStack(blue), MIDDLE);
+		checkCloth(helper, MIDDLE, DyeColor.BLUE);
+		helper.assertItemEntityCountIs(red, MIDDLE, 2, 1);
+		ItemStack shears = new ItemStack(Items.SHEARS);
+		use(helper, player, shears, MIDDLE);
+		checkCloth(helper, MIDDLE, null);
+		helper.assertItemEntityCountIs(blue, MIDDLE, 2, 1);
+		helper.assertValueEqual(shears.getDamageValue(), 1, "wear of the shears");
+		helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(MIDDLE)) == null, "the block entity should be gone");
+		player.setGameMode(GameType.ADVENTURE);
+		use(helper, player, carpet, MIDDLE);
+		checkCloth(helper, MIDDLE, null);
+		player.setGameMode(GameType.SURVIVAL);
+
+		// The cloth stays when the tables join, and a plate stands on it.
+		use(helper, player, carpet, MIDDLE);
+		use(helper, player, new ItemStack(ModBlocks.PLATE), MIDDLE);
+		helper.assertBlockPresent(ModBlocks.PLATE, MIDDLE.above());
+		helper.setBlock(east, Blocks.AIR);
+		checkCloth(helper, MIDDLE, DyeColor.RED);
+		helper.getLevel().destroyBlock(helper.absolutePos(MIDDLE), true);
+		helper.assertItemEntityCountIs(red, MIDDLE, 2, 2);
+		helper.assertItemEntityCountIs(TABLE.asItem(), MIDDLE, 2, 1);
+
+		// Nobody gets a carpet back for free in creative mode.
+		helper.killAllEntitiesOfClass(ItemEntity.class);
+		player.setGameMode(GameType.CREATIVE);
+		helper.setBlock(MIDDLE, TABLE);
+		use(helper, player, new ItemStack(red), MIDDLE);
+		use(helper, player, new ItemStack(Items.SHEARS), MIDDLE);
+		helper.assertItemEntityCountIs(red, MIDDLE, 2, 0);
+		player.discard();
+		helper.succeed();
+	}
+
+	private static void checkCloth(GameTestHelper helper, BlockPos pos, DyeColor color) {
+		helper.assertBlockProperty(pos, TableBlock.CLOTH, color != null);
+
+		if (color != null) {
+			helper.assertValueEqual(helper.getBlockEntity(pos, TableclothBlockEntity.class).getColor(), color, "color of the cloth");
+		}
+	}
+
+	/** The cloth is saved, and tables of older worlds, which have no such property, stay bare. */
+	@GameTest
+	public void clothsAreSaved(GameTestHelper helper) {
+		HolderLookup.Provider registries = helper.getLevel().registryAccess();
+		TableclothBlockEntity cloth = new TableclothBlockEntity(helper.absolutePos(MIDDLE), TABLE.defaultBlockState().setValue(TableBlock.CLOTH, true));
+		cloth.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, colorTag("green")));
+		helper.assertValueEqual(cloth.getColor(), DyeColor.GREEN, "loaded color");
+		helper.assertValueEqual(cloth.getUpdateTag(registries).getStringOr("color", ""), "green", "saved color");
+		CompoundTag old = new CompoundTag();
+		old.putString("id", "jehomestead:oak_table");
+		BlockState state = BlockState.CODEC.parse(NbtOps.INSTANCE, old).getOrThrow();
+		helper.assertTrue(state.is(TABLE) && !state.getValue(TableBlock.CLOTH), "an old table is " + state);
+		helper.succeed();
+	}
+
+	private static CompoundTag colorTag(String color) {
+		CompoundTag tag = new CompoundTag();
+		tag.putString("color", color);
+		return tag;
 	}
 
 	/** They keep the water when they join, and leave it behind when they break. */

@@ -191,6 +191,14 @@
         "north": "true",
         "west": "false"
       }
+    },
+    {
+      "apply": {
+        "fabric:type": "jehomestead:tablecloth"
+      },
+      "when": {
+        "cloth": "true"
+      }
     }
   ]
 }

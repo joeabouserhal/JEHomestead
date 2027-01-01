@@ -118,7 +118,7 @@ public class TablewareScreenshotTest implements FabricClientGameTest {
 		context.waitForScreen(FurnitureWorkbenchScreen.class);
 		DiningScreenshotTest.shoot(context, 5, -20, "tableware_menu_furniture");
 		// The second tab, then red, then every other piece.
-		DiningScreenshotTest.click(context, -15, 4 + 3 * 27 + 13);
+		DiningScreenshotTest.click(context, -15, 4 + 4 * 27 + 13);
 		DiningScreenshotTest.shoot(context, 5, -20, "tableware_menu_plate");
 		DiningScreenshotTest.click(context, 8 + 5 * 16 + 8, FurnitureWorkbenchScreen.STYLES_Y + 18 + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "tableware_menu_red");

@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_pendant_lamp_on",
+  "textures": {
+    "shade": "jehomestead:block/pendant_lamp_oxidized_copper"
+  }
+}

@@ -12,6 +12,7 @@ import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FreezerBlock;
 import com.jehomestead.block.Furniture;
@@ -76,7 +77,14 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			String wood = words(set.counter().wood().name());
 			builder.add(set.table(), wood + " Table");
 			builder.add(set.chair(), wood + " Chair");
+			builder.add(set.stool(), wood + " Bar Stool");
 		}
+
+		for (Curtains.Curtain curtain : Curtains.ALL) {
+			builder.add(curtain.block(), words(curtain.color().getSerializedName()) + " Curtain");
+		}
+
+		builder.add(ModBlocks.PENDANT_LAMP, "Pendant Lamp");
 
 		Furniture.PIECES.forEach(piece -> builder.add(piece.translationKey(), words(piece.name()).replace("With", "with")));
 		builder.add("jehomestead.furniture.counter_with_stone_top", "Counter with Stone Top");
@@ -296,8 +304,9 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.countertops", "Counters and sinks can have a top of stone instead of wood. Choose one of 13 stones at the workbench.");
 		builder.add("jehomestead.guidebook.sinks", "Fill buckets and bottles at a sink. It never runs dry.");
 		builder.add("jehomestead.guidebook.stove", "A stove cooks four foods at once on one fire. Its burners cook what a smoker does.");
-		builder.add("jehomestead.furniture_workbench.dining", "Tables and Chairs");
+		builder.add("jehomestead.furniture_workbench.dining", "Tables and Seats");
 		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
+		builder.add("jehomestead.furniture_workbench.walls", "Walls and Ceiling");
 		builder.add("jehomestead.furniture_workbench.bakery", "Bakery");
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
 		builder.add("jehomestead.bakers_oven.bread", "Bread");
@@ -327,7 +336,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.cooking_station.or", "or %s %s");
 		builder.add("jehomestead.guidebook.cooking_station", "Choose a dish, and it takes the ingredients from your inventory. It cuts what is whole, cooks what is raw, and hands you the dish at once.");
 		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
-		builder.add("jehomestead.guidebook.cushions", "Use wool on a chair for a cushion, and shears to take it off.");
+		builder.add("jehomestead.guidebook.cushions", "Use wool on a seat for a cushion, and carpet on a table for a tablecloth. Shears take them off.");
+		builder.add("jehomestead.guidebook.curtains", "Curtains of one color open together. Use a lamp to turn it off.");
 		builder.add("jehomestead.guidebook.storage", "Storage");
 		builder.add("jehomestead.guidebook.storage_upgrades", "Sneak and use a storage upgrade on a placed chest, fridge, freezer, wall cabinet or counter with storage.");
 		builder.add("jehomestead.guidebook.storage_order", "Iron comes first, then gold, diamond and netherite. A double chest needs two.");

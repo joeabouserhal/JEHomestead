@@ -222,6 +222,20 @@ public final class ModBlocks {
 	public static final DataComponentType<StorageTier> STORAGE_TIER = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, JEHomestead.id(UpgradeableStorage.TIER_KEY),
 			DataComponentType.<StorageTier>builder().persistent(StorageTier.CODEC).networkSynchronized(StorageTier.STREAM_CODEC).build());
 
+	public static final BlockEntityType<TableclothBlockEntity> TABLECLOTH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("tablecloth"), FabricBlockEntityTypeBuilder.create(TableclothBlockEntity::new, Dining.ALL.stream().map(Dining.Set::table).toArray(Block[]::new)).build());
+
+	public static final Block PENDANT_LAMP = Registering.block("pendant_lamp", PendantLampBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL)
+			.sound(BlockSoundSets.LANTERN)
+			.strength(1.5F)
+			.lightLevel(state -> state.getValue(PendantLampBlock.LIT) ? 15 : 0)
+			.noOcclusion()
+			.pushReaction(PushReaction.POPPED));
+
+	public static final Item PENDANT_LAMP_ITEM = Registering.item(PENDANT_LAMP,
+			(block, properties) -> new TrimItem(PendantLampBlock.TRIM, block, properties), new Item.Properties());
+
 	private static final ResourceKey<EntityType<?>> SEAT_KEY = ResourceKey.create(Registries.ENTITY_TYPE, JEHomestead.id("seat"));
 
 	public static final EntityType<SeatEntity> SEAT = Registry.register(BuiltInRegistries.ENTITY_TYPE, SEAT_KEY,
@@ -255,6 +269,7 @@ public final class ModBlocks {
 	public static void initialize() {
 		Windows.initialize();
 		Dining.initialize();
+		Curtains.initialize();
 		Tableware.initialize();
 		PLATE_ENTITY.addValidBlock(CAKE_STAND);
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);

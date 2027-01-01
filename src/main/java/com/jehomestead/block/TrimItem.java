@@ -10,16 +10,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /** Says which trim it has. */
 class TrimItem extends BlockItem {
-	TrimItem(Block block, Item.Properties properties) {
+	private final EnumProperty<Trim> property;
+
+	TrimItem(EnumProperty<Trim> property, Block block, Item.Properties properties) {
 		super(block, properties);
+		this.property = property;
 	}
 
 	@Override
 	@SuppressWarnings("deprecation")
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
-		lines.accept(Trim.of(stack).title().copy().withStyle(ChatFormatting.GRAY));
+		lines.accept(Trim.of(stack, property).title().copy().withStyle(ChatFormatting.GRAY));
 	}
 }

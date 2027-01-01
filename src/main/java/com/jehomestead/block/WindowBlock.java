@@ -45,7 +45,7 @@ public class WindowBlock extends IronBarsBlock implements PatternedGlass {
 
 	@Override
 	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-		return Trim.pick(state);
+		return Trim.pick(state, Trim.PROPERTY);
 	}
 
 	/** One with colored glass, which colors the beam of a beacon too. */

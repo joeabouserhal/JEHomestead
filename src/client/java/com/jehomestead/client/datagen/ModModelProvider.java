@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.BarStoolBlock;
 import com.jehomestead.block.BlenderBlock;
 import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.ChairBlock;
@@ -19,19 +20,24 @@ import com.jehomestead.block.Chests;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
+import com.jehomestead.block.CurtainBlock;
+import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.DisplayCaseBlock;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.TableBlock;
 import com.jehomestead.block.SinkBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.client.render.ChestTrimRenderer;
 import com.jehomestead.client.render.CountertopModel;
+import com.jehomestead.client.render.TableclothModel;
 import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
@@ -80,6 +86,7 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
 public class ModModelProvider extends FabricModelProvider {
 	private static final Identifier SINK_BASIN = JEHomestead.id("block/sink_basin");
 	private static final Identifier SINK_TAP = JEHomestead.id("block/sink_tap");
+	private static final Identifier CURTAIN_ROD = JEHomestead.id("block/curtain_rod");
 	private static final int[] STAGES = {0, 0, 1, 1, 2, 2, 2, 3};
 	/** The colors that vanilla gives its leaves in the inventory. */
 	private static final int FOLIAGE_COLOR = -12012264;
@@ -99,6 +106,7 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot PLANKS = TextureSlot.create("planks");
 	private static final TextureSlot COUNTERTOP = TextureSlot.create("top");
 	private static final TextureSlot WOOL = TextureSlot.create("wool");
+	private static final TextureSlot SHADE = TextureSlot.create("shade");
 	private static final TextureSlot PLATE = TextureSlot.create("plate");
 	private static final TextureSlot TRAY = TextureSlot.create("tray");
 	private static final TextureSlot FIRE = TextureSlot.create("fire");
@@ -137,6 +145,8 @@ public class ModModelProvider extends FabricModelProvider {
 			displayCase(generators, counter);
 		});
 		dining(generators);
+		Curtains.ALL.forEach(curtain -> curtain(generators, curtain));
+		pendantLamp(generators);
 		tableware(generators);
 		stove(generators, ModBlocks.STOVE);
 		bakersOven(generators);
@@ -348,18 +358,7 @@ public class ModModelProvider extends FabricModelProvider {
 				.forEach(stone -> parts.with(BlockModelGenerators.condition(Countertop.PROPERTY, stone), BlockModelGenerators.plainVariant(stoneTops.get(stone))));
 		Stream<Selector> joined = Countertop.stones().filter(Countertop::hasBorder).map(stone -> new Selector(
 				Optional.of(BlockModelGenerators.condition(Countertop.PROPERTY, stone).build()), new CountertopModel.Unbaked(stoneTexture(stone), block instanceof SinkBlock)));
-		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
-			@Override
-			public Block block() {
-				return block;
-			}
-
-			@Override
-			public BlockStateModelDispatcher create() {
-				return new BlockStateModelDispatcher(Optional.empty(), Optional.of(new BlockStateModelDispatcher.MultiPartDefinition(
-						Stream.concat(parts.create().multiPart().orElseThrow().selectors().stream(), joined).toList())));
-			}
-		});
+		generators.blockStateOutput.accept(withOwn(block, parts, joined));
 		ItemModel.Unbaked itemTop = ItemModelUtils.selectBlockItemProperty(Countertop.PROPERTY, tinted(top),
 				Countertop.stones().collect(Collectors.toMap(Function.identity(), stone -> tinted(stoneTops.get(stone)), (a, b) -> a, TreeMap::new)));
 		generators.itemModelOutput.accept(block.asItem(), ItemModelUtils.composite(
@@ -369,6 +368,7 @@ public class ModModelProvider extends FabricModelProvider {
 	/** The shapes are made in Blockbench: tools/furniture. These use vanilla's own textures too. */
 	private static void dining(BlockModelGenerators generators) {
 		Map<Cushion, Function<String, Identifier>> cushions = new EnumMap<>(Cushion.class);
+		Map<Cushion, Identifier> stoolCushions = new EnumMap<>(Cushion.class);
 
 		for (Cushion cushion : Cushion.values()) {
 			if (cushion != Cushion.NONE) {
@@ -376,6 +376,7 @@ public class ModModelProvider extends FabricModelProvider {
 				Map<String, Identifier> models = Stream.of("cushion", "cushion_left", "cushion_right", "cushion_middle").collect(Collectors.toMap(Function.identity(),
 						name -> template(name, WOOL).create(JEHomestead.id("block/" + cushion.getSerializedName() + "_" + name), textures, generators.modelOutput)));
 				cushions.put(cushion, models::get);
+				stoolCushions.put(cushion, template("stool_cushion", WOOL).create(JEHomestead.id("block/" + cushion.getSerializedName() + "_stool_cushion"), textures, generators.modelOutput));
 			}
 		}
 
@@ -383,6 +384,7 @@ public class ModModelProvider extends FabricModelProvider {
 			Function<String, Identifier> models = models(generators, set.counter());
 			table(generators, set.table(), models);
 			chair(generators, set.chair(), models, cushions);
+			stool(generators, set.stool(), models.apply("bar_stool"), stoolCushions);
 		}
 	}
 
@@ -412,6 +414,22 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 	}
 
+	/** Adds models of the mod's own types to those of a block. */
+	private static BlockModelDefinitionGenerator withOwn(Block block, MultiPartGenerator parts, Stream<Selector> own) {
+		return new BlockModelDefinitionGenerator() {
+			@Override
+			public Block block() {
+				return block;
+			}
+
+			@Override
+			public BlockStateModelDispatcher create() {
+				return new BlockStateModelDispatcher(Optional.empty(), Optional.of(new BlockStateModelDispatcher.MultiPartDefinition(
+						Stream.concat(parts.create().multiPart().orElseThrow().selectors().stream(), own).toList())));
+			}
+		};
+	}
+
 	/** Legs at the outer corners, and boards under the outer edges, which go on where the table does. */
 	private static void table(BlockModelGenerators generators, Block table, Function<String, Identifier> models) {
 		MultiPartGenerator parts = MultiPartGenerator.multiPart(table).with(BlockModelGenerators.plainVariant(models.apply("table_top")));
@@ -432,7 +450,8 @@ public class ModModelProvider extends FabricModelProvider {
 					.with(BlockModelGenerators.condition(here, false).term(next, true), turned(apronRight, side));
 		}
 
-		generators.blockStateOutput.accept(parts);
+		generators.blockStateOutput.accept(withOwn(table, parts, Stream.of(new Selector(
+				Optional.of(BlockModelGenerators.condition(TableBlock.CLOTH, true).build()), new TableclothModel.Unbaked()))));
 		generators.registerSimpleItemModel(table, models.apply("table"));
 	}
 
@@ -463,6 +482,65 @@ public class ModModelProvider extends FabricModelProvider {
 
 		generators.blockStateOutput.accept(parts);
 		generators.registerSimpleItemModel(chair, models.apply("chair"));
+	}
+
+	private static void stool(BlockModelGenerators generators, Block stool, Identifier model, Map<Cushion, Identifier> cushions) {
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(stool);
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			parts.with(BlockModelGenerators.condition(BarStoolBlock.FACING, facing), turned(model, facing));
+		}
+
+		cushions.forEach((cushion, shape) -> parts.with(BlockModelGenerators.condition(BarStoolBlock.CUSHION, cushion), BlockModelGenerators.plainVariant(shape)));
+		generators.blockStateOutput.accept(parts);
+		generators.registerSimpleItemModel(stool, model);
+	}
+
+	/** Cloth with folds, or what is gathered at the ends, and a rod where nothing hangs above. */
+	private static void curtain(BlockModelGenerators generators, Curtains.Curtain curtain) {
+		TextureMapping textures = new TextureMapping().put(WOOL, TextureMapping.getBlockTexture(Block.byItem(curtain.wool())));
+		Function<String, Identifier> cloth = suffix -> template("curtain" + suffix, WOOL).createWithSuffix(curtain.block(), suffix, textures, generators.modelOutput);
+		Map<BooleanProperty, String> ends = Map.of(CurtainBlock.LEFT, "_left", CurtainBlock.RIGHT, "_right");
+		Map<Boolean, Identifier> closed = Map.of(false, cloth.apply(""), true, cloth.apply("_below"));
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(curtain.block());
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			parts.with(BlockModelGenerators.condition(CurtainBlock.FACING, facing).term(CurtainBlock.ABOVE, false), turned(CURTAIN_ROD, facing));
+			closed.forEach((above, model) -> parts.with(BlockModelGenerators.condition(CurtainBlock.FACING, facing).term(CurtainBlock.OPEN, false)
+					.term(CurtainBlock.ABOVE, above), turned(model, facing)));
+		}
+
+		for (BooleanProperty side : List.of(CurtainBlock.LEFT, CurtainBlock.RIGHT)) {
+			Map<Boolean, Identifier> open = Map.of(false, cloth.apply("_open" + ends.get(side)), true, cloth.apply("_open_below" + ends.get(side)));
+
+			for (Direction facing : Direction.Plane.HORIZONTAL) {
+				parts.with(BlockModelGenerators.condition(CurtainBlock.FACING, facing).term(CurtainBlock.ABOVE, false).term(side, false),
+						turned(CURTAIN_ROD.withSuffix(ends.get(side)), facing));
+				open.forEach((above, model) -> parts.with(BlockModelGenerators.condition(CurtainBlock.FACING, facing).term(CurtainBlock.OPEN, true)
+						.term(CurtainBlock.ABOVE, above).term(side, false), turned(model, facing)));
+			}
+		}
+
+		generators.blockStateOutput.accept(parts);
+		generators.itemModelOutput.accept(curtain.block().asItem(), tinted(cloth.apply("_item")));
+	}
+
+	/** While it is lit, its bulb and the inside of its shade glow. */
+	private static void pendantLamp(BlockModelGenerators generators) {
+		Map<Trim, Map<Boolean, Identifier>> models = new EnumMap<>(Trim.class);
+
+		for (Trim trim : Trim.values()) {
+			TextureMapping textures = new TextureMapping().put(SHADE, TextureMapping.getBlockTexture(ModBlocks.PENDANT_LAMP, "_" + trim.id()));
+			models.put(trim, Map.of(
+					false, template("pendant_lamp", SHADE).createWithSuffix(ModBlocks.PENDANT_LAMP, "_" + trim.id(), textures, generators.modelOutput),
+					true, template("pendant_lamp_on", SHADE).createWithSuffix(ModBlocks.PENDANT_LAMP, "_" + trim.id() + "_on", textures, generators.modelOutput)));
+		}
+
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.PENDANT_LAMP)
+				.with(PropertyDispatch.initial(PendantLampBlock.TRIM, PendantLampBlock.LIT).generate((trim, lit) -> BlockModelGenerators.plainVariant(models.get(trim).get(lit)))));
+		generators.itemModelOutput.accept(ModBlocks.PENDANT_LAMP_ITEM, ItemModelUtils.selectBlockItemProperty(PendantLampBlock.TRIM,
+				ItemModelUtils.plainModel(models.get(Trim.BLACK).get(true)), Arrays.stream(Trim.values()).filter(trim -> trim != Trim.BLACK)
+						.collect(Collectors.toMap(Function.identity(), trim -> ItemModelUtils.plainModel(models.get(trim).get(true)), (a, b) -> a, TreeMap::new))));
 	}
 
 	/** The front of an inward bend is hidden, so it needs no body of its own. */

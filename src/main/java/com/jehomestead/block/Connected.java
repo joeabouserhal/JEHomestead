@@ -2,6 +2,7 @@ package com.jehomestead.block;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import java.util.function.BiPredicate;
@@ -19,13 +20,17 @@ final class Connected {
 	}
 
 	static Set<BlockPos> find(BlockGetter level, BlockPos start, BiPredicate<BlockState, BlockState> joins) {
+		return find(level, start, List.of(Direction.values()), joins);
+	}
+
+	static Set<BlockPos> find(BlockGetter level, BlockPos start, List<Direction> directions, BiPredicate<BlockState, BlockState> joins) {
 		Set<BlockPos> found = new HashSet<>(Set.of(start));
 		Queue<BlockPos> next = new ArrayDeque<>(found);
 
 		while (!next.isEmpty()) {
 			BlockPos pos = next.remove();
 
-			for (Direction direction : Direction.values()) {
+			for (Direction direction : directions) {
 				BlockPos neighbor = pos.relative(direction);
 
 				if (found.size() < MAX && !found.contains(neighbor) && joins.test(level.getBlockState(pos), level.getBlockState(neighbor))) {

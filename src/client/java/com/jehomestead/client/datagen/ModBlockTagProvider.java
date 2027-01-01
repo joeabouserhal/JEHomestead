@@ -40,7 +40,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 			builder(BlockTags.GUARDED_BY_PIGLINS).add(key(cabinet));
 		});
 		builder(BlockTags.GUARDED_BY_PIGLINS).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
-		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER)).add(key(ModBlocks.STOVE)).add(key(ModBlocks.BAKERS_OVEN)).add(key(ModBlocks.COOKING_STATION)).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
+		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(key(ModBlocks.BLENDER)).add(key(ModBlocks.PENDANT_LAMP)).add(key(ModBlocks.STOVE)).add(key(ModBlocks.BAKERS_OVEN)).add(key(ModBlocks.COOKING_STATION)).add(key(ModBlocks.FRIDGE)).add(key(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> {
 			builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
 			builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));

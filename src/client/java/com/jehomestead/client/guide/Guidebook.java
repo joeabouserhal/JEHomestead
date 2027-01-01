@@ -205,9 +205,10 @@ public final class Guidebook {
 		List<Furniture.Piece> counters = pieces.stream().filter(Furniture.Piece::hasTops).toList();
 		pieces.addAll(pieces.indexOf(counters.getLast()) + 1, counters.getFirst().withStoneTop().toList());
 		namedRows(pieces, piece -> Component.translatable(piece.translationKey()), (page, y, piece) -> {
-			for (int i = 0; i < piece.makes().getFirst().costs().size(); i++) {
-				int cost = i;
-				page.slot(piece.makes().stream().flatMap(make -> make.costs().get(cost).stacks().stream()).toList(), i * GuidebookPage.SLOT, y);
+			List<List<ItemStack>> costs = piece.costSlots();
+
+			for (int i = 0; i < costs.size(); i++) {
+				page.slot(costs.get(i), i * GuidebookPage.SLOT, y);
 			}
 
 			page.arrow(58, y + 4);
@@ -220,8 +221,8 @@ public final class Guidebook {
 		int below = paragraph(page, Component.translatable(KEY + "sinks"), 2 * ROW);
 		paragraph(page, Component.translatable(KEY + "stove"), below + 5);
 		page = newPage();
-		paragraph(page, Component.translatable(KEY + "tableware"), 0);
-		paragraph(page, Component.translatable(KEY + "cushions"), 2 * ROW);
+		int next = paragraph(page, Component.translatable(KEY + "cushions"), paragraph(page, Component.translatable(KEY + "tableware"), 0) + 5);
+		paragraph(page, Component.translatable(KEY + "curtains"), next + 5);
 	}
 
 	/** How to upgrade, and how much each chest holds. */

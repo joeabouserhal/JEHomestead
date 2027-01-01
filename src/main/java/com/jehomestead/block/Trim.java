@@ -14,7 +14,7 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-/** What the frame around windows and glass blocks is made of, and the lead between their pieces of glass. */
+/** What the frame around windows and glass blocks is made of, the lead between their pieces of glass, and the shade of pendant lamps. */
 public enum Trim implements StringRepresentable {
 	BLACK("false", null, Items.DYE.black()),
 	WHITE("true", null, Items.DYE.white()),
@@ -42,21 +42,29 @@ public enum Trim implements StringRepresentable {
 
 	/** The trim of a window in an inventory. Black for anything else. */
 	public static Trim of(ItemStack stack) {
-		Trim trim = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(PROPERTY);
+		return of(stack, PROPERTY);
+	}
+
+	public static Trim of(ItemStack stack, EnumProperty<Trim> property) {
+		Trim trim = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(property);
 		return trim == null ? BLACK : trim;
 	}
 
 	/** Gives a window in an inventory this trim. Placing it keeps the trim, as vanilla does with any state in an item. */
 	public ItemStack on(ItemStack stack) {
+		return on(stack, PROPERTY);
+	}
+
+	public ItemStack on(ItemStack stack, EnumProperty<Trim> property) {
 		if (this != BLACK) {
-			stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(PROPERTY, this));
+			stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(property, this));
 		}
 
 		return stack;
 	}
 
-	static ItemStack pick(BlockState state) {
-		return state.getValue(PROPERTY).on(new ItemStack(state.getBlock()));
+	static ItemStack pick(BlockState state, EnumProperty<Trim> property) {
+		return state.getValue(property).on(new ItemStack(state.getBlock()), property);
 	}
 
 	/** The trim that using this item on a placed window gives it. */

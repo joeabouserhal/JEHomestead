@@ -9,6 +9,8 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.FurnitureWorkbenchMenu;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PendantLampBlock;
+import com.jehomestead.block.Trim;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
@@ -53,6 +55,7 @@ public class FurnitureWorkbenchGameTests {
 				menu.clickMenuButton(player, STYLES + (stone ? (choice - wooden.size()) % STONES + 1 : inEveryWood ? 0 : choice));
 				Furniture.Make make = makes.get(choice);
 				helper.assertTrue(stone == (make.top() != Countertop.WOOD) && Countertop.of(make.result()) == make.top(), "top of " + make);
+				helper.assertValueEqual(Trim.of(make.result(), PendantLampBlock.TRIM), make.trim(), "trim of " + make);
 				helper.assertTrue(menu.getMake() == make, "the chosen piece should be " + make);
 
 				// The last of all choices, so ice instead of a snow block.
@@ -73,7 +76,7 @@ public class FurnitureWorkbenchGameTests {
 			}
 		}
 
-		helper.assertValueEqual(made, 8 * 13 + 6 + 4 * 13 * 13 + 16 + 15 + 4 + 2 * 13, "pieces in all woods, counters with all stones, and all tableware");
+		helper.assertValueEqual(made, 9 * 13 + 6 + 4 * 13 * 13 + 16 + 5 + 16 + 15 + 4 + 2 * 13, "pieces in all woods, counters with all stones, and all tableware");
 		player.discard();
 		helper.succeed();
 	}
@@ -97,7 +100,7 @@ public class FurnitureWorkbenchGameTests {
 		helper.assertValueEqual(inventory.countItem(Dining.ALL.get(2).table().asItem()), 5, "tables from one shift-click");
 		helper.assertValueEqual(inventory.countItem(birch), 2, "planks left");
 		helper.assertTrue(result(menu).isEmpty(), "too few planks are left for a table");
-		menu.clickMenuButton(player, PIECES + 1);
+		menu.clickMenuButton(player, button("chair"));
 		helper.assertTrue(result(menu).is(Dining.ALL.get(2).chair().asItem()), "a chair from the last planks, not " + result(menu));
 		// Gone in the meantime, for example thrown away.
 		inventory.clearContent();
@@ -107,7 +110,7 @@ public class FurnitureWorkbenchGameTests {
 		// Four counters with room for only two: the others are thrown out and not lost.
 		Item counter = Counters.ALL.getFirst().plain().asItem();
 		menu.clickMenuButton(player, 0);
-		menu.clickMenuButton(player, PIECES + 2);
+		menu.clickMenuButton(player, button("counter"));
 
 		for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
 			inventory.setItem(slot, new ItemStack(Items.DIRT, 64));
@@ -134,7 +137,7 @@ public class FurnitureWorkbenchGameTests {
 		player.setGameMode(GameType.CREATIVE);
 		Inventory inventory = player.getInventory();
 		FurnitureWorkbenchMenu menu = menu(helper, player);
-		menu.clickMenuButton(player, PIECES + 3);
+		menu.clickMenuButton(player, button("counter_with_drawers"));
 		menu.clickMenuButton(player, STYLES + Countertop.GRANITE.ordinal());
 		menu.clicked(RESULT, 0, ContainerInput.QUICK_MOVE, player);
 		Item drawers = Counters.ALL.getFirst().drawers().asItem();
@@ -145,6 +148,10 @@ public class FurnitureWorkbenchGameTests {
 		menu.setCarried(ItemStack.EMPTY);
 		player.discard();
 		helper.succeed();
+	}
+
+	private static int button(String piece) {
+		return PIECES + Furniture.PIECES.indexOf(Furniture.PIECES.stream().filter(other -> other.name().equals(piece)).findFirst().orElseThrow());
 	}
 
 	private static ServerPlayer player(GameTestHelper helper) {

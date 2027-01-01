@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "block_state_property": "trim",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/pendant_lamp_white_on"
+        },
+        "when": "true"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/pendant_lamp_gold_on"
+        },
+        "when": "gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/pendant_lamp_copper_on"
+        },
+        "when": "copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "jehomestead:block/pendant_lamp_oxidized_copper_on"
+        },
+        "when": "oxidized_copper"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "jehomestead:block/pendant_lamp_black_on"
+    },
+    "property": "minecraft:block_state"
+  }
+}

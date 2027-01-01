@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_curtain_open_right",
+  "textures": {
+    "wool": "minecraft:block/brown_wool"
+  }
+}

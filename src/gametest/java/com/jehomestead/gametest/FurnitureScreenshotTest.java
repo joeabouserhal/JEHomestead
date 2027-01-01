@@ -326,8 +326,8 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 
 		List<Item> all = BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(JEHomestead.MOD_ID)).toList();
 
-		// One counter comes with every stone too, and a clear window and glass block of each design with the other trims.
-		int trimmed = WindowDesign.values().length * Windows.Shape.values().length * (Trim.values().length - 1);
+		// One counter comes with every stone too, and a lamp and a clear window and glass block of each design with the other trims.
+		int trimmed = (1 + WindowDesign.values().length * Windows.Shape.values().length) * (Trim.values().length - 1);
 
 		if (shown.size() != all.size() + Countertop.stones().count() + trimmed || !shown.containsAll(all)) {
 			throw new AssertionError("The creative menus show " + shown.size() + " of " + all.size() + " items");

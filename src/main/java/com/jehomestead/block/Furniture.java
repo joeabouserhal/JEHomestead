@@ -20,15 +20,14 @@ import net.minecraft.world.level.block.Block;
 public final class Furniture {
 	private static final List<Piece> DINING = List.of(
 			wooden("table", (counter, set) -> new Make(set.table(), 1, List.of(cost(3, counter.planks())))),
-			wooden("chair", (counter, set) -> new Make(set.chair(), 1, List.of(cost(2, counter.planks())))));
+			wooden("chair", (counter, set) -> new Make(set.chair(), 1, List.of(cost(2, counter.planks())))),
+			wooden("bar_stool", (counter, set) -> new Make(set.stool(), 1, List.of(cost(1, counter.planks()), cost(2, Items.STICK)))));
 	private static final List<Piece> KITCHEN = List.of(
 			counter("counter", 2, 2, counter -> new Make(counter.plain(), 4, List.of(cost(4, counter.planks())))),
 			counter("counter_with_drawers", 0, 1, counter -> new Make(counter.drawers(), 1, List.of(cost(4, counter.planks()), cost(1, Items.CHEST)))),
 			counter("counter_with_doors", 0, 1, counter -> new Make(counter.doors(), 1,
 					List.of(cost(4, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
 			counter("sink", 0, 1, counter -> new Make(counter.sink(), 1, List.of(cost(4, counter.planks()), cost(3, Items.IRON_INGOT)))),
-			wooden("wall_cabinet", (counter, set) -> new Make(counter.wallCabinet(), 1,
-					List.of(cost(3, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
 			new Piece("stove", List.of(new Make(ModBlocks.STOVE_ITEM, 1, List.of(cost(6, Items.IRON_INGOT), cost(1, Items.SMOKER))))),
 			new Piece("fridge", List.of(new Make(ModBlocks.FRIDGE_ITEM, 1,
 					List.of(cost(6, Items.IRON_INGOT), cost(2, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
@@ -46,13 +45,24 @@ public final class Furniture {
 					List.of(cost(1, Tableware.STONEWARE.indexOf(plate) < 2 ? Items.TERRACOTTA : Items.POLISHED_DEEPSLATE)))).toList()),
 			tableware("wooden_plate", wooden -> new Make(wooden.plate(), 2, List.of(cost(1, wooden.counter().planks())))),
 			tableware("tray", wooden -> new Make(wooden.tray(), 1, List.of(cost(1, wooden.counter().planks())))));
+	private static final List<Piece> WALLS = List.of(
+			wooden("wall_cabinet", (counter, set) -> new Make(counter.wallCabinet(), 1,
+					List.of(cost(3, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
+			new Piece("curtain", Curtains.ALL.stream().map(curtain -> new Make(curtain.block(), 2, List.of(cost(1, curtain.wool()), cost(1, Items.STICK)))).toList()),
+			new Piece("pendant_lamp", List.of(
+					lamp(Trim.BLACK, Items.IRON_INGOT, cost(1, Items.DYE.black())),
+					lamp(Trim.WHITE, Items.IRON_INGOT, cost(1, Items.DYE.white())),
+					lamp(Trim.GOLD, Items.GOLD_INGOT),
+					lamp(Trim.COPPER, Items.COPPER_INGOT),
+					lamp(Trim.OXIDIZED_COPPER, Items.COPPER_INGOT))));
 	/** Each group has its own tab on the workbench. */
 	public static final Map<String, List<Piece>> GROUPS = new LinkedHashMap<>();
-	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, BAKERY, TABLEWARE).flatMap(List::stream).toList();
+	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, WALLS, BAKERY, TABLEWARE).flatMap(List::stream).toList();
 
 	static {
 		GROUPS.put("dining", DINING);
 		GROUPS.put("kitchen", KITCHEN);
+		GROUPS.put("walls", WALLS);
 		GROUPS.put("bakery", BAKERY);
 		GROUPS.put("tableware", TABLEWARE);
 	}
@@ -82,6 +92,13 @@ public final class Furniture {
 			return makes.get(wooden ? wood : shown);
 		}
 
+		/** What each slot of its recipe shows, for all makes in turn. Nothing where one needs less than the others. */
+		public List<List<ItemStack>> costSlots() {
+			int slots = makes.stream().mapToInt(make -> make.costs().size()).max().orElse(0);
+			return IntStream.range(0, slots).mapToObj(slot -> makes.stream()
+					.flatMap(make -> slot < make.costs().size() ? make.costs().get(slot).stacks().stream() : Stream.of(ItemStack.EMPTY)).toList()).toList();
+		}
+
 		/** The same counter with a stone top, or nothing for other furniture. */
 		public Stream<Piece> withStoneTop() {
 			return hasTops() ? Stream.of(new Piece(name + "_with_stone_top", true, stoneTops, List.of())) : Stream.empty();
@@ -96,18 +113,23 @@ public final class Furniture {
 		}
 	}
 
-	/** One piece in one wood. */
-	public record Make(ItemLike item, int count, Countertop top, List<Cost> costs) {
+	/**
+	 * One piece in one wood.
+	 *
+	 * @param top  only for counters
+	 * @param trim only for lamps
+	 */
+	public record Make(ItemLike item, int count, Countertop top, Trim trim, List<Cost> costs) {
 		Make(ItemLike item, int count, List<Cost> costs) {
-			this(item, count, Countertop.WOOD, costs);
+			this(item, count, Countertop.WOOD, Trim.BLACK, costs);
 		}
 
 		private Make with(Countertop top, Cost cost) {
-			return new Make(item, count, top, Stream.concat(costs.stream(), Stream.of(cost)).toList());
+			return new Make(item, count, top, trim, Stream.concat(costs.stream(), Stream.of(cost)).toList());
 		}
 
 		public ItemStack result() {
-			return top.on(new ItemStack(item, count));
+			return trim.on(top.on(new ItemStack(item, count)), PendantLampBlock.TRIM);
 		}
 
 		/** Free in creative mode. */
@@ -144,6 +166,10 @@ public final class Furniture {
 	}
 
 	private Furniture() {
+	}
+
+	private static Make lamp(Trim trim, Item ingot, Cost... dye) {
+		return new Make(ModBlocks.PENDANT_LAMP_ITEM, 1, Countertop.WOOD, trim, Stream.concat(Stream.of(cost(1, ingot), cost(1, Items.TORCH)), Stream.of(dye)).toList());
 	}
 
 	private static Piece wooden(String name, BiFunction<Counters.Counter, Dining.Set, Make> make) {

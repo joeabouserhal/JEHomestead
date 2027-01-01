@@ -80,13 +80,14 @@ public class JeiPages implements IModPlugin {
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
 		Counters.blocks().forEach(counter -> registration.registerFromDataComponentTypes(counter.asItem(), DataComponents.BLOCK_STATE));
 		Windows.ALL.forEach(window -> registration.registerFromDataComponentTypes(window.block().asItem(), DataComponents.BLOCK_STATE));
+		registration.registerFromDataComponentTypes(ModBlocks.PENDANT_LAMP_ITEM, DataComponents.BLOCK_STATE);
 	}
 
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
 		registration.addRecipeCategories(new CuttingPage(helper), new BlendingPage(helper), new BatchPage(helper, BAKING, BatchRecipe.Kind.BAKING, ModBlocks.BAKERS_OVEN_ITEM),
-				new BatchPage(helper, COOKING, BatchRecipe.Kind.COOKING, ModBlocks.COOKING_STATION_ITEM), new GlassCuttingPage(helper), new FurniturePage(helper));
+				new BatchPage(helper, COOKING, BatchRecipe.Kind.COOKING, ModBlocks.COOKING_STATION_ITEM), new GlassCuttingPage(helper), new FurniturePage(helper, registration.getJeiHelpers().getIngredientManager()));
 	}
 
 	@Override

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:pendant_lamp",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:pendant_lamp",
+        "state": {
+          "trim": "false"
+        }
+      }
+    },
+    "properties": [
+      "trim"
+    ]
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jehomestead:pendant_lamp"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

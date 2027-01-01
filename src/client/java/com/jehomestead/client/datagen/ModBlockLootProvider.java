@@ -3,14 +3,16 @@ package com.jehomestead.client.datagen;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
-import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
+import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PendantLampBlock;
+import com.jehomestead.block.SeatBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
@@ -30,6 +32,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -65,12 +68,15 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.COOKING_STATION);
 		Dining.ALL.forEach(set -> {
 			dropSelf(set.table());
-			add(set.chair(), chair(set.chair()));
+			add(set.chair(), seat(set.chair()));
+			add(set.stool(), seat(set.stool()));
 		});
 		Counters.ALL.stream().flatMap(counter -> Stream.of(counter.plain(), counter.sink())).forEach(counter -> add(counter, createSingleItemTable(counter).apply(top(counter))));
 		Counters.wallCabinets().forEach(cabinet -> add(cabinet, storage(cabinet)));
 		Counters.storageBlocks().forEach(counter -> add(counter, storage(counter).apply(top(counter))));
-		Windows.ALL.forEach(window -> add(window.block(), createSingleItemTable(window.block()).apply(trim(window.block()))));
+		Windows.ALL.forEach(window -> add(window.block(), createSingleItemTable(window.block()).apply(trim(window.block(), Trim.PROPERTY))));
+		add(ModBlocks.PENDANT_LAMP, createSingleItemTable(ModBlocks.PENDANT_LAMP).apply(trim(ModBlocks.PENDANT_LAMP, PendantLampBlock.TRIM)));
+		Curtains.blocks().forEach(this::dropSelf);
 		add(ModBlocks.FREEZER, storage(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
 		// Only the lower half drops it.
@@ -105,24 +111,24 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 				StatePropertiesPredicate.Builder.properties().hasProperty(Countertop.PROPERTY, Countertop.WOOD)).invert());
 	}
 
-	/** Keeps the trim. Black windows stay the same as new ones, so that they stack. */
-	private LootItemConditionalFunction.Builder<?> trim(Block window) {
-		return CopyBlockState.copyState(window).copy(Trim.PROPERTY).when(MatchBlock.blockMatches(blocks, window,
-				StatePropertiesPredicate.Builder.properties().hasProperty(Trim.PROPERTY, Trim.BLACK)).invert());
+	/** Keeps the trim. Black ones stay the same as new ones, so that they stack. */
+	private LootItemConditionalFunction.Builder<?> trim(Block block, EnumProperty<Trim> property) {
+		return CopyBlockState.copyState(block).copy(property).when(MatchBlock.blockMatches(blocks, block,
+				StatePropertiesPredicate.Builder.properties().hasProperty(property, Trim.BLACK)).invert());
 	}
 
 	/** Drops the wool of its cushion too. */
-	private LootTable.Builder chair(Block chair) {
+	private LootTable.Builder seat(Block seat) {
 		LootPool.Builder wool = LootPool.lootPool();
 
 		for (Cushion cushion : Cushion.values()) {
 			if (cushion != Cushion.NONE) {
-				wool.add(LootItem.lootTableItem(cushion.wool()).when(MatchBlock.blockMatches(blocks, chair,
-						StatePropertiesPredicate.Builder.properties().hasProperty(ChairBlock.CUSHION, cushion))));
+				wool.add(LootItem.lootTableItem(cushion.wool()).when(MatchBlock.blockMatches(blocks, seat,
+						StatePropertiesPredicate.Builder.properties().hasProperty(SeatBlock.CUSHION, cushion))));
 			}
 		}
 
-		return createSingleItemTable(chair).withPool(applyExplosionCondition(chair, wool));
+		return createSingleItemTable(seat).withPool(applyExplosionCondition(seat, wool));
 	}
 
 	/** Gives the vegetable and, like vanilla's wheat, more seeds with Fortune. */

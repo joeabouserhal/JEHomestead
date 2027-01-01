@@ -136,7 +136,7 @@ final class GuidebookScreenshots {
 		context.runOnClient(minecraft -> Furniture.PIECES.stream().flatMap(piece -> piece.makes().stream()).forEach(make ->
 				check(book(minecraft).book().pageOf(make.item().asItem()) > 0, make + " has no page")));
 
-		for (Item item : List.of(Dining.ALL.getFirst().table().asItem(), Counters.ALL.getFirst().sink().asItem(), Tableware.WOODEN.getFirst().tray().asItem(), ModBlocks.FRIDGE_ITEM, ModBlocks.FURNITURE_WORKBENCH_ITEM)) {
+		for (Item item : List.of(Dining.ALL.getFirst().table().asItem(), Counters.ALL.getFirst().sink().asItem(), ModBlocks.PENDANT_LAMP_ITEM, Tableware.WOODEN.getFirst().tray().asItem(), ModBlocks.FRIDGE_ITEM, ModBlocks.FURNITURE_WORKBENCH_ITEM)) {
 			show(context, book -> book.book().pageOf(item));
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.ITEM.getKey(item).getPath());
 		}

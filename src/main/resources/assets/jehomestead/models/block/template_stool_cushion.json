@@ -1,0 +1,68 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "#wool"
+	},
+	"elements": [
+		{
+			"name": "cushion",
+			"from": [
+				4,
+				12,
+				4
+			],
+			"to": [
+				12,
+				13.5,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						2.5,
+						12,
+						4
+					],
+					"texture": "#wool"
+				},
+				"south": {
+					"uv": [
+						4,
+						2.5,
+						12,
+						4
+					],
+					"texture": "#wool"
+				},
+				"east": {
+					"uv": [
+						4,
+						2.5,
+						12,
+						4
+					],
+					"texture": "#wool"
+				},
+				"west": {
+					"uv": [
+						4,
+						2.5,
+						12,
+						4
+					],
+					"texture": "#wool"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#wool"
+				}
+			}
+		}
+	]
+}

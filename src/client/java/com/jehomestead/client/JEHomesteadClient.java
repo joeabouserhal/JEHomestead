@@ -10,6 +10,7 @@ import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.CookingStationMenu;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.Curtains;
 import com.jehomestead.block.DisplayBlockEntity;
 import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.FurnitureWorkbenchMenu;
@@ -38,6 +39,7 @@ import com.jehomestead.client.render.BakersOvenRenderState;
 import com.jehomestead.client.render.BakersOvenRenderer;
 import com.jehomestead.client.render.StoveRenderState;
 import com.jehomestead.client.render.StoveRenderer;
+import com.jehomestead.client.render.TableclothModel;
 import com.jehomestead.client.render.TierChestRenderer;
 import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
@@ -77,7 +79,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 	private static final MenuScreens.ScreenConstructor<GlassCutterMenu, GlassCutterScreen> GLASS_CUTTER_SCREEN = GlassCutterScreen::new;
 	private static final MenuScreens.ScreenConstructor<FurnitureWorkbenchMenu, FurnitureWorkbenchScreen> FURNITURE_WORKBENCH_SCREEN = FurnitureWorkbenchScreen::new;
 	private static final MenuScreens.ScreenConstructor<StorageMenu, StorageScreen> STORAGE_SCREEN = StorageScreen::new;
-	/** The colors that the counters' models are tinted with: none, in the shade, and in a gap. */
+	/** The colors that the models of counters and curtains are tinted with: none, in the shade, and in a gap. */
 	public static final int[] COUNTER_SHADES = {0xFFFFFFFF, 0xFFB4B4B4, 0xFF6A6A6A};
 
 	@Override
@@ -110,9 +112,10 @@ public class JEHomesteadClient implements ClientModInitializer {
 		EntityRendererProvider<SeatEntity> seat = NoopRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
-		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases()).flatMap(Function.identity()).toArray(Block[]::new));
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases(), Curtains.blocks()).flatMap(Function.identity()).toArray(Block[]::new));
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
+		CustomUnbakedBlockStateModel.register(TableclothModel.Unbaked.ID, TableclothModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
 		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, JEHomestead.id("window"), WindowItemModel.Unbaked.CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
