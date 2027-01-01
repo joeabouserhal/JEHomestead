@@ -2253,13 +2253,12 @@ def lahm_bi_ajin(m):
 
 @food("jehomestead", "sambousek")
 def sambousek(m):
-    """Two half moons with a pressed edge."""
-    for x, z, yaw in ((-0.5, -2.1, 10), (0.5, 2.1, -6)):
+    """Two half moons, with the round edge pressed together."""
+    for x, z, yaw in ((0.5, -2, -12), (-0.5, 2.3, 6)):
         with m.at(x, 0, z, yaw=yaw):
-            m.layer("..pppp.. .pppppp. pppppppp pppppppp", {"p": "fried_pastry"}, 0.8, cell=0.95)
-            m.layer(".pppp. pppppp pppppp", {"p": "fried_pastry"}, 0.9, 0.8, z=0.2, cell=0.95)
-            for n in range(7):
-                m.box("pastry_lid", 0.7, 0.5, 0.7, n * 1.08 - 3.24, 0.1, 2)
+            m.layer("....eeee.... ..eeeeeeee.. .eeeeeeeeee. .eeeeeeeeee. eeeeeeeeeeee eeeeeeeeeeee", {"e": "pastry_lid"}, 0.5, cell=0.7)
+            m.layer("...ffff... .ffffffff. .ffffffff. ffffffffff ffffffffff", {"f": "fried_pastry"}, 0.95, 0.1, z=0.3, cell=0.7)
+            m.layer("..ffff.. .ffffff. ffffffff ffffffff", {"f": "fried_pastry"}, 0.4, 1.05, z=0.55, cell=0.7)
 
 
 @food("jehomestead", "rakakat")
@@ -2271,14 +2270,22 @@ def rakakat(m):
             m.box("pastry_lid", 0.5, 0.05, 1.5, 1.2, 1.5, yaw=14)
 
 
+def ball(m, surface, size, height):
+    """Rounded at the top and the bottom."""
+    disc(m, surface, size * 0.72, height)
+    disc(m, surface, size, height * 0.56, height * 0.22)
+
+
 def falafel_balls(m, skin, inside=None):
     """Three balls. One is cut open to show the herbs inside."""
-    for x, z, yaw in ((-1.9, 0.9, 20), (1.9, 1.3, 45), (0.2, -2, 10)):
+    for x, z, yaw in ((-1.9, 0.9, 20), (1.9, 1.3, 45), (0.2, -2.1, 10)):
         with m.at(x, 0, z, yaw=yaw):
-            half = inside and x > 1
-            m.box(skin, 2.5, 0.5, 2.5)
-            m.box(skin, 3.3, 1.3 if half else 2, 3.3, y=0.5)
-            m.box(inside if half else skin, 2.7 if half else 2.4, 0.08 if half else 0.5, 2.7 if half else 2.4, y=1.8 if half else 2.5)
+            if inside and x > 1:
+                disc(m, skin, 2.6, 0.5)
+                disc(m, skin, 3.6, 1.3, 0.5)
+                disc(m, inside, 2.9, 0.1, 1.8)
+            else:
+                ball(m, skin, 3.6, 3)
 
 
 @food("jehomestead", "raw_falafel")
@@ -2292,18 +2299,19 @@ def falafel(m):
 
 
 def wrap(m, meat, *vegetables):
-    """Rolled in pita, which is still open at one end so that the filling shows."""
-    with m.at(yaw=28, x=-0.3):
-        m.box("pita", 5.4, 3, 2.4, -2)
-        m.box("pita", 5.4, 2.2, 3.3, -2, 0.4)
-        m.box("pita", 0.9, 1.8, 1.9, -5, 0.5)
-        m.box("pita", 3.8, 0.5, 3.4, 2.4)
-        m.box("pita_browned", 1, 0.05, 1.2, -3.4, 3, 0.2, yaw=12)
-        m.box("pita_browned", 1.2, 0.05, 0.9, -1, 3, -0.3, yaw=-15)
-        for x, y, z, yaw in ((1.5, 0.5, -0.5, 12), (3, 0.5, 0.6, -14), (1.8, 1.4, 0.5, 30)):
-            m.box(meat, 1.7, 1.3, 1.6, x, y, z, yaw=yaw)
-        for i, (x, y, z, size, yaw) in enumerate(((3.3, 0.5, -0.9, 1.4, 20), (1.6, 1.7, -0.9, 1.2, 40), (2.9, 1.7, 0.1, 1.2, 65), (4.2, 0.5, 0.3, 1, 35), (1.9, 0.5, 1.5, 1, 15))):
-            m.box(vegetables[i % len(vegetables)], size, size * 0.8, size, x, y, z, yaw=yaw)
+    """Rolled in pita, with the filling looking out at the open end."""
+    with m.at(yaw=28, x=-0.2):
+        # Each part of the roll is wide in the middle and narrow at the top and bottom.
+        for x, length, size in ((-1.1, 6.6, 1), (-4.8, 0.9, 0.8), (2.5, 0.8, 1.08)):
+            m.box("pita", length, 3.6 * size, 2.2 * size, x)
+            m.box("pita", length, 2.9 * size, 3.2 * size, x, 0.35)
+            m.box("pita", length, 1.9 * size, 3.9 * size, x, 0.85)
+        m.box("pita", 6.2, 0.25, 1.7, -1.1, 3.6, -0.3)
+        for x, z, yaw in ((-3.2, -0.1, 12), (-1.1, -0.5, -15), (0.9, -0.2, 20)):
+            m.box("pita_browned", 1, 0.05, 0.7, x, 3.85, z, yaw=yaw)
+        m.box(meat, 1.7, 1.6, 2.9, 3.4, 0.6)
+        for i, (x, y, z, size, yaw) in enumerate(((3.5, 2.1, -0.9, 1.3, 15), (3.6, 2.1, 0.5, 1.3, -20), (3.9, 1.2, 1, 1.1, 30), (4, 0.9, -0.9, 1.1, -12), (4.1, 0.7, 0.1, 1, 40))):
+            m.box((*vegetables, meat)[i % (len(vegetables) + 1)], size, size * 0.85, size, x, y, z, yaw=yaw)
 
 
 @food("jehomestead", "falafel_wrap")
@@ -2331,22 +2339,24 @@ def kafta_skewer(m):
     """Minced meat pressed around the stick in one piece."""
     with m.at(yaw=28):
         m.box("stick", 11.5, 0.6, 0.6, 0, 1)
-        m.box("kafta", 7.6, 1.8, 2.4, 0, 0.4)
-        m.box("kafta", 7.2, 2.5, 1.7)
-        m.box("kafta", 8.2, 1.4, 1.5, 0, 0.6)
-        for x, z, yaw in ((-2.8, 0.3, 20), (-1, -0.3, 60), (0.9, 0.3, 35), (2.6, -0.2, 10)):
-            m.box("parsley", 0.6, 0.08, 0.5, x, 2.5, z, yaw=yaw)
+        for length, size in ((8.4, 0.75), (7.6, 1)):
+            m.box("kafta", length, 2.7 * size, 1.5 * size, 0, 1.35 - 1.35 * size)
+            m.box("kafta", length - 0.1, 2.1 * size, 2.2 * size, 0, 1.35 - 1.05 * size)
+            m.box("kafta", length - 0.2, 1.2 * size, 2.7 * size, 0, 1.35 - 0.6 * size)
+        for x, z, yaw in ((-2.8, 0.2, 20), (-1, -0.3, 60), (0.9, 0.3, 35), (2.6, -0.2, 10)):
+            m.box("parsley", 0.6, 0.08, 0.5, x, 2.7, z, yaw=yaw)
 
 
 def dip(m, surface, topping):
-    """Spread in a ring, with oil in the middle."""
+    """Spread with a spoon, so that a ridge runs around the oil in the middle."""
     bowl(m, surface, ())
-    m.layer(".rrr. r...r r...r r...r .rrr.", {"r": surface}, 0.4, 2.3)
-    m.layer(".ooo. ooooo ooooo .ooo.", {"o": "olive_oil"}, 0.1, 2.35, cell=0.6)
-    for x, z, yaw in ((-0.5, -0.3, 20), (0.6, 0.1, 50), (-0.1, 0.7, 5)):
-        m.box(topping, 0.8, 0.6, 0.8, x, 2.4, z, yaw=yaw)
-    for x, z, yaw in ((-1.9, 0.9, 25), (1.8, -1.2, -30), (1.3, 1.8, 60)):
-        m.box("parsley", 0.9, 0.25, 0.7, x, 2.65, z, yaw=yaw)
+    m.layer(".rrrrr. rrrrrrr rr...rr rr...rr rr...rr rrrrrrr .rrrrr.", {"r": surface}, 0.35, 2.3, cell=0.95)
+    m.layer(".rrrr. r....r r....r r..... r....r .rrrr.", {"r": surface}, 0.25, 2.65, cell=0.85)
+    m.layer("ooo ooo ooo", {"o": "olive_oil"}, 0.15, 2.35, cell=0.95)
+    for x, z, yaw in ((-0.5, -0.4, 20), (0.6, 0, 50), (-0.1, 0.7, 5)):
+        m.box(topping, 0.8, 0.5, 0.8, x, 2.45, z, yaw=yaw)
+    for x, z, yaw in ((-1.6, 0.9, 25), (1.5, -1.5, -30), (1.2, 1.7, 60)):
+        m.box("parsley", 0.8, 0.25, 0.6, x, 2.75, z, yaw=yaw)
 
 
 @food("jehomestead", "hummus", folder="placed")
@@ -2356,7 +2366,7 @@ def hummus(m):
 
 @food("jehomestead", "moutabal", folder="placed")
 def moutabal(m):
-    dip(m, "moutabal", "eggplant")
+    dip(m, "moutabal", "grilled_eggplant")
 
 
 @food("jehomestead", "tabbouleh", folder="placed")
@@ -2401,9 +2411,8 @@ def awamat(m):
     m.layer(".hhhhh. hhhhhhh hhhhhhh hhhhhhh .hhhhh.", {"h": "honey_glaze"}, 0.15, cell=1.05)
     for x, y, z, yaw in ((-1.6, 0, -1.4, 5), (1.5, 0, -1.6, -10), (-1.5, 0, 1.6, 12), (1.6, 0, 1.4, -8), (0, 1.9, -0.1, 20)):
         with m.at(x, y, z, yaw=yaw):
-            disc(m, "awamat", 2.8, 1.6)
-            disc(m, "awamat", 2, 0.5, 1.6)
-            m.box("powdered_sugar", 0.5, 0.05, 0.4, -0.3, 2.1, -0.2)
+            ball(m, "awamat", 3, 2.3)
+            m.box("powdered_sugar", 0.5, 0.05, 0.4, -0.3, 2.3, -0.2)
 
 
 def write(path, content):
