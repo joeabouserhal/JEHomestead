@@ -328,7 +328,7 @@ function picker(item) {
 
 function choose(item, axis, option) {
 	trail[trail.length - 1] = item;
-	history.replaceState(null, '', link(item));
+	history.replaceState({trail, fromList}, '', link(item));
 	showPage(item, true);
 	$('page').querySelector(`[aria-label="${axis}"]`).querySelectorAll('button')[option].focus({preventScroll: true});
 }
@@ -399,8 +399,11 @@ function showPage(item, sameEntry = false) {
 	showModel(item, sameEntry);
 }
 
-/** The items that were opened one after the other. Going back to one of them forgets those after it. */
+/** The items that were opened one after the other. The browser's history holds the same ones, and each of its pages remembers its trail. */
 let trail = [];
+/** Whether the list comes before the trail in the history. It doesn't if a shared link opened the item. */
+let fromList = false;
+let started = false;
 
 function closePage() {
 	trail = [];
@@ -413,7 +416,11 @@ function closePage() {
 }
 
 function leavePage() {
-	location.hash = '#/' + openTab;
+	if (fromList) {
+		history.go(-trail.length);
+	} else {
+		location.hash = '#/' + openTab;
+	}
 }
 
 /** Shows what the address says: "#/meals" is a tab, and "#falafel_wrap" an item. */
@@ -425,14 +432,22 @@ function navigate() {
 			showTab('');
 		}
 
-		const step = trail.indexOf(address);
-		trail = step >= 0 ? trail.slice(0, step + 1) : [...trail, address];
+		if (history.state?.trail) {
+			({trail, fromList} = history.state);
+		} else {
+			fromList = trail.length ? fromList : started;
+			trail = [...trail, address];
+			history.replaceState({trail, fromList}, '');
+		}
+
+		started = true;
 		showPage(address);
 		return;
 	}
 
 	const tab = address.replace('/', '');
 	const wasOpen = $('page').open;
+	started = true;
 	closePage();
 
 	if (!wasOpen || tab !== openTab) {
@@ -443,14 +458,26 @@ function navigate() {
 
 addEventListener('hashchange', navigate);
 $('close').addEventListener('click', leavePage);
-$('back').addEventListener('click', () => location.hash = link(trail.at(-2)));
+$('back').addEventListener('click', () => history.back());
+// Phones close an open dialog with their back gesture. "closedby" in index.html turns that off, so that it goes back to the item before.
+// Browsers that don't know "closedby" end up here.
 $('page').addEventListener('cancel', event => {
 	event.preventDefault();
-	leavePage();
+	history.back();
 });
 $('page').addEventListener('click', event => {
 	if (event.target === $('page')) {
 		leavePage();
+		return;
+	}
+
+	// An item that is already in the trail is gone back to, and not opened again.
+	const address = decodeURIComponent(event.target.closest('a')?.hash.slice(1) ?? '');
+	const step = trail.lastIndexOf(address, -2);
+
+	if (trail.length > 1 && step >= 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+		event.preventDefault();
+		history.go(step - trail.length + 1);
 	}
 });
 $('search').addEventListener('input', event => event.target.value.trim() ? search(event.target.value) : showTab(openTab));
@@ -462,7 +489,10 @@ $('tabs').addEventListener('click', event => {
 	}
 });
 addEventListener('keydown', event => {
-	if (event.key === '/' && !$('page').open && document.activeElement !== $('search')) {
+	if (event.key === 'Escape' && $('page').open) {
+		event.preventDefault();
+		leavePage();
+	} else if (event.key === '/' && !$('page').open && document.activeElement !== $('search')) {
 		event.preventDefault();
 		$('search').focus();
 	}
