@@ -2,7 +2,7 @@
 
 A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 173 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 178 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Guidebook
 
@@ -112,7 +112,7 @@ Make flour from wheat in the crafting grid, and a Baker's Oven at the Furniture 
 
 It bakes one kind at a time. Hoppers bring fuel from the sides and take the finished food out below. Comparators show how full it is. Breaking the oven drops everything in it.
 
-**Whole goods:** cakes have seven slices. Pies, pizza, banana bread and cornbread have four. Use one on a table, the ground, a plate, a tray or a cake stand to place it. Pumpkin pie can still be eaten from the hand, so sneak to place it. Vanilla's cake is placed as always. Then:
+**Whole goods:** cakes have seven slices. Pies, pizza, knafeh, banana bread and cornbread have four. Use one on a table, the ground, a plate, a tray or a cake stand to place it. Pumpkin pie can still be eaten from the hand, so sneak to place it. Vanilla's cake is placed as always. Then:
 
 - Use it to eat a slice.
 - Use a knife on it to cut off a slice to keep.

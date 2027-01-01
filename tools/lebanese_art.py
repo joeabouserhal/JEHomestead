@@ -69,6 +69,8 @@ WRAP = """
 ...pppp.........
 """
 WRAPPED = {**FLATBREAD, "m": "#c08a42"}
+KNAFEH = {"o": "#8a4410", "p": "#54280a", "h": "#ffb95a", "g": "#f09030", "f": "#d87420", "e": "#b05814", "l": "#ffc878", "s": "#d87420",
+          "G": "#7fae3c", "n": "#a9cf5e", "N": "#5b8429", "w": "#fff3d0", "c": "#ecd9a0", "d": "#cdb474"}
 
 BALL = """
 ..oooo..
@@ -195,4 +197,67 @@ owwp......
         "hummus": (DIP_TOP, {**DIP, "H": "#f7e6ba", "M": "#e6cc92", "O": "#c8a563", "Y": "#dfa527", "X": "#fff3cf", "G": "#4a8f28"}),
         "moutabal": (DIP_TOP, {**DIP, "H": "#e6dcc8", "M": "#cbbca0", "O": "#a8977a", "Y": "#d9b850", "X": "#62347b", "G": "#4a8f28"}),
         "tabbouleh": (TABBOULEH, {**DIP, "G": "#62b234", "g": "#3f8a2a", "R": "#f0503c", "r": "#b8231c", "w": "#f7ecd0"}),
+        "knafeh": ("""
+................
+.....oooooo.....
+...oohhhggfoo...
+..ohhlgggsgffo..
+.ohlggsggggGffp.
+.ohgGggglggggfp.
+ohgggglGGgsggfep
+ohgsggGNnGggGfep
+ohggggGnGNggsfep
+ofgGglgGGggggfep
+offgggggggsgfeep
+.osfggsgGgggfep.
+.pcwfffggffewdp.
+..pcwwwwwwwwdp..
+...ppcccccdpp...
+.....pppppp.....
+""", KNAFEH),
+        "baklawa": ("""
+................
+................
+......oooo......
+....oohhggoo....
+..oohhhGGgggoo..
+.ohhggGnGNgggfo.
+olhhggNGnGggffep
+owlhhggGNggffedp
+oxwwlhggffeeddwp
+odxxwwlfeddwwxxp
+.pdgxxwddwxxgep.
+..ppddgxxggepp..
+....ppddgepp....
+......pppp......
+................
+................
+""", {"o": "#8a5014", "p": "#4e2c08", "h": "#fbd988", "g": "#eab04c", "f": "#d6963a", "e": "#b8782a", "l": "#fbd988", "w": "#f6cf7e", "x": "#8f9a3e", "d": "#a8692a",
+      "G": "#7fae3c", "n": "#a9cf5e", "N": "#5b8429"}),
+        "maamoul": ("""
+................
+................
+......oooo......
+....oowwwwoo....
+...owwwswwwgo...
+..owwswwwswggo..
+..owswwswwsgfo..
+.ohwwswwwswggfp.
+.ohgswwswwsgffp.
+.ohgggsggsgfsep.
+ohsghsgghsgfsfep
+ohsghsgghsgfsfep
+osgghsgghsgfseep
+.peeseeeeseeepp.
+..pppppppppppp..
+................
+""", {"o": "#9a6a30", "p": "#5e3c16", "h": "#fbe6b8", "g": "#ecc98a", "f": "#d6ac68", "e": "#b98a48", "s": "#c89a58", "w": "#fffaf0"}),
+        "awamat": (scatter("""
+.oooo.
+olhmmo
+olmmso
+ommmsp
+pmsssp
+.pppp.
+""", ((5, 1), (2, 5), (8, 5), (0, 9), (5, 9), (10, 9))), {"o": "#a0560c", "p": "#6a3406", "l": "#ffd978", "h": "#fff6cf", "m": "#f2a02c", "s": "#cf7a18"}),
     }

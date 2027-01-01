@@ -1560,6 +1560,7 @@ CHICKEN_ON_CAESAR = """
 ................
 """
 SPRITES |= lebanese_art.dishes(plants.scatter)
+SPRITES["knafeh_slice"] = (PIE_SLICE, {**lebanese_art.KNAFEH, "1": "#f09030", "2": "#7fae3c", "3": "#ffb95a", "i": "#fff3d0", "j": "#ecd9a0", "d": "#a8561a"})
 SPRITES["shish_taouk"] = (SKEWER, {**STICK, "o": "#8b4420", "p": "#5a2c10", "a": "#eec39c", "b": "#cf8850", "O": "#a8640f", "P": "#6f3d08", "A": "#ffe678", "B": "#f3ac22"})
 SPRITES["caesar_salad"] = (overlay(BOWL_SHAPE, CAESAR_TOPPING), CAESAR)
 SPRITES["chicken_caesar_salad"] = (overlay(overlay(BOWL_SHAPE, CAESAR_TOPPING), CHICKEN_ON_CAESAR), {**CAESAR, "X": "#f0d3bf", "x": "#e6bea4", "M": "#d28e62", "m": "#c4713e"})

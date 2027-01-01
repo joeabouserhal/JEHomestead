@@ -1,0 +1,27 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:cheese"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:knafeh"
+  },
+  "tab": "pies"
+}

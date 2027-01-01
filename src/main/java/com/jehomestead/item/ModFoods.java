@@ -172,6 +172,10 @@ public final class ModFoods {
 	public static final FoodProperties GLOW_BERRY_MUFFIN = food(5, 0.4F);
 	public static final FoodProperties BANANA_BREAD_SLICE = food(3, 0.5F);
 	public static final FoodProperties CORNBREAD_SLICE = food(3, 0.5F);
+	public static final FoodProperties KNAFEH_SLICE = food(4, 0.5F);
+	public static final FoodProperties BAKLAWA = food(3, 0.4F);
+	public static final FoodProperties MAAMOUL = food(3, 0.4F);
+	public static final FoodProperties AWAMAT = food(4, 0.3F);
 	public static final FoodProperties CHOCOLATE_BAR = food(3, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(4, 0.3F);
 

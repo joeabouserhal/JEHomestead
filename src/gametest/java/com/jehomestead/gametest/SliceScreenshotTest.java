@@ -17,13 +17,14 @@ import net.minecraft.server.level.ServerPlayer;
 public class SliceScreenshotTest implements FabricClientGameTest {
 	private static final List<String> GOODS = List.of("jehomestead:apple_pie", "jehomestead:cherry_pie", "minecraft:pumpkin_pie",
 			"jehomestead:rabbit_pot_pie", "jehomestead:pizza", "jehomestead:banana_bread",
-			"jehomestead:plum_pie", "jehomestead:banana_cream_pie", "jehomestead:cornbread");
+			"jehomestead:plum_pie", "jehomestead:banana_cream_pie", "jehomestead:cornbread", "jehomestead:knafeh");
 	private static final List<String> CAKES = List.of("minecraft:cake", "jehomestead:chocolate_cake", "jehomestead:carrot_cake", "jehomestead:orange_cake", "jehomestead:berry_cheesecake");
 	private static final List<String> SLICES = List.of("apple_pie", "cherry_pie", "pumpkin_pie", "rabbit_pot_pie", "pizza", "banana_bread", "cake", "plum_pie",
-			"banana_cream_pie", "cornbread", "chocolate_cake", "carrot_cake", "orange_cake", "berry_cheesecake");
+			"banana_cream_pie", "cornbread", "chocolate_cake", "carrot_cake", "orange_cake", "berry_cheesecake", "knafeh");
 	private static final int PER_PICTURE = 8;
 	private static final List<String> SMALL_GOODS = List.of("baguette", "pretzel", "cheese_roll", "jam_cookie", "croissant", "doughnut",
-			"chocolate_doughnut", "cherry_cupcake", "brownie", "eclair", "honey_bun", "glow_berry_muffin");
+			"chocolate_doughnut", "cherry_cupcake", "brownie", "eclair", "honey_bun", "glow_berry_muffin",
+			"baklawa", "maamoul", "awamat", "pita_bread", "sambousek", "rakakat");
 	private static final int SMALL_PER_PICTURE = 6;
 	private static final BlockPos PIE = new BlockPos(0, -59, 0);
 
@@ -38,11 +39,11 @@ public class SliceScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamemode spectator @p");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 
-			for (int group = 0; group < GOODS.size() / 3; group++) {
+			for (int group = 0; group * 3 < GOODS.size(); group++) {
 				for (String surface : List.of("placed_good", "plate")) {
 					clear(server);
 
-					for (int row = 0; row < 3; row++) {
+					for (int row = 0; row < Math.min(3, GOODS.size() - group * 3); row++) {
 						for (int taken = 0; taken < 4; taken++) {
 							set(server, taken - 2, row - 2, surface, "north", GOODS.get(group * 3 + row), taken);
 						}

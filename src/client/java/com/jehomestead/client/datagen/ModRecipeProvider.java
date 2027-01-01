@@ -629,6 +629,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.PASTRIES, ModItems.CHERRY_CUPCAKE, 2, flour(2), sugar, egg, some(ModItems.CHERRIES, 2));
 			bake(Tab.PASTRIES, ModItems.BROWNIE, 3, flour(1), some(Items.COCOA_BEANS, 2), butter, sugar);
 			bake(Tab.PASTRIES, ModItems.ECLAIR, 3, flour(2), egg, milk, some(Items.COCOA_BEANS, 1));
+			bake(Tab.PASTRIES, ModItems.BAKLAWA, 4, crust, butter, some(Items.HONEY_BOTTLE, 1), some(Items.PUMPKIN_SEEDS, 2));
+			bake(Tab.PASTRIES, ModItems.MAAMOUL, 3, flour(2), butter, some(ModItems.PLUM, 1));
+			bake(Tab.PASTRIES, ModItems.AWAMAT, 3, flour(2), sugar, some(Items.HONEY_BOTTLE, 1));
 			bake(Tab.CAKES, Items.CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk);
 			bake(Tab.CAKES, ModItems.CHOCOLATE_CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk, some(Items.COCOA_BEANS, 2));
 			bake(Tab.CAKES, ModItems.CARROT_CAKE, 1, flour(3), some(Items.SUGAR, 2), egg, milk, some(Items.CARROT, 2));
@@ -641,6 +644,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.PIES, Items.PUMPKIN_PIE, 1, crust, some(Items.PUMPKIN, 1), sugar, egg);
 			bake(Tab.PIES, ModItems.RABBIT_POT_PIE, 1, crust, some(Items.COOKED_RABBIT, 1), some(Items.CARROT, 1), new Portion(tag(ItemTags.MUSHROOMS), 1));
 			bake(Tab.PIES, ModItems.CHORUS_TART, 1, crust, some(Items.POPPED_CHORUS_FRUIT, 2), sugar);
+			bake(Tab.PIES, ModItems.KNAFEH, 1, flour(2), some(ModItems.CHEESE, 2), butter, sugar, some(Items.HONEY_BOTTLE, 1));
 		}
 
 		/** Everything on the cooking station's menu. Like the recipes of the oven, these are not in the recipe book. */

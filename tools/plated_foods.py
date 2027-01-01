@@ -2110,6 +2110,21 @@ def pizza(m):
             disc(m, "tomato_inside", 1.2, 0.05, 0.25)
 
 
+ROUND = "..ccccc.. .ccccccc. ccccccccc ccccccccc ccccccccc ccccccccc ccccccccc .ccccccc. ..ccccc.."
+
+
+@whole("jehomestead", "knafeh", placed=1.375)
+def knafeh(m):
+    """Cheese between two layers of crisp, orange dough, with pistachios."""
+    m.layer(ROUND, {"c": "kataifi"}, 0.3, cell=1.05)
+    m.layer(ROUND, {"c": "white_cheese"}, 0.6, 0.3, cell=1.02)
+    m.layer(ROUND, {"c": "kataifi"}, 0.5, 0.9, cell=1.05)
+    for side in (-1, 1):
+        for x, z, yaw, size in ((0.7, 0.8, 20, 1.1), (1.5, 1.9, 50, 0.7), (3.2, 1.1, 30, 0.7)):
+            m.box("pistachio", size, 0.25, size * 0.8, x * side, 1.4, z, yaw=yaw * side)
+            m.box("pistachio", size * 0.8, 0.25, size, z * side, 1.4, -x, yaw=yaw)
+
+
 # --- Slices -------------------------------------------------------------------
 
 def quarter(m, build):
@@ -2119,7 +2134,7 @@ def quarter(m, build):
 
 
 for name, build in (("apple_pie", apple_pie), ("cherry_pie", cherry_pie), ("pumpkin_pie", pumpkin_pie), ("rabbit_pot_pie", rabbit_pot_pie), ("plum_pie", plum_pie),
-                    ("banana_cream_pie", banana_cream_pie), ("pizza", pizza), ("cornbread", cornbread)):
+                    ("banana_cream_pie", banana_cream_pie), ("pizza", pizza), ("cornbread", cornbread), ("knafeh", knafeh)):
     food("jehomestead", name + "_slice")(functools.partial(quarter, build=build))
 
 
@@ -2200,7 +2215,6 @@ def rice_pudding(m):
 
 # --- Lebanese dishes -------------------------------------------------------------
 
-ROUND = "..ccccc.. .ccccccc. ccccccccc ccccccccc ccccccccc ccccccccc ccccccccc .ccccccc. ..ccccc.."
 ROUND_TOPPED = "..ccccc.. .ctttttc. ctttttttc ctttttttc ctttttttc ctttttttc ctttttttc .ctttttc. ..ccccc.."
 SPOTS = ((-2.3, -1.6, 15), (0.3, -2.9, 40), (2.4, -0.9, 70), (-0.5, 0.2, 25), (-2.9, 1.3, 50), (1.2, 1.9, 10), (-0.9, 3, 65), (3, 1.4, 30))
 
@@ -2353,6 +2367,43 @@ def tabbouleh(m):
         m.box("parsley", 1.5, 0.6, 1.2, x, 2.35, z, yaw=yaw, roll=8)
     for x, z, yaw in ((-0.3, 1, 15), (1.1, 0.3, 60), (-1.8, 2, 30), (0.2, -2.3, 75), (1.9, -0.4, 5)):
         m.box("rice", 0.5, 0.35, 0.4, x, 2.5, z, yaw=yaw)
+
+
+@food("jehomestead", "baklawa")
+def baklawa(m):
+    """Four diamonds, each of thin layers with nuts in between."""
+    for x, z in ((0, -2.35), (-2.35, 0), (2.35, 0), (0, 2.35)):
+        with m.at(x, 0, z, yaw=45):
+            for y in (0, 0.9, 1.8):
+                m.box("phyllo", 3, 0.6, 3, y=y)
+            for y in (0.6, 1.5):
+                m.box("pistachio", 2.8, 0.3, 2.8, y=y)
+            m.box("pistachio", 1.2, 0.25, 1.2, y=2.4)
+
+
+@food("jehomestead", "maamoul")
+def maamoul(m):
+    """Three cookies from a carved mould, dusted with sugar."""
+    for x, z, yaw in ((-2, 0.9, 20), (2, 1.3, 45), (0.1, -2.1, 5)):
+        with m.at(x, 0, z, yaw=yaw):
+            disc(m, "maamoul", 3.7, 1.1)
+            disc(m, "maamoul", 2.9, 0.7, 1.1)
+            disc(m, "powdered_sugar", 2.1, 0.3, 1.8)
+            for turn in (0, 90):
+                with m.at(yaw=turn):
+                    for side in (-1, 1):
+                        m.box("powdered_sugar", 0.5, 0.15, 0.6, side * 1.2, 1.8)
+
+
+@food("jehomestead", "awamat")
+def awamat(m):
+    """A heap of fried dough balls in syrup."""
+    m.layer(".hhhhh. hhhhhhh hhhhhhh hhhhhhh .hhhhh.", {"h": "honey_glaze"}, 0.15, cell=1.05)
+    for x, y, z, yaw in ((-1.6, 0, -1.4, 5), (1.5, 0, -1.6, -10), (-1.5, 0, 1.6, 12), (1.6, 0, 1.4, -8), (0, 1.9, -0.1, 20)):
+        with m.at(x, y, z, yaw=yaw):
+            disc(m, "awamat", 2.8, 1.6)
+            disc(m, "awamat", 2, 0.5, 1.6)
+            m.box("powdered_sugar", 0.5, 0.05, 0.4, -0.3, 2.1, -0.2)
 
 
 def write(path, content):

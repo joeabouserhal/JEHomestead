@@ -247,6 +247,11 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.BANANA_BREAD_SLICE, "Slice of Banana Bread");
 		builder.add(ModItems.CORNBREAD, "Cornbread");
 		builder.add(ModItems.CORNBREAD_SLICE, "Slice of Cornbread");
+		builder.add(ModItems.KNAFEH, "Knafeh");
+		builder.add(ModItems.KNAFEH_SLICE, "Slice of Knafeh");
+		builder.add(ModItems.BAKLAWA, "Baklawa");
+		builder.add(ModItems.MAAMOUL, "Ma'amoul");
+		builder.add(ModItems.AWAMAT, "Awamat");
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");

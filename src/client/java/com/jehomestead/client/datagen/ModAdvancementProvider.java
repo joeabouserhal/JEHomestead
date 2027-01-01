@@ -62,6 +62,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 			ModItems.BANANA_BREAD, ModItems.CORNBREAD, ModItems.PIZZA, ModItems.PITA_BREAD, ModItems.MANOUSHE_JEBNEH, ModItems.LAHM_BI_AJIN,
 			ModItems.SAMBOUSEK, ModItems.RAKAKAT, Items.COOKIE, ModItems.JAM_COOKIE, ModItems.CROISSANT, ModItems.HONEY_BUN,
 			ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.GLOW_BERRY_MUFFIN, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,
+			ModItems.KNAFEH, ModItems.BAKLAWA, ModItems.MAAMOUL, ModItems.AWAMAT,
 			ModItems.APPLE_PIE, ModItems.CHERRY_PIE, ModItems.PLUM_PIE, ModItems.BANANA_CREAM_PIE, Items.PUMPKIN_PIE, ModItems.RABBIT_POT_PIE, ModItems.CHORUS_TART);
 	private static final ResourceKey<LootTable> GUIDEBOOK = ResourceKey.create(Registries.LOOT_TABLE, JEHomestead.id("advancements/guidebook"));
 

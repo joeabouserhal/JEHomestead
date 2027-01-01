@@ -63,6 +63,7 @@ public record Sliceable(Item whole, Item slice, int slices, Form form) {
 			new Sliceable(ModItems.CORNBREAD, ModItems.CORNBREAD_SLICE, QUARTERS, Form.CORNBREAD),
 			new Sliceable(ModItems.BANANA_BREAD, ModItems.BANANA_BREAD_SLICE, QUARTERS, Form.LOAF),
 			new Sliceable(ModItems.PIZZA, ModItems.PIZZA_SLICE, QUARTERS, Form.PIZZA),
+			new Sliceable(ModItems.KNAFEH, ModItems.KNAFEH_SLICE, QUARTERS, Form.PIZZA),
 			new Sliceable(ModItems.APPLE_PIE, ModItems.APPLE_PIE_SLICE, QUARTERS, Form.PIE),
 			new Sliceable(ModItems.CHERRY_PIE, ModItems.CHERRY_PIE_SLICE, QUARTERS, Form.PIE),
 			new Sliceable(ModItems.PLUM_PIE, ModItems.PLUM_PIE_SLICE, QUARTERS, Form.PIE),

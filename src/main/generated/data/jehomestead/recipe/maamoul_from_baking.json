@@ -1,0 +1,21 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    },
+    {
+      "ingredient": "jehomestead:plum"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:maamoul"
+  },
+  "tab": "pastries"
+}

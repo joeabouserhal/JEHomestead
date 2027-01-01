@@ -219,6 +219,11 @@ public final class ModItems {
 	public static final Item BANANA_BREAD_SLICE = registerBaked("banana_bread_slice", ModFoods.BANANA_BREAD_SLICE);
 	public static final Item CORNBREAD = registerWhole("cornbread");
 	public static final Item CORNBREAD_SLICE = registerBaked("cornbread_slice", ModFoods.CORNBREAD_SLICE);
+	public static final Item KNAFEH = registerWhole("knafeh");
+	public static final Item KNAFEH_SLICE = registerBaked("knafeh_slice", ModFoods.KNAFEH_SLICE);
+	public static final Item BAKLAWA = registerBaked("baklawa", ModFoods.BAKLAWA);
+	public static final Item MAAMOUL = registerBaked("maamoul", ModFoods.MAAMOUL);
+	public static final Item AWAMAT = registerBaked("awamat", ModFoods.AWAMAT);
 	public static final Item CHOCOLATE_BAR = register("chocolate_bar", new Item.Properties()
 			.food(ModFoods.CHOCOLATE_BAR, givesEffect(MobEffects.SPEED, 10)));
 	public static final Item MELON_POPSICLE = register("melon_popsicle", new Item.Properties()
