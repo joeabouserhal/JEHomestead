@@ -1,5 +1,18 @@
 [
 	{
+		"version": "1.0.5",
+		"date": "2027-01-02",
+		"summary": "Vanilla orchids, Oreos, crepes, and ice cream in 16 flavors.",
+		"changes": [
+			"Vanilla orchids climb some jungle trees in newly generated land. Plant Vanilla Beans on the side of any log, and pick the ripe pods: they grow back. Two beans and a glass bottle make Vanilla Extract.",
+			"Oreos from the Baker's Oven, and Chocolate Sauce.",
+			"Ice cream in 16 flavors. Most scoops give Haste. Chocolate gives Speed, glow berry Night Vision and chorus Slow Falling.",
+			"Crepes, and loaded crepes with Chocolate Sauce, Oreos and a scoop of any flavor. A loaded crepe fills nine hunger icons and gives Haste for three minutes.",
+			"The Cooking Station has two new tabs: Crepes and Ice Cream."
+		],
+		"items": ["loaded_vanilla_crepe", "vanilla_beans", "oreo", "chocolate_ice_cream", "crepe", "chocolate_sauce", "vanilla_extract", "vanilla_ice_cream", "sweet_berry_ice_cream", "glow_berry_ice_cream", "chorus_ice_cream", "loaded_chocolate_crepe", "loaded_cherry_crepe", "loaded_oreo_crepe"]
+	},
+	{
 		"version": "1.0.4",
 		"date": "2027-01-01",
 		"summary": "Foods that give buffs, glass blocks, icons, church candles and eight new pieces of furniture.",
