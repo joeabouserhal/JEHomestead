@@ -33,7 +33,7 @@ public class BakersOvenBlock extends AbstractFurnaceBlock {
 		super(properties);
 	}
 
-	/** The fire crackles, and a little smoke comes out above the door. */
+	/** The fire crackles, and a little smoke comes out above the door, if there is no range hood. */
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		steam(state, level, pos, random);
@@ -46,7 +46,7 @@ public class BakersOvenBlock extends AbstractFurnaceBlock {
 			level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1, 1, false);
 		}
 
-		if (random.nextInt(4) == 0) {
+		if (random.nextInt(4) == 0 && !RangeHoodBlock.isAbove(level, pos)) {
 			Direction facing = state.getValue(FACING);
 			double aside = random.nextDouble() * 0.5 - 0.25;
 			level.addParticle(ParticleTypes.SMOKE,

@@ -63,7 +63,7 @@ public class StoveBlock extends AbstractFurnaceBlock {
 		}
 	}
 
-	/** Smoke rises from every pan with food that is not done yet, and steam from what is done. */
+	/** Smoke rises from every pan with food that is not done yet, and steam from what is done. A range hood takes in the smoke. */
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (!(level.getBlockEntity(pos) instanceof StoveBlockEntity stove)) {
@@ -80,11 +80,13 @@ public class StoveBlock extends AbstractFurnaceBlock {
 			return;
 		}
 
+		boolean smokes = lit && !RangeHoodBlock.isAbove(level, pos);
+
 		// Only a little, to keep the food in view.
 		for (int burner = 0; burner < StoveBlockEntity.BURNERS; burner++) {
 			boolean cooks = !stove.getItem(burner).isEmpty();
 
-			if (!stove.getFood(burner).isEmpty() && (lit || !cooks) && random.nextInt(8) == 0) {
+			if (!stove.getFood(burner).isEmpty() && (smokes || !cooks) && random.nextInt(8) == 0) {
 				Vec3 place = Vec3.atCenterOf(pos).add(burner(burner, state.getValue(FACING)));
 				level.addParticle(cooks ? ParticleTypes.SMOKE : ParticleTypes.WHITE_SMOKE, place.x, place.y + 0.3, place.z, 0, 0, 0);
 			}

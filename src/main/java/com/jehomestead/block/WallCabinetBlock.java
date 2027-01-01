@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A cabinet that hangs on a wall. In corners it bends like a {@link CounterBlock}, and has one door on each side. */
-public class WallCabinetBlock extends CabinetBlock {
+public class WallCabinetBlock extends CabinetBlock implements WallHung {
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(0, 0, 8, 16, 16, 16));
 	/** With fronts to the north and west, turned. */
 	private static final Map<Direction, VoxelShape> OUTER_SHAPES = Shapes.rotateHorizontal(Block.box(8, 0, 8, 16, 16, 16));
@@ -33,23 +33,9 @@ public class WallCabinetBlock extends CabinetBlock {
 		registerDefaultState(defaultBlockState().setValue(CounterBlock.SHAPE, StairsShape.STRAIGHT));
 	}
 
-	/** Hangs on the side that was clicked. On the end of a row, it continues the row. */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockState state = super.getStateForPlacement(context);
-		Direction side = context.getClickedFace();
-
-		if (side.getAxis().isHorizontal()) {
-			BlockState clicked = context.getLevel().getBlockState(context.getClickedPos().relative(side.getOpposite()));
-
-			if (!isWallCabinet(clicked)) {
-				state = state.setValue(FACING, side);
-			} else if (clicked.getValue(FACING).getAxis() != side.getAxis()) {
-				state = state.setValue(FACING, clicked.getValue(FACING));
-			}
-		}
-
-		return shaped(state, context.getLevel(), context.getClickedPos());
+		return shaped(defaultBlockState().setValue(FACING, WallHung.facing(context)), context.getLevel(), context.getClickedPos());
 	}
 
 	@Override

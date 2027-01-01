@@ -226,10 +226,10 @@ public class RoomScreenshotTest implements FabricClientGameTest {
 		}
 
 		DiningScreenshotTest.click(context, -15, 4 + 27 * 2 + 13);
-		DiningScreenshotTest.click(context, 8 + 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
+		DiningScreenshotTest.click(context, 8 + 4 * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 		DiningScreenshotTest.click(context, 8 + 6 * 16 + 8, FurnitureWorkbenchScreen.STYLES_Y + 18 + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "workbench_curtain");
-		DiningScreenshotTest.click(context, 8 + 2 * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
+		DiningScreenshotTest.click(context, 8 + 5 * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 		DiningScreenshotTest.click(context, 8 + 2 * 16 + 8, FurnitureWorkbenchScreen.STYLES_Y + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "workbench_lamp");
 		context.setScreen(() -> null);

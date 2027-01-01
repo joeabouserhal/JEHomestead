@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -34,7 +35,7 @@ public final class Counters {
 			counter(WoodType.WARPED, Blocks.WARPED_PLANKS, Blocks.STRIPPED_WARPED_STEM, Blocks.WARPED_TRAPDOOR));
 
 	/** @param strippedLog what the top is made of */
-	public record Counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor, Block plain, Block drawers, Block doors, Block sink, Block wallCabinet, Block displayCase) {
+	public record Counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor, Block plain, Block drawers, Block doors, Block sink, Block wallCabinet, Block displayCase, Block pantry, Block drinksRack) {
 		/** All that have a top. */
 		public Stream<Block> blocks() {
 			return Stream.of(plain, drawers, doors, sink);
@@ -64,6 +65,14 @@ public final class Counters {
 		return ALL.stream().map(Counter::displayCase);
 	}
 
+	public static Stream<Block> pantries() {
+		return ALL.stream().map(Counter::pantry);
+	}
+
+	public static Stream<Block> drinksRacks() {
+		return ALL.stream().map(Counter::drinksRack);
+	}
+
 	private static Counter counter(WoodType wood, Block planks, Block strippedLog, Block trapdoor) {
 		String name = wood.name() + "_counter";
 		return new Counter(wood, planks, strippedLog, trapdoor,
@@ -75,7 +84,10 @@ public final class Counters {
 				register(wood.name() + "_sink", planks, SinkBlock::new, CounterItem::new),
 				register(wood.name() + "_wall_cabinet", planks, properties -> new WallCabinetBlock(StorageLayout.DOORS,
 						wood.setType().trapdoorOpen(), wood.setType().trapdoorClose(), properties)),
-				register(wood.name() + "_display_case", planks, DisplayCaseBlock::new));
+				register(wood.name() + "_display_case", planks, DisplayCaseBlock::new),
+				register(wood.name() + "_pantry", planks, properties -> new TallCabinetBlock(StorageLayout.PANTRY,
+						wood.setType().doorOpen(), wood.setType().doorClose(), properties), DoubleHighBlockItem::new),
+				register(wood.name() + "_drinks_rack", planks, DrinksRackBlock::new));
 	}
 
 	/** As hard as the planks, and burns like them, if they do. */

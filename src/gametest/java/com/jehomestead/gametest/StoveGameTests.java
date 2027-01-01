@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.RangeHoodBlock;
 import com.jehomestead.block.StoveBlock;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
@@ -13,6 +14,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +28,7 @@ import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.entity.SmokerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class StoveGameTests {
 	private static final BlockPos STOVE = new BlockPos(3, 3, 3);
@@ -58,6 +61,43 @@ public class StoveGameTests {
 			IntStream.range(0, 4).forEach(burner -> assertStack(helper, stove, RESULTS + burner, COOKED.get(burner), 1));
 			helper.assertTrue(stove.getFood(0).is(Items.COOKED_BEEF), "the finished beef should stay in the pan");
 		});
+	}
+
+	/** Up to three blocks above, unless something solid is in between. */
+	@GameTest
+	public void hoodsTakeInTheSmoke(GameTestHelper helper) {
+		BlockPos fire = helper.absolutePos(STOVE);
+		helper.assertTrue(!RangeHoodBlock.isAbove(helper.getLevel(), fire), "there is no hood yet");
+
+		for (int up = 1; up <= RangeHoodBlock.REACH + 1; up++) {
+			helper.setBlock(STOVE.above(up), ModBlocks.RANGE_HOOD);
+			helper.assertTrue(RangeHoodBlock.isAbove(helper.getLevel(), fire) == up <= RangeHoodBlock.REACH, "hood " + up + " blocks above");
+			helper.setBlock(STOVE.above(up), Blocks.AIR);
+		}
+
+		helper.setBlock(STOVE.above(3), ModBlocks.RANGE_HOOD);
+		helper.setBlock(STOVE.above(1), Blocks.GLASS_PANE);
+		helper.assertTrue(RangeHoodBlock.isAbove(helper.getLevel(), fire), "smoke goes around small things");
+		helper.setBlock(STOVE.above(2), Blocks.STONE);
+		helper.assertTrue(!RangeHoodBlock.isAbove(helper.getLevel(), fire), "no smoke goes through stone");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void hoodsHaveALight(GameTestHelper helper) {
+		helper.setBlock(STOVE, ModBlocks.RANGE_HOOD);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+		for (boolean lit : new boolean[] {true, false, true}) {
+			BlockState state = helper.getBlockState(STOVE);
+			helper.assertTrue(state.getValue(RangeHoodBlock.LIT) == lit && state.getLightEmission() == (lit ? 14 : 0), "light of " + state);
+			helper.useBlock(STOVE, player);
+		}
+
+		helper.assertTrue(ModBlocks.RANGE_HOOD.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE), "a pickaxe should be the right tool");
+		helper.assertValueEqual(ModBlocks.RANGE_HOOD.getName().getString(), "Range Hood", "name");
+		helper.destroyBlock(STOVE);
+		helper.succeed();
 	}
 
 	/** Coal cooks eight foods in a smoker, and eight on every burner here. */

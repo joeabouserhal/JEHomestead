@@ -13,8 +13,8 @@ public record StorageGrid(StorageLayout layout, int columns, int rows, int group
 	private static final int MOST_COLUMNS = 42;
 	private static final int LEAST_ROWS = 6;
 	private static final int USUAL_ROWS = 9;
-	/** A fridge is tall, so it gets four shelves with three rows each. */
-	private static final int FRIDGE_ROWS = 12;
+	/** A fridge or a pantry is tall, so it gets four shelves with three rows each. */
+	private static final int TALL_ROWS = 12;
 	/** On both sides, for the scroll bar and the sort button. */
 	private static final int MARGIN = 15;
 
@@ -23,7 +23,7 @@ public record StorageGrid(StorageLayout layout, int columns, int rows, int group
 		return of(layout, tier, slots, Integer.MAX_VALUE, Integer.MAX_VALUE);
 	}
 
-	/** The one that shows the most slots at once in a window. With enough room it has nine rows, six for little storage, or twelve for the largest and in a fridge. */
+	/** The one that shows the most slots at once in a window. With enough room it has nine rows, six for little storage, or twelve for the largest and in tall furniture. */
 	public static StorageGrid of(StorageLayout layout, StorageTier tier, int slots, int windowWidth, int windowHeight) {
 		StorageGrid narrow = new StorageGrid(layout, StorageLayout.COLUMNS, slots / StorageLayout.COLUMNS, layout.groupSize(slots / StorageLayout.COLUMNS, tier));
 
@@ -35,7 +35,7 @@ public record StorageGrid(StorageLayout layout, int columns, int rows, int group
 				.filter(columns -> slots % columns == 0 && slots / columns >= LEAST_ROWS)
 				.mapToObj(columns -> new StorageGrid(layout, columns, slots / columns, layout.groupSize(slots / columns, tier)))
 				.filter(grid -> grid.rows % grid.groupSize == 0 && grid.width() <= windowWidth - 2 * MARGIN)
-				.min(better(windowHeight, layout == StorageLayout.FRIDGE ? FRIDGE_ROWS : USUAL_ROWS)).orElse(narrow);
+				.min(better(windowHeight, layout.isTall() ? TALL_ROWS : USUAL_ROWS)).orElse(narrow);
 	}
 
 	private static Comparator<StorageGrid> better(int windowHeight, int usualRows) {

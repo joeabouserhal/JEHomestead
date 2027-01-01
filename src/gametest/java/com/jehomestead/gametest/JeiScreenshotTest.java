@@ -72,6 +72,11 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 6, InputConstants.KEY_R, "jei_sink");
 			page(context, 7, InputConstants.KEY_R, "jei_wall_cabinet");
 			page(context, 8, InputConstants.KEY_R, "jei_gold_lamp");
+			server.runCommand("item replace entity @p hotbar.0 with jehomestead:spruce_pantry");
+			server.runCommand("item replace entity @p hotbar.1 with jehomestead:range_hood");
+			context.waitTicks(5);
+			page(context, 0, InputConstants.KEY_R, "jei_pantry");
+			page(context, 1, InputConstants.KEY_R, "jei_range_hood");
 			stove(context, world);
 			oven(context, world);
 			station(context, world);

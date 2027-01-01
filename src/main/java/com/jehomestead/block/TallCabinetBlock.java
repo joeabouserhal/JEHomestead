@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.WorldlyContainer;
@@ -30,21 +30,22 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Two blocks high, like vanilla's doors. The lower half holds the contents, and the upper half passes everything on to it. */
-public class FridgeBlock extends CabinetBlock implements WorldlyContainerHolder {
+/** A fridge or a pantry, two blocks high like vanilla's doors. The lower half holds the contents, and the upper half passes everything on to it. */
+public class TallCabinetBlock extends CabinetBlock implements WorldlyContainerHolder {
 	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 	/** From the front edge of the doors. */
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(0, 0, 1, 16, 16, 16));
-	/** Without the doors, which show the side of what is next to the fridge when they are open. */
+	/** Without the doors, which show the side of what is next to it when they are open. */
 	private static final Map<Direction, VoxelShape> BODIES = Shapes.rotateHorizontal(Block.box(0, 0, 4, 16, 16, 16));
 
-	public FridgeBlock(Properties properties) {
-		super(StorageLayout.FRIDGE, SoundEvents.COPPER_CHEST_OPEN, SoundEvents.COPPER_CHEST_CLOSE, properties);
+	public TallCabinetBlock(StorageLayout layout, SoundEvent openSound, SoundEvent closeSound, Properties properties) {
+		super(layout, openSound, closeSound, properties.pushReaction(PushReaction.IMMOVEABLE));
 		registerDefaultState(defaultBlockState().setValue(HALF, DoubleBlockHalf.LOWER));
 	}
 
@@ -102,7 +103,7 @@ public class FridgeBlock extends CabinetBlock implements WorldlyContainerHolder 
 		return neighbor.is(this) && neighbor.getValue(HALF) != half ? neighbor.setValue(HALF, half) : Blocks.AIR.defaultBlockState();
 	}
 
-	/** In creative mode, breaking the upper half may not drop the fridge from the lower one. */
+	/** In creative mode, breaking the upper half may not drop it from the lower one. */
 	@Override
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
 		if (level instanceof ServerLevel && player.preventsBlockDrops() && state.getValue(HALF) == DoubleBlockHalf.UPPER && level.getBlockState(pos.below()).is(this)) {

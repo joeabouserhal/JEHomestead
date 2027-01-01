@@ -3,7 +3,7 @@ package com.jehomestead.item;
 import java.util.List;
 
 import com.jehomestead.block.Chests;
-import com.jehomestead.block.FridgeBlock;
+import com.jehomestead.block.TallCabinetBlock;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.block.TierChestBlock;
 import com.jehomestead.block.UpgradeableStorage;
@@ -56,7 +56,7 @@ public class StorageUpgradeItem extends Item {
 		Level level = context.getLevel();
 		BlockPos clicked = context.getClickedPos();
 		BlockState state = level.getBlockState(clicked);
-		BlockPos pos = state.getValueOrElse(FridgeBlock.HALF, DoubleBlockHalf.LOWER) == DoubleBlockHalf.UPPER ? clicked.below() : clicked;
+		BlockPos pos = state.getValueOrElse(TallCabinetBlock.HALF, DoubleBlockHalf.LOWER) == DoubleBlockHalf.UPPER ? clicked.below() : clicked;
 		boolean chest = state.is(Blocks.CHEST) || state.getBlock() instanceof TierChestBlock;
 
 		if (!(level.getBlockEntity(pos) instanceof BaseContainerBlockEntity storage) || !chest && !(storage instanceof UpgradeableStorage)) {

@@ -114,6 +114,39 @@ def doors():
     return c.pixels
 
 
+def pantry():
+    """Six shelves of a tall cupboard, with an open door on each side."""
+    c = Canvas()
+    end = 137
+    c.frame(23, 14, 201, end, OUTLINE, OUTLINE)
+    c.fill(24, 15, 200, end - 1, dark(120))
+    c.fill(24, 15, 200, 16, dark(165))
+    for row in range(6):
+        c.slots(32, 17 + row * 18 + row // 2 * 3, **WOOD_SLOT)
+    for shelf in (52, 91, 130):
+        board(c, shelf, end - 1 if shelf == 130 else shelf + 3)
+    for x0, x1, handle in ((0, 23, 3), (201, 224, 218)):
+        tall_door(c, x0, x1, end)
+        c.handle(handle, 68, handle + 3, 84)
+    c.countertop(20, 204)
+    return c.pixels
+
+
+def board(canvas, y0, y1):
+    canvas.fill(24, y0, 200, y1, HOLE)
+    canvas.fill(24, y0, 200, y0 + 1, light(80))
+    canvas.fill(24, y1 - 1, 200, y1, dark(90))
+
+
+def tall_door(canvas, x0, x1, end):
+    """Its rails are outside of what the game repeats for more shelves. It starts beside the board with the title."""
+    canvas.fill(x0, 11, x1, end, HOLE)
+    canvas.frame(x0, 11, x1, end, OUTLINE, OUTLINE)
+    canvas.frame(x0 + 1, 12, x1 - 1, end - 1, light(80), dark(90))
+    canvas.fill(x0 + 6, 14, x1 - 6, end - 3, dark(50))
+    canvas.frame(x0 + 6, 14, x1 - 6, end - 3, dark(130), light(60))
+
+
 def solid(color):
     return *bytes.fromhex(color), 255
 
@@ -269,6 +302,47 @@ def pendant_lamps(frames):
         c.fill(13, 1, 15, 3, bulb)
         c.fill(13, 6, 15, 8, bulb)
         pictures[f"pendant_lamp_light{name}"] = cut(c)
+    return pictures
+
+
+def range_hood():
+    """Enamel like on the stove with edges of steel, the steel of the chimney, the filter below, and its light."""
+    steel, steel_light, steel_dark, steel_grain = (solid(color) for color in ("c4c8ca", "dfe2e3", "9a9fa2", "b4b9bb"))
+    hood = Canvas()
+    hood.fill(0, 0, 16, 16, WHITE)
+    # The front with its switches, then the sides, then the two steps above.
+    for top in (0, 3):
+        hood.fill(0, top, 16, top + 1, SHINE)
+        hood.fill(0, top + 2, 16, top + 3, steel)
+    hood.fill(0, 2, 16, 3, steel_light)
+    for x in (6, 8, 10):
+        hood.fill(x, 1, x + 1, 2, SLIT)
+    for top in (6, 8):
+        hood.fill(0, top, 16, top + 1, SHINE)
+        hood.fill(0, top + 1, 16, top + 2, SOFT)
+    flecks(hood, SOFT, (1, 11, 4), (10, 12, 4), (4, 14, 3))
+
+    metal = Canvas()
+    metal.fill(0, 0, 16, 16, steel)
+    flecks(metal, steel_light, (5, 2, 4), (1, 4, 3), (12, 6, 3), (7, 7, 3), (2, 11, 4), (9, 13, 4))
+    flecks(metal, steel_grain, (7, 4, 3), (10, 1, 4), (5, 6, 2), (1, 7, 3), (6, 11, 5), (3, 14, 4))
+    metal.fill(0, 0, 16, 1, steel_dark)
+    metal.fill(0, 8, 16, 9, steel_dark)
+
+    under = Canvas()
+    under.fill(0, 0, 16, 16, steel)
+    under.frame(0, 0, 16, 12, steel_light, steel_dark)
+    under.fill(2, 1, 14, 8, GRILLE)
+    for x in range(3, 14, 2):
+        under.fill(x, 1, x + 1, 8, SLIT)
+    under.fill(7, 1, 9, 8, steel_dark)
+
+    pictures = {"range_hood": cut(hood), "range_hood_steel": cut(metal), "range_hood_under": cut(under)}
+    for name, edge, middle in (("", "b5b0a4", "d9d5c9"), ("_on", "ffdc8a", "fff6d8")):
+        lamp = Canvas()
+        lamp.fill(0, 0, 16, 16, solid(edge))
+        lamp.fill(1, 0, 2, 2, solid(middle))
+        pictures[f"range_hood_light{name}"] = cut(lamp)
     return pictures
 
 
@@ -493,7 +567,7 @@ def stove_sprites():
     burner_ring(ring, 0, 0, solid("d9601c"), solid("6b2f16"))
     return {"cook_progress": [row[:11] for row in arrow.pixels[:9]], "burner_on": [row[:28] for row in ring.pixels[:28]]}
 
-MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge,
+MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge, "container/pantry": pantry,
          "container/stove": stove, "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137),
          "container/furniture_workbench": lambda: workbench()}
 

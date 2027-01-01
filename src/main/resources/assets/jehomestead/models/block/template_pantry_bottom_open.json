@@ -1,0 +1,1151 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"particle": "#planks",
+		"metal": "minecraft:block/iron_block"
+	},
+	"elements": [
+		{
+			"name": "wall_west",
+			"from": [
+				0,
+				2,
+				2
+			],
+			"to": [
+				1,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#planks"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#planks",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						16,
+						14
+					],
+					"texture": "#planks",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "wall_east",
+			"from": [
+				15,
+				2,
+				2
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#planks"
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#planks",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					],
+					"texture": "#planks",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						16,
+						14
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "back",
+			"from": [
+				1,
+				2,
+				15
+			],
+			"to": [
+				15,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#planks",
+					"tintindex": 2
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#planks",
+					"cullface": "south"
+				}
+			}
+		},
+		{
+			"name": "base",
+			"from": [
+				0,
+				0,
+				3
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"tintindex": 1,
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						13,
+						16
+					],
+					"texture": "#planks",
+					"tintindex": 1,
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						3,
+						14,
+						16,
+						16
+					],
+					"texture": "#planks",
+					"tintindex": 1,
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						13
+					],
+					"texture": "#planks",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "underside",
+			"from": [
+				0,
+				2,
+				2
+			],
+			"to": [
+				16,
+				2,
+				3
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						13,
+						16,
+						14
+					],
+					"texture": "#planks",
+					"tintindex": 2
+				}
+			}
+		},
+		{
+			"name": "floor",
+			"from": [
+				1,
+				2,
+				2
+			],
+			"to": [
+				15,
+				3,
+				15
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						1,
+						2,
+						15,
+						15
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "shelf",
+			"from": [
+				1,
+				9,
+				3
+			],
+			"to": [
+				15,
+				10,
+				15
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						1,
+						3,
+						15,
+						15
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						13
+					],
+					"texture": "#planks",
+					"tintindex": 2
+				}
+			}
+		},
+		{
+			"name": "shelf_edge",
+			"from": [
+				1,
+				9,
+				3
+			],
+			"to": [
+				15,
+				10,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						1,
+						7,
+						15
+					],
+					"texture": "#top",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "stile_east",
+			"from": [
+				15,
+				2,
+				1
+			],
+			"to": [
+				16,
+				16,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						15,
+						14
+					],
+					"texture": "#top",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						2,
+						14
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "stile_west",
+			"from": [
+				0,
+				2,
+				1
+			],
+			"to": [
+				1,
+				16,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						15,
+						14
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						2,
+						14
+					],
+					"texture": "#top",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "rail_bottom",
+			"from": [
+				1,
+				2,
+				1
+			],
+			"to": [
+				15,
+				3,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						1,
+						14,
+						15
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						2,
+						15
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14,
+						1,
+						15,
+						15
+					],
+					"texture": "#top",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "door_east_hinge",
+			"from": [
+				14,
+				3,
+				-0.5
+			],
+			"to": [
+				15,
+				16,
+				1
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						14.5,
+						0,
+						16,
+						13
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						14,
+						0,
+						15,
+						13
+					],
+					"texture": "#top"
+				},
+				"north": {
+					"uv": [
+						1,
+						0,
+						2,
+						13
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						14,
+						14.5,
+						15,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_inner",
+			"from": [
+				14,
+				3,
+				-5.75
+			],
+			"to": [
+				15,
+				16,
+				-4.25
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						14.5,
+						0,
+						16,
+						13
+					],
+					"texture": "#top"
+				},
+				"west": {
+					"uv": [
+						10.25,
+						0,
+						11.75,
+						13
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						14,
+						0,
+						15,
+						13
+					],
+					"texture": "#top"
+				},
+				"north": {
+					"uv": [
+						1,
+						0,
+						2,
+						13
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						14,
+						14.5,
+						15,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_rail_low",
+			"from": [
+				14,
+				3,
+				-4.25
+			],
+			"to": [
+				15,
+				4.5,
+				-0.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.5,
+						12.25,
+						13.0,
+						16.0
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						11.5,
+						11.75,
+						13.0,
+						15.5
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						14,
+						11.75,
+						15,
+						15.5
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						14,
+						12.25,
+						15,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_rail_high",
+			"from": [
+				14,
+				14,
+				-4.25
+			],
+			"to": [
+				15,
+				16,
+				-0.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						12.25,
+						2,
+						16.0
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						11.75,
+						2,
+						15.5
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14,
+						12.25,
+						15,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel",
+			"from": [
+				14.25,
+				4.5,
+				-4.25
+			],
+			"to": [
+				14.5,
+				13.5,
+				-0.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.25,
+						2.5,
+						16,
+						11.5
+					],
+					"texture": "#planks"
+				},
+				"west": {
+					"uv": [
+						11.75,
+						2.5,
+						15.5,
+						11.5
+					],
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "door_east_panel_shadow",
+			"from": [
+				14.25,
+				13.5,
+				-4.25
+			],
+			"to": [
+				14.5,
+				14,
+				-0.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12.25,
+						2,
+						16,
+						2.5
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"west": {
+					"uv": [
+						11.75,
+						2,
+						15.5,
+						2.5
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "door_east_handle",
+			"from": [
+				15.0,
+				10.5,
+				-5.5
+			],
+			"to": [
+				15.5,
+				14.5,
+				-4.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						12,
+						5,
+						13
+					],
+					"texture": "#metal"
+				}
+			}
+		},
+		{
+			"name": "door_west_hinge",
+			"from": [
+				1,
+				3,
+				-0.5
+			],
+			"to": [
+				2,
+				16,
+				1
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						13
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0,
+						16,
+						13
+					],
+					"texture": "#top"
+				},
+				"north": {
+					"uv": [
+						14,
+						0,
+						15,
+						13
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						2,
+						13
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						14.5,
+						2,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_west_inner",
+			"from": [
+				1,
+				3,
+				-5.75
+			],
+			"to": [
+				2,
+				16,
+				-4.25
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						10.25,
+						0,
+						11.75,
+						13
+					],
+					"texture": "#top"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0,
+						16,
+						13
+					],
+					"texture": "#top"
+				},
+				"north": {
+					"uv": [
+						14,
+						0,
+						15,
+						13
+					],
+					"texture": "#top"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						2,
+						13
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						14.5,
+						2,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_west_rail_low",
+			"from": [
+				1,
+				3,
+				-4.25
+			],
+			"to": [
+				2,
+				4.5,
+				-0.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						11.5,
+						11.75,
+						13.0,
+						15.5
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						11.5,
+						12.25,
+						13.0,
+						16.0
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						11.75,
+						2,
+						15.5
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						12.25,
+						2,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_west_rail_high",
+			"from": [
+				1,
+				14,
+				-4.25
+			],
+			"to": [
+				2,
+				16,
+				-0.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						11.75,
+						2,
+						15.5
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						12.25,
+						2,
+						16.0
+					],
+					"texture": "#top",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						1,
+						12.25,
+						2,
+						16
+					],
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"name": "door_west_panel",
+			"from": [
+				1.5,
+				4.5,
+				-4.25
+			],
+			"to": [
+				1.75,
+				13.5,
+				-0.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						11.75,
+						2.5,
+						15.5,
+						11.5
+					],
+					"texture": "#planks"
+				},
+				"east": {
+					"uv": [
+						12.25,
+						2.5,
+						16,
+						11.5
+					],
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"name": "door_west_panel_shadow",
+			"from": [
+				1.5,
+				13.5,
+				-4.25
+			],
+			"to": [
+				1.75,
+				14,
+				-0.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						11.75,
+						2,
+						15.5,
+						2.5
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				},
+				"east": {
+					"uv": [
+						12.25,
+						2,
+						16,
+						2.5
+					],
+					"texture": "#planks",
+					"tintindex": 1
+				}
+			}
+		},
+		{
+			"name": "door_west_handle",
+			"from": [
+				0.5,
+				10.5,
+				-5.5
+			],
+			"to": [
+				1.0,
+				14.5,
+				-4.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"north": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						5,
+						8
+					],
+					"texture": "#metal"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						5,
+						5
+					],
+					"texture": "#metal"
+				},
+				"down": {
+					"uv": [
+						4,
+						12,
+						5,
+						13
+					],
+					"texture": "#metal"
+				}
+			}
+		}
+	]
+}

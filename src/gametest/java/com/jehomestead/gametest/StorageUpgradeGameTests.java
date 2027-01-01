@@ -7,7 +7,7 @@ import java.util.Map;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
-import com.jehomestead.block.FridgeBlock;
+import com.jehomestead.block.TallCabinetBlock;
 import com.jehomestead.block.LiddedBlockEntity;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageGrid;
@@ -61,6 +61,7 @@ public class StorageUpgradeGameTests {
 		kinds.add(Blocks.CHEST.defaultBlockState().setValue(ChestBlock.WATERLOGGED, true));
 		kinds.add(ModBlocks.FREEZER.defaultBlockState().setValue(ChestBlock.WATERLOGGED, true));
 		kinds.add(ModBlocks.FRIDGE.defaultBlockState());
+		kinds.add(oak.pantry().defaultBlockState());
 		kinds.add(oak.wallCabinet().defaultBlockState());
 		Counters.storageBlocks().limit(2).forEach(block -> kinds.add(block.defaultBlockState().setValue(Countertop.PROPERTY, Countertop.GRANITE)));
 		return kinds.stream().map(state -> state.setValue(ChestBlock.FACING, Direction.EAST)).toList();
@@ -76,13 +77,13 @@ public class StorageUpgradeGameTests {
 			ItemStack named = new ItemStack(kind.getBlock());
 			named.set(DataComponents.CUSTOM_NAME, Component.literal("Ores"));
 			storage(helper, ONE).applyComponentsFromItemStack(named);
-			List<Integer> sizes = kind.is(ModBlocks.FRIDGE) ? List.of(108, 144, 180, 252) : List.of(72, 108, 162, 216);
+			List<Integer> sizes = kind.hasProperty(TallCabinetBlock.HALF) ? List.of(108, 144, 180, 252) : List.of(72, 108, 162, 216);
 
 			for (Chests.Chest chest : Chests.ALL) {
 				String what = kind.getBlock() + " with " + chest.tier();
 				List<ItemStack> before = fill(storage(helper, ONE));
-				// The fridge also takes it at its upper half.
-				BlockPos clicked = kind.is(ModBlocks.FRIDGE) && chest.tier() == StorageTier.GOLD ? ONE.above() : ONE;
+				// Fridges and pantries also take it at their upper half.
+				BlockPos clicked = kind.hasProperty(TallCabinetBlock.HALF) && chest.tier() == StorageTier.GOLD ? ONE.above() : ONE;
 				helper.assertValueEqual(upgrade(helper, player, chest.tier(), 3, clicked), 2, "upgrades left for " + what);
 				int size = sizes.get(Chests.ALL.indexOf(chest));
 				BaseContainerBlockEntity after = storage(helper, ONE);
@@ -252,7 +253,7 @@ public class StorageUpgradeGameTests {
 			helper.assertTrue(other.containerMenu != other.inventoryMenu, "it should be open");
 			upgrade(helper, player, StorageTier.IRON, 1, ONE);
 			helper.assertTrue(other.containerMenu == other.inventoryMenu, "the screen should close");
-			helper.assertFalse(helper.getBlockState(ONE).getValueOrElse(FridgeBlock.OPEN, false), "it should be shut");
+			helper.assertFalse(helper.getBlockState(ONE).getValueOrElse(TallCabinetBlock.OPEN, false), "it should be shut");
 			same(helper, before, storage(helper, ONE), kind.getBlock() + " that was open");
 			clear(helper);
 		}
@@ -279,8 +280,8 @@ public class StorageUpgradeGameTests {
 
 				int size = storage(helper, ONE).getContainerSize();
 				storage(helper, ONE).setItem(size - 1, new ItemStack(Items.APPLE, 7));
-				// The fridge can be broken at its upper half too.
-				helper.getLevel().destroyBlock(helper.absolutePos(kind.is(ModBlocks.FRIDGE) && tier == StorageTier.IRON ? ONE.above() : ONE), true);
+				// Fridges and pantries can be broken at their upper half too.
+				helper.getLevel().destroyBlock(helper.absolutePos(kind.hasProperty(TallCabinetBlock.HALF) && tier == StorageTier.IRON ? ONE.above() : ONE), true);
 				List<ItemStack> drops = helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).toList();
 				String what = kind.getBlock() + " with " + tier + ": " + drops;
 				helper.assertTrue(count(drops, Items.APPLE) == 7 && count(drops, kind.getBlock().asItem()) == 1 && drops.size() == 2, "drops of " + what);
@@ -347,7 +348,7 @@ public class StorageUpgradeGameTests {
 				String what = layout + " with " + chest.tier();
 				int slots = storage(helper, ONE).getContainerSize();
 				helper.assertTrue(menu.getSlotCount() == slots && menu.slots.size() == slots + 36 && menu.getTier() == chest.tier(), "screen of " + what);
-				helper.assertTrue(menu.getGrid().rows() == (layout == StorageLayout.FRIDGE ? 12 : slots == 72 ? 6 : 9), "rows in " + what);
+				helper.assertTrue(menu.getGrid().rows() == (layout.isTall() ? 12 : slots == 72 ? 6 : 9), "rows in " + what);
 				List<String> places = new ArrayList<>();
 
 				for (Slot slot : menu.slots) {
@@ -376,6 +377,7 @@ public class StorageUpgradeGameTests {
 				StorageLayout.DEEP_DRAWERS, single,
 				StorageLayout.HIGH_SHELVES, single,
 				StorageLayout.FRIDGE, List.of(108, 144, 180, 252),
+				StorageLayout.PANTRY, List.of(108, 144, 180, 252),
 				// Joined ones can have different tiers.
 				StorageLayout.LARGE_FREEZER, List.of(72, 99, 108, 135, 144, 162, 180, 189, 216, 234, 243, 270, 288, 324, 378, 432));
 
@@ -389,7 +391,7 @@ public class StorageUpgradeGameTests {
 						helper.assertValueEqual(grid.columns() * grid.rows(), slots, "places in " + what);
 						helper.assertTrue(grid.rows() % grid.groupSize() == 0 && rows % grid.groupSize() == 0, "whole groups in " + what);
 						helper.assertTrue(grid.width() + 30 <= width && grid.height(rows) <= height, "size of " + what);
-						helper.assertTrue(width < 480 || layout == StorageLayout.LARGE_FREEZER || layout == StorageLayout.FRIDGE || grid.columns() >= grid.rows(), "wider than tall: " + what);
+						helper.assertTrue(width < 480 || layout == StorageLayout.LARGE_FREEZER || layout.isTall() || grid.columns() >= grid.rows(), "wider than tall: " + what);
 						helper.assertTrue(width < 860 || height < 380 || grid.rows() <= 12 && rows == grid.rows(), "everything should be seen without scrolling in " + what);
 					}
 				}
@@ -427,8 +429,8 @@ public class StorageUpgradeGameTests {
 	static void place(GameTestHelper helper, BlockState state) {
 		helper.setBlock(ONE, state);
 
-		if (state.is(ModBlocks.FRIDGE)) {
-			helper.setBlock(ONE.above(), state.setValue(FridgeBlock.HALF, DoubleBlockHalf.UPPER));
+		if (state.hasProperty(TallCabinetBlock.HALF)) {
+			helper.setBlock(ONE.above(), state.setValue(TallCabinetBlock.HALF, DoubleBlockHalf.UPPER));
 			// The lower half is gone if it was placed without the upper one.
 			helper.setBlock(ONE, state);
 		}

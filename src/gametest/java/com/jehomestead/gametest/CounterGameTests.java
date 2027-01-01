@@ -44,14 +44,14 @@ import net.minecraft.world.phys.Vec3;
 
 public class CounterGameTests {
 	private static final BlockPos COUNTER = new BlockPos(3, 3, 3);
-	private static final List<Block> STORAGE = List.of(Counters.ALL.getFirst().drawers(), Counters.ALL.getFirst().doors(), Counters.ALL.getFirst().wallCabinet());
+	private static final List<Block> STORAGE = List.of(Counters.ALL.getFirst().drawers(), Counters.ALL.getFirst().doors(), Counters.ALL.getFirst().wallCabinet(), Counters.ALL.getFirst().pantry());
 
 	@GameTest
 	public void everyWoodIsComplete(GameTestHelper helper) {
 		helper.assertValueEqual(Counters.ALL.size(), 13, "number of woods");
 
 		for (Counters.Counter counter : Counters.ALL) {
-			Stream.concat(counter.blocks(), Stream.of(counter.wallCabinet())).forEach(block -> {
+			Stream.concat(counter.blocks(), Stream.of(counter.wallCabinet(), counter.pantry(), counter.drinksRack())).forEach(block -> {
 				BlockState state = block.defaultBlockState();
 				helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_AXE), block + " should be broken with an axe");
 				helper.assertValueEqual(state.ignitedByLava(), counter.planks().defaultBlockState().ignitedByLava(), block + " burns");

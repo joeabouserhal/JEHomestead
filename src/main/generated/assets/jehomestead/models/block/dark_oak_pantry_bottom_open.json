@@ -1,0 +1,7 @@
+{
+  "parent": "jehomestead:block/template_pantry_bottom_open",
+  "textures": {
+    "planks": "minecraft:block/dark_oak_planks",
+    "top": "minecraft:block/stripped_dark_oak_log"
+  }
+}

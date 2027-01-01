@@ -7,6 +7,7 @@ import com.jehomestead.block.CakeStandBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.DisplayBlockEntity;
 import com.jehomestead.block.DisplayCaseBlock;
+import com.jehomestead.block.DrinksRackBlock;
 import com.jehomestead.block.FoodBlockEntity;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.item.ModItems;
@@ -17,6 +18,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -116,6 +118,24 @@ public class DisplayGameTests {
 		});
 	}
 
+	/** Each place takes one, so the seventh waits in the hopper. */
+	@GameTest(maxTicks = 200)
+	public void racksWorkWithHoppers(GameTestHelper helper) {
+		DisplayBlockEntity rack = hang(helper, Counters.ALL.getFirst().drinksRack(), Direction.SOUTH);
+		helper.setBlock(POS.above(), Blocks.HOPPER);
+		HopperBlockEntity from = helper.getBlockEntity(POS.above(), HopperBlockEntity.class);
+		from.setItem(0, new ItemStack(Items.BREAD));
+		from.setItem(1, new ItemStack(ModItems.ORANGE_JUICE, 7));
+		helper.runAfterDelay(100, () -> {
+			helper.assertTrue(rack.count() == DrinksRackBlock.PLACES && from.countItem(ModItems.ORANGE_JUICE) == 1 && from.countItem(Items.BREAD) == 1, "drinks on the rack: " + rack.count());
+			helper.setBlock(POS.below(), Blocks.HOPPER);
+		});
+		helper.runAfterDelay(190, () -> {
+			helper.assertValueEqual(helper.getBlockEntity(POS.below(), HopperBlockEntity.class).countItem(ModItems.ORANGE_JUICE), 7, "drinks that went through");
+			helper.succeed();
+		});
+	}
+
 	@GameTest
 	public void comparatorsReadCases(GameTestHelper helper) {
 		DisplayBlockEntity display = displayCase(helper, Direction.SOUTH);
@@ -198,6 +218,119 @@ public class DisplayGameTests {
 		helper.assertTrue(basket.isEmpty() && player.getInventory().countItem(Items.BREAD) == 2 && player.getInventory().countItem(ModItems.CROISSANT) == 1
 				&& player.getInventory().countItem(ModItems.BANANA_BREAD) == 1 && player.getInventory().countItem(Items.COOKIE) == 1, "everything should be taken");
 		helper.succeed();
+	}
+
+	/** Three drinks or jars on each shelf, whichever way the rack is turned. */
+	@GameTest
+	public void racksHoldDrinks(GameTestHelper helper) {
+		List<Item> drinks = List.of(ModItems.ORANGE_JUICE, ModItems.BANANA_SMOOTHIE, Items.HONEY_BOTTLE, ModItems.PLUM_JAM, ModItems.LIMONADA, ModItems.SWEET_BERRY_JAM);
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			DisplayBlockEntity rack = hang(helper, Counters.ALL.getFirst().drinksRack(), facing);
+			fillAndEmpty(helper, rack, facing, 3, drinks);
+		}
+
+		DisplayBlockEntity rack = hang(helper, Counters.ALL.getFirst().drinksRack(), Direction.SOUTH);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+		for (Item item : List.of(Items.BREAD, Items.MUSHROOM_STEW, Items.GLASS_BOTTLE, Items.POTION, ModItems.APPLE_PIE, Items.STICK)) {
+			hold(player, item, 1);
+			use(helper, player, Direction.SOUTH, 3, 2, 0);
+			helper.assertTrue(rack.isEmpty() && player.getMainHandItem().is(item), item + " doesn't belong on a drinks rack");
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void railsHoldAnything(GameTestHelper helper) {
+		List<Item> things = List.of(ModItems.KNIFE, Items.IRON_SHOVEL, Items.BREAD, Items.LANTERN);
+
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			fillAndEmpty(helper, hang(helper, ModBlocks.UTENSIL_RAIL, facing), facing, 4, things);
+		}
+
+		DisplayBlockEntity rail = hang(helper, ModBlocks.UTENSIL_RAIL, Direction.SOUTH);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		ItemStack knife = new ItemStack(ModItems.KNIFE);
+		knife.setDamageValue(7);
+		player.setItemInHand(InteractionHand.MAIN_HAND, knife.copy());
+		use(helper, player, Direction.SOUTH, 4, 1, 0);
+		hold(player, Items.CARROT, 5);
+		use(helper, player, Direction.SOUTH, 4, 1, 0);
+		assertStack(helper, rail.getItem(1), Items.CARROT, 1);
+		assertStack(helper, player.getMainHandItem(), Items.CARROT, 4);
+		helper.assertTrue(player.getInventory().contains(stack -> ItemStack.matches(stack, knife)), "the knife should come back as it was");
+		assertSignal(helper, 4);
+		helper.succeed();
+	}
+
+	private static void fillAndEmpty(GameTestHelper helper, DisplayBlockEntity display, Direction facing, int columns, List<Item> items) {
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+		for (int place = 0; place < items.size(); place++) {
+			hold(player, items.get(place), 1);
+			use(helper, player, facing, columns, place % columns, place / columns);
+			assertStack(helper, display.getItem(place), items.get(place), 1);
+			helper.assertTrue(player.getMainHandItem().isEmpty(), "the hand still holds " + player.getMainHandItem());
+			// There is only room for one.
+			hold(player, items.get(place), 1);
+			use(helper, player, facing, columns, place % columns, place / columns);
+			assertStack(helper, display.getItem(place), items.get(place), 1);
+			assertStack(helper, player.getMainHandItem(), items.get(place), 1);
+		}
+
+		assertSignal(helper, 15);
+		DisplayBlockEntity loaded = (DisplayBlockEntity) reload(helper, display);
+
+		for (int place = 0; place < items.size(); place++) {
+			assertStack(helper, loaded.getItem(place), items.get(place), 1);
+			player.getInventory().clearContent();
+			use(helper, player, facing, columns, place % columns, place / columns);
+			assertStack(helper, player.getMainHandItem(), items.get(place), 1);
+			helper.assertTrue(display.getItem(place).isEmpty(), "place " + place + " was not emptied");
+		}
+
+		display.setItem(0, new ItemStack(items.getFirst()));
+		assertDrops(helper, display.getBlockState().getBlock(), 2, items.getFirst());
+	}
+
+	/** Side by side on a wall, also next to a cabinet. */
+	@GameTest
+	public void wallPiecesContinueARow(GameTestHelper helper) {
+		Counters.Counter oak = Counters.ALL.getFirst();
+		List<Block> pieces = List.of(oak.wallCabinet(), ModBlocks.RANGE_HOOD, oak.drinksRack(), ModBlocks.UTENSIL_RAIL);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		player.setYRot(Direction.NORTH.toYRot());
+
+		for (int first = 0; first < pieces.size(); first++) {
+			helper.setBlock(new BlockPos(1, 3, 2), Blocks.STONE);
+			hang(helper, player, pieces.get(first), new BlockPos(1, 3, 2), Direction.SOUTH);
+
+			for (int next = 1; next < pieces.size(); next++) {
+				hang(helper, player, pieces.get((first + next) % 4), new BlockPos(next, 3, 3), Direction.EAST);
+			}
+
+			for (int x = 1; x <= 4; x++) {
+				BlockState state = helper.getBlockState(new BlockPos(x, 3, 3));
+				helper.assertTrue(state.is(pieces.get((first + x - 1) % 4)) && state.getValue(DisplayCaseBlock.FACING) == Direction.SOUTH, "place " + x + " has " + state);
+			}
+
+			for (int x = 1; x <= 4; x++) {
+				helper.setBlock(new BlockPos(x, 3, 3), Blocks.AIR);
+			}
+		}
+
+		player.discard();
+		helper.succeed();
+	}
+
+	private static void hang(GameTestHelper helper, ServerPlayer player, Block block, BlockPos clicked, Direction side) {
+		BlockPos pos = helper.absolutePos(clicked);
+		ItemStack stack = new ItemStack(block);
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).relative(side, 0.5), side, pos, false)));
 	}
 
 	/** The same rules as on a plate. */
@@ -302,6 +435,11 @@ public class DisplayGameTests {
 		return helper.getBlockEntity(POS, DisplayBlockEntity.class);
 	}
 
+	private static DisplayBlockEntity hang(GameTestHelper helper, Block block, Direction facing) {
+		helper.setBlock(POS, block.defaultBlockState().setValue(DisplayCaseBlock.FACING, facing));
+		return helper.getBlockEntity(POS, DisplayBlockEntity.class);
+	}
+
 	private static DisplayBlockEntity basket(GameTestHelper helper) {
 		helper.setBlock(POS.below(), Blocks.STONE);
 		helper.setBlock(POS, ModBlocks.BREAD_BASKET);
@@ -320,10 +458,14 @@ public class DisplayGameTests {
 
 	/** Points at the middle of a place on the front glass. */
 	private static void use(GameTestHelper helper, Player player, Direction facing, int place) {
+		use(helper, player, facing, 2, place % 2, place / 2);
+	}
+
+	private static void use(GameTestHelper helper, Player player, Direction facing, int columns, int column, int row) {
 		Direction right = facing.getCounterClockWise();
-		double aside = place % 2 == 0 ? -0.25 : 0.25;
+		double aside = (column + 0.5) / columns - 0.5;
 		BlockPos pos = helper.absolutePos(POS);
-		Vec3 point = Vec3.atCenterOf(pos).add(facing.getStepX() * 0.43 + right.getStepX() * aside, place < 2 ? 0.3 : -0.1, facing.getStepZ() * 0.43 + right.getStepZ() * aside);
+		Vec3 point = Vec3.atCenterOf(pos).add(facing.getStepX() * 0.43 + right.getStepX() * aside, row == 0 ? 0.3 : -0.1, facing.getStepZ() * 0.43 + right.getStepZ() * aside);
 		helper.useBlock(POS, player, new BlockHitResult(point, facing, pos, false));
 	}
 

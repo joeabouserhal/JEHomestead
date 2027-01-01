@@ -9,6 +9,8 @@ public enum StorageLayout {
 	DOORS(3, 224, 22, 25, 1, 0, 1),
 	/** Two rows on each shelf, or three when it is upgraded. */
 	FRIDGE(6, 190, 17, 18, 2, 3, 5),
+	/** As many shelves as a fridge, between two open doors. */
+	PANTRY(6, 224, 17, 18, 2, 3, 5),
 	FREEZER(3, 190, 24, 18, 3, 0, 13),
 	/** Two joined freezers, with a basket each. */
 	LARGE_FREEZER(6, 190, 18, 18, 3, 4, 5),
@@ -52,7 +54,7 @@ public enum StorageLayout {
 		return rows * COLUMNS;
 	}
 
-	/** The one for more slots. Fridges, freezers and chests only get more of the same. */
+	/** The one for more slots. Fridges, pantries, freezers and chests only get more of the same. */
 	public StorageLayout upgraded(StorageTier tier) {
 		return tier == StorageTier.NONE ? this : switch (this) {
 			case DRAWERS -> DEEP_DRAWERS;
@@ -60,6 +62,11 @@ public enum StorageLayout {
 			case FREEZER -> LARGE_FREEZER;
 			default -> this;
 		};
+	}
+
+	/** Whether it is two blocks high, and so holds more. */
+	public boolean isTall() {
+		return this == FRIDGE || this == PANTRY;
 	}
 
 	/** How many rows belong together in the picture: those of a drawer, a shelf or a basket. */

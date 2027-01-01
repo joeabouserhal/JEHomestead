@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "jehomestead:jungle_pantry",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "jehomestead:storage_tier"
+            ],
+            "source": "block_entity"
+          },
+          "name": "jehomestead:jungle_pantry"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

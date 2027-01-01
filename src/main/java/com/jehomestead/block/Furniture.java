@@ -32,7 +32,9 @@ public final class Furniture {
 			new Piece("fridge", List.of(new Make(ModBlocks.FRIDGE_ITEM, 1,
 					List.of(cost(6, Items.IRON_INGOT), cost(2, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
 			new Piece("chest_freezer", List.of(new Make(ModBlocks.FREEZER_ITEM, 1,
-					List.of(cost(4, Items.IRON_INGOT), cost(1, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))));
+					List.of(cost(4, Items.IRON_INGOT), cost(1, Items.CHEST), cost(1, Items.SNOW_BLOCK, Items.ICE))))),
+			wooden("pantry", (counter, set) -> new Make(counter.pantry(), 1,
+					List.of(cost(6, counter.planks()), cost(2, Items.CHEST), cost(2, counter.trapdoor())))));
 	private static final List<Piece> BAKERY = List.of(
 			new Piece("bakers_oven", List.of(new Make(ModBlocks.BAKERS_OVEN_ITEM, 1, List.of(cost(4, Items.BRICKS), cost(2, Items.IRON_INGOT), cost(1, Items.FURNACE))))),
 			wooden("display_case", (counter, set) -> new Make(counter.displayCase(), 1, List.of(cost(3, counter.planks()), cost(2, Items.GLASS)))),
@@ -48,6 +50,9 @@ public final class Furniture {
 	private static final List<Piece> WALLS = List.of(
 			wooden("wall_cabinet", (counter, set) -> new Make(counter.wallCabinet(), 1,
 					List.of(cost(3, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
+			new Piece("range_hood", List.of(new Make(ModBlocks.RANGE_HOOD_ITEM, 1, List.of(cost(4, Items.IRON_INGOT), cost(1, Items.TORCH))))),
+			wooden("drinks_rack", (counter, set) -> new Make(counter.drinksRack(), 1, List.of(cost(3, counter.planks())))),
+			new Piece("utensil_rail", List.of(new Make(ModBlocks.UTENSIL_RAIL_ITEM, 1, List.of(cost(2, Items.IRON_INGOT))))),
 			new Piece("curtain", Curtains.ALL.stream().map(curtain -> new Make(curtain.block(), 2, List.of(cost(1, curtain.wool()), cost(1, Items.STICK)))).toList()),
 			new Piece("pendant_lamp", List.of(
 					lamp(Trim.BLACK, Items.IRON_INGOT, cost(1, Items.DYE.black())),

@@ -69,6 +69,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(counter.sink(), wood + " Sink");
 			builder.add(counter.wallCabinet(), wood + " Wall Cabinet");
 			builder.add(counter.displayCase(), wood + " Display Case");
+			builder.add(counter.pantry(), wood + " Pantry");
+			builder.add(counter.drinksRack(), wood + " Drinks Rack");
 		}
 
 		builder.add(Counters.TOP_KEY, "Top: %s");
@@ -85,6 +87,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		}
 
 		builder.add(ModBlocks.PENDANT_LAMP, "Pendant Lamp");
+		builder.add(ModBlocks.RANGE_HOOD, "Range Hood");
+		builder.add(ModBlocks.UTENSIL_RAIL, "Utensil Rail");
 
 		Furniture.PIECES.forEach(piece -> builder.add(piece.translationKey(), words(piece.name()).replace("With", "with")));
 		builder.add("jehomestead.furniture.counter_with_stone_top", "Counter with Stone Top");
@@ -338,11 +342,13 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.tableware", "Use food on a plate or a tray to serve it. Trays of the same wood join side by side.");
 		builder.add("jehomestead.guidebook.cushions", "Use wool on a seat for a cushion, and carpet on a table for a tablecloth. Shears take them off.");
 		builder.add("jehomestead.guidebook.curtains", "Curtains of one color open together. Use a lamp to turn it off.");
+		builder.add("jehomestead.guidebook.racks", "A drinks rack shows six drinks, jams or honey bottles. A utensil rail has four hooks for anything. Point at a place to fill or empty it.");
+		builder.add("jehomestead.guidebook.range_hood", "A range hood up to three blocks above a stove or an oven takes in the smoke. Use it to turn its light off.");
 		builder.add("jehomestead.guidebook.storage", "Storage");
-		builder.add("jehomestead.guidebook.storage_upgrades", "Sneak and use a storage upgrade on a placed chest, fridge, freezer, wall cabinet or counter with storage.");
+		builder.add("jehomestead.guidebook.storage_upgrades", "Sneak and use a storage upgrade on a placed chest, fridge, pantry, freezer, wall cabinet or counter with storage.");
 		builder.add("jehomestead.guidebook.storage_order", "Iron comes first, then gold, diamond and netherite. A double chest needs two.");
 		builder.add("jehomestead.guidebook.slots", "%s slots");
-		builder.add("jehomestead.guidebook.storage_furniture", "Furniture holds as much as a chest of the same tier, and a fridge a bit more. It keeps its upgrade when it is broken, but drops what is inside.");
+		builder.add("jehomestead.guidebook.storage_furniture", "Furniture holds as much as a chest of the same tier, and a fridge or a pantry a bit more. It keeps its upgrade when it is broken, but drops what is inside.");
 		builder.add("jehomestead.guidebook.storage_sorting", "The small button at the top right sorts what is inside.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
 		builder.add("jehomestead.guidebook.window_frames", "Panes and glass blocks can be cut. Gold and copper trims need a nugget. Dye or a nugget also changes a placed window.");

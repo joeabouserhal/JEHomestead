@@ -68,18 +68,18 @@ final class GuidebookScreenshots {
 			context.takeScreenshot("guidebook_" + item.toString().split(":")[1]);
 		}
 
-		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors(), ModBlocks.FRIDGE, ModBlocks.FREEZER)) {
+		for (Block counter : List.of(Counters.ALL.getFirst().plain(), Counters.ALL.getFirst().doors(), ModBlocks.FRIDGE, ModBlocks.FREEZER, Counters.ALL.getFirst().pantry(), ModBlocks.RANGE_HOOD)) {
 			show(context, book -> book.book().pageOf(counter.asItem()));
 			context.takeScreenshot("guidebook_" + BuiltInRegistries.BLOCK.getKey(counter).getPath());
 		}
 
-		// The chapter about storage comes right before the windows.
+		// The chapter about storage comes right before the windows, and how to use the furniture right before that.
 		int windows = context.computeOnClient(minecraft -> book(minecraft).book().pageOf(Windows.of(WindowDesign.values()[0]).getFirst().block().asItem()));
 
-		for (int page = windows - 3; page < windows; page++) {
+		for (int page = windows - 6; page < windows; page++) {
 			int shown = page;
 			show(context, book -> shown);
-			context.takeScreenshot("guidebook_storage_" + (page - windows + 4));
+			context.takeScreenshot("guidebook_storage_" + (page - windows + 7));
 		}
 
 		int pages = context.computeOnClient(minecraft -> book(minecraft).book().pages().size());

@@ -73,6 +73,11 @@ public class PendantLampBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return toggle(state, level, pos, player);
+	}
+
+	/** For everything with a light that can be switched. */
+	static InteractionResult toggle(BlockState state, Level level, BlockPos pos, Player player) {
 		if (!level.isClientSide()) {
 			level.setBlockAndUpdate(pos, state.cycle(LIT));
 			level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, state.getValue(LIT) ? 0.5F : 0.6F);

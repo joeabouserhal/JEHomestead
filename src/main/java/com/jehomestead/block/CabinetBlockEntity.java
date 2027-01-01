@@ -100,10 +100,10 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 
 	@Override
 	public int getContainerSize() {
-		return layout() == StorageLayout.FRIDGE ? tier.fridgeSlots() : tier.slots();
+		return layout().isTall() ? tier.tallSlots() : tier.slots();
 	}
 
-	/** Hoppers reach everything from every side. The fridge's upper half needs this to pass them on. */
+	/** Hoppers reach everything from every side. An upper half needs this to pass them on. */
 	@Override
 	public int[] getSlotsForFace(Direction side) {
 		return IntStream.range(0, getContainerSize()).toArray();
@@ -119,12 +119,12 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity impleme
 		return true;
 	}
 
-	/** Comparators also read the fridge's upper half. */
+	/** Comparators also read the upper half of tall furniture. */
 	@Override
 	public void setChanged() {
 		super.setChanged();
 
-		if (level != null && getBlockState().hasProperty(FridgeBlock.HALF)) {
+		if (level != null && getBlockState().hasProperty(TallCabinetBlock.HALF)) {
 			level.updateNeighbourForOutputSignal(worldPosition.above(), getBlockState().getBlock());
 		}
 	}

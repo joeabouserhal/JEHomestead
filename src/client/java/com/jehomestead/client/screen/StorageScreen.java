@@ -37,6 +37,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	private static final Identifier DRAWERS = JEHomestead.id("textures/gui/container/counter_with_drawers.png");
 	private static final Identifier DOORS = JEHomestead.id("textures/gui/container/counter_with_doors.png");
 	private static final Identifier FRIDGE = JEHomestead.id("textures/gui/container/fridge.png");
+	private static final Identifier PANTRY = JEHomestead.id("textures/gui/container/pantry.png");
 	private static final Identifier FREEZER = JEHomestead.id("textures/gui/container/chest_freezer.png");
 	private static final Identifier LARGE_FREEZER = JEHomestead.id("textures/gui/container/large_chest_freezer.png");
 	/** The upper edge of a chest's screen, and where the inventory starts in it. */
@@ -56,6 +57,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 	/** Above the scroll bar, or above the open door. */
 	private static final int SORT_BUTTON_HEIGHT = 11;
 	private static final int COUNTERTOP = 15;
+	/** The doors of a pantry go up beside the board with the title. */
+	private static final int PANTRY_DOOR = 11;
 	private static final int TILE = 16;
 	public static final String SORT_KEY = "jehomestead.storage.sort";
 	private static final int VANILLA_TEXT = 0xFF404040;
@@ -88,8 +91,8 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 		this.inventory = inventory;
 		this.grid = grid;
 		layout = menu.getLayout();
-		counter = Counters.ALL.stream().filter(entry -> Stream.concat(entry.blocks(), Stream.of(entry.wallCabinet())).anyMatch(menu.getState()::is)).findFirst().orElse(null);
-		// Cabinets on a wall have no top. They are framed with the same wood.
+		counter = Counters.ALL.stream().filter(entry -> Stream.concat(entry.blocks(), Stream.of(entry.wallCabinet(), entry.pantry())).anyMatch(menu.getState()::is)).findFirst().orElse(null);
+		// Pantries and cabinets on a wall have no top. They are framed with the same wood.
 		Countertop countertop = menu.getState().getValueOrElse(Countertop.PROPERTY, Countertop.WOOD);
 		top = counter != null ? countertop.block(counter) : layout == StorageLayout.CHEST ? Blocks.OAK_PLANKS : null;
 		tierTexture = JEHomestead.id("textures/gui/container/" + menu.getTier().getSerializedName() + "_" + pictureName(layout) + ".png");
@@ -112,6 +115,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 			case CHEST -> "chest";
 			case DRAWERS, DEEP_DRAWERS -> "drawers";
 			case DOORS, HIGH_SHELVES -> "shelves";
+			case PANTRY -> "pantry";
 			case FRIDGE -> "fridge";
 			case FREEZER, LARGE_FREEZER -> "freezer";
 		};
@@ -131,7 +135,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 
 	/** Beside the storage, so that it never covers a long name. */
 	private int sortButtonLeft() {
-		return layout == StorageLayout.DOORS || layout == StorageLayout.HIGH_SHELVES ? leftPos + imageWidth - SCROLL_BAR_WIDTH - 3 : scrollBarLeft();
+		return layout == StorageLayout.DOORS || layout == StorageLayout.HIGH_SHELVES || layout == StorageLayout.PANTRY ? leftPos + imageWidth - SCROLL_BAR_WIDTH - 3 : scrollBarLeft();
 	}
 
 	/** Called whenever the window changes its size. */
@@ -275,9 +279,9 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 				block(graphics, top, topBorder, 0, 0, imageWidth, COUNTERTOP);
 				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
 			}
-			case DOORS, HIGH_SHELVES -> {
+			case DOORS, HIGH_SHELVES, PANTRY -> {
+				block(graphics, counter.planks(), 0, 0, layout == StorageLayout.PANTRY ? PANTRY_DOOR : COUNTERTOP, imageWidth, bottom);
 				block(graphics, top, topBorder, 20, 0, imageWidth - 20, COUNTERTOP);
-				block(graphics, counter.planks(), 0, 0, COUNTERTOP, imageWidth, bottom);
 			}
 			case CHEST -> block(graphics, top, 0, 0, 0, imageWidth, bottom);
 			default -> {
@@ -290,6 +294,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 			overlay(graphics, switch (layout) {
 				case DRAWERS -> DRAWERS;
 				case DOORS -> DOORS;
+				case PANTRY -> PANTRY;
 				case FREEZER -> FREEZER;
 				case LARGE_FREEZER -> LARGE_FREEZER;
 				default -> FRIDGE;
@@ -334,7 +339,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
 					part(graphics, imageWidth / 2 - 13, y + grid.groupSize() * SLOT + 3, METAL, EXTRAS, 26, 5);
 				}
 			}
-			case HIGH_SHELVES -> {
+			case HIGH_SHELVES, PANTRY -> {
 				int middle = (COUNTERTOP + bottom - 16) / 2;
 				part(graphics, 2, middle, METAL, EXTRAS, 5, 16);
 				part(graphics, imageWidth - 7, middle, METAL, EXTRAS, 5, 16);

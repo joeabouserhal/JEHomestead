@@ -69,9 +69,13 @@ public final class ModCreativeTabs {
 					output.accept(ModBlocks.COOKING_STATION_ITEM);
 					output.accept(ModBlocks.FRIDGE_ITEM);
 					output.accept(ModBlocks.FREEZER_ITEM);
+					output.accept(ModBlocks.RANGE_HOOD_ITEM);
+					output.accept(ModBlocks.UTENSIL_RAIL_ITEM);
 					Dining.blocks().forEach(output::accept);
 					Counters.blocks().forEach(output::accept);
 					Counters.wallCabinets().forEach(output::accept);
+					Counters.pantries().forEach(output::accept);
+					Counters.drinksRacks().forEach(output::accept);
 					Counters.displayCases().forEach(output::accept);
 					Arrays.stream(Trim.values()).forEach(trim -> output.accept(trim.on(new ItemStack(ModBlocks.PENDANT_LAMP_ITEM), PendantLampBlock.TRIM)));
 					Curtains.blocks().forEach(output::accept);

@@ -3,7 +3,7 @@
 The wood is always the game's own. It is drawn below these pictures, which only
 have the metal and see-through shading.
 """
-from furniture_art import COLD, HOLE, OUTLINE, RUBBER, RUBBER_DARK, SHADE, SHINE, SLIT, WHITE, Canvas, dark, freezer, light, solid
+from furniture_art import COLD, HOLE, OUTLINE, RUBBER, RUBBER_DARK, SHADE, SHINE, SLIT, WHITE, Canvas, board, dark, freezer, light, solid, tall_door
 
 
 def color(value):
@@ -268,6 +268,23 @@ def shelves(metal):
     return c.pixels
 
 
+def pantry(metal):
+    """The same as in furniture_art, without the slots and the handles."""
+    c = Canvas()
+    end = 59
+    c.frame(23, 14, 201, end, OUTLINE, OUTLINE)
+    c.fill(24, 15, 200, 52, dark(120))
+    c.fill(24, 15, 200, 16, dark(165))
+    board(c, 52, 55)
+    board(c, 55, end - 1)
+    for x0, x1 in ((0, 23), (201, 224)):
+        tall_door(c, x0, x1, end)
+    c.countertop(20, 204)
+    extras(c, metal, (HOLE, dark(130), light(45)))
+    handle(c, metal, 5, 16)
+    return c.pixels
+
+
 def fridge(metal):
     """The same as in furniture_art, with a metal frame inside the seal."""
     glint, lit, base, shade, line = METALS[metal]
@@ -300,7 +317,7 @@ def baskets(metal):
     return c.pixels
 
 
-SCREENS = {"chest": chest, "drawers": drawers, "shelves": shelves, "fridge": fridge, "freezer": baskets}
+SCREENS = {"chest": chest, "drawers": drawers, "shelves": shelves, "pantry": pantry, "fridge": fridge, "freezer": baskets}
 
 
 def textures():

@@ -9,7 +9,7 @@ import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
-import com.jehomestead.block.FridgeBlock;
+import com.jehomestead.block.TallCabinetBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.SeatBlock;
@@ -60,6 +60,9 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.CAKE_STAND);
 		dropSelf(ModBlocks.BREAD_BASKET);
 		Counters.displayCases().forEach(this::dropSelf);
+		Counters.drinksRacks().forEach(this::dropSelf);
+		dropSelf(ModBlocks.UTENSIL_RAIL);
+		dropSelf(ModBlocks.RANGE_HOOD);
 		dropSelf(ModBlocks.FURNITURE_WORKBENCH);
 		// Keeps a name given on an anvil. The contents drop by themselves.
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
@@ -79,10 +82,8 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		Curtains.blocks().forEach(this::dropSelf);
 		add(ModBlocks.FREEZER, storage(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
-		// Only the lower half drops it.
-		add(ModBlocks.FRIDGE, LootTable.lootTable().withPool(applyExplosionCondition(ModBlocks.FRIDGE, LootPool.lootPool().add(LootItem.lootTableItem(ModBlocks.FRIDGE)
-				.when(MatchBlock.blockMatches(blocks, ModBlocks.FRIDGE, StatePropertiesPredicate.Builder.properties().hasProperty(FridgeBlock.HALF, DoubleBlockHalf.LOWER)))
-				.apply(nameAndTier())))));
+		add(ModBlocks.FRIDGE, tallStorage(ModBlocks.FRIDGE));
+		Counters.pantries().forEach(pantry -> add(pantry, tallStorage(pantry)));
 		ModPlants.VEGETABLES.forEach(vegetable -> {
 			add(vegetable.crop(), crop(vegetable));
 			add(vegetable.wild(), applyExplosionDecay(vegetable.wild(), LootTable.lootTable()
@@ -99,6 +100,13 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	/** Keeps its name and its upgrade. The contents drop by themselves. */
 	private LootTable.Builder storage(Block block) {
 		return createSingleItemTable(block).apply(nameAndTier());
+	}
+
+	/** Only the lower half drops it. */
+	private LootTable.Builder tallStorage(Block block) {
+		return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block)
+				.when(MatchBlock.blockMatches(blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(TallCabinetBlock.HALF, DoubleBlockHalf.LOWER)))
+				.apply(nameAndTier()))));
 	}
 
 	private static LootItemConditionalFunction.Builder<?> nameAndTier() {

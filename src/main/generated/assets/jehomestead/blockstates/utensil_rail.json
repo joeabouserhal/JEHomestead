@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jehomestead:block/utensil_rail",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jehomestead:block/utensil_rail"
+    },
+    "facing=south": {
+      "model": "jehomestead:block/utensil_rail",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jehomestead:block/utensil_rail",
+      "y": 270
+    }
+  }
+}

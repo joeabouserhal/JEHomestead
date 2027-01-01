@@ -11,20 +11,20 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_below"
+        "model": "jehomestead:block/black_curtain"
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "north",
         "open": "false"
       }
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain"
+        "model": "jehomestead:block/black_curtain_below"
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "north",
         "open": "false"
       }
@@ -41,22 +41,22 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_below",
+        "model": "jehomestead:block/black_curtain",
         "y": 90
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "east",
         "open": "false"
       }
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain",
+        "model": "jehomestead:block/black_curtain_below",
         "y": 90
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "east",
         "open": "false"
       }
@@ -73,22 +73,22 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_below",
+        "model": "jehomestead:block/black_curtain",
         "y": 180
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "south",
         "open": "false"
       }
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain",
+        "model": "jehomestead:block/black_curtain_below",
         "y": 180
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "south",
         "open": "false"
       }
@@ -105,22 +105,22 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_below",
+        "model": "jehomestead:block/black_curtain",
         "y": 270
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "west",
         "open": "false"
       }
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain",
+        "model": "jehomestead:block/black_curtain_below",
         "y": 270
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "west",
         "open": "false"
       }
@@ -137,17 +137,6 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_left"
-      },
-      "when": {
-        "above": "true",
-        "facing": "north",
-        "left": "false",
-        "open": "true"
-      }
-    },
-    {
-      "apply": {
         "model": "jehomestead:block/black_curtain_open_left"
       },
       "when": {
@@ -159,6 +148,17 @@
     },
     {
       "apply": {
+        "model": "jehomestead:block/black_curtain_open_below_left"
+      },
+      "when": {
+        "above": "true",
+        "facing": "north",
+        "left": "false",
+        "open": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "jehomestead:block/curtain_rod_left",
         "y": 90
       },
@@ -170,11 +170,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_left",
+        "model": "jehomestead:block/black_curtain_open_left",
         "y": 90
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "east",
         "left": "false",
         "open": "true"
@@ -182,11 +182,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_left",
+        "model": "jehomestead:block/black_curtain_open_below_left",
         "y": 90
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "east",
         "left": "false",
         "open": "true"
@@ -205,11 +205,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_left",
+        "model": "jehomestead:block/black_curtain_open_left",
         "y": 180
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "south",
         "left": "false",
         "open": "true"
@@ -217,11 +217,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_left",
+        "model": "jehomestead:block/black_curtain_open_below_left",
         "y": 180
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "south",
         "left": "false",
         "open": "true"
@@ -240,11 +240,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_left",
+        "model": "jehomestead:block/black_curtain_open_left",
         "y": 270
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "west",
         "left": "false",
         "open": "true"
@@ -252,11 +252,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_left",
+        "model": "jehomestead:block/black_curtain_open_below_left",
         "y": 270
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "west",
         "left": "false",
         "open": "true"
@@ -274,17 +274,6 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_right"
-      },
-      "when": {
-        "above": "true",
-        "facing": "north",
-        "open": "true",
-        "right": "false"
-      }
-    },
-    {
-      "apply": {
         "model": "jehomestead:block/black_curtain_open_right"
       },
       "when": {
@@ -296,6 +285,17 @@
     },
     {
       "apply": {
+        "model": "jehomestead:block/black_curtain_open_below_right"
+      },
+      "when": {
+        "above": "true",
+        "facing": "north",
+        "open": "true",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
         "model": "jehomestead:block/curtain_rod_right",
         "y": 90
       },
@@ -307,11 +307,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_right",
+        "model": "jehomestead:block/black_curtain_open_right",
         "y": 90
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "east",
         "open": "true",
         "right": "false"
@@ -319,11 +319,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_right",
+        "model": "jehomestead:block/black_curtain_open_below_right",
         "y": 90
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "east",
         "open": "true",
         "right": "false"
@@ -342,11 +342,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_right",
+        "model": "jehomestead:block/black_curtain_open_right",
         "y": 180
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "south",
         "open": "true",
         "right": "false"
@@ -354,11 +354,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_right",
+        "model": "jehomestead:block/black_curtain_open_below_right",
         "y": 180
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "south",
         "open": "true",
         "right": "false"
@@ -377,11 +377,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_below_right",
+        "model": "jehomestead:block/black_curtain_open_right",
         "y": 270
       },
       "when": {
-        "above": "true",
+        "above": "false",
         "facing": "west",
         "open": "true",
         "right": "false"
@@ -389,11 +389,11 @@
     },
     {
       "apply": {
-        "model": "jehomestead:block/black_curtain_open_right",
+        "model": "jehomestead:block/black_curtain_open_below_right",
         "y": 270
       },
       "when": {
-        "above": "false",
+        "above": "true",
         "facing": "west",
         "open": "true",
         "right": "false"

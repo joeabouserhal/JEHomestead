@@ -1610,7 +1610,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | cooking_art.blocks() | {"sink": furniture.sink()} | furniture.pendant_lamps(window_art.FRAMES) | tableware.textures()
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | cooking_art.blocks() | {"sink": furniture.sink()} | furniture.range_hood() | furniture.pendant_lamps(window_art.FRAMES) | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()

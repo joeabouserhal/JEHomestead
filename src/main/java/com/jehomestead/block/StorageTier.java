@@ -31,12 +31,12 @@ public enum StorageTier implements StringRepresentable, TooltipProvider {
 
 	private final Item material;
 	private final int slots;
-	private final int fridgeSlots;
+	private final int tallSlots;
 
-	StorageTier(Item material, int slots, int fridgeSlots) {
+	StorageTier(Item material, int slots, int tallSlots) {
 		this.material = material;
 		this.slots = slots;
-		this.fridgeSlots = fridgeSlots;
+		this.tallSlots = tallSlots;
 	}
 
 	/** What the upgrade is made of. */
@@ -62,8 +62,9 @@ public enum StorageTier implements StringRepresentable, TooltipProvider {
 		return slots;
 	}
 
-	public int fridgeSlots() {
-		return fridgeSlots;
+	/** What a fridge or a pantry holds. */
+	public int tallSlots() {
+		return tallSlots;
 	}
 
 	@Override

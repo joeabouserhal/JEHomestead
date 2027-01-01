@@ -25,12 +25,13 @@ import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.DisplayCaseBlock;
-import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
-import com.jehomestead.block.TableBlock;
+import com.jehomestead.block.RangeHoodBlock;
 import com.jehomestead.block.SinkBlock;
+import com.jehomestead.block.TableBlock;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.block.TallCabinetBlock;
 import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
@@ -127,6 +128,7 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.createNonTemplateHorizontalBlock(ModBlocks.FURNITURE_WORKBENCH);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.COOKING_STATION);
 		generators.createNonTemplateHorizontalBlock(ModBlocks.BREAD_BASKET);
+		generators.createNonTemplateHorizontalBlock(ModBlocks.UTENSIL_RAIL);
 		// The light on it always comes from the same side, as on plates.
 		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.CAKE_STAND,
 				BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ModBlocks.CAKE_STAND))));
@@ -143,6 +145,8 @@ public class ModModelProvider extends FabricModelProvider {
 			counter(generators, counter, stoneTops, stoneSinkTops);
 			wallCabinet(generators, counter);
 			displayCase(generators, counter);
+			pantry(generators, counter);
+			drinksRack(generators, counter);
 		});
 		dining(generators);
 		Curtains.ALL.forEach(curtain -> curtain(generators, curtain));
@@ -150,6 +154,7 @@ public class ModModelProvider extends FabricModelProvider {
 		tableware(generators);
 		stove(generators, ModBlocks.STOVE);
 		bakersOven(generators);
+		rangeHood(generators);
 		fridge(generators);
 		freezer(generators);
 		Chests.ALL.forEach(chest -> chest(generators, chest));
@@ -193,13 +198,39 @@ public class ModModelProvider extends FabricModelProvider {
 				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 
+	/** The light below it glows. */
+	private static void rangeHood(BlockModelGenerators generators) {
+		Identifier off = ModelLocationUtils.getModelLocation(ModBlocks.RANGE_HOOD);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.RANGE_HOOD)
+				.with(BlockModelGenerators.createBooleanModelDispatch(RangeHoodBlock.LIT, BlockModelGenerators.plainVariant(off.withSuffix("_on")), BlockModelGenerators.plainVariant(off)))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+	}
+
+	private static void pantry(BlockModelGenerators generators, Counters.Counter counter) {
+		Function<String, Identifier> models = models(generators, counter);
+		tallCabinet(generators, counter.pantry(), suffix -> models.apply("pantry" + suffix));
+		generators.itemModelOutput.accept(counter.pantry().asItem(), tinted(models.apply("pantry")));
+	}
+
+	/** The drinks are drawn by DisplayRenderer. */
+	private static void drinksRack(BlockModelGenerators generators, Counters.Counter counter) {
+		Identifier model = models(generators, counter).apply("drinks_rack");
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(counter.drinksRack(), BlockModelGenerators.plainVariant(model))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		generators.itemModelOutput.accept(counter.drinksRack().asItem(), tinted(model));
+	}
+
 	/** The models themselves are made in Blockbench: tools/fridge. */
 	private static void fridge(BlockModelGenerators generators) {
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FRIDGE)
-				.with(PropertyDispatch.initial(FridgeBlock.HALF, CabinetBlock.OPEN).generate((half, open) -> BlockModelGenerators.plainVariant(
-						ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE, (half == DoubleBlockHalf.LOWER ? "_bottom" : "_top") + (open ? "_open" : "")))))
-				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		tallCabinet(generators, ModBlocks.FRIDGE, suffix -> ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE, suffix));
 		generators.itemModelOutput.accept(ModBlocks.FRIDGE_ITEM, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.FRIDGE)));
+	}
+
+	private static void tallCabinet(BlockModelGenerators generators, Block cabinet, Function<String, Identifier> models) {
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(cabinet)
+				.with(PropertyDispatch.initial(TallCabinetBlock.HALF, CabinetBlock.OPEN).generate((half, open) -> BlockModelGenerators.plainVariant(
+						models.apply((half == DoubleBlockHalf.LOWER ? "_bottom" : "_top") + (open ? "_open" : "")))))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
 	}
 
 	/** Made in Blockbench too: tools/chest_freezer. The lid is drawn by FreezerRenderer, except on the item. */

@@ -17,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlags;
@@ -98,11 +99,11 @@ public final class ModBlocks {
 	public static final SoundEvent BLENDER_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEHomestead.id("block.blender.blend"),
 			SoundEvent.createVariableRangeEvent(JEHomestead.id("block.blender.blend")));
 
-	public static final Block FRIDGE = Registering.block("fridge", FridgeBlock::new, BlockBehaviour.Properties.of()
+	public static final Block FRIDGE = Registering.block("fridge", properties -> new TallCabinetBlock(
+			StorageLayout.FRIDGE, SoundEvents.COPPER_CHEST_OPEN, SoundEvents.COPPER_CHEST_CLOSE, properties), BlockBehaviour.Properties.of()
 			.mapColor(MapColor.QUARTZ)
 			.sound(BlockSoundSets.METAL)
-			.strength(2.5F)
-			.pushReaction(PushReaction.IMMOVEABLE));
+			.strength(2.5F));
 
 	public static final Item FRIDGE_ITEM = Registering.item(FRIDGE, DoubleHighBlockItem::new, new Item.Properties());
 
@@ -121,7 +122,7 @@ public final class ModBlocks {
 					(pos, state) -> new LiddedBlockEntity(ModBlocks.CHEST_ENTITY, pos, state), Chests.blocks().toArray(Block[]::new)).build());
 
 	public static final BlockEntityType<CabinetBlockEntity> CABINET_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
-			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.of(Counters.storageBlocks(), Counters.wallCabinets(), Stream.of(FRIDGE)).flatMap(Function.identity()).toArray(Block[]::new)).build());
+			JEHomestead.id("cabinet"), FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, Stream.of(Counters.storageBlocks(), Counters.wallCabinets(), Counters.pantries(), Stream.of(FRIDGE)).flatMap(Function.identity()).toArray(Block[]::new)).build());
 
 	public static final MenuType<StorageMenu> STORAGE_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("storage"),
 			new ExtendedMenuType<>(StorageMenu::new, StorageMenu.Data.CODEC));
@@ -190,6 +191,28 @@ public final class ModBlocks {
 			JEHomestead.id("bread_basket"), displayEntity(BREAD_BASKET));
 	public static final BlockEntityType<DisplayBlockEntity> DISPLAY_CASE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			JEHomestead.id("display_case"), displayEntity(Counters.displayCases().toArray(Block[]::new)));
+
+	public static final BlockEntityType<DisplayBlockEntity> DRINKS_RACK_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("drinks_rack"), displayEntity(Counters.drinksRacks().toArray(Block[]::new)));
+
+	public static final Block UTENSIL_RAIL = Registering.block("utensil_rail", UtensilRailBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL)
+			.sound(BlockSoundSets.LANTERN)
+			.strength(1.5F));
+
+	public static final Item UTENSIL_RAIL_ITEM = Registering.item(UTENSIL_RAIL);
+
+	public static final BlockEntityType<DisplayBlockEntity> UTENSIL_RAIL_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			JEHomestead.id("utensil_rail"), displayEntity(UTENSIL_RAIL));
+
+	public static final Block RANGE_HOOD = Registering.block("range_hood", RangeHoodBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL)
+			.sound(BlockSoundSets.METAL)
+			.strength(2.5F)
+			.lightLevel(state -> state.getValue(RangeHoodBlock.LIT) ? 14 : 0)
+			.noOcclusion());
+
+	public static final Item RANGE_HOOD_ITEM = Registering.item(RANGE_HOOD);
 
 	public static final Block GLASS_CUTTER = Registering.block("glass_cutter", properties -> new WorkstationBlock(
 			Shapes.or(Block.box(0, 0, 0, 16, 12, 16), Block.box(0, 12, 7, 16, 15, 9)), GlassCutterMenu::new, properties), BlockBehaviour.Properties.of()

@@ -89,8 +89,10 @@ public class JEHomesteadClient implements ClientModInitializer {
 		// The board is as high as the plate's hollow, so the same models fit on both.
 		foodRenderer("cutting_board", "plated", 1);
 		foodRenderer("placed_food", "placed", 0);
-		displayRenderer("display_case", false);
-		displayRenderer("bread_basket", true);
+		displayRenderer("display_case", DisplayRenderer.Kind.CASE);
+		displayRenderer("bread_basket", DisplayRenderer.Kind.BASKET);
+		displayRenderer("drinks_rack", DisplayRenderer.Kind.DRINKS);
+		displayRenderer("utensil_rail", DisplayRenderer.Kind.UTENSILS);
 		BlockEntityRendererProvider<BlenderBlockEntity, BlenderRenderState> blender = BlenderRenderer::new;
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id("blender"), blender);
 		BlockEntityRendererProvider<StoveBlockEntity, StoveRenderState> stove = StoveRenderer::new;
@@ -112,7 +114,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		EntityRendererProvider<SeatEntity> seat = NoopRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
-		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases(), Curtains.blocks()).flatMap(Function.identity()).toArray(Block[]::new));
+		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases(), Counters.pantries(), Counters.drinksRacks(), Curtains.blocks()).flatMap(Function.identity()).toArray(Block[]::new));
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(TableclothModel.Unbaked.ID, TableclothModel.Unbaked.CODEC);
@@ -128,8 +130,8 @@ public class JEHomesteadClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id(blockEntity), renderer);
 	}
 
-	private static void displayRenderer(String blockEntity, boolean basket) {
-		BlockEntityRendererProvider<DisplayBlockEntity, DisplayRenderState> renderer = context -> new DisplayRenderer(context, basket);
+	private static void displayRenderer(String blockEntity, DisplayRenderer.Kind kind) {
+		BlockEntityRendererProvider<DisplayBlockEntity, DisplayRenderState> renderer = context -> new DisplayRenderer(context, kind);
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, JEHomestead.id(blockEntity), renderer);
 	}
 

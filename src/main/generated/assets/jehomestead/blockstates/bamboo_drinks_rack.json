@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jehomestead:block/bamboo_drinks_rack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "jehomestead:block/bamboo_drinks_rack"
+    },
+    "facing=south": {
+      "model": "jehomestead:block/bamboo_drinks_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jehomestead:block/bamboo_drinks_rack",
+      "y": 270
+    }
+  }
+}

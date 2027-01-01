@@ -223,6 +223,8 @@ public final class Guidebook {
 		page = newPage();
 		int next = paragraph(page, Component.translatable(KEY + "cushions"), paragraph(page, Component.translatable(KEY + "tableware"), 0) + 5);
 		paragraph(page, Component.translatable(KEY + "curtains"), next + 5);
+		page = newPage();
+		paragraph(page, Component.translatable(KEY + "range_hood"), paragraph(page, Component.translatable(KEY + "racks"), 0) + 5);
 	}
 
 	/** How to upgrade, and how much each chest holds. */
