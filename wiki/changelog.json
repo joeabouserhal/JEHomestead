@@ -1,5 +1,15 @@
 [
 	{
+		"version": "1.0.3",
+		"date": "2027-01-01",
+		"changes": [
+			"Drinks are served in real glasses instead of bottles: juices in a short one and smoothies in a tall one.",
+			"Each drink has its own small touch, such as a straw and a lemon slice on the Limonada and a paper umbrella on the Tropical Smoothie. The Glow Berry Juice shines a little in the dark.",
+			"The blender still takes a glass bottle, and you get it back after drinking. Drinks that you have already placed get the new look too."
+		],
+		"items": ["orange_juice", "limonada", "apple_juice", "pear_juice", "cherry_juice", "plum_juice", "melon_juice", "sweet_berry_juice", "glow_berry_juice", "banana_smoothie", "tropical_smoothie", "berry_smoothie", "orchard_smoothie", "mixed_fruit_smoothie"]
+	},
+	{
 		"version": "1.0.2",
 		"date": "2027-01-01",
 		"changes": [
