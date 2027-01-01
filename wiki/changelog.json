@@ -1,5 +1,15 @@
 [
 	{
+		"version": "1.0.2",
+		"date": "2027-01-01",
+		"changes": [
+			"3D foods no longer flicker where two of their parts are at the same height. Falafel, pizza, awamat and ma'amoul had it the most.",
+			"The same fix for the cake stand and the display case.",
+			"Nothing changes in your worlds, and all recipes stay the same."
+		],
+		"items": ["raw_falafel", "falafel", "pizza", "pizza_slice", "awamat", "maamoul", "cucumber_slices", "tomato_slices", "onion_slices", "chicken_caesar_salad", "salmon_rice_bowl", "orange_chicken", "cooked_rice", "chicken_and_fries", "fish_and_chips", "banana", "baked_pear", "cake_stand", "oak_display_case"]
+	},
+	{
 		"version": "1.0.1",
 		"date": "2027-01-01",
 		"changes": [
