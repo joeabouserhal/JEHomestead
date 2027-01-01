@@ -15,6 +15,7 @@ import zlib
 import bakery_art
 import cooking_art
 import chest_art
+import drink_art
 import furniture_art as furniture
 import kitchen_art as kitchen
 import lebanese_art
@@ -1493,9 +1494,7 @@ oggfp......pgfep
     "plum_jam": (JAR_SHAPE, {**CRUST, **JAR, "R": "#7d3b94", "r": "#662c7c", "D": "#43195a", "H": "#d0a0e0"}),
 }
 
-for drink, (light, *liquid) in (kitchen.JUICES | kitchen.SMOOTHIES).items():
-    SPRITES[drink] = (kitchen.SMOOTHIE if drink in kitchen.SMOOTHIES else kitchen.JUICE,
-                      {**JAR, **kitchen.CORK, "L": light, **dict(zip("lmsp", liquid))})
+SPRITES |= {drink: drink_art.icon(drink, JAR) for drink in drink_art.DRINKS}
 
 
 # These are made from the pictures above.

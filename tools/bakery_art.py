@@ -1,4 +1,4 @@
-"""The baker's oven and its menu, the bread basket, and all glass: the display case, the cake stand and the blender's jar. Used by textures.py.
+"""The baker's oven and its menu, the bread basket, and all glass: the display case, the cake stand, the blender's jar and the drinks' glasses. Used by textures.py.
 
 The bricks are vanilla's own texture, in the world and in the menu, so resource packs change them too.
 """
@@ -72,10 +72,11 @@ def blocks():
         glass.fill(x, y, x + 1, y + 1, shine)
     pictures = {"top": top, "parts": parts, "inside": inside, "inside_on": glow, "fire": fire, "glass": glass}
     return {f"bakers_oven_{name}": cut(canvas) for name, canvas in pictures.items()} | {
-        "display_case_glass": cut(pane()), "cake_stand_dome": cut(dome()), "blender_jar": cut(jar()), "bread_basket": cut(basket())}
+        "display_case_glass": cut(pane()), "cake_stand_dome": cut(dome()), "blender_jar": cut(jar()), "drink_glass": cut(cup()), "bread_basket": cut(basket())}
 
 
 GLASS, GLASS_EDGE, SHINE = ((0xd6, 0xee, 0xf2, alpha) for alpha in (30, 110, 120))
+RIM = (0xe8, 0xf6, 0xfa, 190)
 
 
 def pane():
@@ -94,6 +95,20 @@ def jar():
     glass.frame(0, 0, 8, 8, GLASS_EDGE, GLASS_EDGE)
     for x, y in ((3, 1), (2, 2), (1, 3), (2, 4), (1, 5)):
         glass.fill(x, y, x + 1, y + 1, SHINE)
+    return glass
+
+
+def cup():
+    """For the glasses of drinks: a wide wall, a narrow one at the corners, and the bottom. The top rows are the rim. See glass() in plated_foods.py."""
+    glass = Canvas()
+    glass.fill(0, 0, 12, 13, (*GLASS[:3], 14))
+    for x in (0, 7, 11):
+        glass.fill(x, 1, x + 1, 13, (*GLASS_EDGE[:3], 70))
+    for x, y in ((2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (3, 3), (3, 4)):
+        glass.fill(x, y, x + 1, y + 1, SHINE)
+    glass.fill(0, 0, 12, 1, RIM)
+    glass.fill(0, 13, 16, 16, (*GLASS_EDGE[:3], 150))
+    glass.fill(0, 13, 16, 14, RIM)
     return glass
 
 

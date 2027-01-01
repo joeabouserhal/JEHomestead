@@ -24,8 +24,8 @@ import multiprocessing
 import pathlib
 import sys
 
+import drink_art
 import food_painting as painting
-import kitchen_art as kitchen
 import overlaps
 from textures import png
 
@@ -96,6 +96,7 @@ class Model:
     def __init__(self, center):
         self.groups = [(rotation(0, 0, 0), center, [])]
         self.group = self.groups[0]
+        self.clear = []
         self.ground = center[1]
         self.scale = 1
         self.kept = None
@@ -129,6 +130,10 @@ class Model:
         x, y, z, width, height, depth = (n * self.scale for n in (x, y, z, width, height, depth))
         for left, right, back, front in self.pieces(x - width / 2, x + width / 2, z - depth / 2, z + depth / 2):
             self.group[2].append((surface, (left, y, back), (right, y + height, front), glow))
+
+    def pane(self, name, low, high, faces):
+        """A see-through part of a glass. faces are sides with their place on drink_glass.png."""
+        self.clear.append((name, self.group, low, high, faces))
 
     def pieces(self, left, right, back, front):
         """The parts of a box that are not cut away."""
@@ -205,8 +210,20 @@ class Model:
                 picture = pictures[index, face]
                 element["faces"][face] = {"uv": [n * pixel for n in (x, y, x + len(picture[0]), y + len(picture))], "texture": "#food"}
             elements.append(element)
+        # Glass comes last, so that what is in it is drawn first.
+        for name, (matrix, origin, _), low, high, faces in self.clear:
+            size = [b - a for a, b in zip(low, high)]
+            middle = [origin[i] + sum(matrix[i][n] * (low[n] + high[n]) / 2 for n in range(3)) for i in range(3)]
+            element = {"name": name, "from": [round(middle[n] - size[n] / 2, 4) for n in range(3)], "to": [round(middle[n] + size[n] / 2, 4) for n in range(3)]}
+            x, y, z = angles(matrix)
+            assert not x and not z, "glasses stand upright"
+            if y:
+                element["rotation"] = {"angle": y, "axis": "y", "origin": [round(n, 4) for n in middle]}
+            element["faces"] = {face: {"uv": list(uv), "texture": "#glass"} for face, uv in faces.items()}
+            elements.append(element)
         overlaps.separate(elements)
-        return {"textures": {"food": texture_name, "particle": texture_name}, "elements": elements}, texture
+        textures = {"food": texture_name, "particle": texture_name} | ({"glass": "jehomestead:block/drink_glass"} if self.clear else {})
+        return {"textures": textures, "elements": elements}, texture
 
 
 # --- Bread, toast and sandwiches ---------------------------------------------
@@ -1782,26 +1799,159 @@ def plum_jam(m):
     jam_jar(m, "plum_jam", "plum_shine")
 
 
-def drink(name, smoothie):
-    """The same bottle for every drink. Smoothies have layers in two colors."""
-    def bottle(m):
+# The width and height of each glass, where the drink starts and ends, and how thick the glass is.
+GLASSES = {"short": (5.7, 4.9, 0.6, 4.1), "tall": (4.8, 6, 0.6, 5.4)}
+WALL = 0.25
+
+
+def round_box(m, surface, width, height, y):
+    """A box with its corners cut out, as wide as what fits in a glass of this width."""
+    far, near = width / 2 - WALL - 0.08, width / 3 - WALL - 0.08
+    m.box(surface, near * 2, height, far * 2, y=y)
+    for side in (-1, 1):
+        m.box(surface, far - near, height, near * 2, x=side * (far + near) / 2, y=y)
+
+
+def glass(m, width, height, floor):
+    """Thin walls around a round shape: four wide ones and two narrow ones at each corner, and a thick bottom."""
+    far, near = width / 2, width / 3
+    wide, narrow, wide_rim, narrow_rim = (0, 0, 8, 13), (8, 0, 12, 13), (0, 0, 8, 1), (8, 0, 12, 1)
+    edge = (7, 0, 8, 13)
+    for side in (-1, 1):
+        a, b = sorted((side * far, side * (far - WALL)))
+        m.pane("glass", (-near, 0, a), (near, height, b), {"north": wide, "south": wide, "up": wide_rim, "east": edge, "west": edge})
+        m.pane("glass", (a, 0, -near), (b, height, near), {"east": wide, "west": wide, "up": wide_rim, "north": edge, "south": edge})
+        for other in (-1, 1):
+            x = sorted((side * near, side * (near - WALL)))
+            z = sorted((other * near, other * (far - WALL)))
+            m.pane("glass", (x[0], 0, z[0]), (x[1], height, z[1]), {"east": narrow, "west": narrow, "up": narrow_rim})
+            x = sorted((side * near, side * (far - WALL)))
+            z = sorted((other * near, other * (near - WALL)))
+            m.pane("glass", (x[0], 0, z[0]), (x[1], height, z[1]), {"north": narrow, "south": narrow, "up": narrow_rim})
+    far, near = far - WALL - 0.04, near - WALL - 0.04
+    side = (0, 13, 12, 16)
+    m.pane("bottom", (-near, 0.02, -far), (near, floor - 0.02, far), {"north": side, "south": side, "down": (0, 14, 12, 16)})
+    for way in (-1, 1):
+        a, b = sorted((way * near, way * far))
+        m.pane("bottom", (a, 0.02, -near), (b, floor - 0.02, near), {"east": side, "west": side, "down": (0, 14, 4, 16)})
+
+
+def straw(m, colors, x, z, roll, length=7.2, y=0.9):
+    """Leans on the rim. Several colors make stripes."""
+    with m.at(x, y, z, roll=roll):
+        part = length / (1 if len(colors) == 1 else 11)
+        for i in range(round(length / part)):
+            m.box(colors[i % len(colors)], 0.75, part, 0.75, y=i * part)
+
+
+def rim_slice(rows, key, y=0.2, x=0, yaw=0, roll=-8, cell=0.5):
+    """A slice of fruit that is stuck on the right of the rim. Drawn as seen from the front."""
+    def add(m, width, height):
+        with m.at(width / 2 - 0.1 + x, height + y, 0.5, pitch=90, yaw=yaw, roll=0):
+            with m.at(yaw=roll):
+                m.layer(rows, key, 0.55, -0.27, cell=cell)
+    return add
+
+
+ROUND = "..ccc.. .cbbbc. cbabbbc cbbabbc cbbbabc .cbbbc. ..ccc.."
+CITRUS = "..ccc.. .cbabc. cbababc caabaac cbababc .cbabc. ..ccc.."
+
+
+def floating(m, surface, shine, height, spots, size=1.45, glow=0):
+    """Berries that are half in the drink."""
+    for x, z, yaw in spots:
+        with m.at(x, height - size * 0.45, z, yaw=yaw):
+            m.box(surface, size, size, size, glow=glow)
+            m.box(shine, 0.5, 0.5, 0.05, -size / 4, size * 0.55, size / 2, glow=glow)
+
+
+def lemon_slice_and_straw(m, width, height):
+    rim_slice(CITRUS, {"c": "lemon", "b": "lemon_inside", "a": "citrus_pith"})(m, width, height)
+    straw(m, ["straw_green"], -0.3, -0.5, 16)
+
+
+def ice(m, width, height):
+    for x, y, z, yaw, roll in ((-0.95, -1.4, 0.6, 25, 12), (1.0, -1.65, -0.5, -20, -10)):
+        m.box("ice", 1.6, 1.6, 1.6, x, height + y, z, yaw=yaw, roll=roll)
+
+
+def cherries(m, width, height):
+    """Two that hang over the rim by their stems."""
+    edge = width / 2
+    for z, drop, yaw in ((1.35, 2.3, 20), (-0.35, 1.9, -15)):
+        with m.at(edge + 0.85, height - drop, z, yaw=yaw):
+            m.box("cherry", 1.5, 1.4, 1.5)
+            m.box("cherry_shine", 0.45, 0.45, 0.05, -0.3, 0.75, 0.75)
+        m.box("cherry_stem", 0.3, drop - 0.9, 0.3, edge + 0.8, height - drop + 1.4, z)
+    m.box("cherry_stem", 0.3, 0.3, 2, edge + 0.8, height + 0.5, 0.5)
+    m.box("cherry_stem", 1.9, 0.3, 0.3, edge - 0.3, height + 0.5, 0.5)
+
+
+def umbrella(m, width, height):
+    with m.at(0.7, height - 2.2, 0.3, yaw=-20, roll=-20):
+        m.box("toothpick", 0.3, 4.5, 0.3)
+        with m.at(y=3.1):
+            # Three steps of a roof in four quarters.
+            for y, rows in enumerate(("..pw.. .ppww. pppwww wwwppp .wwpp. ..wp..", ".pw. ppww wwpp .wp.", "pw wp")):
+                m.layer(rows, {"p": "umbrella_pink", "w": "straw_white"}, 0.35, y * 0.35, cell=0.85)
+
+
+def cherry_on_top(m, width, height):
+    with m.at(0.2, height + 0.1, 0.1, yaw=20):
+        m.box("cherry", 1.8, 1.6, 1.8)
+        m.box("cherry", 1.3, 0.25, 1.3, y=1.6)
+        m.box("cherry_shine", 0.55, 0.55, 0.05, -0.35, 0.8, 0.9)
+        m.box("cherry_stem", 0.3, 1.5, 0.3, 0.3, 1.75, 0, roll=-18)
+
+
+def sweet_berries(m, width, height):
+    floating(m, "sweet_berry", "berry_shine", height - 0.8, ((-0.9, 0.7, 15), (0.95, -0.4, -25)))
+
+
+def floating_glow_berry(m, width, height):
+    floating(m, "glow_berry", "glow_berry_shine", height - 0.8, ((0, 0.2, 20),), size=1.9, glow=10)
+    m.box("vine", 1.2, 0.3, 1.2, 0, height + 0.25, 0.2, yaw=50)
+
+
+# The shapes of the touches in tools/drink_art.py.
+TOUCHES = {
+    "orange_slice": rim_slice(CITRUS, {"c": "orange", "b": "orange_inside", "a": "citrus_pith"}),
+    "lemon_slice_and_straw": lemon_slice_and_straw,
+    "ice": ice,
+    "pear_slice": rim_slice("...t... ..ccc.. ..cac.. .caaac. caaaaac caataac caaaaac .ccccc.", {"c": "pear", "a": "pear_inside", "t": "fruit_seed"}, y=0.5),
+    "cherries": cherries,
+    "plum_slice": rim_slice("..ccc.. .caaac. caaaaac caataac caaaaac .caaac. ..ccc..", {"c": "plum", "a": "plum_inside", "t": "fruit_seed"}),
+    "melon_wedge": rim_slice("...a... ..aaa.. ..ata.. .aaaaa. .ataaa. aaaaata ppppppp ggggggg", {"a": "melon", "t": "eye", "p": "melon_pale", "g": "melon_rind"}, y=0.9, roll=-12),
+    "sweet_berries": sweet_berries,
+    "glow_berry": floating_glow_berry,
+    "banana_slice": rim_slice("..ccc.. .caaac. caataac catatac caaaaac .caaac. ..ccc..", {"c": "banana", "a": "banana_slice", "t": "fruit_seed"}),
+    "umbrella": umbrella,
+    "cherry": cherry_on_top,
+    "apple_slice": rim_slice("..ccc. aaaacc ataaac aaaaac ataaac aaaacc ..ccc.", {"c": "apple", "a": "apple_inside", "t": "fruit_seed"}),
+    "striped_straw": lambda m, width, height: straw(m, ["straw_red", "straw_white"], 0.1, -0.3, -14, 7.6, 1),
+}
+
+
+def drink(name):
+    """A glass with its drink and its touch, as tools/drink_art.py lists them. Smoothies have layers in two colors and foam."""
+    shape, touch, _ = drink_art.DRINKS[name]
+    width, height, floor, full = GLASSES[shape]
+
+    def build(m):
         with m.at(yaw=20):
-            m.box("bottle_glass", 5, 0.4, 5)
-            layers = ((name, 1), (name + "_swirl", 0.5), (name, 0.7), (name + "_swirl", 0.4), (name, 0.4)) if smoothie else ((name, 3),)
-            y = 0.4
-            for surface, height in layers:
-                m.box(surface, 5, height, 5, y=y)
-                y += height
-            m.box("bottle_glass", 5, 0.5, 5, y=3.4)
-            m.box("bottle_glass", 2.4, 1.6, 2.4, y=3.9)
-            m.box("cork", 1.9, 0.8, 1.9, y=5.5)
-    food("jehomestead", name, folder="placed")(bottle)
+            y = floor
+            layers = (((name, 1.1), (name + "_swirl", 0.6), (name, 0.8), (name + "_swirl", 0.5), (name, 0.9), (name + "_foam", full - floor - 3.9))
+                      if shape == "tall" else ((name, full - floor),))
+            for surface, thick in layers:
+                round_box(m, surface, width, thick, y)
+                y += thick
+            glass(m, width, height, floor)
+            TOUCHES[touch](m, width, height)
+    food("jehomestead", name, folder="placed")(build)
 
 
-for juice in kitchen.JUICES:
-    drink(juice, False)
-for smoothie in kitchen.SMOOTHIES:
-    drink(smoothie, True)
+for drink_name in drink_art.DRINKS:
+    drink(drink_name)
 
 
 # --- Dishes with cuts of meat ------------------------------------------------

@@ -8,7 +8,7 @@ import functools
 import math
 import random
 
-import kitchen_art as kitchen
+import drink_art
 import shading
 
 # The surfaces: a pattern, then colors from dark to light with how much of the surface each covers.
@@ -281,16 +281,31 @@ SURFACES = {
     "spider_eye": (PATCHES, "550222:3 7b0d27:5 9d1e2d:4"),
     "spider_eye_pupil": (SPECKLE, "1c0008:4 2a0010:3"),
     "rice": (SPECKLE, "ddd6c2:2 f1ede0:5 ffffff:5"),
+    "ice": (PATCHES, "c4e0ee:3 dceef7:5 f4fbff:3"),
+    "straw_green": (GRAIN, "5cbfa9:3 7fd6c2:5"),
+    "straw_red": (SPECKLE, "d22e38:3 e8444d:5"),
+    "straw_white": (SPECKLE, "efe4dc:3 fff8f0:5"),
+    "umbrella_pink": (GRAIN, "d8456a:3 ea6284:5"),
+    "toothpick": (GRAIN, "a5793a:3 c0965a:4"),
+    "lemon_inside": (PATCHES, "ffec6a:4 fff49a:5"),
+    "citrus_pith": (SPECKLE, "fff2c8:3 fffbe6:5"),
+    "pear_inside": (PATCHES, "efe9b8:3 faf7da:6"),
+    "apple_inside": (PATCHES, "f4e4b4:3 fdf5d6:6"),
+    "plum_inside": (PATCHES, "e09a44:3 f2bc62:5"),
+    "fruit_seed": (SPECKLE, "5a3a14:3 74501e:4"),
     "white": (SPECKLE, "e0c9cc:2 f4eaea:4"),
 }
 
 
-for drink, (light, *liquid) in (kitchen.JUICES | kitchen.SMOOTHIES).items():
-    top, middle, dark = (color[1:] for color in liquid[:3])
-    SURFACES[drink] = (PATCHES, f"{dark}:1 {middle}:5 {top}:6")
-    if drink in kitchen.SMOOTHIES:
-        SURFACES[drink + "_swirl"] = (PATCHES, f"{liquid[3][1:]}:1")
+for drink, (glass, _, colors) in drink_art.DRINKS.items():
+    _, top, middle, _, *swirl = (color[1:] for color in colors.split())
+    SURFACES[drink] = (PATCHES, f"{middle}:3 {top}:7")
+    if glass == "tall":
+        bright, shaded = (color[1:] for color in drink_art.foam(drink))
+        SURFACES[drink + "_swirl"] = (PATCHES, f"{swirl[0]}:1")
+        SURFACES[drink + "_foam"] = (SPECKLE, f"{shaded}:3 {bright}:5")
 
+DRINKS = tuple(drink_art.DRINKS)
 
 FACES = {"west": (0, -1), "east": (0, 1), "down": (1, -1), "up": (1, 1), "north": (2, -1), "south": (2, 1)}
 # The axes along which the game lays a texture's u and v on each face, and their directions.
@@ -410,6 +425,9 @@ def paint(surface, solid, face, solids, span, lengthwise, ground, glow):
                 steps -= 1
             if (row + column) % 2 == 0:
                 steps += 0.3
+            if surface.startswith(DRINKS) and normal[1] < 0.7:
+                # Light shines through a drink, so its sides are hardly in the shade.
+                steps = 0.5 * steps + 1.4
             line.append(shift(color, max(-4, min(2, round(steps * (0.4 if glow else 1))))))
         pixels.append(line)
     return pixels
