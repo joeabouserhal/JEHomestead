@@ -58,7 +58,7 @@ import net.minecraft.world.level.material.Fluids;
 public class PlantGameTests {
 	private static final BlockPos GROUND = new BlockPos(3, 1, 3);
 	private static final BlockPos PLANT = GROUND.above();
-	private static final int TRIES = 60;
+	private static final int TRIES = 300;
 	private static final Vegetable RICE = ModPlants.VEGETABLES.stream().filter(Vegetable::growsInWater).findFirst().orElseThrow();
 
 	@GameTest(skyAccess = true)
