@@ -1,5 +1,21 @@
 [
 	{
+		"version": "1.0.6",
+		"date": "2027-01-02",
+		"summary": "Ice cream cones, milkshakes, sundaes, and a mod that gets along with others.",
+		"changes": [
+			"Waffle Cones, which hold a scoop of any of the 16 flavors.",
+			"Milkshakes from the Blender: three scoops of one flavor, or a mix for the Swirl Milkshake. They give Speed and Haste.",
+			"New desserts: Banana Split, Brownie Sundae, Ice Cream Sandwich and Apple Pie à la Mode.",
+			"The Chicken Caesar Sandwich.",
+			"Made for modpacks: dishes, baking, drinks and furniture accept ingredients of other mods that use the shared item tags, and ours work in their recipes.",
+			"Wild plants and fruit trees also grow in the biomes of other mods, in newly generated land.",
+			"Long lists of recipes in the Cooking Station scroll.",
+			"Fixes: rain no longer falls through our glass and furniture, water washes crops and wild plants away, bees like sweet cherry trees, and jukeboxes play from the bigger chests."
+		],
+		"items": ["banana_split", "chicken_caesar_sandwich", "chocolate_ice_cream_cone", "chocolate_milkshake", "waffle_cone", "brownie_sundae", "ice_cream_sandwich", "apple_pie_a_la_mode", "swirl_milkshake", "vanilla_ice_cream_cone", "sweet_berry_ice_cream_cone", "glow_berry_milkshake", "sweet_berry_milkshake", "chorus_ice_cream_cone"]
+	},
+	{
 		"version": "1.0.5",
 		"date": "2027-01-02",
 		"summary": "Vanilla orchids, Oreos, crepes, and ice cream in 16 flavors.",
