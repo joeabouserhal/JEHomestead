@@ -4,6 +4,8 @@ A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are mad
 
 There are 178 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
+**[Wiki](https://joeabouserhal.github.io/JEHomestead/):** every food, plant and piece of furniture, with its recipe and 3D model.
+
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4.1, and put [Fabric API](https://modrinth.com/mod/fabric-api) in the `mods` folder.
@@ -194,6 +196,12 @@ After changing items or recipes, run `runDatagen` before `build`.
 Plates and trays hold anything edible. Food that comes in a bowl or bottle is placed on its own instead: sneak and use it on a surface, then pick it up with an empty hand.
 
 Foods on plates and trays use the item model `jehomestead:plated/<mod>/<food>`, and placed bowls and jars use `jehomestead:placed/<mod>/<food>`. Their block models are in `src/main/resources/assets/jehomestead/models/block/` and open in Blockbench as Java block models. Rebuilding a food with the script replaces edits made in Blockbench. Foods without such a model show their flat sprite instead.
+
+### Wiki
+
+The website is in `wiki/` and goes online with every push to `main` that changes it. Run `python tools/wiki.py` after changing items, recipes, models or textures: it starts the game for half a minute and writes names, recipes, pictures and models to `wiki/data`. The texts are in `tools/wiki_texts.py`, and new foods show up by themselves.
+
+Minecraft's own pictures in `wiki/data` are not covered by this mod's license, see `wiki/NOTICE.md`.
 
 ## License
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JEHomestead Wiki</title>
+	<meta name="description" content="Every food, plant and piece of furniture in JEHomestead, a cooking mod for Minecraft, and how to make it.">
+	<meta property="og:title" content="JEHomestead Wiki">
+	<meta property="og:description" content="Every food, plant and piece of furniture in JEHomestead, a cooking mod for Minecraft, and how to make it.">
+	<meta name="theme-color" content="#3a2718">
+	<link rel="icon" href="img/icon.png">
+	<link rel="preload" href="data/items.json" as="fetch" crossorigin>
+	<link rel="preload" href="data/icons.png" as="image">
+	<link rel="stylesheet" href="style.css">
+	<script type="module" src="app.js"></script>
+</head>
+<body>
+	<header class="top">
+		<a class="brand" href="#/">
+			<img src="img/icon.png" alt="" width="64" height="64">
+			<span>
+				<span class="brand-name">JEHomestead</span>
+				<span class="brand-about">Every food, plant and piece of furniture, and how to make it</span>
+			</span>
+		</a>
+		<label class="search">
+			<span class="hidden">Search</span>
+			<input id="search" type="search" placeholder="Search foods and ingredients" autocomplete="off" spellcheck="false">
+		</label>
+		<a class="plate-button" href="https://github.com/joeabouserhal/JEHomestead/releases/latest">Download the mod</a>
+	</header>
+	<nav id="tabs" class="tabs" aria-label="Categories"></nav>
+	<main id="board" class="board" tabindex="-1"><p class="note">Loading the recipes</p></main>
+	<footer class="bottom">
+		<p>JEHomestead is a mod for Minecraft 26.4.1 on Fabric. <a href="https://github.com/joeabouserhal/JEHomestead">Source on GitHub</a></p>
+		<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Pictures of Minecraft's own items and blocks belong to Mojang.</p>
+	</footer>
+
+	<dialog id="page" class="page" aria-labelledby="page-title">
+		<div class="page-bar">
+			<button id="back" type="button" class="page-button">Back</button>
+			<ol id="trail" class="trail" aria-label="How you got here"></ol>
+			<button id="close" type="button" class="page-button">Close</button>
+		</div>
+		<div id="page-body" class="page-body"></div>
+	</dialog>
+	<div id="tip" class="tip" hidden></div>
+	<noscript><p class="note">This wiki needs JavaScript to show its recipes.</p></noscript>
+</body>
+</html>
