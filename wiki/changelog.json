@@ -1,5 +1,19 @@
 [
 	{
+		"version": "1.0.4",
+		"date": "2027-01-01",
+		"changes": [
+			"Drinks, sweets and meals give a level I effect, such as Speed, Strength or Haste. Point at a food to see it. The hunger that foods restore is balanced again, and drinks work on a full stomach.",
+			"The Knafeh Sandwich, in a kaak: a new sesame bread with a handle from the oven.",
+			"New furniture: bar stools, pantries, range hoods, drinks racks, utensil rails, curtains, pendant lamps, and tablecloths made by using a carpet on a table.",
+			"All six window designs come as glass blocks too, and the glass cutter offers a black, white, gold, copper or oxidized copper trim.",
+			"Fourteen icons to hang on a wall or lean on a surface. Small ones fit four to a block.",
+			"Church candles: thin beeswax candles, up to nine in one block.",
+			"This wiki replaces the guidebook. Guidebooks that you still have turn into plain books."
+		],
+		"items": ["knafeh_sandwich", "kaak", "oak_bar_stool", "oak_pantry", "range_hood", "oak_drinks_rack", "utensil_rail", "red_curtain", "pendant_lamp", "rose_glass", "star_glass", "gothic_glass", "rose_window/gold", "icon_of_christ_pantocrator", "icon_of_mother_of_god", "icon_of_saint_charbel", "icon_of_christ_the_teacher", "small_icon_of_saint_george", "church_candle"]
+	},
+	{
 		"version": "1.0.3",
 		"date": "2027-01-01",
 		"changes": [
