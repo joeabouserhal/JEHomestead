@@ -1,0 +1,25 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:pumpkin"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": [
+        "minecraft:snowball",
+        "minecraft:ice_ball"
+      ]
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:pumpkin_ice_cream"
+  },
+  "tab": "ice_cream"
+}

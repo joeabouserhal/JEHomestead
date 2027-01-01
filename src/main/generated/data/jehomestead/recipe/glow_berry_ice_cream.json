@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    [
+      "minecraft:snowball",
+      "minecraft:ice_ball"
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:glow_berry_ice_cream"
+  }
+}

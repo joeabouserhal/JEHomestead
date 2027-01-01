@@ -9,6 +9,7 @@ import math
 import random
 
 import drink_art
+import ice_cream_art
 import shading
 
 # The surfaces: a pattern, then colors from dark to light with how much of the surface each covers.
@@ -297,6 +298,8 @@ SURFACES = {
     "white": (SPECKLE, "e0c9cc:2 f4eaea:4"),
 }
 
+
+SURFACES |= ice_cream_art.surfaces(PATCHES, SPECKLE)
 
 for drink, (glass, _, colors) in drink_art.DRINKS.items():
     _, top, middle, _, *swirl = (color[1:] for color in colors.split())

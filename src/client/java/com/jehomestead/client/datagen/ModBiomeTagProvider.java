@@ -7,6 +7,7 @@ import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
 import com.jehomestead.plant.Vegetable.Rarity;
+import com.jehomestead.worldgen.ModWorldGen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
@@ -63,6 +64,7 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 		fruit("orange", List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), List.of(Biomes.WINDSWEPT_SAVANNA));
 		fruit("lemon", List.of(Biomes.WINDSWEPT_SAVANNA), List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU));
 		fruit("banana", List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), List.of(Biomes.BAMBOO_JUNGLE));
+		JUNGLES.forEach(builder(ModWorldGen.GROWS_VANILLA)::add);
 	}
 
 	private void vegetable(String name, List<ResourceKey<Biome>> common, List<ResourceKey<Biome>> uncommon, List<ResourceKey<Biome>> rare) {

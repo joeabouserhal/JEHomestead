@@ -56,6 +56,7 @@ public class PlacedFoodGameTests {
 			Map.entry(ModItems.SWEET_BERRY_JAM, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.NETHER_WART_JAM, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.PLUM_JAM, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.CHOCOLATE_SAUCE, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.ORANGE_JUICE, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.LIMONADA, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.APPLE_JUICE, ModBlocks.PLACED_JAR),

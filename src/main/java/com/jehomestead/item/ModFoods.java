@@ -33,6 +33,7 @@ public final class ModFoods {
 
 	public static final FoodProperties NETHER_WART_JAM = food(6, 0.3F);
 	public static final FoodProperties PLUM_JAM = food(6, 0.3F);
+	public static final FoodProperties CHOCOLATE_SAUCE = food(4, 0.2F);
 	public static final FoodProperties PIE_CRUST = food(2, 0.3F);
 
 	// Cooked
@@ -163,6 +164,7 @@ public final class ModFoods {
 	public static final FoodProperties PRETZEL = food(4, 0.5F);
 	public static final FoodProperties CHEESE_ROLL = food(5, 0.6F);
 	public static final FoodProperties JAM_COOKIE = food(2, 0.3F);
+	public static final FoodProperties OREO = food(2, 0.3F);
 	public static final FoodProperties CROISSANT = food(4, 0.5F);
 	public static final FoodProperties DOUGHNUT = food(4, 0.3F);
 	public static final FoodProperties CHOCOLATE_DOUGHNUT = food(5, 0.3F);
@@ -178,6 +180,10 @@ public final class ModFoods {
 	public static final FoodProperties BAKLAWA = food(4, 0.4F);
 	public static final FoodProperties MAAMOUL = food(4, 0.4F);
 	public static final FoodProperties AWAMAT = food(4, 0.3F);
+	public static final FoodProperties CREPE = food(4, 0.5F);
+	/** A scoop. */
+	public static final FoodProperties ICE_CREAM = food(4, 0.3F);
+	public static final FoodProperties LOADED_CREPE = food(18, 0.5F);
 	public static final FoodProperties CHOCOLATE_BAR = food(4, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(5, 0.3F);
 

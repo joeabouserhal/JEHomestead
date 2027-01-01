@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -51,6 +52,7 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.Fluids;
 
@@ -58,6 +60,8 @@ import net.minecraft.world.level.material.Fluids;
 public class PlantGameTests {
 	private static final BlockPos GROUND = new BlockPos(3, 1, 3);
 	private static final BlockPos PLANT = GROUND.above();
+	/** Beside the block that is the log. */
+	private static final BlockPos ORCHID = GROUND.north();
 	private static final int TRIES = 300;
 	private static final Vegetable RICE = ModPlants.VEGETABLES.stream().filter(Vegetable::growsInWater).findFirst().orElseThrow();
 
@@ -481,8 +485,11 @@ public class PlantGameTests {
 
 			boolean fruit = ModPlants.FRUITS.stream().anyMatch(entry -> biome.is(entry.commonBiomes()) || biome.is(entry.uncommonBiomes()));
 			helper.assertValueEqual(has.test(ModWorldGen.PLACED_FRUIT_TREES), fruit, "fruit trees in " + biome.key());
+			helper.assertValueEqual(has.test(ModWorldGen.PLACED_VANILLA_ORCHIDS), biome.is(ModWorldGen.GROWS_VANILLA), "vanilla orchids in " + biome.key());
 			helper.assertFalse(fruit && !biome.is(BiomeTags.IS_OVERWORLD), "fruit trees outside of the Overworld in " + biome.key());
 		});
+
+		assertUsed(helper, ModWorldGen.GROWS_VANILLA);
 
 		for (Fruit fruit : ModPlants.FRUITS) {
 			assertUsed(helper, fruit.commonBiomes());
@@ -504,6 +511,8 @@ public class PlantGameTests {
 			assertCompostable(helper, vegetable.seeds());
 		}
 
+		assertCompostable(helper, ModPlants.VANILLA_BEANS);
+
 		for (Fruit fruit : ModPlants.FRUITS) {
 			assertCompostable(helper, fruit.food());
 			assertCompostable(helper, fruit.sapling().asItem());
@@ -511,6 +520,117 @@ public class PlantGameTests {
 		}
 
 		helper.succeed();
+	}
+
+	@GameTest
+	public void orchidsClimbAnyLog(GameTestHelper helper) {
+		for (Block log : List.of(Blocks.JUNGLE_LOG, Blocks.OAK_LOG, Blocks.CRIMSON_STEM)) {
+			helper.setBlock(GROUND, log);
+			helper.placeAt(helper.makeMockPlayer(GameType.SURVIVAL), new ItemStack(ModPlants.VANILLA_BEANS), GROUND, Direction.NORTH);
+			helper.assertValueEqual(helper.getBlockState(ORCHID), orchid(0), "planted on " + log);
+			// Nothing holds it without the log.
+			helper.setBlock(GROUND, Blocks.AIR);
+			helper.assertBlockPresent(Blocks.AIR, ORCHID);
+		}
+
+		helper.setBlock(GROUND, Blocks.STONE);
+		helper.placeAt(helper.makeMockPlayer(GameType.SURVIVAL), new ItemStack(ModPlants.VANILLA_BEANS), GROUND, Direction.NORTH);
+		helper.assertBlockPresent(Blocks.AIR, ORCHID);
+		helper.killAllEntities();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void orchidsGrowAgainAfterPicking(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos pos = helper.absolutePos(ORCHID);
+		Set<Integer> amounts = new HashSet<>();
+		helper.setBlock(GROUND, Blocks.JUNGLE_LOG);
+
+		for (int i = 0; i < 20; i++) {
+			helper.killAllEntities();
+			helper.setBlock(ORCHID, orchid(CocoaBlock.MAX_AGE));
+			helper.useBlock(ORCHID, helper.makeMockPlayer(GameType.SURVIVAL));
+			helper.assertValueEqual(helper.getBlockState(ORCHID), orchid(0), "picked orchid");
+			List<ItemEntity> dropped = helper.getEntities(EntityTypes.ITEM);
+			helper.assertTrue(dropped.size() == 1 && dropped.getFirst().getItem().is(ModPlants.VANILLA_BEANS), "picking vanilla dropped " + dropped);
+			amounts.add(dropped.getFirst().getItem().getCount());
+		}
+
+		helper.assertValueEqual(amounts, Set.of(1, 2), "beans picked");
+		helper.killAllEntities();
+		helper.useBlock(ORCHID, helper.makeMockPlayer(GameType.SURVIVAL));
+		helper.assertTrue(helper.getEntities(EntityTypes.ITEM).isEmpty(), "a young orchid gave beans");
+		int ticks = 0;
+
+		while (level.getBlockState(pos).getValue(CocoaBlock.AGE) < CocoaBlock.MAX_AGE && ticks++ < 1000) {
+			level.getBlockState(pos).randomTick(level, pos, level.getRandom());
+		}
+
+		helper.assertValueEqual(helper.getBlockState(ORCHID), orchid(CocoaBlock.MAX_AGE), "grown orchid");
+
+		// Bone meal takes it one step further, and picks it once it is ripe.
+		helper.setBlock(ORCHID, orchid(0));
+
+		for (int age : new int[] {1, 2, 0}) {
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE_MEAL, 2));
+			helper.useBlock(ORCHID, player);
+			helper.assertValueEqual(helper.getBlockState(ORCHID), orchid(age), "orchid after bone meal");
+			helper.assertValueEqual(player.getMainHandItem().getCount(), age == 0 ? 2 : 1, "bone meal left");
+		}
+
+		assertDrops(helper, orchid(0), ModPlants.VANILLA_BEANS, 1, 1);
+		assertDrops(helper, orchid(1), ModPlants.VANILLA_BEANS, 1, 1);
+		assertDrops(helper, orchid(2), ModPlants.VANILLA_BEANS, 2, 3);
+		helper.killAllEntities();
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 200)
+	public void orchidsGrowOnSomeJungleTrees(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Feature feature = level.registryAccess().lookupOrThrow(Registries.FEATURE).getOrThrow(ModWorldGen.VANILLA_ORCHIDS).value();
+		BlockPos trunk = helper.absolutePos(new BlockPos(3, 60, 3));
+		level.setBlockAndUpdate(trunk.below(), Blocks.GRASS_BLOCK.defaultBlockState());
+		int tries = 2000;
+		int grown = 0;
+		Set<Integer> lengths = new HashSet<>();
+		List<BlockPos> sides = Direction.Plane.HORIZONTAL.stream().map(trunk::relative).toList();
+
+		for (Block log : List.of(Blocks.JUNGLE_LOG, Blocks.OAK_LOG)) {
+			BlockPos.betweenClosed(trunk, trunk.above(5)).forEach(pos -> level.setBlockAndUpdate(pos, log.defaultBlockState()));
+
+			for (int i = 0; i < tries; i++) {
+				boolean placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), trunk);
+				List<BlockPos> climbed = sides.stream().filter(side -> level.getBlockState(side).is(ModPlants.VANILLA_ORCHID)).toList();
+				helper.assertValueEqual(climbed.size(), placed ? 1 : 0, "sides of a tree with an orchid");
+
+				for (BlockPos side : climbed) {
+					helper.assertTrue(log == Blocks.JUNGLE_LOG, "an orchid grew on " + log);
+					int length = 0;
+
+					for (BlockPos pos = side; level.getBlockState(pos).is(ModPlants.VANILLA_ORCHID); pos = pos.above()) {
+						helper.assertTrue(level.getBlockState(pos).canSurvive(level, pos), "an orchid hangs in the air");
+						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+						length++;
+					}
+
+					lengths.add(length);
+					grown++;
+				}
+			}
+		}
+
+		helper.assertValueEqual(lengths, Set.of(2, 3, 4), "lengths of orchids");
+		int expected = tries / ModWorldGen.ORCHID_TREES;
+		helper.assertTrue(grown > expected * 0.7 && grown < expected * 1.3, "orchids on " + grown + " of " + tries + " trees");
+		BlockPos.betweenClosed(trunk.below(), trunk.above(5)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+		helper.succeed();
+	}
+
+	private static BlockState orchid(int age) {
+		return ModPlants.VANILLA_ORCHID.defaultBlockState().setValue(CocoaBlock.FACING, Direction.SOUTH).setValue(CocoaBlock.AGE, age);
 	}
 
 	/** The soil with a clear space above, or for rice with one block of water between stones. */

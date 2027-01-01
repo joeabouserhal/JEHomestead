@@ -68,6 +68,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
 		add(tables, ModChestLoot.JUNGLE_TEMPLE, pool()
 				.add(stack(ModItems.BANANA, 4, 2, 5))
 				.add(stack(ModItems.CHOCOLATE_BAR, 3, 1, 3))
+				.add(stack(ModPlants.VANILLA_BEANS, 3, 2, 4))
 				.add(stack(seeds(ModItems.CORN), 3, 2, 4))
 				.add(stack(seeds(ModItems.BELL_PEPPER), 3, 2, 4))
 				.add(stack(sapling(ModItems.BANANA), 2, 1, 2)));

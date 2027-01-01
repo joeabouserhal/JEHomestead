@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -54,6 +55,12 @@ public final class ModPlants {
 			fruit("orange", ModItems.ORANGE, Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, Blocks.ACACIA_SAPLING, TreeFeatures.ACACIA),
 			fruit("lemon", ModItems.LEMON, Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, Blocks.ACACIA_SAPLING, TreeFeatures.ACACIA),
 			fruit("banana", ModItems.BANANA, Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, Blocks.JUNGLE_SAPLING, TreeFeatures.JUNGLE_TREE_NO_VINE));
+	/** Planted on logs like cocoa, and picked like fruit. */
+	public static final Block VANILLA_ORCHID = Registering.block("vanilla_orchid", VanillaOrchidBlock::new,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA).noCollision().sound(BlockSoundSets.VINE));
+	public static final Item VANILLA_BEANS = item("vanilla_beans", VANILLA_ORCHID, new Item.Properties()
+			.useItemDescriptionPrefix()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
 	private ModPlants() {
 	}

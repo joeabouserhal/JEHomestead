@@ -53,7 +53,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 	/** Everything else from the oven. A test compares them with the recipes. */
 	private static final List<Item> BAKED = List.of(Items.BREAD, ModItems.BAGUETTE, ModItems.BURGER_BUN, ModItems.PRETZEL, ModItems.CHEESE_ROLL,
 			ModItems.BANANA_BREAD, ModItems.CORNBREAD, ModItems.PIZZA, ModItems.PITA_BREAD, ModItems.KAAK, ModItems.MANOUSHE_JEBNEH, ModItems.LAHM_BI_AJIN,
-			ModItems.SAMBOUSEK, ModItems.RAKAKAT, Items.COOKIE, ModItems.JAM_COOKIE, ModItems.CROISSANT, ModItems.HONEY_BUN,
+			ModItems.SAMBOUSEK, ModItems.RAKAKAT, Items.COOKIE, ModItems.JAM_COOKIE, ModItems.OREO, ModItems.CROISSANT, ModItems.HONEY_BUN,
 			ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.GLOW_BERRY_MUFFIN, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,
 			ModItems.KNAFEH, ModItems.BAKLAWA, ModItems.MAAMOUL, ModItems.AWAMAT,
 			ModItems.APPLE_PIE, ModItems.CHERRY_PIE, ModItems.PLUM_PIE, ModItems.BANANA_CREAM_PIE, Items.PUMPKIN_PIE, ModItems.RABBIT_POT_PIE, ModItems.CHORUS_TART);

@@ -1,6 +1,7 @@
 package com.jehomestead.client.datagen;
 
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
@@ -138,6 +139,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.RAW_HASH_BROWN, "Raw Hash Brown");
 		builder.add(ModItems.NETHER_WART_JAM, "Nether Wart Jam");
 		builder.add(ModItems.PLUM_JAM, "Plum Jam");
+		builder.add(ModItems.CHOCOLATE_SAUCE, "Chocolate Sauce");
+		builder.add(ModItems.VANILLA_EXTRACT, "Vanilla Extract");
 		builder.add(ModItems.PIE_CRUST, "Pie Crust");
 
 		builder.add(ModItems.FRIED_EGG, "Fried Egg");
@@ -275,6 +278,13 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.BANANA_BREAD_SLICE, "Slice of Banana Bread");
 		builder.add(ModItems.CORNBREAD, "Cornbread");
 		builder.add(ModItems.CORNBREAD_SLICE, "Slice of Cornbread");
+		builder.add(ModItems.OREO, "Oreo");
+		builder.add(ModItems.CREPE, "Crepe");
+		ModItems.ICE_CREAMS.forEach(flavor -> {
+			String name = Arrays.stream(flavor.name().split("_")).map(word -> word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1)).collect(Collectors.joining(" "));
+			builder.add(flavor.scoop(), name + " Ice Cream Scoop");
+			builder.add(flavor.crepe(), "Loaded " + name + " Crepe");
+		});
 		builder.add(ModItems.KNAFEH, "Knafeh");
 		builder.add(ModItems.KNAFEH_SLICE, "Slice of Knafeh");
 		builder.add(ModItems.KNAFEH_SANDWICH, "Knafeh Sandwich");
@@ -324,6 +334,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.cooking_station.rice", "Rice and Sushi");
 		builder.add("jehomestead.cooking_station.sides", "Sides");
 		builder.add("jehomestead.cooking_station.meats", "Meat and Fish");
+		builder.add("jehomestead.cooking_station.crepes", "Crepes");
+		builder.add("jehomestead.cooking_station.ice_cream", "Ice Cream");
 		builder.add("jehomestead.cooking_station.make", "Make");
 		builder.add("jehomestead.cooking_station.missing", "You have %s of %s");
 		builder.add("jehomestead.cooking_station.make_all", "Hold Shift for up to a full stack.");
@@ -368,6 +380,8 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		vegetable(builder, "corn", "Corn Kernels", "Corn");
 		vegetable(builder, "bell_pepper", "Bell Pepper Seeds", "Bell Peppers");
 		vegetable(builder, "cucumber", "Cucumber Seeds", "Cucumbers");
+		builder.add(ModPlants.VANILLA_BEANS, "Vanilla Beans");
+		builder.add(ModPlants.VANILLA_ORCHID, "Vanilla Orchid");
 		vegetable(builder, "chickpea", "Dried Chickpeas", "Chickpea Plants");
 		vegetable(builder, "parsley", "Parsley Seeds", "Parsley");
 		vegetable(builder, "eggplant", "Eggplant Seeds", "Eggplants");

@@ -69,6 +69,7 @@ public class BakingGameTests {
 				new Baked(ModItems.SAMBOUSEK, 2, List.of(some(ModItems.PIE_CRUST, 1), some(ModItems.BEEF_PATTY, 1), some(ModItems.ONION_SLICES, 1)), List.of()),
 				new Baked(ModItems.RAKAKAT, 2, List.of(some(ModItems.PIE_CRUST, 1), some(ModItems.CHEESE, 1)), List.of()),
 				new Baked(ModItems.JAM_COOKIE, 8, List.of(flour(2), some(ModItems.BUTTER, 1), some(ModItems.PLUM_JAM, 1)), List.of(Items.GLASS_BOTTLE)),
+				new Baked(ModItems.OREO, 8, List.of(flour(2), some(Items.COCOA_BEANS, 2), some(Items.SUGAR, 1), some(ModItems.VANILLA_EXTRACT, 1)), List.of(Items.GLASS_BOTTLE)),
 				new Baked(ModItems.CROISSANT, 3, List.of(flour(3), some(ModItems.BUTTER, 1)), List.of()),
 				new Baked(ModItems.DOUGHNUT, 3, List.of(flour(2), some(Items.SUGAR, 1), some(Items.EGG, 1)), List.of()),
 				new Baked(ModItems.CHOCOLATE_DOUGHNUT, 3, List.of(flour(2), some(Items.SUGAR, 1), some(Items.EGG, 1), some(Items.COCOA_BEANS, 1)), List.of()),

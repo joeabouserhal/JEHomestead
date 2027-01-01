@@ -53,6 +53,9 @@ public final class ModItems {
 	public static final Item SWEET_BERRY_JAM = registerJam("sweet_berry_jam", ModFoods.SWEET_BERRY_JAM);
 	public static final Item NETHER_WART_JAM = registerJam("nether_wart_jam", ModFoods.NETHER_WART_JAM);
 	public static final Item PLUM_JAM = registerJam("plum_jam", ModFoods.PLUM_JAM);
+	public static final Item CHOCOLATE_SAUCE = registerJam("chocolate_sauce", ModFoods.CHOCOLATE_SAUCE);
+	/** Too strong to drink. */
+	public static final Item VANILLA_EXTRACT = register("vanilla_extract", new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 	public static final Item PIE_CRUST = registerBaked("pie_crust", ModFoods.PIE_CRUST);
 	public static final Item RAW_FRIES = registerProduce("raw_fries", ModFoods.RAW_FRIES);
 	public static final Item RAW_HASH_BROWN = registerProduce("raw_hash_brown", ModFoods.RAW_HASH_BROWN);
@@ -193,6 +196,7 @@ public final class ModItems {
 	public static final Item PRETZEL = registerBaked("pretzel", ModFoods.PRETZEL);
 	public static final Item CHEESE_ROLL = registerBaked("cheese_roll", ModFoods.CHEESE_ROLL);
 	public static final Item JAM_COOKIE = registerBaked("jam_cookie", ModFoods.JAM_COOKIE, FoodBuffs.SMALL_SWEET);
+	public static final Item OREO = registerBaked("oreo", ModFoods.OREO, FoodBuffs.SMALL_SWEET);
 	public static final Item CROISSANT = registerBaked("croissant", ModFoods.CROISSANT);
 	public static final Item DOUGHNUT = registerBaked("doughnut", ModFoods.DOUGHNUT, FoodBuffs.SWEET);
 	public static final Item CHOCOLATE_DOUGHNUT = registerBaked("chocolate_doughnut", ModFoods.CHOCOLATE_DOUGHNUT, FoodBuffs.SWEET);
@@ -213,6 +217,32 @@ public final class ModItems {
 	public static final Item AWAMAT = registerBaked("awamat", ModFoods.AWAMAT, FoodBuffs.SWEET);
 	public static final Item CHOCOLATE_BAR = registerFood("chocolate_bar", ModFoods.CHOCOLATE_BAR, FoodBuffs.CHOCOLATE);
 	public static final Item MELON_POPSICLE = registerSkewer("melon_popsicle", ModFoods.MELON_POPSICLE, FoodBuffs.SWEET);
+
+	// Ice cream, and crepes to put it in
+	public static final Item CREPE = registerBaked("crepe", ModFoods.CREPE, FoodBuffs.SMALL_SWEET);
+	/** Recipes, models, names and the wiki are all made from this list, so a new flavor needs one more entry here and its colors. */
+	public static final List<IceCream> ICE_CREAMS = List.of(
+			iceCream("vanilla", VANILLA_EXTRACT, 1, FoodBuffs.SWEET),
+			iceCream("chocolate", Items.COCOA_BEANS, 2, FoodBuffs.CHOCOLATE),
+			iceCream("oreo", OREO, 2, FoodBuffs.SWEET),
+			iceCream("sweet_berry", Items.SWEET_BERRIES, 2, FoodBuffs.SWEET),
+			iceCream("glow_berry", Items.GLOW_BERRIES, 2, FoodBuffs.GLOW_BERRY),
+			iceCream("cherry", CHERRIES, 2, FoodBuffs.SWEET),
+			iceCream("plum", PLUM, 2, FoodBuffs.SWEET),
+			iceCream("orange", ORANGE, 2, FoodBuffs.SWEET),
+			iceCream("lemon", LEMON, 2, FoodBuffs.SWEET),
+			iceCream("banana", BANANA, 2, FoodBuffs.SWEET),
+			iceCream("apple", Items.APPLE, 2, FoodBuffs.SWEET),
+			iceCream("pear", PEAR, 2, FoodBuffs.SWEET),
+			iceCream("melon", Items.MELON_SLICE, 2, FoodBuffs.SWEET),
+			iceCream("pumpkin", Items.PUMPKIN, 1, FoodBuffs.SWEET),
+			iceCream("honey", Items.HONEY_BOTTLE, 1, FoodBuffs.SWEET),
+			iceCream("chorus", Items.CHORUS_FRUIT, 2, FoodBuffs.CHORUS));
+
+	static {
+		// All scoops, then all crepes.
+		ICE_CREAMS.forEach(flavor -> REGISTERED.add(flavor.crepe()));
+	}
 
 	// Drinks, made in a blender
 	public static final Item ORANGE_JUICE = registerDrink("orange_juice", ModFoods.JUICE, FoodBuffs.CITRUS_DRINK);
@@ -243,6 +273,12 @@ public final class ModItems {
 
 	/** Loads this class, which registers every item above. */
 	public static void initialize() {
+	}
+
+	/** A flavor of ice cream with its crepe. The crepes are listed after all scoops. */
+	private static IceCream iceCream(String name, Item from, int count, Consumable buff) {
+		return new IceCream(name, from, count, registerFood(name + "_ice_cream", ModFoods.ICE_CREAM, buff),
+				create("loaded_" + name + "_crepe", new Item.Properties().food(ModFoods.LOADED_CREPE, FoodBuffs.BIG_SWEET)));
 	}
 
 	/** See {@link Sliceable}. Composted like vanilla's cake. */

@@ -68,6 +68,7 @@ public class VillageGameTests {
 	@GameTest
 	public void wanderingTradersSellSeedsAndSaplings(GameTestHelper helper) {
 		Set<Item> seeds = ModPlants.VEGETABLES.stream().map(vegetable -> vegetable.seeds()).collect(Collectors.toSet());
+		seeds.add(ModPlants.VANILLA_BEANS);
 		Set<Item> expected = ModPlants.FRUITS.stream().map(fruit -> fruit.sapling().asItem()).collect(Collectors.toSet());
 		expected.addAll(seeds);
 		Set<Item> found = new HashSet<>();

@@ -17,6 +17,7 @@ import cooking_art
 import chest_art
 import drink_art
 import furniture_art as furniture
+import ice_cream_art
 import kitchen_art as kitchen
 import lebanese_art
 import plant_art as plants
@@ -1562,6 +1563,8 @@ SPRITES["knafeh_slice"] = (PIE_SLICE, {**lebanese_art.KNAFEH, "1": "#f09030", "2
 SPRITES["shish_taouk"] = (SKEWER, {**STICK, "o": "#8b4420", "p": "#5a2c10", "a": "#eec39c", "b": "#cf8850", "O": "#a8640f", "P": "#6f3d08", "A": "#ffe678", "B": "#f3ac22"})
 SPRITES["caesar_salad"] = (overlay(BOWL_SHAPE, CAESAR_TOPPING), CAESAR)
 SPRITES["chicken_caesar_salad"] = (overlay(overlay(BOWL_SHAPE, CAESAR_TOPPING), CHICKEN_ON_CAESAR), {**CAESAR, "X": "#f0d3bf", "x": "#e6bea4", "M": "#d28e62", "m": "#c4713e"})
+SPRITES["chocolate_sauce"] = (JAR_SHAPE, {**CRUST, **JAR, "R": "#6f4022", "r": "#5a311a", "D": "#3a2012", "H": "#b07a50"})
+SPRITES |= ice_cream_art.sprites()
 
 # Thin like a stick, in the color of beeswax.
 SPRITES["church_candle"] = ("\n" + "\n".join(

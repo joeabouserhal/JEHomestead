@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:oreo",
+    "jehomestead:oreo",
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    [
+      "minecraft:snowball",
+      "minecraft:ice_ball"
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:oreo_ice_cream"
+  }
+}

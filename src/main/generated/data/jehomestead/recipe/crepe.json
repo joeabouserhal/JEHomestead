@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:flour",
+    "#minecraft:eggs",
+    "minecraft:milk_bucket",
+    "jehomestead:butter"
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:crepe"
+  }
+}

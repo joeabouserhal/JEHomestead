@@ -1,0 +1,26 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:sweet_berries"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": [
+        "minecraft:snowball",
+        "minecraft:ice_ball"
+      ]
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:sweet_berry_ice_cream"
+  },
+  "tab": "ice_cream"
+}

@@ -65,6 +65,9 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 				builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
 			}
 		});
+		// Like cocoa.
+		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModPlants.VANILLA_ORCHID));
+		builder(BlockTags.SWORD_EFFICIENT).add(key(ModPlants.VANILLA_ORCHID));
 		ModPlants.FRUITS.forEach(fruit -> {
 			builder(BlockTags.LEAVES).add(key(fruit.leaves()));
 			builder(BlockTags.SAPLINGS).add(key(fruit.sapling()));

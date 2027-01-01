@@ -12,6 +12,7 @@ import com.jehomestead.plant.Vegetable;
 import com.jehomestead.worldgen.FruitTreesFeature;
 import com.jehomestead.worldgen.GrownFruitTreeFeature;
 import com.jehomestead.worldgen.ModWorldGen;
+import com.jehomestead.worldgen.VanillaOrchidsFeature;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
@@ -87,13 +88,15 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 				.map(fruit -> new FruitTreesFeature.Entry(ModWorldGen.tree(fruit), fruit.commonBiomes(), fruit.uncommonBiomes()))
 				.toList();
 		context.register(ModWorldGen.FRUIT_TREES, new FruitTreesFeature(trees, 1F / Fruit.COMMON_TREES, 1F / Fruit.UNCOMMON_TREES));
+		context.register(ModWorldGen.VANILLA_ORCHIDS, new VanillaOrchidsFeature(1F / ModWorldGen.ORCHID_TREES));
 	}
 
 	private static void placedFeatures(BootstrapContext<PlacedFeature> context) {
 		HolderGetter<Feature> features = context.lookup(Registries.FEATURE);
 		ModPlants.VEGETABLES.forEach(vegetable -> patches(context, vegetable, features.getOrThrow(vegetable.feature())));
-		// Runs once per chunk and looks for the trees itself.
+		// These run once per chunk and look for the trees themselves.
 		context.register(ModWorldGen.PLACED_FRUIT_TREES, new PlacedFeature(features.getOrThrow(ModWorldGen.FRUIT_TREES), List.of()));
+		context.register(ModWorldGen.PLACED_VANILLA_ORCHIDS, new PlacedFeature(features.getOrThrow(ModWorldGen.VANILLA_ORCHIDS), List.of()));
 	}
 
 	private static void patches(BootstrapContext<PlacedFeature> context, Vegetable vegetable, Holder<Feature> plant) {

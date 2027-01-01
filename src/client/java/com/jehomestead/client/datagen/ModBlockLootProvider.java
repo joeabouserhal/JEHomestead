@@ -32,6 +32,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -94,6 +95,10 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 					.withPool(pool(vegetable.wild()).add(oneOrTwo(vegetable.food())))
 					.withPool(pool(vegetable.wild()).add(oneOrTwo(vegetable.seeds())))));
 		});
+		// Like cocoa.
+		add(ModPlants.VANILLA_ORCHID, LootTable.lootTable().withPool(LootPool.lootPool().add(applyExplosionDecay(ModPlants.VANILLA_ORCHID, LootItem.lootTableItem(ModPlants.VANILLA_BEANS)
+				.apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3)).when(MatchBlock.blockMatches(blocks, ModPlants.VANILLA_ORCHID,
+						StatePropertiesPredicate.Builder.properties().hasProperty(CocoaBlock.AGE, CocoaBlock.MAX_AGE))))))));
 		ModPlants.FRUITS.forEach(fruit -> {
 			add(fruit.leaves(), leaves(fruit));
 			dropSelf(fruit.sapling());

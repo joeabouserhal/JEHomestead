@@ -1,0 +1,25 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:cocoa_beans"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "jehomestead:vanilla_extract"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "jehomestead:oreo"
+  },
+  "tab": "pastries"
+}

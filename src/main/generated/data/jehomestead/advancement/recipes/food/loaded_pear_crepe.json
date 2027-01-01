@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crepe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:crepe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:loaded_pear_crepe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crepe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:loaded_pear_crepe"
+    ]
+  }
+}

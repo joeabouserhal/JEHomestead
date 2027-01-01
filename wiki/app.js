@@ -357,7 +357,7 @@ function growing(item) {
 	return el('article', {class: 'recipe'},
 		el('h3', {}, 'Grow'),
 		el('p', {}, plant.about),
-		el('ul', {class: 'stations'}, ...parts.map(part => el('li', {}, el('a', {href: link(part)}, icon(part, 32), name(part))))),
+		parts.length ? el('ul', {class: 'stations'}, ...parts.map(part => el('li', {}, el('a', {href: link(part)}, icon(part, 32), name(part))))) : null,
 		...plant.places.filter(place => place.biomes.length).map(place => el('div', {class: 'place'}, el('h4', {}, place.chance), el('p', {}, place.biomes.join(', ')))));
 }
 

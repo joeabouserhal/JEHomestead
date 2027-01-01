@@ -41,6 +41,7 @@ import com.jehomestead.plant.Vegetable;
 import com.jehomestead.recipe.BatchRecipe;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
+import com.jehomestead.worldgen.ModWorldGen;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -114,6 +115,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.CocoaBlock;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
@@ -369,6 +371,10 @@ public class WikiExport implements FabricClientGameTest {
 							+ " Farmers and wandering traders may sell seeds."));
 		}
 
+		out.add(Map.of("food", key(ModPlants.VANILLA_BEANS), "from", key(ModPlants.VANILLA_BEANS),
+				"places", List.of(place(server, ModWorldGen.GROWS_VANILLA, "jungle trees", ModWorldGen.ORCHID_TREES)),
+				"about", "The orchid climbs up jungle trees. Plant the beans on the side of any log, and pick the ripe pods by hand. They grow back. Wandering traders may sell beans."));
+
 		for (Fruit fruit : ModPlants.FRUITS) {
 			out.add(Map.of("food", key(fruit.food()), "from", key(fruit.sapling()), "leaves", key(fruit.leaves()),
 					"places", List.of(place(server, fruit.commonBiomes(), "trees", Fruit.COMMON_TREES), place(server, fruit.uncommonBiomes(), "trees", Fruit.UNCOMMON_TREES)),
@@ -424,6 +430,7 @@ public class WikiExport implements FabricClientGameTest {
 			out.put(key(vegetable.seeds()), quads);
 		}
 
+		out.put(key(ModPlants.VANILLA_BEANS), model(minecraft, ModPlants.VANILLA_ORCHID.defaultBlockState().setValue(CocoaBlock.FACING, Direction.SOUTH).setValue(CocoaBlock.AGE, CocoaBlock.MAX_AGE), 0));
 		ModPlants.FRUITS.forEach(fruit -> out.put(key(fruit.sapling()), model(minecraft, fruit.sapling().defaultBlockState(), 0)));
 		out.put(key(ModBlocks.CHURCH_CANDLE_ITEM), model(minecraft, ModBlocks.CHURCH_CANDLE.defaultBlockState().setValue(ChurchCandleBlock.CANDLES, ChurchCandleBlock.PLACES.size()), 0));
 

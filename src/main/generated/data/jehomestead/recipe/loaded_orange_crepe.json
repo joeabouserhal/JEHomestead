@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:crepe",
+    "jehomestead:orange_ice_cream",
+    "jehomestead:oreo",
+    "jehomestead:oreo",
+    "jehomestead:chocolate_sauce"
+  ],
+  "result": {
+    "id": "jehomestead:loaded_orange_crepe"
+  }
+}

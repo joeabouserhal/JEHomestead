@@ -87,6 +87,7 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -172,6 +173,10 @@ public class ModModelProvider extends FabricModelProvider {
 		Chests.ALL.forEach(chest -> chest(generators, chest));
 		Windows.ALL.forEach(window -> window(generators, window));
 		ModPlants.VEGETABLES.forEach(vegetable -> vegetable(generators, vegetable));
+		generators.registerSimpleFlatItemModel(ModPlants.VANILLA_BEANS);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModPlants.VANILLA_ORCHID)
+				.with(PropertyDispatch.initial(CocoaBlock.AGE).generate(age -> BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ModPlants.VANILLA_ORCHID, "_stage" + age))))
+				.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT));
 		ModPlants.FRUITS.forEach(fruit -> {
 			fruitLeaves(generators, fruit);
 			fruitSapling(generators, fruit);

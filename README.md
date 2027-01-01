@@ -30,7 +30,7 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
   <img src="docs/foods_2.png" alt="Croissant, doughnut, cupcake, cakes, pie, baklawa, knafeh and drinks" width="708">
 </p>
 
-**180 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies and smoothies, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
+**216 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies, ice cream, loaded crepes and smoothies, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
 
 **Every kind of food has its own buff.** Sweets help you dig, drinks make you fast, beef makes you strong and fish lets you breathe under water.
 
@@ -61,6 +61,7 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
 
 - **Ten vegetables and crops** grow wild, from tomatoes to rice. Take their seeds home and plant them.
 - **Seven fruits** grow on vanilla's trees. Pick them, and they grow back.
+- **Vanilla** climbs up jungle trees. Pick the pods for vanilla extract, ice cream and Oreos.
 
 <p align="center">
   <img src="docs/garden.jpg" alt="Rows of ripe vegetables in front of trees with apples, pears, cherries, plums, oranges, lemons and bananas" width="100%">

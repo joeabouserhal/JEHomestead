@@ -83,7 +83,7 @@ def blocks():
 # Where things are on the menu: x, y, width and height. CookingStationScreen has the same numbers.
 LIST = (8, 40, 160, 36)
 HEIGHT = 116
-TAB_WIDTH, TAB_HEIGHT = 22, 21
+TAB_WIDTH, TAB_HEIGHT = 18, 21
 
 
 def slot(canvas, x, y):

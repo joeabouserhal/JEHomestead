@@ -83,7 +83,7 @@ public record BatchRecipe(Tab tab, List<Portion> ingredients, ItemStackTemplate 
 	public enum Tab implements StringRepresentable {
 		BREAD(Kind.BAKING), PASTRIES(Kind.BAKING), CAKES(Kind.BAKING), PIES(Kind.BAKING),
 		BREAKFAST(Kind.COOKING), SANDWICHES(Kind.COOKING), BOWLS(Kind.COOKING), MAINS(Kind.COOKING), RICE(Kind.COOKING),
-		SIDES(Kind.COOKING), MEATS(Kind.COOKING);
+		SIDES(Kind.COOKING), MEATS(Kind.COOKING), CREPES(Kind.COOKING), ICE_CREAM(Kind.COOKING);
 
 		public static final Codec<Tab> CODEC = StringRepresentable.fromEnum(Tab::values);
 		public static final StreamCodec<ByteBuf, Tab> STREAM_CODEC = ByteBufCodecs.idMapper(index -> values()[index], Tab::ordinal);

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.item.IceCream;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.recipe.BatchRecipe;
@@ -51,7 +52,19 @@ public class FoodGameTests {
 		buff(MobEffects.SLOW_FALLING, 60, ModItems.CHORUS_TART);
 		buff(MobEffects.FIRE_RESISTANCE, 60, ModItems.FUNGUS_SKEWER);
 		buff(MobEffects.HASTE, 180, ModItems.KNAFEH_SANDWICH);
-		buff(MobEffects.HASTE, 30, ModItems.JAM_COOKIE);
+		buff(MobEffects.HASTE, 30, ModItems.JAM_COOKIE, ModItems.OREO, ModItems.CREPE);
+
+		for (IceCream flavor : ModItems.ICE_CREAMS) {
+			buff(MobEffects.HASTE, 180, flavor.crepe());
+
+			switch (flavor.name()) {
+				case "chocolate" -> buff(MobEffects.SPEED, 60, flavor.scoop());
+				case "glow_berry" -> buff(MobEffects.NIGHT_VISION, 60, flavor.scoop());
+				case "chorus" -> buff(MobEffects.SLOW_FALLING, 60, flavor.scoop());
+				default -> buff(MobEffects.HASTE, 60, flavor.scoop());
+			}
+		}
+
 		buff(MobEffects.HASTE, 60, ModItems.APPLE_PIE_SLICE, ModItems.CHERRY_PIE_SLICE, ModItems.PLUM_PIE_SLICE, ModItems.BANANA_CREAM_PIE_SLICE,
 				ModItems.CHOCOLATE_CAKE_SLICE, ModItems.CARROT_CAKE_SLICE, ModItems.ORANGE_CAKE_SLICE, ModItems.BERRY_CHEESECAKE_SLICE, ModItems.KNAFEH_SLICE,
 				ModItems.BANANA_BREAD_SLICE, ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,

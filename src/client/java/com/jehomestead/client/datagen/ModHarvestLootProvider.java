@@ -4,12 +4,14 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 import com.jehomestead.plant.ModPlants;
+import com.jehomestead.plant.VanillaOrchidBlock;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -25,8 +27,12 @@ public class ModHarvestLootProvider extends SimpleFabricLootTableSubProvider {
 
 	@Override
 	public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> tables) {
-		ModPlants.FRUITS.forEach(fruit -> tables.accept(fruit.harvest(), LootTable.lootTable().withPool(LootPool.lootPool()
-				.add(LootItem.lootTableItem(fruit.food()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))))));
+		ModPlants.FRUITS.forEach(fruit -> tables.accept(fruit.harvest(), oneOrTwo(fruit.food())));
+		tables.accept(VanillaOrchidBlock.HARVEST, oneOrTwo(ModPlants.VANILLA_BEANS));
+	}
+
+	private static LootTable.Builder oneOrTwo(Item item) {
+		return LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))));
 	}
 
 	@Override

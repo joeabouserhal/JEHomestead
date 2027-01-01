@@ -43,6 +43,19 @@
               "min": 2
             }
           },
+          "name": "jehomestead:vanilla_beans",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 2
+            }
+          },
           "name": "jehomestead:corn_seeds",
           "weight": 3
         },

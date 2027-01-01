@@ -60,6 +60,7 @@ public class ModTradeProvider extends FabricDynamicRegistryProvider {
 
 		// The same prices as for vanilla's seeds and saplings.
 		ModPlants.VEGETABLES.forEach(vegetable -> wandering(vegetable.seeds(), 1, 12));
+		wandering(ModPlants.VANILLA_BEANS, 1, 12);
 		ModPlants.FRUITS.forEach(fruit -> wandering(fruit.sapling().asItem(), 5, 8));
 	}
 

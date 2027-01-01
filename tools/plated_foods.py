@@ -26,6 +26,7 @@ import sys
 
 import drink_art
 import food_painting as painting
+import ice_cream_art
 import overlaps
 from textures import png
 
@@ -2583,6 +2584,101 @@ def awamat(m):
         with m.at(x, y, z, yaw=yaw):
             ball(m, "awamat", 3, 2.3)
             m.box("powdered_sugar", 0.5, 0.05, 0.4, -0.3, 2.3, -0.2)
+
+
+# --- Ice cream and crepes -----------------------------------------------------
+
+@food("jehomestead", "chocolate_sauce", folder="placed")
+def chocolate_sauce(m):
+    jam_jar(m, "chocolate_sauce", "chocolate_sauce_shine")
+
+
+def sandwich_cookie(m, size=5):
+    """Two dark cookies with a pressed ring, and cream in between."""
+    disc(m, "oreo_cookie", size, size * 0.17)
+    disc(m, "oreo_cream", size * 0.93, size * 0.13, size * 0.17)
+    disc(m, "oreo_cookie", size, size * 0.17, size * 0.3)
+    m.layer(".cc. c..c c..c .cc.", {"c": "oreo_cookie"}, 0.15, size * 0.47, cell=size * 0.15)
+
+
+@food("jehomestead", "oreo")
+def oreo(m):
+    """Two lie flat, and one leans on them so that its cream shows."""
+    for x, z, yaw in ((-2.2, -1.5, 15), (2.3, -1.3, 40)):
+        with m.at(x, 0, z, yaw=yaw):
+            sandwich_cookie(m, 4.4)
+    with m.at(0.1, 0.35, 2.1, yaw=-8, pitch=24):
+        sandwich_cookie(m, 4.4)
+
+
+WEDGE = """
+    ...ccccc...
+    .ccccccccc.
+    ccccccccccc
+    ccccccccccc
+    .ccccccccc.
+    .ccccccccc.
+    ..ccccccc..
+    ...ccccc...
+    ...ccccc...
+    ....ccc....
+    .....c....."""
+
+
+def folded_crepe(m):
+    """Folded twice, so that four thin layers fan out a little."""
+    for i, (x, yaw) in enumerate(((-0.25, 7), (0.2, -5), (0, 2))):
+        with m.at(x, i * 0.45, 0.2, yaw=yaw):
+            m.layer(WEDGE, {"c": "crepe"}, 0.45, cell=0.86)
+    with m.at(0, 1.35, 0.2, yaw=2):
+        for x, z, width, yaw in ((-3, -2.6, 0.9, 0), (-0.8, -3.5, 0.7, 0), (1.3, -2.6, 0.5, 0), (3.1, -2.1, 0.8, 0), (-1.9, -0.4, 0.7, 0), (0.1, -1.1, 0.5, 0), (1.7, 0.4, 0.8, 0), (-0.5, 1.9, 0.6, 0)):
+            m.box("crepe_browned", width, 0.06, width * 0.75, x, 0, z, yaw=yaw)
+
+
+@food("jehomestead", "crepe")
+def crepe(m):
+    with m.at(yaw=-14):
+        folded_crepe(m)
+
+
+def scoop(m, flavor):
+    """A ball with the rough edge that the scoop leaves."""
+    ice = f"{flavor}_ice_cream"
+    for turn in range(0, 360, 45):
+        with m.at(yaw=turn + 10):
+            m.box(ice, 1.7, 1 + 0.25 * (turn // 45 % 2), 1.3, z=2.75)
+    for size, height, y in ((5.9, 0.8, 0), (5.6, 2, 0.8), (5.1, 0.6, 2.8), (4.4, 0.5, 3.4), (3.5, 0.4, 3.9), (2.4, 0.25, 4.3)):
+        disc(m, ice, size, height, y)
+    bits = f"{flavor}_bits"
+    for x, z, y in ((-0.5, 0.4, 4.55), (0.5, -0.5, 4.55), (-1.45, -0.5, 4.3), (1.45, 0.5, 4.3), (0.2, 1.9, 3.9)):
+        m.box(bits, 0.5, 0.06, 0.5, x, y, z)
+    for x, y in ((-0.9, 2.2), (0.9, 1.7), (-0.2, 1.1)):
+        m.box(bits, 0.5, 0.5, 0.06, x, y, 2.8)
+        m.box(bits, 0.06, 0.5, 0.5, 2.8, y, -x)
+        m.box(bits, 0.06, 0.5, 0.5, -2.8, y, x)
+
+
+def loaded_crepe(m, flavor):
+    """A scoop under chocolate sauce on a crepe, with two Oreos leaning on it."""
+    with m.at(yaw=-14):
+        folded_crepe(m)
+        # Back and forth across the lower half.
+        m.layer("ccccccccc .......cc .ccccccc. .cc...... ..ccccc.. .....cc.. ...ccc...", {"c": "chocolate_sauce"}, 0.15, 1.35, z=2.3, cell=0.5)
+        with m.at(-0.9, 1.35, -1.5, scale=0.84):
+            scoop(m, flavor)
+            for size, height, y in ((4.7, 0.53, 3.45), (3.8, 0.42, 3.95), (2.7, 0.28, 4.37)):
+                disc(m, "chocolate_sauce", size, height, y)
+            for x, z, width, depth, length in ((-0.95, 2.5, 0.8, 0.8, 1.8), (0.7, 2.5, 0.9, 0.8, 1), (2.5, 0.8, 0.8, 0.9, 1.3), (-2.5, 0.9, 0.8, 0.8, 1),
+                                               (-2.5, -0.7, 0.8, 0.8, 1.8), (0.3, -2.5, 0.9, 0.8, 1.4)):
+                m.box("chocolate_sauce", width, length, depth, x, 3.7 - length, z)
+        for x, z, yaw, tilt in ((2.9, -2.2, 62, 66), (2.5, 0.5, 105, 58)):
+            with m.at(x, 2.9, z, yaw=yaw, pitch=tilt), m.at(y=-0.8):
+                sandwich_cookie(m, 3.2)
+
+
+for flavor in ice_cream_art.FLAVORS:
+    food("jehomestead", f"{flavor}_ice_cream")(functools.partial(scoop, flavor=flavor))
+    food("jehomestead", f"loaded_{flavor}_crepe")(functools.partial(loaded_crepe, flavor=flavor))
 
 
 def write(path, content):

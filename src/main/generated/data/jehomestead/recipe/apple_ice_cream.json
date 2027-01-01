@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:apple",
+    "minecraft:apple",
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    [
+      "minecraft:snowball",
+      "minecraft:ice_ball"
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:apple_ice_cream"
+  }
+}

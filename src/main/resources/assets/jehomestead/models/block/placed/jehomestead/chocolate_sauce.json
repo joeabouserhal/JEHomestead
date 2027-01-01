@@ -1,0 +1,353 @@
+{
+	"textures": {
+		"food": "jehomestead:block/placed/jehomestead/chocolate_sauce",
+		"particle": "jehomestead:block/placed/jehomestead/chocolate_sauce"
+	},
+	"elements": [
+		{
+			"name": "jar_glass",
+			"from": [
+				5.25,
+				0.0,
+				5.25
+			],
+			"to": [
+				10.75,
+				0.5,
+				10.75
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					0.25,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0.0,
+						14.5,
+						5.5,
+						15.0
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						14.5,
+						11.0,
+						15.0
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						0.0,
+						0.0,
+						5.5,
+						5.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						15.0,
+						5.5,
+						15.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						15.0,
+						11.0,
+						15.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "chocolate_sauce",
+			"from": [
+				5.25,
+				0.5,
+				5.25
+			],
+			"to": [
+				10.75,
+				3.75,
+				10.75
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					2.125,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.0,
+						5.5,
+						10.5,
+						8.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						10.5,
+						5.5,
+						16.0,
+						8.5
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						0.0,
+						11.0,
+						5.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						0.0,
+						10.5,
+						5.5,
+						13.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						10.5,
+						5.5,
+						13.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "jar_glass",
+			"from": [
+				5.625,
+				3.75,
+				5.625
+			],
+			"to": [
+				10.375,
+				4.25,
+				10.375
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					4.0,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						11.0,
+						15.0,
+						16.0,
+						15.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						15.5,
+						5.0,
+						16.0
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						5.0,
+						15.5,
+						10.0,
+						16.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						10.0,
+						15.5,
+						15.0,
+						16.0
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "jar_lid",
+			"from": [
+				5.375,
+				4.25,
+				5.375
+			],
+			"to": [
+				10.625,
+				5.25,
+				10.625
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					8.0,
+					4.75,
+					8.0
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						7.0,
+						10.5,
+						12.0,
+						11.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						13.5,
+						5.0,
+						14.5
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						11.0,
+						0.0,
+						16.0,
+						5.0
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						5.5,
+						5.0,
+						10.5
+					],
+					"texture": "#food"
+				},
+				"north": {
+					"uv": [
+						5.0,
+						13.5,
+						10.0,
+						14.5
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						10.0,
+						13.5,
+						15.0,
+						14.5
+					],
+					"texture": "#food"
+				}
+			}
+		},
+		{
+			"name": "chocolate_sauce_shine",
+			"from": [
+				6.9961,
+				1.25,
+				11.1577
+			],
+			"to": [
+				7.5961,
+				3.0,
+				11.2077
+			],
+			"rotation": {
+				"angle": 20.0,
+				"axis": "y",
+				"origin": [
+					7.2961,
+					2.125,
+					11.1827
+				]
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						10.5,
+						6.0,
+						12.5
+					],
+					"texture": "#food"
+				},
+				"east": {
+					"uv": [
+						6.0,
+						10.5,
+						6.5,
+						12.5
+					],
+					"texture": "#food"
+				},
+				"down": {
+					"uv": [
+						15.0,
+						15.5,
+						15.5,
+						16.0
+					],
+					"texture": "#food"
+				},
+				"up": {
+					"uv": [
+						15.5,
+						15.5,
+						16.0,
+						16.0
+					],
+					"texture": "#food"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						10.5,
+						7.0,
+						12.5
+					],
+					"texture": "#food"
+				}
+			}
+		}
+	]
+}

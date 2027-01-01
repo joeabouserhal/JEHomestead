@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:pear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:pear_ice_cream"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pear"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:pear_ice_cream"
+    ]
+  }
+}

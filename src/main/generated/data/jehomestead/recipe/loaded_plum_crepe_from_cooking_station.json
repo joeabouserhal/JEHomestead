@@ -1,0 +1,22 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:crepe"
+    },
+    {
+      "ingredient": "jehomestead:plum_ice_cream"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:oreo"
+    },
+    {
+      "ingredient": "jehomestead:chocolate_sauce"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:loaded_plum_crepe"
+  },
+  "tab": "crepes"
+}

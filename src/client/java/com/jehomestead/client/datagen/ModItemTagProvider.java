@@ -75,7 +75,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		});
 		BREADS.forEach(bread -> builder(ConventionalItemTags.BREAD_FOODS).add(key(bread)));
 		SOUPS.forEach(soup -> builder(ConventionalItemTags.SOUP_FOODS).add(key(soup)));
-		builder(ConventionalItemTags.COOKIE_FOODS).add(key(ModItems.JAM_COOKIE));
+		builder(ConventionalItemTags.COOKIE_FOODS).add(key(ModItems.JAM_COOKIE)).add(key(ModItems.OREO));
 		Sliceable.ALL.stream().filter(good -> BuiltInRegistries.ITEM.getKey(good.whole()).getNamespace().equals(JEHomestead.MOD_ID)).forEach(good -> {
 			builder(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS).add(key(good.whole()));
 
@@ -101,6 +101,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				builder(ConventionalItemTags.VEGETABLE_FOODS).add(key(vegetable.food()));
 			}
 		});
+		builder(ConventionalItemTags.CROPS).add(key(ModPlants.VANILLA_BEANS));
 		// Like wheat, which they don't eat either. The other vegetables are food to them.
 		builder(ItemTags.VILLAGER_PICKS_UP).add(key(ModItems.RICE));
 		builder(ItemTags.PIG_FOOD).add(key(ModItems.TOMATO)).add(key(ModItems.LETTUCE)).add(key(ModItems.CORN)).add(key(ModItems.CUCUMBER));

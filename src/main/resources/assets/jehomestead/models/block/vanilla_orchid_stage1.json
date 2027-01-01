@@ -1,0 +1,6 @@
+{
+	"parent": "jehomestead:block/template_vanilla_orchid",
+	"textures": {
+		"cluster": "jehomestead:block/vanilla_orchid_flowers"
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:vanilla_beans",
+    "jehomestead:vanilla_beans",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "jehomestead:vanilla_extract"
+  }
+}

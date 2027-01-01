@@ -21,6 +21,7 @@ import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
+import com.jehomestead.item.IceCream;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
@@ -132,6 +133,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			mealsFromCuts();
 			lebanese();
 			sweets();
+			iceCream();
 			baking();
 			slices();
 			kitchen();
@@ -604,6 +606,44 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 		}
 
+		private void iceCream() {
+			shapeless(RecipeCategory.FOOD, ModItems.VANILLA_EXTRACT)
+					.requires(ModPlants.VANILLA_BEANS, 2)
+					.requires(Items.GLASS_BOTTLE)
+					.unlockedBy(getHasName(ModPlants.VANILLA_BEANS), has(ModPlants.VANILLA_BEANS))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_SAUCE)
+					.requires(ModItems.CHOCOLATE_BAR)
+					.requires(Items.SUGAR)
+					.requires(Items.GLASS_BOTTLE)
+					.unlockedBy(getHasName(ModItems.CHOCOLATE_BAR), has(ModItems.CHOCOLATE_BAR))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CREPE, 3)
+					.requires(ModItems.FLOUR)
+					.requires(tag(ItemTags.EGGS))
+					.requires(Items.MILK_BUCKET)
+					.requires(ModItems.BUTTER)
+					.unlockedBy(getHasName(ModItems.FLOUR), has(ModItems.FLOUR))
+					.save(output);
+
+			for (IceCream flavor : ModItems.ICE_CREAMS) {
+				shapeless(RecipeCategory.FOOD, flavor.scoop(), 3)
+						.requires(flavor.from(), flavor.count())
+						.requires(Items.MILK_BUCKET)
+						.requires(Items.SUGAR)
+						.requires(Ingredient.of(Items.SNOWBALL, Items.ICE_BALL))
+						.unlockedBy(getHasName(flavor.from()), has(flavor.from()))
+						.save(output);
+				shapeless(RecipeCategory.FOOD, flavor.crepe())
+						.requires(ModItems.CREPE)
+						.requires(flavor.scoop())
+						.requires(ModItems.OREO, 2)
+						.requires(ModItems.CHOCOLATE_SAUCE)
+						.unlockedBy(getHasName(ModItems.CREPE), has(ModItems.CREPE))
+						.save(output);
+			}
+		}
+
 		private void baking() {
 			Portion egg = new Portion(tag(ItemTags.EGGS), 1);
 			Portion sugar = some(Items.SUGAR, 1);
@@ -628,6 +668,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.PASTRIES, Items.COOKIE, 10, flour(2), some(Items.COCOA_BEANS, 1));
 			bake(Tab.PASTRIES, ModItems.JAM_COOKIE, 8, flour(2), butter,
 					new Portion(Ingredient.of(ModItems.SWEET_BERRY_JAM, ModItems.PLUM_JAM, ModItems.NETHER_WART_JAM), 1));
+			bake(Tab.PASTRIES, ModItems.OREO, 8, flour(2), some(Items.COCOA_BEANS, 2), sugar, some(ModItems.VANILLA_EXTRACT, 1));
 			bake(Tab.PASTRIES, ModItems.CROISSANT, 3, flour(3), butter);
 			bake(Tab.PASTRIES, ModItems.HONEY_BUN, 2, flour(2), some(Items.HONEY_BOTTLE, 1));
 			bake(Tab.PASTRIES, ModItems.DOUGHNUT, 3, flour(2), sugar, egg);
@@ -692,6 +733,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			dish(Tab.SIDES, new ItemStackTemplate(ModItems.FALAFEL, 3), List.of(some(ModItems.CHICKPEAS, 2), some(ModItems.PARSLEY, 1), some(ModItems.ONION_SLICES, 1)));
 			cookedFoods(Tab.MEATS, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON,
 					ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP, ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG, ModItems.COD_FILLET, ModItems.SALMON_SLICE);
+			dishes(Tab.CREPES, ModItems.CREPE);
+			dishes(Tab.CREPES, ModItems.ICE_CREAMS.stream().map(IceCream::crepe).toArray(ItemLike[]::new));
+			dishes(Tab.ICE_CREAM, ModItems.ICE_CREAMS.stream().map(IceCream::scoop).toArray(ItemLike[]::new));
 		}
 
 		/**

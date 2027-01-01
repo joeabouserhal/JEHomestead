@@ -201,6 +201,7 @@ def tabs(raw, found):
     batches['baking']['cakes', 'Cakes'] += SWEET_LOAVES
     savory_slices = section('Savory Slices', SAVORY_SLICES)
     cakes, bread, pastries, pies = order('baking', 'cakes', 'bread', 'pastries', 'pies')
+    *meals, crepes, ice_cream = order('cooking', 'breakfast', 'sandwiches', 'bowls', 'mains', 'rice', 'sides', 'meats', 'crepes', 'ice_cream')
     plants = raw['plants']
     drinks = [recipe['out'] for recipe in raw['recipes'] if recipe['type'] == 'blending']
     groups = {piece['group']: piece['groupTitle'] for piece in raw['furniture']}
@@ -209,13 +210,13 @@ def tabs(raw, found):
     cupboards = ['fridge', 'chest_freezer', 'pantry']
     out = [
         {'id': 'plants', 'title': 'Plants', 'sections': [
-            section('Vegetables', [plant['food'] for plant in plants if 'leaves' not in plant]),
+            section('Vegetables', [plant['food'] for plant in plants if 'leaves' not in plant and plant['food'] != plant['from']]),
             section('Fruit', [plant['food'] for plant in plants if 'leaves' in plant]),
-            section('Seeds', [plant['from'] for plant in plants if 'leaves' not in plant]),
+            section('Seeds and Beans', [plant['from'] for plant in plants if 'leaves' not in plant]),
             section('Saplings and Leaves', [item for plant in plants if 'leaves' in plant for item in (plant['from'], plant['leaves'])])]},
-        {'id': 'meals', 'title': 'Meals', 'sections': order('cooking', 'breakfast', 'sandwiches', 'bowls', 'mains', 'rice', 'sides', 'meats')},
+        {'id': 'meals', 'title': 'Meals', 'sections': meals},
         {'id': 'baking', 'title': 'Baking and Sweets', 'sections': [
-            bread, savory, savory_slices, pastries, cakes, pies, section('Pastry Slices', [good['slice'] for good in raw['slices']]), sweets]},
+            bread, savory, savory_slices, pastries, cakes, pies, section('Pastry Slices', [good['slice'] for good in raw['slices']]), sweets, crepes, ice_cream]},
         {'id': 'drinks', 'title': 'Drinks', 'sections': [section('From the Blender', ordered(drinks))]},
         {'id': 'ingredients', 'title': 'Ingredients', 'sections': [
             section('Cut on the Cutting Board', ordered(r['out'] for r in raw['recipes'] if r['type'] == 'cutting')),

@@ -1,10 +1,12 @@
 package com.jehomestead.gametest;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.item.IceCream;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
@@ -27,17 +29,17 @@ import net.minecraft.world.entity.player.Player;
 
 public class RecipeGameTests {
 	private static final List<Item> MUSHROOMS = List.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.SHELF_MUSHROOM);
-	static final List<Item> NOT_EDIBLE = List.of(ModItems.FLOUR, ModItems.BUTTER, ModItems.RICE);
+	static final List<Item> NOT_EDIBLE = List.of(ModItems.FLOUR, ModItems.BUTTER, ModItems.RICE, ModItems.VANILLA_EXTRACT);
 
 	@GameTest
 	public void everyRecipeLoads(GameTestHelper helper) {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 87 dishes at the cooking station, 40 baked goods, 14 drinks,
+		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 35 for ice cream and crepes, 120 dishes at the cooking station, 41 baked goods, 14 drinks,
 		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 316L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 385L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -173,6 +175,32 @@ public class RecipeGameTests {
 	}
 
 	@GameTest
+	public void iceCreamAndCrepes(GameTestHelper helper) {
+		craft(helper, ModItems.VANILLA_EXTRACT, 1, List.of(), ModPlants.VANILLA_BEANS, ModPlants.VANILLA_BEANS, Items.GLASS_BOTTLE);
+		craft(helper, ModItems.CHOCOLATE_SAUCE, 1, List.of(), ModItems.CHOCOLATE_BAR, Items.SUGAR, Items.GLASS_BOTTLE);
+		craft(helper, ModItems.CREPE, 3, List.of(Items.BUCKET), ModItems.FLOUR, Items.BROWN_EGG, Items.MILK_BUCKET, ModItems.BUTTER);
+		helper.assertValueEqual(ModItems.ICE_CREAMS.size(), 16, "flavors");
+
+		for (IceCream flavor : ModItems.ICE_CREAMS) {
+			for (Item cold : List.of(Items.SNOWBALL, Items.ICE_BALL)) {
+				List<Item> left = new ArrayList<>(List.of(Items.BUCKET));
+
+				if (flavor.from() == ModItems.VANILLA_EXTRACT || flavor.from() == Items.HONEY_BOTTLE) {
+					left.add(Items.GLASS_BOTTLE);
+				}
+
+				List<Item> needed = new ArrayList<>(List.of(Items.MILK_BUCKET, Items.SUGAR, cold));
+				needed.addAll(Collections.nCopies(flavor.count(), flavor.from()));
+				craft(helper, flavor.scoop(), 3, left, needed.toArray(Item[]::new));
+			}
+
+			craft(helper, flavor.crepe(), 1, List.of(Items.GLASS_BOTTLE), ModItems.CREPE, flavor.scoop(), ModItems.OREO, ModItems.OREO, ModItems.CHOCOLATE_SAUCE);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
 	public void sandwiches(GameTestHelper helper) {
 		sandwich(helper, ModItems.FRIED_EGG_SANDWICH, ModItems.FRIED_EGG);
 		sandwich(helper, ModItems.CHICKEN_SANDWICH, Items.COOKED_CHICKEN);
@@ -238,6 +266,7 @@ public class RecipeGameTests {
 				Map.entry(ModItems.SWEET_BERRY_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PLUM_JAM, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.CHOCOLATE_SAUCE, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.ORANGE_JUICE, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.LIMONADA, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.APPLE_JUICE, Items.GLASS_BOTTLE),

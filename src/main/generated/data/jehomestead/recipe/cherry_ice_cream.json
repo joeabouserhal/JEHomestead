@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:cherries",
+    "jehomestead:cherries",
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    [
+      "minecraft:snowball",
+      "minecraft:ice_ball"
+    ]
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:cherry_ice_cream"
+  }
+}

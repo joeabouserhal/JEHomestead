@@ -52,6 +52,7 @@ public final class ModCreativeTabs {
 				.displayItems((parameters, output) -> {
 					ModItems.ALL.forEach(output::accept);
 					ModPlants.VEGETABLES.forEach(vegetable -> output.accept(vegetable.seeds()));
+					output.accept(ModPlants.VANILLA_BEANS);
 					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.sapling()));
 					ModPlants.FRUITS.forEach(fruit -> output.accept(fruit.leaves()));
 				})

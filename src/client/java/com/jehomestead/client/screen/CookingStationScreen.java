@@ -33,10 +33,10 @@ public class CookingStationScreen extends RecipeScreen<CookingStationMenu> {
 	private static final int ITEM = 16;
 	private static final int SLOT_SIZE = 18;
 	/** On the board, tools/cooking_art.py draws what belongs to these places. */
-	public static final int TAB_X = 8;
+	public static final int TAB_X = 7;
 	public static final int TAB_Y = 17;
-	public static final int TAB_DISTANCE = 23;
-	private static final int TAB_WIDTH = 22;
+	public static final int TAB_DISTANCE = 18;
+	private static final int TAB_WIDTH = 18;
 	private static final int TAB_HEIGHT = 21;
 	private static final int LIST_X = 8;
 	private static final int LIST_Y = 40;
@@ -84,6 +84,8 @@ public class CookingStationScreen extends RecipeScreen<CookingStationMenu> {
 			case BOWLS -> new ItemStack(ModItems.CAESAR_SALAD);
 			case SIDES -> new ItemStack(ModItems.FRIES);
 			case MEATS -> new ItemStack(Items.COOKED_BEEF);
+			case CREPES -> new ItemStack(ModItems.ICE_CREAMS.getFirst().crepe());
+			case ICE_CREAM -> new ItemStack(ModItems.ICE_CREAMS.getFirst().scoop());
 			default -> super.icon(tab, first);
 		};
 	}
@@ -194,7 +196,7 @@ public class CookingStationScreen extends RecipeScreen<CookingStationMenu> {
 				graphics.fill(getX() + 1, getY() + 2, getRight() - 1, getBottom() - 1, HIGHLIGHT);
 			}
 
-			graphics.item(icon, getX() + 3, getY() + (opened ? 3 : 4));
+			graphics.item(icon, getX() + 1, getY() + (opened ? 3 : 4));
 		}
 	}
 }
