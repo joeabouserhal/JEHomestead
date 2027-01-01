@@ -45,11 +45,15 @@ ONION = {"o": "#7d4a12", "p": "#552f08", "l": "#f6cf86", "m": "#dc9a3e", "s": "#
 CORN = {"o": "#9a6a14", "l": "#ffe978", "m": "#f7c93a", "s": "#dda024", "g": "#7cc24a", "b": "#55a02d", "c": "#2b702a", "d": "#1f5220"}
 BELL_PEPPER = {"o": "#a8640f", "p": "#6f3d08", "l": "#fff0a0", "m": "#ffd23c", "s": "#f3ac22", "d": "#d4861a", "g": "#55ab2d", "c": "#2b702a", "b": "#4a8f28"}
 CUCUMBER = {"o": "#1f4a1c", "p": "#153413", "l": "#86c05a", "m": "#4f9138", "s": "#3d7a2e", "d": "#2d6124", "w": "#a9d27c"}
+CHICKPEAS = {"o": "#9c7a3c", "p": "#6e5222", "l": "#fbeabb", "m": "#ecd093", "s": "#d2ae6a"}
+PARSLEY = {"o": "#2b702a", "p": "#1f5220", "l": "#8fd04e", "m": "#62b234", "s": "#4a8f28", "t": "#a5cf6a", "T": "#6f9c3e"}
+EGGPLANT = {"o": "#341643", "p": "#200b2c", "l": "#a673bf", "m": "#6a3a84", "s": "#55296d", "d": "#421c57", "g": "#6fb53a", "b": "#4a8f28", "c": "#2b702a"}
 RICE = {"o": "#a08a56", "p": "#756338", "w": "#fffdf0", "l": "#f8efd2", "m": "#e8d9ac", "s": "#c9b57e"}
 PEAR = {"o": "#6c7d1c", "p": "#47540f", "l": "#eef59a", "m": "#c5d646", "s": "#a5ba34", "d": "#839726", "t": "#752802", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 CHERRIES = {"o": "#7d0f20", "p": "#45060f", "l": "#ff8790", "m": "#d11f33", "s": "#a91328", "t": "#4a8f28", "T": "#2b702a", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 PLUM = {"o": "#3c1746", "p": "#270c30", "l": "#b57bc9", "m": "#7d3b94", "s": "#662c7c", "d": "#4f2063", "x": "#4f2063", "t": "#542409", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 ORANGE = {"o": "#a8520a", "p": "#713404", "l": "#ffcb7a", "m": "#ff9b1f", "s": "#ef7f12", "d": "#cf640b", "t": "#542409", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
+LEMON = {"o": "#a8860f", "p": "#735a08", "l": "#fff7a0", "m": "#ffe83c", "s": "#f0cc22", "d": "#d2a916", "t": "#542409", "g": "#55ab2d", "b": "#4a8f28", "c": "#2b702a"}
 BANANA = {"o": "#8a6410", "p": "#5c3f08", "l": "#fff19a", "m": "#ffdb3d", "s": "#eebb27", "t": "#4a3010"}
 
 PEAR_SHAPE = """
@@ -147,6 +151,25 @@ BIG_SEEDS = """
 ...........pp...
 """
 
+EGGPLANT_SHAPE = """
+................
+............cc..
+...........cgc..
+.........ccgbc..
+........cgggbb..
+.......ocbgcbc..
+......olmmbmsc..
+.....olmmmmmsp..
+....ollmmmmmsp..
+...ollmmmmmssp..
+..ollmmmmmssdp..
+..olmmmmmmsdp...
+..ommmmmmssdp...
+..osmmmsssdp....
+...opsssddp.....
+....ppppp.......
+"""
+
 # --- Items: vegetables, fruits and seeds ---
 
 PRODUCE = {
@@ -241,6 +264,33 @@ PRODUCE = {
 ...ppppp........
 ................
 """, CUCUMBER),
+    "chickpeas": (scatter("""
+..oo..
+.olmo.
+olmmso
+ommssp
+.ossp.
+..pp..
+""", ((5, 1), (1, 5), (8, 4), (5, 6), (0, 9), (10, 9), (5, 10))), CHICKPEAS),
+    "parsley": ("""
+.....oo..oo.....
+...oolmoolmoo...
+..olmsllmslmso..
+.olmslmsmlmslmo.
+.omslmslmmslmso.
+olmsmlmsmlmsmmso
+omslmmslmslmsmsp
+.osmsslmsmslssp.
+..ppsmspsmspsp..
+....pptsptspp...
+......otTto.....
+......oTtTp.....
+.......tTt......
+......tT.tT.....
+.....tT..t.T....
+.....T...T......
+""", PARSLEY),
+    "eggplant": (EGGPLANT_SHAPE, EGGPLANT),
     "pear": (PEAR_SHAPE, PEAR),
     "cherries": ("""
 ................
@@ -296,6 +346,24 @@ PRODUCE = {
 ...ppsssssdpp...
 .....pppppp.....
 """, ORANGE),
+    "lemon": ("""
+................
+..........gg....
+........tggbc...
+.....oootobc....
+...oolllmmoo....
+..ollllmmmmso...
+.olllmmmmmmmso..
+.ollmmsmmmmmsp..
+.olmmmmmmsmmssp.
+.olmmmmmmmmmssp.
+.osmmsmmmmmsssp.
+..osmmmmsmsssdp.
+...osmmmmsssddsp
+....pssssssddpsp
+.....ppsdddpppp.
+.......pppp.....
+""", LEMON),
     "banana": ("""
 ................
 ............tt..
@@ -382,6 +450,9 @@ omsp......
     "corn_seeds": (BIG_SEEDS, {"o": "#9a6a14", "p": "#6b470c", "l": "#ffe978", "m": "#f7c93a", "s": "#dda024"}),
     "bell_pepper_seeds": (mirror(BIG_SEEDS), {"o": "#c2a05c", "p": "#8d6f38", "l": "#fdf5d0", "m": "#f0dfa6", "s": "#dcc27e"}),
     "cucumber_seeds": (mirror(LONG_SEEDS), {"a": "#f1f3da", "b": "#b9c08d"}),
+    "chickpea_seeds": (BIG_SEEDS, {"o": "#7d5c2c", "p": "#553c18", "l": "#e2c184", "m": "#c79e5c", "s": "#a87f42"}),
+    "parsley_seeds": (LONG_SEEDS, {"a": "#a3a05c", "b": "#5f5a2c"}),
+    "eggplant_seeds": ("\n".join(reversed(SMALL_SEEDS.strip("\n").split("\n"))), {"a": "#f0e6c4", "b": "#c9b585", "c": "#8f7a4c"}),
     "rice_seeds": (LONG_SEEDS, {"a": "#ecd48a", "b": "#a9863a"}),
 }
 
@@ -393,6 +464,9 @@ ON_ONION = {**LEAF, "O": "#dc9a3e", "o": "#9c5f1b", "L": "#f6cf86"}
 ON_CORN = {**LEAF, "t": "#d9b45a", "Y": "#f7c93a", "l": "#dda024"}
 ON_PEPPER = {**LEAF, "Y": "#ffd23c", "y": "#eda31f", "k": "#b8710f", "w": "#f3f0e0"}
 ON_CUCUMBER = {**LEAF, "U": "#a9d27c", "u": "#6fae45", "v": "#1c4a22", "y": "#f2d43a"}
+ON_CHICKPEA = {**LEAF, "P": "#e6cf92", "p": "#bb9a58", "w": "#f4eef8"}
+ON_PARSLEY = {"a": "#8fd04e", "b": "#62b234", "c": "#3f8a2a", "d": "#266325"}
+ON_EGGPLANT = {**LEAF, "L": "#a673bf", "V": "#6a3a84", "v": "#421c57", "w": "#c3a0dc", "y": "#f2d43a"}
 ON_RICE = {**LEAF, "G": "#f3e3a4", "g": "#dcc070", "h": "#a98a3e"}
 
 CORN_FOOT = """
@@ -754,6 +828,140 @@ aba.cbc.aba.bc..
 ..d.cbvuvbduc.b.
 ...d..dvd..d.d..
 """), ON_CUCUMBER),
+    "chickpea_crop_stage0": (low("""
+....a......a....
+..a.b.a..a.b.a..
+...bcb....bcb...
+....c......c....
+"""), LEAF),
+    "chickpea_crop_stage1": (low("""
+...a.....a......
+.a.b.a.a.b.a.a..
+..bcb...bcb.b.a.
+.a.b.a.a.b.acb..
+..bcb...bcb.b.a.
+...c.a.a.c.acb..
+...cb...bc..c...
+...d.....d..d...
+"""), LEAF),
+    "chickpea_crop_stage2": (low("""
+....a.....a.....
+..a.b.a.a.b.a...
+...bcb...bcb..a.
+.a..b.a.a.b.a.b.
+..b.cb...bc..bcb
+.bcb.b.wab.a..b.
+..b.acb..cb.abc.
+.acb.b.a.b.wcb..
+..cb.cb.bc.b.b..
+...cbc.a.cbcb...
+....c.cb..cc....
+....d..d..d.....
+"""), ON_CHICKPEA),
+    "chickpea_crop_stage3": (low("""
+....a.....a..a..
+..a.b.a.a.b.ab..
+...bcb...bcb.ba.
+.a..bPp.a.b.a.b.
+..b.cPp..bc.Ppcb
+.bcb.b.a.b.aPpb.
+..b.acb..cb.abc.
+.acPp.b.ab.a.cb.
+..cPpcb.bcPp.b..
+.a.cb.b.a.Ppbc..
+..bc.cPpb.cb.b..
+...cbcPpc.b.cb..
+....cb.cb.cbc...
+....d..d..d.d...
+"""), ON_CHICKPEA),
+    "parsley_crop_stage0": (low("""
+...a...a....a...
+..aba.aba..aba..
+...c...c....c...
+"""), ON_PARSLEY),
+    "parsley_crop_stage1": (low("""
+..a...a....a....
+.aba.aba..aba.a.
+..bcabcb.abcbaba
+.a.c.acb..c.acb.
+abac.abac.cabac.
+.bcb..cb.bcb.c..
+..d...d...d..d..
+"""), ON_PARSLEY),
+    "parsley_crop_stage2": (low("""
+...a...a....a...
+..abaaaba..aba..
+.abcbabcbaabcba.
+..bc.a.bcab.cb.a
+.a.cabac.bacaaba
+abacbcbcabac.bcb
+.bcbc..cbcbcabc.
+..cb.cbc.cb.bcb.
+...cbc.c.cbccb..
+....d..d..d.d...
+"""), ON_PARSLEY),
+    "parsley_crop_stage3": (low("""
+....a....a...a..
+..aaba..aba.aba.
+.ababcbabcbabcba
+abcbacbabcbacbb.
+.bcababcba.bacab
+.a.bcbacbababcba
+abacbabcbcbacbcb
+bcbcbcbac.bcbac.
+.cbacbcbcbacbcb.
+..cbc.cbcbcbcb..
+..cb.cbc.cbc.bc.
+...cbc.c.cb.bc..
+....d..d..d.d...
+"""), ON_PARSLEY),
+    "eggplant_crop_stage0": (low("""
+....aa.....aa...
+...abb.a..abb.a.
+..a.cba.a..cba..
+.....c......c...
+"""), LEAF),
+    "eggplant_crop_stage1": (low("""
+...aa.....aa....
+..abba..aabba...
+..bcb.a.bbcb.aa.
+.a.c.abb..c.abb.
+abbcabbc.acabbc.
+.bbcbbc.abcbbc..
+..cccc...bcc....
+....d....d......
+"""), LEAF),
+    "eggplant_crop_stage2": (dense("""
+....aa...aa.....
+...abba.abba.aa.
+.a.bcb.a.bcbabba
+abb.cwabb.c.bbc.
+.bbcwywbcac.bc..
+..bccwbc.bbcc.a.
+.aa.cabb.cbc.abb
+abbacbbc.ccwabbc
+bbcbcbc.a.wywbc.
+.bc.ccabb.cwbc..
+..ccc.bbcbcc....
+....dccc.dd.....
+"""), ON_EGGPLANT),
+    "eggplant_crop_stage3": (dense("""
+.....aa...aa....
+..a.abba.abba.a.
+.abbbcb.a.bcbabb
+.bbc.cb.abb.cbbc
+..bccbcabbcbccb.
+.abcLVcbbc.LVca.
+abbcVVvcc.cVVvbb
+.bbcVVvab.cVVvbc
+..bcvVvbba.vVvc.
+.aa.cvcbbcc.vc..
+abbacb.ccLVb.cab
+.bbcbc.abVVvcabb
+..bccabb.VVvbbbc
+...ccbbc.vVvcbc.
+....dcc.d.vcd...
+"""), ON_EGGPLANT),
 }
 
 # --- Blocks: what goes on vanilla's leaves and saplings ---
@@ -775,6 +983,8 @@ ON_TREES = {
              ("#f4e2f7", "#b06cc4"), ((4, 4), (11, 3), (10, 7))),
     "orange": (".gg. Hmms mmms .sd.", {**STEM, "H": "#ffcb7a", "m": "#ff9b1f", "s": "#df7410", "d": "#b9560a"},
                ("#fffdf2", "#f2c83a"), ((3, 4), (10, 3), (5, 8))),
+    "lemon": (".gg. Hmm. Hmms .msd", {**STEM, "H": "#fff7a0", "m": "#ffe83c", "s": "#dcb31a", "d": "#b08a10"},
+              ("#fffdf2", "#c99ad0"), ((3, 4), (10, 3), (5, 8))),
     "banana": (".tt.. Hmmm. mHmms .mHms ..s.s", {**STEM, "H": "#fff19a", "m": "#ffdb3d", "s": "#c9921c"},
                ("#c45a9a", "#ffdb3d"), ((2, 5), (9, 3), (8, 9))),
 }

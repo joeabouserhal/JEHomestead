@@ -2,7 +2,7 @@
 
 A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 152 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 158 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Guidebook
 
@@ -91,7 +91,7 @@ A bell rings when everything on a stove or in a baker's oven is done, or when th
 
 ## Cooking station
 
-Makes 76 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
+Makes 77 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
 
 1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, or Meat and Fish. What you have the ingredients for comes first, and the rest is faded.
 2. Choose a dish. Below the list are the items that it will take. What is missing is red and has a mark. Point at an ingredient to see what else will do.
@@ -126,6 +126,7 @@ Data packs can add more with recipes of the type `jehomestead:baking`: a `tab` (
 
 Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
 
+- **Limonada:** three lemons.
 - **Juices:** three oranges, apples, pears, cherries, plums, melon slices, sweet berries or glow berries.
 - **Banana Smoothie:** three bananas.
 - **Tropical Smoothie:** orange, banana and melon slice.
@@ -145,8 +146,8 @@ With JEI installed, the stove is shown with the smoking recipes, and the arrows 
 
 These appear only in newly generated land.
 
-- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers and rice grow wild in small patches. A patch grows in about 1 in 16 chunks where a vegetable is at home, 1 in 40 in similar biomes and 1 in 120 elsewhere. Wild plants drop seeds for farmland. Rice grows in shallow water at the edge of swamps, mangrove swamps and rivers. Plant its seeds on dirt under exactly one block of water. It has to be cooked before it can be eaten.
-- **Fruit:** about 1 in 10 oaks, birches, cherry trees, dark oaks, acacias and jungle trees bear apples, pears, cherries, plums, oranges or bananas (1 in 25 outside their usual biomes). Use ripe leaves to pick 1 or 2 fruits. They ripen again in about 20 minutes, as long as the leaves are near a log. Fruit leaves drop saplings that always grow a tree with fruit.
+- **Vegetables:** tomatoes, lettuce, onions, corn, bell peppers, cucumbers, chickpeas, parsley, eggplants and rice grow wild in small patches. A patch grows in about 1 in 16 chunks where a vegetable is at home, 1 in 40 in similar biomes and 1 in 120 elsewhere. Wild plants drop seeds for farmland. Rice grows in shallow water at the edge of swamps, mangrove swamps and rivers. Plant its seeds on dirt under exactly one block of water. It has to be cooked before it can be eaten.
+- **Fruit:** about 1 in 10 oaks, birches, cherry trees, dark oaks, acacias and jungle trees bear apples, pears, cherries, plums, oranges, lemons or bananas (1 in 25 outside their usual biomes). Acacias can bear oranges or lemons. Lemons are at home in windswept savannas, and oranges in the other savannas. Use ripe leaves to pick 1 or 2 fruits. They ripen again in about 20 minutes, as long as the leaves are near a log. Fruit leaves drop saplings that always grow a tree with fruit.
 
 Data packs can change where plants grow with the biome tags `jehomestead:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`).
 

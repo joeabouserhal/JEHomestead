@@ -41,6 +41,11 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 		vegetable("cucumber", List.of(Biomes.SWAMP),
 				List.of(Biomes.FLOWER_FOREST, Biomes.PLAINS),
 				List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.MANGROVE_SWAMP));
+		vegetable("chickpea", SAVANNAS, PLAINS, List.of(Biomes.WOODED_BADLANDS, Biomes.SPARSE_JUNGLE));
+		vegetable("parsley", List.of(Biomes.FLOWER_FOREST, Biomes.MEADOW),
+				List.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST),
+				List.of(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST));
+		vegetable("eggplant", JUNGLES, SAVANNAS, List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP));
 		vegetable("rice", List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), JUNGLES,
 				List.of(Biomes.PLAINS, Biomes.FOREST));
 		builder(vegetable("cucumber").biomes(Rarity.RIVERBANK)).add(Biomes.RIVER);
@@ -56,6 +61,7 @@ public class ModBiomeTagProvider extends FabricTagsProvider<Biome> {
 		fruit("sweet_cherry", List.of(Biomes.CHERRY_GROVE), List.of());
 		fruit("plum", List.of(Biomes.DARK_FOREST), List.of());
 		fruit("orange", List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU), List.of(Biomes.WINDSWEPT_SAVANNA));
+		fruit("lemon", List.of(Biomes.WINDSWEPT_SAVANNA), List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU));
 		fruit("banana", List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE), List.of(Biomes.BAMBOO_JUNGLE));
 	}
 

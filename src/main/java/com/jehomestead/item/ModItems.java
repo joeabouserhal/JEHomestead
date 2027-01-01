@@ -38,12 +38,16 @@ public final class ModItems {
 	public static final Item CORN = registerVegetable("corn", ModFoods.CORN);
 	public static final Item BELL_PEPPER = registerVegetable("bell_pepper", ModFoods.BELL_PEPPER);
 	public static final Item CUCUMBER = registerVegetable("cucumber", ModFoods.CUCUMBER);
+	public static final Item CHICKPEAS = registerVegetable("chickpeas", ModFoods.CHICKPEAS);
+	public static final Item PARSLEY = registerVegetable("parsley", ModFoods.PARSLEY);
+	public static final Item EGGPLANT = registerVegetable("eggplant", ModFoods.EGGPLANT);
 	/** Has to be cooked before it can be eaten. */
 	public static final Item RICE = register("rice", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 	public static final Item PEAR = registerProduce("pear", ModFoods.PEAR);
 	public static final Item CHERRIES = registerProduce("cherries", ModFoods.CHERRIES);
 	public static final Item PLUM = registerProduce("plum", ModFoods.PLUM);
 	public static final Item ORANGE = registerProduce("orange", ModFoods.ORANGE);
+	public static final Item LEMON = registerProduce("lemon", ModFoods.LEMON);
 	public static final Item BANANA = registerProduce("banana", ModFoods.BANANA);
 
 	// Ingredients
@@ -68,6 +72,7 @@ public final class ModItems {
 	public static final Item ROASTED_CARROT = registerBaked("roasted_carrot", ModFoods.ROASTED_CARROT);
 	public static final Item GRILLED_CACTUS = registerBaked("grilled_cactus", ModFoods.GRILLED_CACTUS);
 	public static final Item GRILLED_CORN = registerBaked("grilled_corn", ModFoods.GRILLED_CORN);
+	public static final Item GRILLED_EGGPLANT = registerBaked("grilled_eggplant", ModFoods.GRILLED_EGGPLANT);
 	public static final Item POPCORN = registerBaked("popcorn", ModFoods.POPCORN);
 	public static final Item COOKED_RICE = registerBaked("cooked_rice", ModFoods.COOKED_RICE);
 	public static final Item BAKED_PEAR = registerBaked("baked_pear", ModFoods.BAKED_PEAR);
@@ -207,6 +212,7 @@ public final class ModItems {
 
 	// Drinks, made in a blender
 	public static final Item ORANGE_JUICE = registerDrink("orange_juice", ModFoods.ORANGE_JUICE);
+	public static final Item LIMONADA = registerDrink("limonada", ModFoods.LIMONADA);
 	public static final Item APPLE_JUICE = registerDrink("apple_juice", ModFoods.APPLE_JUICE);
 	public static final Item PEAR_JUICE = registerDrink("pear_juice", ModFoods.PEAR_JUICE);
 	public static final Item CHERRY_JUICE = registerDrink("cherry_juice", ModFoods.CHERRY_JUICE);

@@ -41,10 +41,10 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 35 meals, 3 sweets, 76 dishes at the cooking station, 30 baked goods, 13 drinks,
+		// 10 ingredients, 18 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 35 meals, 3 sweets, 77 dishes at the cooking station, 30 baked goods, 14 drinks,
 		// 19 cuts, 14 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench, guidebook,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 278L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 283L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -105,7 +105,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 202, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 206, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -199,6 +199,7 @@ public class RecipeGameTests {
 		cook(helper, ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 		cook(helper, Items.CARROT, ModItems.ROASTED_CARROT);
 		cook(helper, ModItems.CORN, ModItems.GRILLED_CORN);
+		cook(helper, ModItems.EGGPLANT, ModItems.GRILLED_EGGPLANT);
 		cook(helper, ModPlants.VEGETABLES.stream().filter(vegetable -> vegetable.name().equals("corn")).findFirst().orElseThrow().seeds(), ModItems.POPCORN);
 		cook(helper, ModItems.RICE, ModItems.COOKED_RICE);
 		cook(helper, ModItems.PEAR, ModItems.BAKED_PEAR);
@@ -242,6 +243,7 @@ public class RecipeGameTests {
 				Map.entry(ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PLUM_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.ORANGE_JUICE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.LIMONADA, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.APPLE_JUICE, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PEAR_JUICE, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.CHERRY_JUICE, Items.GLASS_BOTTLE),

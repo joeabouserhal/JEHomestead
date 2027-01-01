@@ -1588,6 +1588,55 @@ def cucumber(m):
             m.box("cucumber_line", 6.4, 0.05, 0.4, z * 0.4, 2.5, z)
 
 
+@food("jehomestead", "chickpeas")
+def chickpeas(m):
+    """A small heap, a few of them on top."""
+    for x, y, z, yaw in ((-2.6, 0, -0.4, 20), (-0.9, 0, -2.2, 50), (1.3, 0, -1.8, 10), (2.7, 0, 0.3, 65), (1.2, 0, 2, 35), (-1.2, 0, 1.8, 5),
+                         (0, 0, 0, 30), (-1, 1.5, -0.5, 40), (0.9, 1.5, -0.3, 15), (0, 1.5, 1, 70), (3.3, 0, -2.6, 25)):
+        with m.at(x, y, z, yaw=yaw):
+            m.box("chickpea", 1.9, 1.2, 1.9, y=0.2)
+            m.box("chickpea", 1.4, 1.6, 1.4)
+
+
+@food("jehomestead", "parsley")
+def parsley(m):
+    """A bunch that lies on its side."""
+    with m.at(yaw=-28):
+        for z, yaw in ((-0.8, 12), (0, 0), (0.8, -12)):
+            m.box("parsley_stem", 5, 0.6, 0.6, -2.4, 0.3 + abs(z) / 10, z, yaw=yaw)
+        for x, y, z, size, yaw in ((1.4, 0, -1.7, 2.6, 15), (1.4, 0, 1.7, 2.6, -15), (3.3, 0, 0, 2.8, 30), (1, 0.4, 0, 2.6, 5),
+                                   (2.4, 1.4, -0.9, 1.9, 40), (2.4, 1.4, 0.9, 1.9, 20), (0.6, 1.5, 0.1, 1.7, 60)):
+            m.box("parsley", size, 1.5, size, x, y, z, yaw=yaw)
+
+
+def eggplant_cap(m, leaf, stem, x, y):
+    m.box(leaf, 1.3, 2.6, 2.6, x, y - 0.2)
+    m.box(leaf, 1.2, 0.3, 1, x - 1.1, y + 2.35)
+    m.box(stem, 1.6, 0.8, 0.8, x + 1.4, y + 0.8, 0, roll=12)
+
+
+@food("jehomestead", "eggplant")
+def eggplant(m):
+    with m.at(yaw=28, x=-0.3):
+        m.box("eggplant", 4.2, 3.9, 3.9, -1.9)
+        m.box("eggplant", 5.2, 3, 3, -1.9, 0.45)
+        m.box("eggplant", 2.6, 2.9, 2.9, 1.4, 0.2)
+        m.box("eggplant_shine", 2, 0.05, 0.6, -2.2, 3.9, 0.9)
+        eggplant_cap(m, "leaf", "leaf_dark", 3.1, 0.5)
+
+
+@food("jehomestead", "grilled_eggplant")
+def grilled_eggplant(m):
+    """Two halves with the cut side up."""
+    for x, z, yaw in ((-0.4, -2, 14), (0.4, 2.1, 6)):
+        with m.at(x, 0, z, yaw=yaw):
+            m.layer(".pppp.... pppppppp. pppppppp. .pppp....", {"p": "eggplant"}, 1.5, cell=0.85)
+            m.layer("iii... iiiiii iiiiii iii...", {"i": "grilled_eggplant"}, 0.1, 1.5, x=-0.5, cell=0.75)
+            for bar in (-2.2, -0.9, 0.4):
+                m.box("char", 0.4, 0.05, 2, bar, 1.6)
+            m.box("dry_husk", 1.4, 1.1, 1.4, 3.6, 0.3)
+
+
 @food("jehomestead", "blt_sandwich")
 def blt_sandwich(m):
     def filling(m):
@@ -1673,6 +1722,17 @@ def orange(m):
         round_fruit(m, "orange", "orange_shine", 5.5, 4.25)
         m.box("leaf_dark", 0.8, 0.3, 0.8, y=4.2)
         m.box("leaf", 1.9, 0.3, 1.1, 1.2, 4.4, 0, roll=10, yaw=-20)
+
+
+@food("jehomestead", "lemon")
+def lemon(m):
+    """Longer than an orange, with a tip at each end."""
+    with m.at(yaw=24):
+        m.box("lemon", 4, 4, 4)
+        m.box("lemon", 5.2, 3.1, 3.1, y=0.45)
+        m.box("lemon", 6.8, 1.5, 1.5, y=1.25)
+        m.box("lemon_shine", 1.1, 0.05, 1.1, -0.9, 4, -0.7)
+        m.box("leaf", 1.9, 0.3, 1.1, 2.9, 3, -0.6, roll=14, yaw=25)
 
 
 @food("jehomestead", "banana")

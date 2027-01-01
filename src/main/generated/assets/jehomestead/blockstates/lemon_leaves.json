@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "minecraft:block/acacia_leaves"
+    },
+    "age=1": {
+      "model": "jehomestead:block/lemon_leaves_flowering"
+    },
+    "age=2": {
+      "model": "jehomestead:block/lemon_leaves_ripe"
+    }
+  }
+}

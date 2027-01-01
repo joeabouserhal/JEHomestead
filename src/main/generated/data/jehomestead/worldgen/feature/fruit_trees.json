@@ -48,6 +48,15 @@
       "uncommon_biomes": "jehomestead:grows_orange_uncommon"
     },
     {
+      "common_biomes": "jehomestead:grows_lemon_common",
+      "tree": {
+        "fruit_leaves": "jehomestead:lemon_leaves",
+        "leaves": "minecraft:acacia_leaves",
+        "log": "minecraft:acacia_log"
+      },
+      "uncommon_biomes": "jehomestead:grows_lemon_uncommon"
+    },
+    {
       "common_biomes": "jehomestead:grows_banana_common",
       "tree": {
         "fruit_leaves": "jehomestead:banana_leaves",

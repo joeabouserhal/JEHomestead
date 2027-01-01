@@ -91,11 +91,15 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CORN, "Corn");
 		builder.add(ModItems.BELL_PEPPER, "Bell Pepper");
 		builder.add(ModItems.CUCUMBER, "Cucumber");
+		builder.add(ModItems.CHICKPEAS, "Chickpeas");
+		builder.add(ModItems.PARSLEY, "Parsley");
+		builder.add(ModItems.EGGPLANT, "Eggplant");
 		builder.add(ModItems.RICE, "Rice");
 		builder.add(ModItems.PEAR, "Pear");
 		builder.add(ModItems.CHERRIES, "Cherries");
 		builder.add(ModItems.PLUM, "Plum");
 		builder.add(ModItems.ORANGE, "Orange");
+		builder.add(ModItems.LEMON, "Lemon");
 		builder.add(ModItems.BANANA, "Banana");
 
 		builder.add(ModItems.BREAD_SLICE, "Bread Slice");
@@ -117,6 +121,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.GRILLED_CACTUS, "Grilled Cactus");
 		builder.add(ModItems.POPCORN, "Popcorn");
 		builder.add(ModItems.GRILLED_CORN, "Grilled Corn");
+		builder.add(ModItems.GRILLED_EGGPLANT, "Grilled Eggplant");
 		builder.add(ModItems.COOKED_RICE, "Cooked Rice");
 		builder.add(ModItems.BAKED_PEAR, "Baked Pear");
 
@@ -230,6 +235,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CHOCOLATE_BAR, "Chocolate Bar");
 		builder.add(ModItems.MELON_POPSICLE, "Melon Popsicle");
 		builder.add(ModItems.ORANGE_JUICE, "Orange Juice");
+		builder.add(ModItems.LIMONADA, "Limonada");
 		builder.add(ModItems.APPLE_JUICE, "Apple Juice");
 		builder.add(ModItems.PEAR_JUICE, "Pear Juice");
 		builder.add(ModItems.CHERRY_JUICE, "Cherry Juice");
@@ -318,7 +324,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		advancement(builder, "plant_rice", "Rice to Meet You", "Plant rice on dirt under one block of water");
 		advancement(builder, "sushi", "That's How I Roll", "Make any kind of sushi");
 		advancement(builder, "blend_drink", "Smooth Operator", "Make a drink in a blender");
-		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange and a banana");
+		advancement(builder, "all_fruits", "Pick of the Bunch", "Eat an apple, a pear, sweet cherries, a plum, an orange, a lemon and a banana");
 		advancement(builder, "bake", "Fresh from the Oven", "Bake something in a baker's oven");
 		advancement(builder, "all_cakes", "Let Them Eat Cake", "Bake a cake, a chocolate cake, a carrot cake, an orange cake and a berry cheesecake");
 		advancement(builder, "sit_down", "Take a Seat", "Sit down on a chair");
@@ -350,12 +356,16 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		vegetable(builder, "corn", "Corn Kernels", "Corn");
 		vegetable(builder, "bell_pepper", "Bell Pepper Seeds", "Bell Peppers");
 		vegetable(builder, "cucumber", "Cucumber Seeds", "Cucumbers");
+		vegetable(builder, "chickpea", "Dried Chickpeas", "Chickpea Plants");
+		vegetable(builder, "parsley", "Parsley Seeds", "Parsley");
+		vegetable(builder, "eggplant", "Eggplant Seeds", "Eggplants");
 		vegetable(builder, "rice", "Rice Seeds", "Rice Plants");
 		fruit(builder, "apple", "Apple");
 		fruit(builder, "pear", "Pear");
 		fruit(builder, "sweet_cherry", "Sweet Cherry");
 		fruit(builder, "plum", "Plum");
 		fruit(builder, "orange", "Orange");
+		fruit(builder, "lemon", "Lemon");
 		fruit(builder, "banana", "Banana");
 	}
 

@@ -148,7 +148,7 @@ public class VanillaRulesGameTests {
 		List<Vegetable> vegetables = ModPlants.VEGETABLES.stream().filter(vegetable -> !vegetable.growsInWater()).toList();
 		List<Villager> farmers = vegetables.stream().map(vegetable -> {
 			int index = vegetables.indexOf(vegetable);
-			BlockPos soil = new BlockPos(1 + index % 3 * 3, 1, 1 + index / 3 * 4);
+			BlockPos soil = new BlockPos(1 + index % 3 * 3, 1, 1 + index / 3 * 3);
 			helper.setBlock(soil, Blocks.FARMLAND);
 			helper.setBlock(soil.above(), vegetable.crop().defaultBlockState().setValue(CropBlock.AGE, CropBlock.MAX_AGE));
 			Villager villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, soil.above());

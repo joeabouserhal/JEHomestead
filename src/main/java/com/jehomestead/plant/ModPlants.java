@@ -40,15 +40,19 @@ public final class ModPlants {
 			vegetable("corn", ModItems.CORN),
 			vegetable("bell_pepper", ModItems.BELL_PEPPER),
 			vegetable("cucumber", ModItems.CUCUMBER),
+			vegetable("chickpea", ModItems.CHICKPEAS),
+			vegetable("parsley", ModItems.PARSLEY),
+			vegetable("eggplant", ModItems.EGGPLANT),
 			rice());
 
-	/** Vanilla's own apples get a tree too. */
+	/** Vanilla's own apples get a tree too. Oranges and lemons share theirs. */
 	public static final List<Fruit> FRUITS = List.of(
 			fruit("apple", Items.APPLE, Blocks.OAK_LOG, Blocks.OAK_LEAVES, Blocks.OAK_SAPLING, TreeFeatures.OAK),
 			fruit("pear", ModItems.PEAR, Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, Blocks.BIRCH_SAPLING, TreeFeatures.BIRCH),
 			fruit("sweet_cherry", ModItems.CHERRIES, Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, Blocks.CHERRY_SAPLING, TreeFeatures.CHERRY),
 			fruit("plum", ModItems.PLUM, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_LEAVES, Blocks.DARK_OAK_SAPLING, TreeFeatures.OAK),
 			fruit("orange", ModItems.ORANGE, Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, Blocks.ACACIA_SAPLING, TreeFeatures.ACACIA),
+			fruit("lemon", ModItems.LEMON, Blocks.ACACIA_LOG, Blocks.ACACIA_LEAVES, Blocks.ACACIA_SAPLING, TreeFeatures.ACACIA),
 			fruit("banana", ModItems.BANANA, Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, Blocks.JUNGLE_SAPLING, TreeFeatures.JUNGLE_TREE_NO_VINE));
 
 	private ModPlants() {

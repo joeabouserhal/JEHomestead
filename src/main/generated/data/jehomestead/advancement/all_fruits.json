@@ -17,6 +17,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "lemon": {
+      "conditions": {
+        "item": {
+          "items": "jehomestead:lemon"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "orange": {
       "conditions": {
         "item": {
@@ -77,6 +85,9 @@
     ],
     [
       "orange"
+    ],
+    [
+      "lemon"
     ],
     [
       "banana"

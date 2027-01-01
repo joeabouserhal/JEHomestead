@@ -6,6 +6,9 @@
     "jehomestead:corn_crop",
     "jehomestead:bell_pepper_crop",
     "jehomestead:cucumber_crop",
+    "jehomestead:chickpea_crop",
+    "jehomestead:parsley_crop",
+    "jehomestead:eggplant_crop",
     "jehomestead:rice_crop"
   ]
 }

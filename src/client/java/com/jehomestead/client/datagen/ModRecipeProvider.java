@@ -221,6 +221,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModItems.CHEESE_SANDWICH, ModItems.GRILLED_CHEESE);
 			cook(Items.CARROT, ModItems.ROASTED_CARROT);
 			cook(ModItems.CORN, ModItems.GRILLED_CORN);
+			cook(ModItems.EGGPLANT, ModItems.GRILLED_EGGPLANT);
 			cook(ModPlants.VEGETABLES.stream().filter(vegetable -> vegetable.food() == ModItems.CORN).findFirst().orElseThrow().seeds(), ModItems.POPCORN);
 			cook(ModItems.RICE, ModItems.COOKED_RICE);
 			cook(ModItems.PEAR, ModItems.BAKED_PEAR);
@@ -599,7 +600,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					ModItems.STUFFED_PEPPER, ModItems.MUTTON_SKEWER, ModItems.FUNGUS_SKEWER, ModItems.VEGETABLE_SKEWER);
 			dishes(Tab.RICE, ModItems.KELP_ROLL, ModItems.SALMON_ROLL, ModItems.GARDEN_ROLL, ModItems.SALMON_NIGIRI, ModItems.SALMON_RICE_BOWL,
 					ModItems.FRIED_RICE, ModItems.ORANGE_CHICKEN, ModItems.RICE_PUDDING);
-			cookedFoods(Tab.SIDES, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.FRIES, ModItems.HASH_BROWN, ModItems.ROASTED_CARROT, ModItems.GRILLED_CORN, ModItems.POPCORN,
+			cookedFoods(Tab.SIDES, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.FRIES, ModItems.HASH_BROWN, ModItems.ROASTED_CARROT, ModItems.GRILLED_CORN, ModItems.GRILLED_EGGPLANT, ModItems.POPCORN,
 					ModItems.COOKED_RICE, ModItems.BAKED_PEAR, ModItems.GRILLED_CACTUS, Items.BAKED_POTATO, Items.DRIED_KELP);
 			cookedFoods(Tab.MEATS, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON,
 					ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP, ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG, ModItems.COD_FILLET, ModItems.SALMON_SLICE);
@@ -802,6 +803,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		private void drinks() {
 			blend(ModItems.ORANGE_JUICE, ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE);
+			blend(ModItems.LIMONADA, ModItems.LEMON, ModItems.LEMON, ModItems.LEMON);
 			blend(ModItems.APPLE_JUICE, Items.APPLE, Items.APPLE, Items.APPLE);
 			blend(ModItems.PEAR_JUICE, ModItems.PEAR, ModItems.PEAR, ModItems.PEAR);
 			blend(ModItems.CHERRY_JUICE, ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES);

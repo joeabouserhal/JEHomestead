@@ -14,10 +14,14 @@ public final class ModFoods {
 	public static final FoodProperties CORN = food(2, 0.3F);
 	public static final FoodProperties BELL_PEPPER = food(2, 0.3F);
 	public static final FoodProperties CUCUMBER = food(2, 0.3F);
+	public static final FoodProperties CHICKPEAS = food(2, 0.3F);
+	public static final FoodProperties PARSLEY = food(1, 0.3F);
+	public static final FoodProperties EGGPLANT = food(2, 0.3F);
 	public static final FoodProperties PEAR = food(4, 0.3F);
 	public static final FoodProperties CHERRIES = food(2, 0.3F);
 	public static final FoodProperties PLUM = food(2, 0.3F);
 	public static final FoodProperties ORANGE = food(3, 0.3F);
+	public static final FoodProperties LEMON = food(2, 0.3F);
 	public static final FoodProperties BANANA = food(4, 0.3F);
 
 	// Ingredients
@@ -41,6 +45,7 @@ public final class ModFoods {
 	public static final FoodProperties ROASTED_CARROT = food(5, 0.6F);
 	public static final FoodProperties GRILLED_CACTUS = food(3, 0.4F);
 	public static final FoodProperties GRILLED_CORN = food(5, 0.6F);
+	public static final FoodProperties GRILLED_EGGPLANT = food(5, 0.6F);
 	public static final FoodProperties POPCORN = food(2, 0.2F);
 	public static final FoodProperties COOKED_RICE = food(3, 0.5F);
 	public static final FoodProperties BAKED_PEAR = food(5, 0.5F);
@@ -153,6 +158,7 @@ public final class ModFoods {
 
 	// Drinks
 	public static final FoodProperties ORANGE_JUICE = food(8, 0.2F);
+	public static final FoodProperties LIMONADA = food(6, 0.2F);
 	public static final FoodProperties APPLE_JUICE = food(10, 0.2F);
 	public static final FoodProperties PEAR_JUICE = food(10, 0.2F);
 	public static final FoodProperties CHERRY_JUICE = food(6, 0.2F);

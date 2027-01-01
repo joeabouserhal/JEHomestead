@@ -640,6 +640,7 @@ CORK = {"C": "#d9823c", "c": "#ba5f1b", "d": "#973716", "D": "#6e2710"}
 # From light to dark, and then the swirl.
 JUICES = {
     "orange_juice": ("#ffe2a8", "#ffb03a", "#fb961c", "#e27c10"),
+    "limonada": ("#fffde0", "#faf3a0", "#f0e578", "#cfc04c"),
     "apple_juice": ("#fbe6a4", "#e3b04a", "#cf9632", "#ad7722"),
     "pear_juice": ("#f8facb", "#dfe68c", "#c9d26c", "#a5af4c"),
     "cherry_juice": ("#f08a94", "#b81c34", "#98122a", "#720a1e"),

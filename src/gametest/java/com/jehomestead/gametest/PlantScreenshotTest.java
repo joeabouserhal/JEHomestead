@@ -29,7 +29,7 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			server.runCommand("time set noon");
 
 			// One row for each vegetable, youngest at the back. Carrots, wheat and beetroots are vanilla's.
-			server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:farmland[moisture=7]");
+			server.runCommand("fill -9 -61 -5 13 -61 0 minecraft:farmland[moisture=7]");
 
 			List<Vegetable> vegetables = ModPlants.VEGETABLES.stream().filter(vegetable -> !vegetable.growsInWater()).toList();
 
@@ -40,29 +40,32 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			}
 
 			for (int stage = 0; stage < AGES.length; stage++) {
-				set(server, 5, -60, stage - 4, "minecraft:carrots[age=" + AGES[stage] + "]");
-				set(server, 7, -60, stage - 4, "minecraft:wheat[age=" + AGES[stage] + "]");
-				set(server, 9, -60, stage - 4, "minecraft:beetroots[age=" + stage + "]");
+				set(server, 9, -60, stage - 4, "minecraft:carrots[age=" + AGES[stage] + "]");
+				set(server, 11, -60, stage - 4, "minecraft:wheat[age=" + AGES[stage] + "]");
+				set(server, 13, -60, stage - 4, "minecraft:beetroots[age=" + stage + "]");
 			}
 
 			PlateScreenshotTest.view(context, world, "-4.5 -58.1 1.3 180 45", "crops_1");
-			PlateScreenshotTest.view(context, world, "4.5 -58.1 1.3 180 45", "crops_2");
+			PlateScreenshotTest.view(context, world, "3.5 -58.1 1.3 180 45", "crops_2");
+
+			PlateScreenshotTest.view(context, world, "9.5 -58.1 1.3 180 45", "crops_3");
 
 			// Wild plants among vanilla's flowers and grass.
-			server.runCommand("fill -9 -61 -5 9 -61 0 minecraft:grass_block");
-			server.runCommand("fill -9 -60 -5 9 -59 0 minecraft:air");
+			server.runCommand("fill -9 -61 -5 13 -61 0 minecraft:grass_block");
+			server.runCommand("fill -9 -60 -5 13 -59 0 minecraft:air");
 			String[] vanilla = {"short_grass", "poppy", "fern", "sweet_berry_bush[age=3]", "short_grass", "oxeye_daisy"};
 
 			for (int i = 0; i < vegetables.size(); i++) {
 				Vegetable vegetable = vegetables.get(i);
 				set(server, i * 2 - 6, -60, -2, id(vegetable.wild()));
 				set(server, i * 2 - 5, -60, -3, id(vegetable.wild()));
-				set(server, i * 2 - 6, -60, -4, "minecraft:" + vanilla[i]);
+				set(server, i * 2 - 6, -60, -4, "minecraft:" + vanilla[i % vanilla.length]);
 			}
 
 			server.runCommand("kill @e[type=item]");
 
-			PlateScreenshotTest.view(context, world, "0.5 -58.2 3.2 180 22", "wild_plants");
+			PlateScreenshotTest.view(context, world, "0.5 -58.2 3.2 180 22", "wild_plants_1");
+			PlateScreenshotTest.view(context, world, "9.5 -58.2 3.2 180 22", "wild_plants_2");
 			rice(context, world, server);
 
 			// For each fruit: vanilla's leaves, bare, flowering, ripe, then the sapling next to vanilla's.
@@ -83,7 +86,8 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 
 			server.runCommand("kill @e[type=item]");
 
-			PlateScreenshotTest.view(context, world, "0.5 -58.6 3.6 180 14", "fruit_leaves");
+			PlateScreenshotTest.view(context, world, "-1.5 -58.6 3.6 180 14", "fruit_leaves_1");
+			PlateScreenshotTest.view(context, world, "4.5 -58.6 3.6 180 14", "fruit_leaves_2");
 
 			// In pots, next to vanilla's.
 			server.runCommand("fill -9 -60 -5 9 -57 0 minecraft:air");
@@ -94,7 +98,7 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 				set(server, i - 2, -60, -2, "minecraft:potted_" + BuiltInRegistries.BLOCK.getKey(fruit.treeSapling()).getPath());
 			}
 
-			PlateScreenshotTest.view(context, world, "1.0 -58.4 1.6 180 30", "potted_saplings");
+			PlateScreenshotTest.view(context, world, "1.5 -58.2 2.4 180 38", "potted_saplings");
 
 			// One grown tree of each kind.
 			server.runCommand("fill -9 -60 -5 9 -57 0 minecraft:air");
@@ -106,7 +110,8 @@ public class PlantScreenshotTest implements FabricClientGameTest {
 			}
 
 			PlateScreenshotTest.view(context, world, "0.5 -54.0 10 180 5", "fruit_trees_1");
-			PlateScreenshotTest.view(context, world, "0.5 -54.0 -10 180 5", "fruit_trees_2");
+			PlateScreenshotTest.view(context, world, "0.5 -54.0 -14 180 5", "fruit_trees_2");
+			PlateScreenshotTest.view(context, world, "12.5 -56.0 -33 0 0", "fruit_trees_3");
 		}
 	}
 

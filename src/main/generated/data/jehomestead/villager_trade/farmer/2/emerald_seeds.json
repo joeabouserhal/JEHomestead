@@ -46,6 +46,30 @@
         "type": "minecraft:random_chance",
         "chance": 0.14285715
       },
+      "item": "jehomestead:chickpea_seeds"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.125
+      },
+      "item": "jehomestead:parsley_seeds"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.11111111
+      },
+      "item": "jehomestead:eggplant_seeds"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.1
+      },
       "item": "jehomestead:rice_seeds"
     }
   ],

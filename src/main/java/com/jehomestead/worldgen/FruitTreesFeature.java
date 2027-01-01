@@ -65,12 +65,11 @@ public record FruitTreesFeature(List<Entry> trees, float commonChance, float unc
 	private boolean growOnTrunk(WorldGenLevel level, RandomSource random, int x, int z) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
 		BlockState top = level.getBlockState(pos);
-		Entry entry = findEntry(top);
-		if (entry == null) {
+		if (trees.stream().noneMatch(entry -> top.is(entry.tree().log()))) {
 			return false;
 		}
 		int height = 0;
-		while (level.getBlockState(pos).is(entry.tree().log())) {
+		while (level.getBlockState(pos).is(top.getBlock())) {
 			pos.move(0, -1, 0);
 			height++;
 		}
@@ -84,16 +83,15 @@ public record FruitTreesFeature(List<Entry> trees, float commonChance, float unc
 			return false;
 		}
 		Holder<Biome> biome = level.getBiome(trunk);
-		float chance = biome.is(entry.common()) ? commonChance : biome.is(entry.uncommon()) ? uncommonChance : 0;
-		return random.nextFloat() < chance && entry.tree().bearFruit(level, random, trunk);
-	}
-
-	private Entry findEntry(BlockState state) {
+		// Several fruits can share a kind of tree, but each tree bears only one.
 		for (Entry entry : trees) {
-			if (state.is(entry.tree().log())) {
-				return entry;
+			if (top.is(entry.tree().log())) {
+				float chance = biome.is(entry.common()) ? commonChance : biome.is(entry.uncommon()) ? uncommonChance : 0;
+				if (random.nextFloat() < chance && entry.tree().bearFruit(level, random, trunk)) {
+					return true;
+				}
 			}
 		}
-		return null;
+		return false;
 	}
 }

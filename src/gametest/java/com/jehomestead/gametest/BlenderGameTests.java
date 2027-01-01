@@ -38,6 +38,7 @@ public class BlenderGameTests {
 
 	private static final Map<Item, List<Item>> DRINKS = Map.ofEntries(
 			Map.entry(ModItems.ORANGE_JUICE, List.of(ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE)),
+			Map.entry(ModItems.LIMONADA, List.of(ModItems.LEMON, ModItems.LEMON, ModItems.LEMON)),
 			Map.entry(ModItems.APPLE_JUICE, List.of(Items.APPLE, Items.APPLE, Items.APPLE)),
 			Map.entry(ModItems.PEAR_JUICE, List.of(ModItems.PEAR, ModItems.PEAR, ModItems.PEAR)),
 			Map.entry(ModItems.CHERRY_JUICE, List.of(ModItems.CHERRIES, ModItems.CHERRIES, ModItems.CHERRIES)),
@@ -169,7 +170,7 @@ public class BlenderGameTests {
 	/** Tries all 729 mixes. Those that aren't in a recipe of their own give the mixed smoothie. */
 	@GameTest
 	public void everyMixMakesADrink(GameTestHelper helper) {
-		List<Item> fruits = List.of(Items.APPLE, ModItems.PEAR, ModItems.CHERRIES, ModItems.PLUM, ModItems.ORANGE, ModItems.BANANA,
+		List<Item> fruits = List.of(Items.APPLE, ModItems.PEAR, ModItems.CHERRIES, ModItems.PLUM, ModItems.ORANGE, ModItems.LEMON, ModItems.BANANA,
 				Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES);
 
 		for (Item first : fruits) {

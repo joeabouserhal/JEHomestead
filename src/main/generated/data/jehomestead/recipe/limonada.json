@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:lemon",
+    "jehomestead:lemon",
+    "jehomestead:lemon"
+  ],
+  "result": {
+    "id": "jehomestead:limonada"
+  }
+}

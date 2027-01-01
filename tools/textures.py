@@ -1374,6 +1374,25 @@ oggfp......pgfep
     # From the garden and the orchard
     "grilled_corn": (overlay(plants.CORN_SHAPE, CHARRED), {"o": "#7a4d10", "l": "#ffd860", "m": "#eeb02e", "s": "#c98220",
                      "g": "#d6c07a", "b": "#b39a58", "c": "#84703a", "d": "#5e4e26", "x": "#6b3f10"}),
+    # Cut in half, with the grilled side up
+    "grilled_eggplant": ("""
+................
+............cc..
+...........cgc..
+.........ccgbc..
+........cgggbb..
+.......ocbgcbc..
+......olxfbxfc..
+.....olfxfffxp..
+....olfffxffep..
+...olxffffxfep..
+..olffxffffedp..
+..offffxffedp...
+..offfffxeedp...
+..osfffeeedp....
+...opsssddp.....
+....ppppp.......
+""", {**plants.EGGPLANT, "l": "#f6dfa4", "f": "#e3bd74", "e": "#c49450", "x": "#7c4c20", "g": "#7d7a34", "b": "#66622a", "c": "#4b471d"}),
     "baked_pear": (plants.PEAR_SHAPE, {"o": "#7a4516", "p": "#522c0c", "l": "#ffe0a0", "m": "#e8ac52", "s": "#cc8a38", "d": "#a5692a",
                    "t": "#542409", "g": "#7d7a34", "b": "#66622a", "c": "#4b471d"}),
     "blt_sandwich": (overlay(SANDWICH, BLT_FILLING), {**sandwich("#8cc04a", "#b5dc6a", "#4a8128"),

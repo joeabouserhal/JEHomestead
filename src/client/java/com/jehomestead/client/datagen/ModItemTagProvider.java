@@ -35,7 +35,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 	private static final List<Item> COOKED_CUTS = List.of(ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP,
 			ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG);
 	private static final List<Item> CUT_VEGETABLES = List.of(ModItems.TOMATO_SLICES, ModItems.ONION_SLICES, ModItems.CUCUMBER_SLICES, ModItems.CARROT_STICKS);
-	private static final List<Item> JUICES = List.of(ModItems.ORANGE_JUICE, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE, ModItems.CHERRY_JUICE,
+	private static final List<Item> JUICES = List.of(ModItems.ORANGE_JUICE, ModItems.LIMONADA, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE, ModItems.CHERRY_JUICE,
 			ModItems.PLUM_JUICE, ModItems.MELON_JUICE, ModItems.SWEET_BERRY_JUICE, ModItems.GLOW_BERRY_JUICE);
 	private static final List<Item> SMOOTHIES = List.of(ModItems.BANANA_SMOOTHIE, ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE,
 			ModItems.ORCHARD_SMOOTHIE, ModItems.MIXED_FRUIT_SMOOTHIE);
@@ -104,7 +104,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		// Like wheat, which they don't eat either. The other vegetables are food to them.
 		builder(ItemTags.VILLAGER_PICKS_UP).add(key(ModItems.RICE));
 		builder(ItemTags.PIG_FOOD).add(key(ModItems.TOMATO)).add(key(ModItems.LETTUCE)).add(key(ModItems.CORN)).add(key(ModItems.CUCUMBER));
-		builder(ItemTags.RABBIT_FOOD).add(key(ModItems.LETTUCE));
+		builder(ItemTags.RABBIT_FOOD).add(key(ModItems.LETTUCE)).add(key(ModItems.PARSLEY));
 
 		ModPlants.FRUITS.forEach(fruit -> {
 			builder(ItemTags.LEAVES).add(key(fruit.leaves().asItem()));

@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:eggplant"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:grilled_eggplant"
+  },
+  "tab": "sides"
+}

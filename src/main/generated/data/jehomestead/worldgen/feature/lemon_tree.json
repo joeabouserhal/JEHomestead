@@ -1,0 +1,9 @@
+{
+  "type": "jehomestead:grown_fruit_tree",
+  "feature": "minecraft:acacia",
+  "tree": {
+    "fruit_leaves": "jehomestead:lemon_leaves",
+    "leaves": "minecraft:acacia_leaves",
+    "log": "minecraft:acacia_log"
+  }
+}

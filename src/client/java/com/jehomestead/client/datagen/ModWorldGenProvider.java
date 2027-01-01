@@ -80,6 +80,7 @@ public class ModWorldGenProvider extends FabricDynamicRegistryProvider {
 		tree(context, "sweet_cherry", vanilla.getOrThrow(TreeFeatures.CHERRY));
 		tree(context, "plum", Holder.direct(smallDarkOak(context)));
 		tree(context, "orange", vanilla.getOrThrow(TreeFeatures.ACACIA));
+		tree(context, "lemon", vanilla.getOrThrow(TreeFeatures.ACACIA));
 		tree(context, "banana", vanilla.getOrThrow(TreeFeatures.JUNGLE_TREE_NO_VINE));
 
 		List<FruitTreesFeature.Entry> trees = ModPlants.FRUITS.stream()

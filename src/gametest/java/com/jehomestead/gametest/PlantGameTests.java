@@ -1,7 +1,9 @@
 package com.jehomestead.gametest;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -11,6 +13,7 @@ import com.jehomestead.plant.FruitLeavesBlock;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.RiceBlock;
 import com.jehomestead.plant.Vegetable;
+import com.jehomestead.worldgen.FruitTreesFeature;
 import com.jehomestead.worldgen.ModWorldGen;
 
 import net.fabricmc.fabric.api.entity.FakePlayer;
@@ -420,6 +423,41 @@ public class PlantGameTests {
 			}
 		}
 
+		helper.succeed();
+	}
+
+	/** Oranges and lemons grow on the same trees. Neither may take all of them. */
+	@GameTest(maxTicks = 200)
+	public void fruitsShareAKindOfTree(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		FruitTreesFeature trees = (FruitTreesFeature) level.registryAccess().lookupOrThrow(Registries.FEATURE).getOrThrow(ModWorldGen.FRUIT_TREES).value();
+		// As if every biome were at its best for every fruit.
+		FruitTreesFeature everywhere = new FruitTreesFeature(trees.trees().stream()
+				.map(entry -> new FruitTreesFeature.Entry(entry.tree(), BiomeTags.IS_OVERWORLD, BiomeTags.IS_OVERWORLD)).toList(), trees.commonChance(), trees.uncommonChance());
+		List<Fruit> sharing = ModPlants.FRUITS.stream().filter(fruit -> fruit.log() == Blocks.ACACIA_LOG).toList();
+		helper.assertValueEqual(sharing.size(), 2, "fruits on acacias");
+		BlockPos trunk = helper.absolutePos(new BlockPos(3, 60, 3));
+		BlockPos top = trunk.above(2);
+		level.setBlockAndUpdate(trunk.below(), Blocks.GRASS_BLOCK.defaultBlockState());
+		BlockPos.betweenClosed(trunk, top).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.ACACIA_LOG.defaultBlockState()));
+		List<BlockPos> crown = Direction.Plane.HORIZONTAL.stream().map(top::relative).toList();
+		Map<Block, Integer> found = new HashMap<>();
+		int tries = 1000;
+
+		for (int i = 0; i < tries; i++) {
+			crown.forEach(pos -> level.setBlock(pos, Blocks.ACACIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), Block.UPDATE_CLIENTS));
+			boolean placed = everywhere.place(level, level.getChunkSource().getGenerator(), level.getRandom(), trunk);
+			List<Block> fruit = crown.stream().map(pos -> level.getBlockState(pos).getBlock()).filter(block -> block != Blocks.ACACIA_LEAVES).distinct().toList();
+			helper.assertValueEqual(fruit.size(), placed ? 1 : 0, "kinds of fruit on one tree");
+			fruit.forEach(block -> found.merge(block, 1, Integer::sum));
+		}
+
+		for (Fruit fruit : sharing) {
+			int trees10 = found.getOrDefault(fruit.leaves(), 0) * Fruit.COMMON_TREES;
+			helper.assertTrue(trees10 > tries * 0.6 && trees10 < tries * 1.4, fruit.name() + " grew on " + trees10 / 10 + " of " + tries + " trees");
+		}
+
+		BlockPos.betweenClosed(trunk.offset(-1, -1, -1), top.offset(1, 0, 1)).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
 		helper.succeed();
 	}
 
