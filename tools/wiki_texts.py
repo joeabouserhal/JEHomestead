@@ -1,4 +1,4 @@
-"""The written parts of the web wiki. Everything else comes from the game. Change these together with the README."""
+"""The written parts of the web wiki. Everything else comes from the game. Change these together with docs/guide.md."""
 
 # What is special about an entry, by its id. The popup shows it, and the tab "How to" lists those in HOW_TO.
 ABOUT = {
