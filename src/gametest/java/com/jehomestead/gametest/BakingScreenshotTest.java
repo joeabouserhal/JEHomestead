@@ -37,7 +37,6 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 			server.runCommand("gamemode survival @p");
 			menu(context, world);
 			workbench(context, world);
-			GuidebookScreenshots.baking(context, world);
 		}
 	}
 
@@ -125,13 +124,13 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 		bake(context);
 		boolean one = context.computeOnClient(minecraft -> ((BakersOvenMenu) minecraft.player.containerMenu).getBatches() == 1
 				&& minecraft.player.getInventory().countItem(Items.MILK_BUCKET) == 0 && !((BakersOvenMenu) minecraft.player.containerMenu).canBake());
-		GuidebookScreenshots.check(one, "one cake should be in the oven");
+		Checks.check(one, "one cake should be in the oven");
 		DiningScreenshotTest.quickMove(context, BakersOvenBlockEntity.SLOTS + 27 + 4);
 		context.waitTicks(120);
 		DiningScreenshotTest.shoot(context, 37 + 22, 86 + 19, "oven_menu_baking");
 		context.waitTicks(110);
 		boolean bucket = context.computeOnClient(minecraft -> minecraft.player.getInventory().countItem(Items.BUCKET) == 1);
-		GuidebookScreenshots.check(bucket, "the bucket should be back");
+		Checks.check(bucket, "the bucket should be back");
 		// Then cookies, and a click on the window for the batches that wait.
 		DiningScreenshotTest.click(context, -15, 4 + 27 + 13);
 		DiningScreenshotTest.click(context, 8 + 8, 17 + 9);
@@ -143,7 +142,7 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		boolean back = context.computeOnClient(minecraft -> ((BakersOvenMenu) minecraft.player.containerMenu).getBatches() == 1
 				&& minecraft.player.getInventory().countItem(Items.COCOA_BEANS) == 2);
-		GuidebookScreenshots.check(back, "one batch of cookies should have come back");
+		Checks.check(back, "one batch of cookies should have come back");
 		DiningScreenshotTest.click(context, -15, 4 + 3 * 27 + 13);
 		DiningScreenshotTest.shoot(context, 89 + 20, 90 + 8, "oven_menu_busy");
 		// With the keyboard, the chosen recipe keeps the focus.
@@ -157,7 +156,7 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 			BakersOvenMenu menu = (BakersOvenMenu) minecraft.player.containerMenu;
 			return menu.getRecipes().get(menu.getChosen()).value().result().create().getHoverName().getString().equals(second);
 		});
-		GuidebookScreenshots.check(kept, "the keyboard should choose and stay on " + second);
+		Checks.check(kept, "the keyboard should choose and stay on " + second);
 
 		for (int place = 1; place <= 4; place++) {
 			server.runCommand("item replace block 0 -59 0 container." + place + " with minecraft:apple");

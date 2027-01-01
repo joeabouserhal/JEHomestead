@@ -6,7 +6,6 @@ ABOUT = {
         'Install Fabric Loader 0.20.1 or newer for Minecraft 26.4.1.',
         'Put Fabric API and the JEHomestead jar in your mods folder.',
         'On a server, both the server and the players need the mod. Just Enough Items is optional.',
-        'In the game, craft a Guidebook from a book and wheat. It shows every recipe and where each plant grows.',
     ],
     'cooking_station': [
         'Choose a dish, and it takes the ingredients from your inventory. It needs no fuel and no time.',
@@ -90,7 +89,6 @@ ABOUT = {
     'wooden_plate': ['Use food on a plate to serve it.'],
     'tray': ['Holds a food. Trays of the same wood side by side join into one long tray.'],
     'knife': ['Cuts food on a cutting board, and slices off cakes, pies, loaves and pizza.'],
-    'guidebook': ['Shows every recipe, and where each plant grows. It opens where you closed it.'],
     'grid_window': ['Windows of the same design join in every direction. Only the outside gets a frame.',
                     'Use white dye on a window for a white frame, and black dye for a dark one.'],
     'netherite_chest': ['No explosion breaks it, and its item doesn\'t burn.'],

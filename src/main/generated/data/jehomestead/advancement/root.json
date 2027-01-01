@@ -38,7 +38,7 @@
       "translate": "advancements.jehomestead.root.description"
     },
     "icon": {
-      "id": "jehomestead:guidebook"
+      "id": "jehomestead:tomato"
     },
     "title": {
       "translate": "advancements.jehomestead.root.title"
@@ -49,8 +49,5 @@
       "vegetable"
     ]
   ],
-  "rewards": {
-    "loot": "jehomestead:advancements/guidebook"
-  },
   "sends_telemetry_event": true
 }

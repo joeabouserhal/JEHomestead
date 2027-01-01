@@ -9,7 +9,6 @@ import java.util.stream.Stream;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import com.jehomestead.block.CookingStationMenu;
-import com.jehomestead.block.ModBlocks;
 import com.jehomestead.client.screen.CookingStationScreen;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.recipe.BatchRecipe;
@@ -43,7 +42,6 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			server.runCommand("gamemode survival @p");
 			menu(context, world);
-			guidebook(context, world);
 		}
 	}
 
@@ -99,7 +97,7 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		choose(context, ModItems.FISH_STEW);
 		List<String> tooltip = context.computeOnClient(minecraft -> new ItemStack(ModItems.FISH_STEW).getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL)
 				.stream().map(Component::getString).toList());
-		GuidebookScreenshots.check(tooltip.equals(List.of("Fish Stew", "Water Breathing (03:00)")), "fish stew should show its buff, not " + tooltip);
+		Checks.check(tooltip.equals(List.of("Fish Stew", "Water Breathing (03:00)")), "fish stew should show its buff, not " + tooltip);
 		shoot(context, 5, -20, "station_menu_six_ingredients");
 		shoot(context, CookingStationScreen.INGREDIENTS_X + 18 + 8, CookingStationScreen.INGREDIENTS_Y + 8, "station_menu_missing");
 		shoot(context, CookingStationScreen.BUTTON_X + 20, CookingStationScreen.BUTTON_Y + 8, "station_menu_reason");
@@ -112,7 +110,7 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		String made = context.computeOnClient(minecraft -> Stream.of(ModItems.CHEESE_SANDWICH, ModItems.CHICKEN_CAESAR_SALAD, ModItems.FRIED_EGG, Items.CHICKEN, Items.EGG)
 				.map(item -> String.valueOf(minecraft.player.getInventory().countItem(item))).collect(Collectors.joining(" ")));
-		GuidebookScreenshots.check(made.equals("1 2 1 6 2"), "a sandwich, two salads and an egg should be there at once, not " + made);
+		Checks.check(made.equals("1 2 1 6 2"), "a sandwich, two salads and an egg should be there at once, not " + made);
 		shoot(context, 5, -20, "station_menu_made");
 		// With the keyboard, the chosen dish keeps the focus.
 		focusRecipe(context);
@@ -122,7 +120,7 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		context.getInput().pressKey(InputConstants.KEY_RETURN);
 		context.waitTicks(3);
 		context.takeScreenshot("station_menu_keyboard");
-		GuidebookScreenshots.check(below != null && below.equals(focusedRecipe(context)), "the keyboard should stay on " + below);
+		Checks.check(below != null && below.equals(focusedRecipe(context)), "the keyboard should stay on " + below);
 		check(context, menu -> menu.getRecipes().get(menu.getChosen()).value().result().create().getHoverName().getString().equals(below), below + " should be chosen");
 		context.setScreen(() -> null);
 	}
@@ -168,23 +166,6 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void check(ClientGameTestContext context, Predicate<CookingStationMenu> fits, String problem) {
-		GuidebookScreenshots.check(context.computeOnClient(minecraft -> fits.test((CookingStationMenu) minecraft.player.containerMenu)), problem);
-	}
-
-	private static void guidebook(ClientGameTestContext context, TestSingleplayerContext world) {
-		world.getServer().runCommand("setblock 0 -59 0 minecraft:air");
-		world.getServer().runCommand("clear @p");
-		world.getServer().runCommand("item replace entity @p weapon.mainhand with jehomestead:guidebook");
-		context.waitTicks(10);
-		GuidebookScreenshots.open(context);
-
-		for (Item item : List.of(ModBlocks.COOKING_STATION_ITEM, ModItems.CHICKEN_CAESAR_SALAD)) {
-			GuidebookScreenshots.show(context, book -> book.book().pageOf(item));
-			context.takeScreenshot("guidebook_station_" + (item == ModItems.CHICKEN_CAESAR_SALAD ? "salad" : "crafting"));
-		}
-
-		GuidebookScreenshots.show(context, book -> book.book().pageOf(ModItems.TOAST) - 1);
-		context.takeScreenshot("guidebook_station_page");
-		context.setScreen(() -> null);
+		Checks.check(context.computeOnClient(minecraft -> fits.test((CookingStationMenu) minecraft.player.containerMenu)), problem);
 	}
 }

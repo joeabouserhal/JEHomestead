@@ -5,17 +5,14 @@ import java.util.List;
 import java.util.Map;
 
 import com.jehomestead.JEHomestead;
-import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
 
-import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +20,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
@@ -39,9 +35,9 @@ public class RecipeGameTests {
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
 		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 87 dishes at the cooking station, 40 baked goods, 14 drinks,
-		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench, guidebook,
+		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 317L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 316L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -91,19 +87,6 @@ public class RecipeGameTests {
 		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
 		craft(helper, ModItems.CAESAR_SALAD, 1, List.of(), ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
 		craft(helper, ModItems.CHICKEN_CAESAR_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
-		helper.succeed();
-	}
-
-	/** The guidebook gets every recipe, and they survive the trip to the client. */
-	@GameTest
-	public void guidebookHasEveryRecipe(GameTestHelper helper) {
-		craft(helper, ModItems.GUIDEBOOK, 1, List.of(), Items.BOOK, Items.WHEAT);
-		GuidebookPayload sent = GuidebookPayload.of(helper.getLevel());
-		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
-		GuidebookPayload.CODEC.encode(buffer, sent);
-		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 230, "recipes in the guidebook");
-		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
 

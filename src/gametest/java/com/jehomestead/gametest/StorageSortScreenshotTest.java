@@ -15,7 +15,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
-/** Clicks the sort button of every kind of storage, and reads the guidebook. */
+/** Clicks the sort button of every kind of storage. */
 public class StorageSortScreenshotTest implements FabricClientGameTest {
 	/** The name of the pictures, the block, and what is saved in it. */
 	private static final List<List<String>> STORAGE = List.of(
@@ -40,7 +40,6 @@ public class StorageSortScreenshotTest implements FabricClientGameTest {
 				sort(context, server, storage);
 			}
 
-			GuidebookScreenshots.take(context, world);
 		}
 	}
 

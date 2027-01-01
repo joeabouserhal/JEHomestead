@@ -75,7 +75,7 @@ Playing on a server? Both the server and the players need it. Just Enough Items 
 
 ## Your first day
 
-1. **Find a wild vegetable.** They grow in land that is newly generated. The first one gives you the **Guidebook**, which shows every recipe and where everything grows. You can also craft it from a book and wheat.
+1. **Find a wild vegetable.** They grow in land that is newly generated. The [wiki](https://joeabouserhal.github.io/JEHomestead/) shows where each one grows.
 2. **Make a Furniture Workbench** from an iron ingot and a stick over four planks, and start on your kitchen.
 3. **Cook something** and put it on a plate.
 

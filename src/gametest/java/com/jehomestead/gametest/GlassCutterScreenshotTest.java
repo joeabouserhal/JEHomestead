@@ -30,7 +30,6 @@ public class GlassCutterScreenshotTest implements FabricClientGameTest {
 			block(context, world);
 			menu(context, world);
 			FurnitureScreenshotTest.creativeMenus(context, world);
-			GuidebookScreenshots.windows(context, world);
 		}
 	}
 

@@ -36,7 +36,6 @@ public class WindowScreenshotTest implements FabricClientGameTest {
 
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			FurnitureScreenshotTest.creativeMenus(context, world);
-			GuidebookScreenshots.windows(context, world);
 		}
 	}
 

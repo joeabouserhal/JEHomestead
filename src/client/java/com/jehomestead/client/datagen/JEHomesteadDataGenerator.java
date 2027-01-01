@@ -17,7 +17,6 @@ public class JEHomesteadDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModChestLootProvider::new);
 		pack.addProvider(ModHarvestLootProvider::new);
 		pack.addProvider(ModAdvancementProvider::new);
-		pack.addProvider(ModAdvancementProvider.Rewards::new);
 		pack.addProvider(ModTradeProvider::new);
 		pack.addProvider(ModTradeProvider.Tags::new);
 		pack.addProvider(ModModelProvider::new);

@@ -160,10 +160,10 @@ public class SinkScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(2);
 		context.takeScreenshot("sink_splash");
 		context.waitTicks(6);
-		GuidebookScreenshots.check(context.computeOnClient(minecraft -> minecraft.player.getMainHandItem().is(Items.WATER_BUCKET)), "the bucket should be full");
+		Checks.check(context.computeOnClient(minecraft -> minecraft.player.getMainHandItem().is(Items.WATER_BUCKET)), "the bucket should be full");
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitTicks(8);
-		GuidebookScreenshots.check(context.computeOnClient(minecraft -> minecraft.player.getMainHandItem().is(Items.BUCKET)), "the bucket should be empty");
+		Checks.check(context.computeOnClient(minecraft -> minecraft.player.getMainHandItem().is(Items.BUCKET)), "the bucket should be empty");
 	}
 
 	private static void menus(ClientGameTestContext context, TestSingleplayerContext world) {

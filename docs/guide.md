@@ -30,15 +30,9 @@ Drinks, sweets and meals also give a level I effect. Point at a food in any menu
 
 Drinks also work on a full stomach. Plain breads, simple sides and ingredients only restore hunger, and so do slices of vanilla's cake and pumpkin pie.
 
-## Guidebook
-
-Craft a book and wheat into a Guidebook, then use it. It shows every recipe, where each vegetable and fruit tree grows and how likely it is there, and what grows in each biome. Click an ingredient to see how to get it. The book opens where you closed it.
-
-It is written from the world's recipes and biome tags, so it also shows what data packs change.
-
 ## Advancements
 
-A small tab with thirteen goals leads through the mod. The first one, finding a wild vegetable or its seeds, gives the guidebook.
+A small tab with thirteen goals leads through the mod. The first one is finding a wild vegetable or its seeds.
 
 ## Furniture
 

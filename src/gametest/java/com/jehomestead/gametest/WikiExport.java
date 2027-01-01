@@ -82,7 +82,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
@@ -147,7 +146,7 @@ public class WikiExport implements FabricClientGameTest {
 			out.put("windows", windows());
 			out.put("chests", Chests.ALL.stream().map(chest -> Map.of("chest", key(chest.block()), "upgrade", key(chest.upgrade()), "slots", chest.tier().slots())).toList());
 			out.put("tools", Stream.of(ModBlocks.FURNITURE_WORKBENCH_ITEM, ModBlocks.COOKING_STATION_ITEM, ModBlocks.BLENDER_ITEM,
-					ModBlocks.CUTTING_BOARD_ITEM, ModItems.KNIFE, ModBlocks.GLASS_CUTTER_ITEM, ModItems.GUIDEBOOK).map(this::key).toList());
+					ModBlocks.CUTTING_BOARD_ITEM, ModItems.KNIFE, ModBlocks.GLASS_CUTTER_ITEM).map(this::key).toList());
 			out.put("slices", Sliceable.ALL.stream().map(good -> Map.of("whole", key(good.whole()), "slice", key(good.slice()), "slices", good.slices())).toList());
 			Stream.of(Items.CRAFTING_TABLE, Items.FURNACE, Items.SMOKER, Items.CAMPFIRE).forEach(this::key);
 			context.waitTicks(20);
@@ -335,19 +334,20 @@ public class WikiExport implements FabricClientGameTest {
 			List<Object> places = new ArrayList<>();
 
 			for (Vegetable.Rarity rarity : Vegetable.Rarity.ALL) {
-				// As in the guidebook: most patches on a riverbank fail.
+				// Most patches on a riverbank fail.
 				int chunks = (rarity == Vegetable.Rarity.RIVERBANK ? Vegetable.Rarity.COMMON : rarity).chunksPerPatch();
 				places.add(place(server, vegetable.biomes(rarity), "chunks", chunks));
 			}
 
 			out.add(Map.of("food", key(vegetable.food()), "from", key(vegetable.seeds()), "places", places,
-					"about", Component.translatable("jehomestead.guidebook." + (vegetable.growsInWater() ? "water_vegetable" : "vegetable")).getString()));
+					"about", (vegetable.growsInWater() ? "Grows at the water's edge. Plant seeds on dirt under one block of water." : "Wild plants drop seeds for farmland.")
+							+ " Farmers and wandering traders may sell seeds."));
 		}
 
 		for (Fruit fruit : ModPlants.FRUITS) {
 			out.add(Map.of("food", key(fruit.food()), "from", key(fruit.sapling()), "leaves", key(fruit.leaves()),
 					"places", List.of(place(server, fruit.commonBiomes(), "trees", Fruit.COMMON_TREES), place(server, fruit.uncommonBiomes(), "trees", Fruit.UNCOMMON_TREES)),
-					"about", Component.translatable("jehomestead.guidebook.fruit_tree", fruit.treeLeaves().getName()).getString()));
+					"about", "Found among " + fruit.treeLeaves().getName().getString() + ". Pick ripe fruit by hand. It grows back."));
 		}
 
 		return out;
@@ -357,7 +357,7 @@ public class WikiExport implements FabricClientGameTest {
 		List<String> names = new ArrayList<>();
 		server.registryAccess().lookupOrThrow(Registries.BIOME).getTagOrEmpty(tag).forEach((Holder<Biome> biome) ->
 				names.add(Component.translatable(biome.unwrapKey().orElseThrow().identifier().toLanguageKey("biome")).getString()));
-		return Map.of("chance", Component.translatable("jehomestead.guidebook." + unit, of).getString(), "biomes", names.stream().sorted().toList());
+		return Map.of("chance", "1 in " + of + " " + unit, "biomes", names.stream().sorted().toList());
 	}
 
 	// --- 3D models ---

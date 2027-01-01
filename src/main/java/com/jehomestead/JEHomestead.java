@@ -1,7 +1,6 @@
 package com.jehomestead;
 
 import com.jehomestead.block.ModBlocks;
-import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.ModPlants;
@@ -29,7 +28,6 @@ public class JEHomestead implements ModInitializer {
 		ModWorldGen.initialize();
 		ModChestLoot.initialize();
 		ModCreativeTabs.initialize();
-		GuidebookPayload.initialize();
 		OldName.initialize();
 	}
 

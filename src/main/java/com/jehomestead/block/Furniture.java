@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
-/** Everything that the furniture workbench makes. Its screen, the guidebook and JEI are all made from these lists. */
+/** Everything that the furniture workbench makes. Its screen, the wiki and JEI are all made from these lists. */
 public final class Furniture {
 	private static final List<Piece> DINING = List.of(
 			wooden("table", (counter, set) -> new Make(set.table(), 1, List.of(cost(3, counter.planks())))),

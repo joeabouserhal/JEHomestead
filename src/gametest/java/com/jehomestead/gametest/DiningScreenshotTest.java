@@ -43,7 +43,6 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 			sit(context, world);
 			menu(context, world);
 			FurnitureScreenshotTest.creativeMenus(context, world);
-			GuidebookScreenshots.furniture(context, world);
 			world.getServer().runCommand("gamemode survival @p");
 			world.getServer().runCommand("clear @p");
 			world.getServer().runCommand("setblock 0 -59 0 jehomestead:oak_chair[facing=south]");
@@ -201,16 +200,16 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void checkSitting(ClientGameTestContext context) {
-		GuidebookScreenshots.check(context.computeOnClient(minecraft -> minecraft.player.getVehicle() instanceof SeatEntity), "the player should sit");
+		Checks.check(context.computeOnClient(minecraft -> minecraft.player.getVehicle() instanceof SeatEntity), "the player should sit");
 		float turned = context.computeOnClient(minecraft -> Math.abs(Mth.wrapDegrees(minecraft.player.getYRot())));
-		GuidebookScreenshots.check(turned < 1, "the player should look ahead, not " + turned + " degrees to the side");
+		Checks.check(turned < 1, "the player should look ahead, not " + turned + " degrees to the side");
 	}
 
 	private static void standUp(ClientGameTestContext context) {
 		context.getInput().holdKeyFor(options -> options.keyShift, 3);
 		context.waitTicks(5);
 		String position = context.computeOnClient(minecraft -> minecraft.player.isPassenger() ? "the chair" : minecraft.player.position().toString());
-		GuidebookScreenshots.check(position.equals("(0.5, -59.0, 1.5)"), "the player should stand before the chair, not at " + position);
+		Checks.check(position.equals("(0.5, -59.0, 1.5)"), "the player should stand before the chair, not at " + position);
 	}
 
 	private static void menu(ClientGameTestContext context, TestSingleplayerContext world) {
@@ -249,7 +248,7 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		server.runOnServer(minecraft -> {
 			var inventory = minecraft.getPlayerList().getPlayers().getFirst().getInventory();
 			int drawers = inventory.countItem(Dining.ALL.get(1).counter().drawers().asItem());
-			GuidebookScreenshots.check(drawers == 2, "Expected two counters with drawers, got " + drawers);
+			Checks.check(drawers == 2, "Expected two counters with drawers, got " + drawers);
 		});
 		server.runCommand("setblock 0 -59 0 minecraft:air");
 	}

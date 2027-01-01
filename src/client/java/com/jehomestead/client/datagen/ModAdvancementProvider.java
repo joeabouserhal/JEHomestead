@@ -2,7 +2,6 @@ package com.jehomestead.client.datagen;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -20,11 +19,9 @@ import com.jehomestead.plant.Vegetable;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
-import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
-import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -49,12 +46,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
-/** A few goals that show what there is to do. The first one gives the guidebook. */
+/** A few goals that show what there is to do. */
 public class ModAdvancementProvider extends FabricAdvancementProvider {
 	private static final List<Item> CAKES = List.of(Items.CAKE, ModItems.CHOCOLATE_CAKE, ModItems.CARROT_CAKE, ModItems.ORANGE_CAKE, ModItems.BERRY_CHEESECAKE);
 	/** Everything else from the oven. A test compares them with the recipes. */
@@ -64,7 +57,6 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 			ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.GLOW_BERRY_MUFFIN, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,
 			ModItems.KNAFEH, ModItems.BAKLAWA, ModItems.MAAMOUL, ModItems.AWAMAT,
 			ModItems.APPLE_PIE, ModItems.CHERRY_PIE, ModItems.PLUM_PIE, ModItems.BANANA_CREAM_PIE, Items.PUMPKIN_PIE, ModItems.RABBIT_POT_PIE, ModItems.CHORUS_TART);
-	private static final ResourceKey<LootTable> GUIDEBOOK = ResourceKey.create(Registries.LOOT_TABLE, JEHomestead.id("advancements/guidebook"));
 
 	public ModAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
@@ -79,9 +71,8 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 		Vegetable rice = ModPlants.VEGETABLES.stream().filter(Vegetable::growsInWater).findFirst().orElseThrow();
 
 		AdvancementHolder root = save(output, "root", Advancement.Builder.advancement()
-				.rootDisplay(ModItems.GUIDEBOOK, title("root"), description("root"), Identifier.withDefaultNamespace("block/spruce_planks"),
+				.rootDisplay(ModItems.TOMATO, title("root"), description("root"), Identifier.withDefaultNamespace("block/spruce_planks"),
 						AdvancementType.TASK, true, true, false)
-				.rewards(AdvancementRewards.Builder.loot(reference(registries, GUIDEBOOK)))
 				.addCriterion("vegetable", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, vegetables))));
 
 		AdvancementHolder cut = save(output, "cut_food", goal(root, "cut_food", ModItems.KNIFE, AdvancementType.TASK)
@@ -188,17 +179,5 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 	@Override
 	public String getName() {
 		return "JEHomestead advancements";
-	}
-
-	/** What the first goal gives. */
-	public static class Rewards extends SimpleFabricLootTableSubProvider {
-		public Rewards(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-			super(output, registries, LootContextParamSets.ADVANCEMENT_REWARD);
-		}
-
-		@Override
-		public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> tables) {
-			tables.accept(GUIDEBOOK, LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.GUIDEBOOK))));
-		}
 	}
 }

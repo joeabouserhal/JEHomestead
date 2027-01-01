@@ -81,7 +81,6 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			oven(context, world);
 			station(context, world);
 			fillFromPage(context, world);
-			GuidebookScreenshots.take(context, world);
 			counter(context, world);
 		}
 	}

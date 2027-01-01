@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.function.Function;
 
 import com.jehomestead.JEHomestead;
-import com.jehomestead.guide.GuidebookItem;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -238,7 +237,6 @@ public final class ModItems {
 			.repairable(ItemTags.IRON_TOOL_MATERIALS));
 
 	/** Lists every recipe and where each plant grows. */
-	public static final Item GUIDEBOOK = create("guidebook", GuidebookItem::new, new Item.Properties().stacksTo(1));
 
 	private ModItems() {
 	}

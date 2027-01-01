@@ -188,7 +188,7 @@ public class RoomScreenshotTest implements FabricClientGameTest {
 		server.runCommand("setblock 0 -59 -1 jehomestead:oak_counter[facing=south]");
 		server.runCommand("setblock 0 -59 0 jehomestead:oak_bar_stool[facing=north,cushion=red]");
 		use(context, world, "0.5 -59 2.0 180 35");
-		GuidebookScreenshots.check(context.computeOnClient(minecraft -> minecraft.player.getVehicle() instanceof SeatEntity), "the player should sit");
+		Checks.check(context.computeOnClient(minecraft -> minecraft.player.getVehicle() instanceof SeatEntity), "the player should sit");
 		context.takeScreenshot("stool_view");
 		context.runOnClient(minecraft -> {
 			minecraft.options.setCameraType(CameraType.THIRD_PERSON_BACK);

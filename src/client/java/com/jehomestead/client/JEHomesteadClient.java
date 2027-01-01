@@ -22,8 +22,6 @@ import com.jehomestead.block.BakersOvenBlockEntity;
 import com.jehomestead.block.BakersOvenMenu;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
-import com.jehomestead.client.guide.Guidebook;
-import com.jehomestead.client.guide.GuidebookScreen;
 import com.jehomestead.client.render.BlenderRenderState;
 import com.jehomestead.client.render.BlenderRenderer;
 import com.jehomestead.client.render.DisplayRenderState;
@@ -50,7 +48,6 @@ import com.jehomestead.client.screen.GlassCutterScreen;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.client.screen.BakersOvenScreen;
 import com.jehomestead.client.screen.StoveScreen;
-import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 
@@ -58,7 +55,6 @@ import net.fabricmc.api.ClientModInitializer;
 
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -120,8 +116,6 @@ public class JEHomesteadClient implements ClientModInitializer {
 		CustomUnbakedBlockStateModel.register(TableclothModel.Unbaked.ID, TableclothModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
 		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, JEHomestead.id("window"), WindowItemModel.Unbaked.CODEC);
-		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
-				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));
 	}
 
 	/** Renderers are looked up by the id of their block entity type. */

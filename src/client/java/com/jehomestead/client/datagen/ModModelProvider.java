@@ -532,7 +532,7 @@ public class ModModelProvider extends FabricModelProvider {
 		TextureMapping textures = new TextureMapping().put(WOOL, TextureMapping.getBlockTexture(Block.byItem(curtain.wool())));
 		Function<String, Identifier> cloth = suffix -> template("curtain" + suffix, WOOL).createWithSuffix(curtain.block(), suffix, textures, generators.modelOutput);
 		Map<BooleanProperty, String> ends = Map.of(CurtainBlock.LEFT, "_left", CurtainBlock.RIGHT, "_right");
-		Map<Boolean, Identifier> closed = Map.of(false, cloth.apply(""), true, cloth.apply("_below"));
+		Map<Boolean, Identifier> closed = new TreeMap<>(Map.of(false, cloth.apply(""), true, cloth.apply("_below")));
 		MultiPartGenerator parts = MultiPartGenerator.multiPart(curtain.block());
 
 		for (Direction facing : Direction.Plane.HORIZONTAL) {
@@ -542,7 +542,7 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 
 		for (BooleanProperty side : List.of(CurtainBlock.LEFT, CurtainBlock.RIGHT)) {
-			Map<Boolean, Identifier> open = Map.of(false, cloth.apply("_open" + ends.get(side)), true, cloth.apply("_open_below" + ends.get(side)));
+			Map<Boolean, Identifier> open = new TreeMap<>(Map.of(false, cloth.apply("_open" + ends.get(side)), true, cloth.apply("_open_below" + ends.get(side))));
 
 			for (Direction facing : Direction.Plane.HORIZONTAL) {
 				parts.with(BlockModelGenerators.condition(CurtainBlock.FACING, facing).term(CurtainBlock.ABOVE, false).term(side, false),
@@ -694,7 +694,6 @@ public class ModModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators generators) {
 		ModItems.ALL.forEach(item -> generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
-		generators.generateFlatItem(ModItems.GUIDEBOOK, ModelTemplates.FLAT_ITEM);
 		Chests.ALL.forEach(chest -> generators.generateFlatItem(chest.upgrade(), ModelTemplates.FLAT_ITEM));
 		generators.generateFlatItem(ModItems.KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}

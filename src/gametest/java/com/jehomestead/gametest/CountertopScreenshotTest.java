@@ -152,7 +152,7 @@ public class CountertopScreenshotTest implements FabricClientGameTest {
 			var inventory = minecraft.getPlayerList().getPlayers().getFirst().getInventory();
 			int made = inventory.getNonEquipmentItems().stream().filter(stack -> stack.is(Counters.ALL.getFirst().drawers().asItem())
 					&& Countertop.of(stack) == Countertop.BRICKS).mapToInt(stack -> stack.getCount()).sum();
-			GuidebookScreenshots.check(made == 3, "Expected three drawers with bricks, got " + made);
+			Checks.check(made == 3, "Expected three drawers with bricks, got " + made);
 		});
 		context.takeScreenshot("stone_hotbar");
 		server.runCommand("setblock 0 -59 0 minecraft:air");

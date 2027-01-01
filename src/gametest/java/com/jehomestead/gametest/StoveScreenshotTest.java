@@ -112,7 +112,7 @@ public class StoveScreenshotTest implements FabricClientGameTest {
 		context.takeScreenshot("stove_menu_cooking");
 		DiningScreenshotTest.quickMove(context, StoveBlockEntity.RESULTS);
 		boolean taken = context.computeOnClient(minecraft -> minecraft.player.getInventory().countItem(Items.COOKED_BEEF) == 1);
-		GuidebookScreenshots.check(taken, "one cooked beef should have been taken");
+		Checks.check(taken, "one cooked beef should have been taken");
 		context.setScreen(() -> null);
 		context.waitTicks(30);
 		context.takeScreenshot("stove_in_use");

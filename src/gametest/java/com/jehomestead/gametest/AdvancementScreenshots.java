@@ -50,12 +50,14 @@ final class AdvancementScreenshots {
 		context.setScreen(() -> null);
 		world.getServer().runCommand("gamemode survival @p");
 		world.getServer().runCommand("tp @p 0.5 -59 1.7 180 55");
+		// A blender or a board that still stands there would drop what is in it.
+		world.getServer().runCommand("fill -4 -59 -4 4 -59 3 minecraft:air");
+		world.getServer().runCommand("kill @e[type=item]");
 		world.getServer().runCommand("clear @p");
 		world.getServer().runCommand("advancement revoke @p everything");
 		context.waitTicks(5);
 
 		step(context, world, "root", player -> give(player, Items.WHEAT_SEEDS), player -> give(player, ModPlants.VEGETABLES.getFirst().seeds()));
-		run(context, world, player -> check(player.getInventory().countItem(ModItems.GUIDEBOOK) == 1, "the first goal should give one guidebook"));
 		open(context, "advancements_start");
 
 		// The knife in either hand counts, but only when something is cut.

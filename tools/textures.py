@@ -831,7 +831,6 @@ SPRITES = {
     **kitchen.MEATS,
     **kitchen.DISHES,
     "knife": kitchen.KNIFE,
-    "guidebook": kitchen.GUIDEBOOK,
     **plants.PRODUCE,
     "bread_slice": (SLICE, {**CRUST, **SOFT_CRUMB}),
     "toast": (SLICE, {**CRUST, **TOASTED_CRUMB}),
@@ -1595,7 +1594,7 @@ def render(name):
     for char, lighter in ("3", "1"), ("u", "s"):
         if char not in colors and lighter in colors:
             colors[char] = shading.shift(colors[lighter], -1.5)
-    if name in SPRITES and name not in ("knife", "guidebook"):
+    if name in SPRITES and name != "knife":
         return shading.light(rows(grid), colors)
     return [[colors[char] for char in row] for row in rows(grid)]
 

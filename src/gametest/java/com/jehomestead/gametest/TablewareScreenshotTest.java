@@ -28,7 +28,6 @@ public class TablewareScreenshotTest implements FabricClientGameTest {
 			server.runCommand("time set noon");
 			server.runCommand("fill -6 -60 -6 6 -60 5 minecraft:dark_oak_planks");
 			menu(context, world);
-			GuidebookScreenshots.furniture(context, world);
 			server.runCommand("gamemode spectator @p");
 			context.getInput().pressKey(options -> options.keyToggleGui);
 
@@ -134,7 +133,7 @@ public class TablewareScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		server.runOnServer(minecraft -> {
 			int plates = minecraft.getPlayerList().getPlayers().getFirst().getInventory().countItem(Tableware.RIMMED.get(13).asItem());
-			GuidebookScreenshots.check(plates == 3, "Expected two more plates with a red rim, got " + plates);
+			Checks.check(plates == 3, "Expected two more plates with a red rim, got " + plates);
 		});
 		server.runCommand("clear @p");
 		server.runCommand("setblock 0 -59 0 minecraft:air");
