@@ -7,8 +7,12 @@
 	"authors": [
 		"Joe"
 	],
-	"contact": {},
-	"license": "CC0-1.0",
+	"contact": {
+		"homepage": "https://github.com/joeabouserhal/JEHomestead",
+		"sources": "https://github.com/joeabouserhal/JEHomestead",
+		"issues": "https://github.com/joeabouserhal/JEHomestead/issues"
+	},
+	"license": "MIT",
 	"icon": "assets/jehomestead/icon.png",
 	"environment": "*",
 	"entrypoints": {

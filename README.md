@@ -4,6 +4,13 @@ A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are mad
 
 There are 178 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
+## Install
+
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer for Minecraft 26.4.1, and put [Fabric API](https://modrinth.com/mod/fabric-api) in the `mods` folder.
+2. Download `jehomestead-<version>.jar` from the [latest release](https://github.com/joeabouserhal/JEHomestead/releases/latest) and put it there too.
+
+On a server, both the server and the players need it. Just Enough Items is optional.
+
 ## Guidebook
 
 Craft a book and wheat into a Guidebook, then use it. It shows every recipe, where each vegetable and fruit tree grows and how likely it is there, and what grows in each biome. Click an ingredient to see how to get it. The book opens where you closed it.
@@ -187,3 +194,7 @@ After changing items or recipes, run `runDatagen` before `build`.
 Plates and trays hold anything edible. Food that comes in a bowl or bottle is placed on its own instead: sneak and use it on a surface, then pick it up with an empty hand.
 
 Foods on plates and trays use the item model `jehomestead:plated/<mod>/<food>`, and placed bowls and jars use `jehomestead:placed/<mod>/<food>`. Their block models are in `src/main/resources/assets/jehomestead/models/block/` and open in Blockbench as Java block models. Rebuilding a food with the script replaces edits made in Blockbench. Foods without such a model show their flat sprite instead.
+
+## License
+
+[MIT](LICENSE)
