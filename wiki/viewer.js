@@ -15,6 +15,8 @@ void main() {
 	gl_FragColor = vec4(pixel.rgb * tint * pixel.a, pixel.a);
 }`;
 const NUMBERS_PER_FACE = 22;
+const SAME_PLACE = 0.016; // pixels, a little more than places in models.json are rounded by
+const LIFT = 0.005; // pixels
 const VIEW = 0.5; // radians from top to bottom
 const START = {yaw: Math.PI - 0.6, pitch: 0.5};
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,6 +25,34 @@ const subtract = (a, b) => a.map((value, i) => value - b[i]);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = a => a.map(value => value / (Math.hypot(...a) || 1));
+
+/** Whether two faces that lie in one plane cover each other. */
+function overlap(a, b) {
+	return [a, b].every(face => face.places.every((place, i) => {
+		const edge = subtract(face.places[(i + 1) % 4], place);
+		const across = unit(cross(face.normal, edge));
+		const [inA, inB] = [a, b].map(({places}) => places.map(corner => dot(across, corner)));
+		return Math.hypot(...edge) < 0.001 || Math.min(Math.max(...inA), Math.max(...inB)) - Math.max(Math.min(...inA), Math.min(...inB)) > 0.01;
+	}));
+}
+
+/** Lifts faces off others in the same place, which would flicker. Small ones come on top, as they are details, and otherwise the later ones, as in the game. */
+function separate(faces) {
+	const order = face => [Math.round(face.height / SAME_PLACE), -Math.round(face.area * 10)];
+	// From the lowest up, so each face is lifted before those above it are.
+	const sorted = faces.map(face => [face, ...order(face)]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([face]) => face);
+
+	sorted.forEach((below, i) => {
+		for (const above of sorted.slice(i + 1)) {
+			const missing = below.height + LIFT - above.height;
+
+			if (missing > 0.0001 && missing < 0.1 && dot(below.normal, above.normal) > 0.9999 && overlap(below, above)) {
+				above.height += missing;
+				above.places = above.places.map(place => place.map((value, n) => value + above.normal[n] * missing));
+			}
+		}
+	});
+}
 
 let loading;
 
@@ -47,16 +77,23 @@ function build(models, key) {
 	const clear = [];
 	const low = [Infinity, Infinity, Infinity];
 	const high = [-Infinity, -Infinity, -Infinity];
+	const faces = [];
 
 	for (let start = 0; start < numbers.length; start += NUMBERS_PER_FACE) {
-		const skin = numbers[start];
-		const [x, y, width, height, translucent] = models.sprites[skins[skin * 2]];
-		const color = skins[skin * 2 + 1];
 		const corners = [0, 1, 2, 3].map(i => numbers.slice(start + 2 + i * 5, start + 7 + i * 5));
 		const places = corners.map(corner => corner.slice(0, 3).map(value => value / 100));
-		const normal = unit(cross(subtract(places[2], places[0]), subtract(places[3], places[1])));
+		const across = cross(subtract(places[2], places[0]), subtract(places[3], places[1]));
+		const normal = unit(across);
+		faces.push({skin: numbers[start], glows: numbers[start + 1], corners, places, normal, area: Math.hypot(...across) / 2, height: dot(normal, places[0])});
+	}
+
+	separate(faces);
+
+	for (const {skin, glows, corners, places, normal} of faces) {
+		const [x, y, width, height, translucent] = models.sprites[skins[skin * 2]];
+		const color = skins[skin * 2 + 1];
 		const side = normal[0] ** 2 * 0.6 + normal[1] ** 2 * (normal[1] > 0 ? 1 : 0.5) + normal[2] ** 2 * 0.8;
-		const shade = numbers[start + 1] ? 1 : side;
+		const shade = glows ? 1 : side;
 		const points = corners.map((corner, i) => [...places[i], x + corner[3] / 1000 * width, y + corner[4] / 1000 * height,
 			(color >> 16 & 255) / 255 * shade, (color >> 8 & 255) / 255 * shade, (color & 255) / 255 * shade]);
 		places.forEach(place => place.forEach((value, i) => {
