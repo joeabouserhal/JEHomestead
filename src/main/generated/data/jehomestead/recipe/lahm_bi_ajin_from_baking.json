@@ -1,0 +1,24 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour"
+    },
+    {
+      "ingredient": "jehomestead:beef_patty"
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices"
+    },
+    {
+      "ingredient": "jehomestead:onion_slices"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:lahm_bi_ajin"
+  },
+  "tab": "bread"
+}

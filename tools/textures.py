@@ -17,6 +17,7 @@ import cooking_art
 import chest_art
 import furniture_art as furniture
 import kitchen_art as kitchen
+import lebanese_art
 import plant_art as plants
 import shading
 import tableware_art as tableware
@@ -1558,6 +1559,8 @@ CHICKEN_ON_CAESAR = """
 ................
 ................
 """
+SPRITES |= lebanese_art.dishes(plants.scatter)
+SPRITES["shish_taouk"] = (SKEWER, {**STICK, "o": "#8b4420", "p": "#5a2c10", "a": "#eec39c", "b": "#cf8850", "O": "#a8640f", "P": "#6f3d08", "A": "#ffe678", "B": "#f3ac22"})
 SPRITES["caesar_salad"] = (overlay(BOWL_SHAPE, CAESAR_TOPPING), CAESAR)
 SPRITES["chicken_caesar_salad"] = (overlay(overlay(BOWL_SHAPE, CAESAR_TOPPING), CHICKEN_ON_CAESAR), {**CAESAR, "X": "#f0d3bf", "x": "#e6bea4", "M": "#d28e62", "m": "#c4713e"})
 

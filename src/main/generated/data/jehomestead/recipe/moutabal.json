@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:grilled_eggplant",
+    "jehomestead:lemon",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:moutabal"
+  }
+}

@@ -126,15 +126,11 @@ public final class ModItems {
 	public static final Item MUTTON_CHOPS_AND_CORN = registerFood("mutton_chops_and_corn", ModFoods.MUTTON_CHOPS_AND_CORN);
 	public static final Item RABBIT_AND_CARROTS = registerFood("rabbit_and_carrots", ModFoods.RABBIT_AND_CARROTS);
 	public static final Item KELP_ROLL = registerBaked("kelp_roll", ModFoods.KELP_ROLL);
-	public static final Item MUTTON_SKEWER = register("mutton_skewer", new Item.Properties()
-			.food(ModFoods.MUTTON_SKEWER)
-			.usingConvertsTo(Items.STICK));
+	public static final Item MUTTON_SKEWER = registerSkewer("mutton_skewer", ModFoods.MUTTON_SKEWER);
 	public static final Item FUNGUS_SKEWER = register("fungus_skewer", new Item.Properties()
 			.food(ModFoods.FUNGUS_SKEWER, givesEffect(MobEffects.FIRE_RESISTANCE, 10))
 			.usingConvertsTo(Items.STICK));
-	public static final Item VEGETABLE_SKEWER = register("vegetable_skewer", new Item.Properties()
-			.food(ModFoods.VEGETABLE_SKEWER)
-			.usingConvertsTo(Items.STICK));
+	public static final Item VEGETABLE_SKEWER = registerSkewer("vegetable_skewer", ModFoods.VEGETABLE_SKEWER);
 	public static final Item STUFFED_PEPPER = registerFood("stuffed_pepper", ModFoods.STUFFED_PEPPER);
 	public static final Item GARDEN_SALAD = registerBowl("garden_salad", ModFoods.GARDEN_SALAD);
 	public static final Item FRESH_SALAD = registerBowl("fresh_salad", ModFoods.FRESH_SALAD);
@@ -153,6 +149,25 @@ public final class ModItems {
 	public static final Item BEEF_TACOS = registerFood("beef_tacos", ModFoods.BEEF_TACOS);
 	public static final Item PIZZA = registerWhole("pizza");
 	public static final Item PIZZA_SLICE = registerBaked("pizza_slice", ModFoods.PIZZA_SLICE);
+
+	// Lebanese dishes
+	public static final Item PITA_BREAD = registerBaked("pita_bread", ModFoods.PITA_BREAD);
+	public static final Item MANOUSHE_JEBNEH = registerBaked("manoushe_jebneh", ModFoods.MANOUSHE_JEBNEH);
+	public static final Item LAHM_BI_AJIN = registerFood("lahm_bi_ajin", ModFoods.LAHM_BI_AJIN);
+	public static final Item SAMBOUSEK = registerFood("sambousek", ModFoods.SAMBOUSEK);
+	public static final Item RAKAKAT = registerBaked("rakakat", ModFoods.RAKAKAT);
+	public static final Item RAW_FALAFEL = registerProduce("raw_falafel", ModFoods.RAW_FALAFEL);
+	public static final Item FALAFEL = registerBaked("falafel", ModFoods.FALAFEL);
+	public static final Item FALAFEL_WRAP = registerFood("falafel_wrap", ModFoods.FALAFEL_WRAP);
+	public static final Item CHICKEN_SHAWARMA = registerFood("chicken_shawarma", ModFoods.CHICKEN_SHAWARMA);
+	public static final Item BEEF_SHAWARMA = registerFood("beef_shawarma", ModFoods.BEEF_SHAWARMA);
+	public static final Item SHISH_TAOUK = registerSkewer("shish_taouk", ModFoods.SHISH_TAOUK);
+	public static final Item KAFTA_SKEWER = registerSkewer("kafta_skewer", ModFoods.KAFTA_SKEWER);
+	public static final Item HUMMUS = registerBowl("hummus", ModFoods.HUMMUS);
+	public static final Item MOUTABAL = registerBowl("moutabal", ModFoods.MOUTABAL);
+	public static final Item TABBOULEH = registerBowl("tabbouleh", ModFoods.TABBOULEH);
+
+	// Fruit and soups
 	public static final Item FRUIT_SALAD = registerBowl("fruit_salad", ModFoods.FRUIT_SALAD);
 	public static final Item TOMATO_SOUP = registerBowl("tomato_soup", ModFoods.TOMATO_SOUP);
 	public static final Item PUMPKIN_SOUP = register("pumpkin_soup", new Item.Properties()
@@ -264,6 +279,11 @@ public final class ModItems {
 	/** Made from plants, so it can be composted like vanilla's bread. */
 	private static Item registerBaked(String name, FoodProperties food) {
 		return register(name, new Item.Properties().food(food).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
+	}
+
+	/** Leaves its stick. */
+	private static Item registerSkewer(String name, FoodProperties food) {
+		return register(name, new Item.Properties().food(food).usingConvertsTo(Items.STICK));
 	}
 
 	private static Item registerBowl(String name, FoodProperties food) {

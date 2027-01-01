@@ -1,0 +1,23 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:grilled_eggplant",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:eggplant"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lemon"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:moutabal"
+  },
+  "tab": "bowls"
+}

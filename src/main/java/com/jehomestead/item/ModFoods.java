@@ -118,6 +118,25 @@ public final class ModFoods {
 	public static final FoodProperties BEEF_TACOS = food(8, 0.7F);
 	/** All four slices together are worth about as much as the ingredients. The same goes for the other slices. */
 	public static final FoodProperties PIZZA_SLICE = food(2, 0.7F);
+
+	// Lebanese dishes
+	public static final FoodProperties PITA_BREAD = food(3, 0.6F);
+	public static final FoodProperties MANOUSHE_JEBNEH = food(8, 0.6F);
+	public static final FoodProperties LAHM_BI_AJIN = food(6, 0.7F);
+	public static final FoodProperties SAMBOUSEK = food(4, 0.6F);
+	public static final FoodProperties RAKAKAT = food(3, 0.5F);
+	public static final FoodProperties RAW_FALAFEL = food(1, 0.3F);
+	public static final FoodProperties FALAFEL = food(3, 0.6F);
+	public static final FoodProperties FALAFEL_WRAP = food(11, 0.7F);
+	public static final FoodProperties CHICKEN_SHAWARMA = food(9, 0.7F);
+	public static final FoodProperties BEEF_SHAWARMA = food(10, 0.8F);
+	public static final FoodProperties SHISH_TAOUK = food(8, 0.7F);
+	public static final FoodProperties KAFTA_SKEWER = food(7, 0.8F);
+	public static final FoodProperties HUMMUS = food(6, 0.6F);
+	public static final FoodProperties MOUTABAL = food(7, 0.6F);
+	public static final FoodProperties TABBOULEH = food(6, 0.6F);
+
+	// Fruit and soups
 	public static final FoodProperties FRUIT_SALAD = food(12, 0.4F);
 	public static final FoodProperties TOMATO_SOUP = food(7, 0.6F);
 	public static final FoodProperties PUMPKIN_SOUP = food(7, 0.6F);

@@ -1,0 +1,26 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chickpeas"
+    },
+    {
+      "ingredient": "jehomestead:parsley"
+    },
+    {
+      "ingredient": "jehomestead:onion_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:onion",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:falafel"
+  },
+  "tab": "sides"
+}

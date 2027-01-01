@@ -2,7 +2,7 @@
 
 A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 158 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 173 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Guidebook
 
@@ -91,7 +91,7 @@ A bell rings when everything on a stove or in a baker's oven is done, or when th
 
 ## Cooking station
 
-Makes 77 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
+Makes 86 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
 
 1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, or Meat and Fish. What you have the ingredients for comes first, and the rest is faded.
 2. Choose a dish. Below the list are the items that it will take. What is missing is red and has a mark. Point at an ingredient to see what else will do.

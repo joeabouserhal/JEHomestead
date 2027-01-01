@@ -1,0 +1,33 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pita_bread"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:falafel",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:raw_falafel"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:tomato",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:parsley"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:falafel_wrap"
+  },
+  "tab": "sandwiches"
+}

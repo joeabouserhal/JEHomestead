@@ -2198,6 +2198,163 @@ def rice_pudding(m):
         m.box("cinnamon", 0.6, 0.06, 0.5, x, y, z, yaw=yaw)
 
 
+# --- Lebanese dishes -------------------------------------------------------------
+
+ROUND = "..ccccc.. .ccccccc. ccccccccc ccccccccc ccccccccc ccccccccc ccccccccc .ccccccc. ..ccccc.."
+ROUND_TOPPED = "..ccccc.. .ctttttc. ctttttttc ctttttttc ctttttttc ctttttttc ctttttttc .ctttttc. ..ccccc.."
+SPOTS = ((-2.3, -1.6, 15), (0.3, -2.9, 40), (2.4, -0.9, 70), (-0.5, 0.2, 25), (-2.9, 1.3, 50), (1.2, 1.9, 10), (-0.9, 3, 65), (3, 1.4, 30))
+
+
+@food("jehomestead", "pita_bread")
+def pita_bread(m):
+    """Two, one leaning on the other."""
+    for x, y, z, yaw, roll in ((-0.9, 0, -0.9, 12, 0), (1, 0.55, 1, 38, 7)):
+        with m.at(x, y, z, yaw=yaw, roll=roll, scale=0.84):
+            m.layer(ROUND, {"c": "pita"}, 0.6, cell=0.95)
+            m.layer(".ppppp. ppppppp ppppppp ppppppp ppppppp ppppppp .ppppp.", {"p": "pita"}, 0.35, 0.6, cell=0.9)
+            for px, pz, turn in SPOTS[:6]:
+                m.box("pita_browned", 0.9, 0.05, 0.7, px * 0.8, 0.95, pz * 0.8, yaw=turn)
+
+
+def flatbread(m, topping):
+    m.layer(ROUND, {"c": "pita"}, 0.6, cell=1.02)
+    m.layer(ROUND_TOPPED, {"c": "pita", "t": topping}, 0.35, 0.6, cell=1.02)
+
+
+@food("jehomestead", "manoushe_jebneh")
+def manoushe_jebneh(m):
+    with m.at(yaw=14):
+        flatbread(m, "white_cheese")
+        for x, z, yaw in SPOTS:
+            m.box("pita_browned", 1, 0.06, 0.8, x, 0.95, z, yaw=yaw)
+
+
+@food("jehomestead", "lahm_bi_ajin")
+def lahm_bi_ajin(m):
+    with m.at(yaw=14):
+        flatbread(m, "minced_meat")
+        for i, (x, z, yaw) in enumerate(SPOTS):
+            m.box(("tomato", "parsley", "onion_inside")[i % 3], (1, 0.7, 0.8)[i % 3], 0.2, 0.7, x, 0.95, z, yaw=yaw)
+
+
+@food("jehomestead", "sambousek")
+def sambousek(m):
+    """Two half moons with a pressed edge."""
+    for x, z, yaw in ((-0.5, -2.1, 10), (0.5, 2.1, -6)):
+        with m.at(x, 0, z, yaw=yaw):
+            m.layer("..pppp.. .pppppp. pppppppp pppppppp", {"p": "fried_pastry"}, 0.8, cell=0.95)
+            m.layer(".pppp. pppppp pppppp", {"p": "fried_pastry"}, 0.9, 0.8, z=0.2, cell=0.95)
+            for n in range(7):
+                m.box("pastry_lid", 0.7, 0.5, 0.7, n * 1.08 - 3.24, 0.1, 2)
+
+
+@food("jehomestead", "rakakat")
+def rakakat(m):
+    for x, y, z, yaw in ((-0.3, 0, -1.7, 20), (0.4, 0, 0.9, 27), (0.1, 1.5, -0.3, -18)):
+        with m.at(x, y, z, yaw=yaw):
+            m.box("fried_pastry", 6.8, 1.5, 1.6)
+            m.box("white_cheese", 7.4, 0.9, 1, y=0.3)
+            m.box("pastry_lid", 0.5, 0.05, 1.5, 1.2, 1.5, yaw=14)
+
+
+def falafel_balls(m, skin, inside=None):
+    """Three balls. One is cut open to show the herbs inside."""
+    for x, z, yaw in ((-1.9, 0.9, 20), (1.9, 1.3, 45), (0.2, -2, 10)):
+        with m.at(x, 0, z, yaw=yaw):
+            half = inside and x > 1
+            m.box(skin, 2.5, 0.5, 2.5)
+            m.box(skin, 3.3, 1.3 if half else 2, 3.3, y=0.5)
+            m.box(inside if half else skin, 2.7 if half else 2.4, 0.08 if half else 0.5, 2.7 if half else 2.4, y=1.8 if half else 2.5)
+
+
+@food("jehomestead", "raw_falafel")
+def raw_falafel(m):
+    falafel_balls(m, "raw_falafel")
+
+
+@food("jehomestead", "falafel")
+def falafel(m):
+    falafel_balls(m, "falafel", "falafel_inside")
+
+
+def wrap(m, meat, *vegetables):
+    """Rolled in pita, which is still open at one end so that the filling shows."""
+    with m.at(yaw=28, x=-0.3):
+        m.box("pita", 5.4, 3, 2.4, -2)
+        m.box("pita", 5.4, 2.2, 3.3, -2, 0.4)
+        m.box("pita", 0.9, 1.8, 1.9, -5, 0.5)
+        m.box("pita", 3.8, 0.5, 3.4, 2.4)
+        m.box("pita_browned", 1, 0.05, 1.2, -3.4, 3, 0.2, yaw=12)
+        m.box("pita_browned", 1.2, 0.05, 0.9, -1, 3, -0.3, yaw=-15)
+        for x, y, z, yaw in ((1.5, 0.5, -0.5, 12), (3, 0.5, 0.6, -14), (1.8, 1.4, 0.5, 30)):
+            m.box(meat, 1.7, 1.3, 1.6, x, y, z, yaw=yaw)
+        for i, (x, y, z, size, yaw) in enumerate(((3.3, 0.5, -0.9, 1.4, 20), (1.6, 1.7, -0.9, 1.2, 40), (2.9, 1.7, 0.1, 1.2, 65), (4.2, 0.5, 0.3, 1, 35), (1.9, 0.5, 1.5, 1, 15))):
+            m.box(vegetables[i % len(vegetables)], size, size * 0.8, size, x, y, z, yaw=yaw)
+
+
+@food("jehomestead", "falafel_wrap")
+def falafel_wrap(m):
+    wrap(m, "falafel", "tomato", "parsley")
+
+
+@food("jehomestead", "chicken_shawarma")
+def chicken_shawarma(m):
+    wrap(m, "cooked_chicken", "lettuce", "cucumber_inside")
+
+
+@food("jehomestead", "beef_shawarma")
+def beef_shawarma(m):
+    wrap(m, "beef_patty", "tomato", "onion_inside", "parsley")
+
+
+@food("jehomestead", "shish_taouk")
+def shish_taouk(m):
+    skewer(m, (("cooked_chicken", 2.1, 2.6), ("bell_pepper", 1.2, 2.3), ("cooked_chicken", 2.1, 2.5), ("bell_pepper", 1.2, 2.3), ("cooked_chicken", 2, 2.4)))
+
+
+@food("jehomestead", "kafta_skewer")
+def kafta_skewer(m):
+    """Minced meat pressed around the stick in one piece."""
+    with m.at(yaw=28):
+        m.box("stick", 11.5, 0.6, 0.6, 0, 1)
+        m.box("kafta", 7.6, 1.8, 2.4, 0, 0.4)
+        m.box("kafta", 7.2, 2.5, 1.7)
+        m.box("kafta", 8.2, 1.4, 1.5, 0, 0.6)
+        for x, z, yaw in ((-2.8, 0.3, 20), (-1, -0.3, 60), (0.9, 0.3, 35), (2.6, -0.2, 10)):
+            m.box("parsley", 0.6, 0.08, 0.5, x, 2.5, z, yaw=yaw)
+
+
+def dip(m, surface, topping):
+    """Spread in a ring, with oil in the middle."""
+    bowl(m, surface, ())
+    m.layer(".rrr. r...r r...r r...r .rrr.", {"r": surface}, 0.4, 2.3)
+    m.layer(".ooo. ooooo ooooo .ooo.", {"o": "olive_oil"}, 0.1, 2.35, cell=0.6)
+    for x, z, yaw in ((-0.5, -0.3, 20), (0.6, 0.1, 50), (-0.1, 0.7, 5)):
+        m.box(topping, 0.8, 0.6, 0.8, x, 2.4, z, yaw=yaw)
+    for x, z, yaw in ((-1.9, 0.9, 25), (1.8, -1.2, -30), (1.3, 1.8, 60)):
+        m.box("parsley", 0.9, 0.25, 0.7, x, 2.65, z, yaw=yaw)
+
+
+@food("jehomestead", "hummus", folder="placed")
+def hummus(m):
+    dip(m, "hummus", "chickpea")
+
+
+@food("jehomestead", "moutabal", folder="placed")
+def moutabal(m):
+    dip(m, "moutabal", "eggplant")
+
+
+@food("jehomestead", "tabbouleh", folder="placed")
+def tabbouleh(m):
+    bowl(m, "parsley", (("tomato", -1.5, 0.9, 20, 1.2), ("tomato", 1.5, -1.3, -25, 1.2), ("tomato", 1.2, 1.5, 40, 1.1), ("tomato", -0.9, -1.8, 10, 1),
+                        ("onion_inside", 0.2, 0.1, 30, 0.9), ("onion_inside", -2.2, -0.6, 60, 0.8)))
+    for x, z, yaw in ((-0.5, 1.9, 25), (0.4, -0.9, -20), (2.2, 0.2, 70), (-1, -0.5, 50)):
+        m.box("parsley", 1.5, 0.6, 1.2, x, 2.35, z, yaw=yaw, roll=8)
+    for x, z, yaw in ((-0.3, 1, 15), (1.1, 0.3, 60), (-1.8, 2, 30), (0.2, -2.3, 75), (1.9, -0.4, 5)):
+        m.box("rice", 0.5, 0.35, 0.4, x, 2.5, z, yaw=yaw)
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, indent="\t") + "\n", newline="\n")

@@ -1,0 +1,19 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chickpeas"
+    },
+    {
+      "ingredient": "jehomestead:lemon"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:hummus"
+  },
+  "tab": "bowls"
+}

@@ -1,0 +1,40 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:parsley"
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:tomato",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:onion_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:onion",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lemon"
+    },
+    {
+      "ingredient": "minecraft:wheat"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:tabbouleh"
+  },
+  "tab": "bowls"
+}

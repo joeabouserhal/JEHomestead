@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:beef_patty",
+    "jehomestead:parsley",
+    "jehomestead:onion_slices",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jehomestead:kafta_skewer"
+  }
+}

@@ -130,6 +130,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			fishAndRice();
 			meals();
 			mealsFromCuts();
+			lebanese();
 			sweets();
 			baking();
 			slices();
@@ -225,6 +226,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			cook(ModPlants.VEGETABLES.stream().filter(vegetable -> vegetable.food() == ModItems.CORN).findFirst().orElseThrow().seeds(), ModItems.POPCORN);
 			cook(ModItems.RICE, ModItems.COOKED_RICE);
 			cook(ModItems.PEAR, ModItems.BAKED_PEAR);
+			cook(ModItems.RAW_FALAFEL, ModItems.FALAFEL);
 			cook(ModItems.RAW_BACON, ModItems.BACON);
 			cook(ModItems.RAW_BEEF_PATTY, ModItems.BEEF_PATTY);
 			cook(ModItems.RAW_CHICKEN_STRIP, ModItems.CHICKEN_STRIP);
@@ -338,6 +340,73 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.CHEESE)
 					.requires(ModItems.BELL_PEPPER)
 					.unlockedBy(getHasName(ModItems.CHEESE), has(ModItems.CHEESE))
+					.save(output);
+		}
+
+		private void lebanese() {
+			shapeless(RecipeCategory.FOOD, ModItems.HUMMUS)
+					.requires(ModItems.CHICKPEAS, 2)
+					.requires(ModItems.LEMON)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.CHICKPEAS), has(ModItems.CHICKPEAS))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.MOUTABAL)
+					.requires(ModItems.GRILLED_EGGPLANT)
+					.requires(ModItems.LEMON)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.GRILLED_EGGPLANT), has(ModItems.GRILLED_EGGPLANT))
+					.save(output);
+			// The wheat becomes bulgur.
+			shapeless(RecipeCategory.FOOD, ModItems.TABBOULEH)
+					.requires(ModItems.PARSLEY, 2)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.ONION_SLICES)
+					.requires(ModItems.LEMON)
+					.requires(Items.WHEAT)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.PARSLEY), has(ModItems.PARSLEY))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.RAW_FALAFEL, 3)
+					.requires(ModItems.CHICKPEAS, 2)
+					.requires(ModItems.PARSLEY)
+					.requires(ModItems.ONION_SLICES)
+					.unlockedBy(getHasName(ModItems.CHICKPEAS), has(ModItems.CHICKPEAS))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.FALAFEL_WRAP)
+					.requires(ModItems.PITA_BREAD)
+					.requires(ModItems.FALAFEL, 2)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.PARSLEY)
+					.unlockedBy(getHasName(ModItems.FALAFEL), has(ModItems.FALAFEL))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_SHAWARMA)
+					.requires(ModItems.PITA_BREAD)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.CUCUMBER_SLICES)
+					.unlockedBy(getHasName(ModItems.PITA_BREAD), has(ModItems.PITA_BREAD))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BEEF_SHAWARMA)
+					.requires(ModItems.PITA_BREAD)
+					.requires(ModItems.BEEF_PATTY)
+					.requires(ModItems.TOMATO_SLICES)
+					.requires(ModItems.ONION_SLICES)
+					.requires(ModItems.PARSLEY)
+					.unlockedBy(getHasName(ModItems.PITA_BREAD), has(ModItems.PITA_BREAD))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.SHISH_TAOUK)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(ModItems.LEMON)
+					.requires(ModItems.BELL_PEPPER)
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.KAFTA_SKEWER)
+					.requires(ModItems.BEEF_PATTY)
+					.requires(ModItems.PARSLEY)
+					.requires(ModItems.ONION_SLICES)
+					.requires(Items.STICK)
+					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
 					.save(output);
 		}
 
@@ -544,6 +613,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.BREAD, ModItems.BANANA_BREAD, 1, flour(2), some(ModItems.BANANA, 2), egg, sugar);
 			bake(Tab.BREAD, ModItems.CORNBREAD, 1, flour(2), some(ModItems.CORN, 2), egg);
 			bake(Tab.BREAD, ModItems.PIZZA, 1, flour(3), some(ModItems.TOMATO_SLICES, 1), some(ModItems.CHEESE, 1));
+			bake(Tab.BREAD, ModItems.PITA_BREAD, 2, flour(2));
+			bake(Tab.BREAD, ModItems.MANOUSHE_JEBNEH, 1, flour(2), some(ModItems.CHEESE, 1));
+			bake(Tab.BREAD, ModItems.LAHM_BI_AJIN, 2, flour(2), some(ModItems.BEEF_PATTY, 1), some(ModItems.TOMATO_SLICES, 1), some(ModItems.ONION_SLICES, 1));
+			bake(Tab.PASTRIES, ModItems.SAMBOUSEK, 2, crust, some(ModItems.BEEF_PATTY, 1), some(ModItems.ONION_SLICES, 1));
+			bake(Tab.PASTRIES, ModItems.RAKAKAT, 2, crust, some(ModItems.CHEESE, 1));
 			bake(Tab.PASTRIES, Items.COOKIE, 10, flour(2), some(Items.COCOA_BEANS, 1));
 			bake(Tab.PASTRIES, ModItems.JAM_COOKIE, 8, flour(2), butter,
 					new Portion(Ingredient.of(ModItems.SWEET_BERRY_JAM, ModItems.PLUM_JAM, ModItems.NETHER_WART_JAM), 1));
@@ -588,20 +662,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					ModItems.BACON_AND_EGGS, ModItems.OMELETTE, ModItems.FULL_BREAKFAST, ModItems.PANCAKES);
 			dishes(Tab.SANDWICHES, ModItems.FRIED_EGG_SANDWICH, ModItems.CHICKEN_SANDWICH, ModItems.STEAK_SANDWICH, ModItems.PORK_SANDWICH,
 					ModItems.CHEESE_SANDWICH, ModItems.FISH_SANDWICH, ModItems.BLT_SANDWICH, ModItems.HAMBURGER, ModItems.BACON_CHEESEBURGER,
-					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS);
+					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS, ModItems.CHICKEN_SHAWARMA, ModItems.BEEF_SHAWARMA, ModItems.FALAFEL_WRAP);
 			dish(Tab.SANDWICHES, new ItemStackTemplate(ModItems.GRILLED_CHEESE), List.of(some(ModItems.BREAD_SLICE, 2), some(ModItems.CHEESE, 1)));
 			dishes(Tab.BOWLS, ModItems.GARDEN_SALAD, ModItems.FRESH_SALAD, ModItems.CHICKEN_SALAD, ModItems.CAESAR_SALAD, ModItems.CHICKEN_CAESAR_SALAD,
-					ModItems.FRUIT_SALAD, ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW);
+					ModItems.FRUIT_SALAD, ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW, ModItems.TABBOULEH, ModItems.HUMMUS, ModItems.MOUTABAL);
 			dish(Tab.BOWLS, new ItemStackTemplate(Items.MUSHROOM_STEW), List.of(new Portion(tag(ItemTags.MUSHROOMS), 2), some(Items.BOWL, 1)));
 			dish(Tab.BOWLS, new ItemStackTemplate(Items.BEETROOT_SOUP), List.of(some(Items.BEETROOT, 6), some(Items.BOWL, 1)));
 			dish(Tab.BOWLS, new ItemStackTemplate(Items.RABBIT_STEW), List.of(some(Items.COOKED_RABBIT, 1), some(Items.CARROT, 1), some(Items.BAKED_POTATO, 1),
 					new Portion(tag(ItemTags.MUSHROOMS), 1), some(Items.BOWL, 1)));
 			dishes(Tab.MAINS, ModItems.FISH_AND_CHIPS, ModItems.LOADED_POTATO, ModItems.CHICKEN_AND_FRIES, ModItems.MUTTON_CHOPS_AND_CORN, ModItems.RABBIT_AND_CARROTS,
-					ModItems.STUFFED_PEPPER, ModItems.MUTTON_SKEWER, ModItems.FUNGUS_SKEWER, ModItems.VEGETABLE_SKEWER);
+					ModItems.STUFFED_PEPPER, ModItems.MUTTON_SKEWER, ModItems.FUNGUS_SKEWER, ModItems.VEGETABLE_SKEWER,
+					ModItems.SHISH_TAOUK, ModItems.KAFTA_SKEWER);
 			dishes(Tab.RICE, ModItems.KELP_ROLL, ModItems.SALMON_ROLL, ModItems.GARDEN_ROLL, ModItems.SALMON_NIGIRI, ModItems.SALMON_RICE_BOWL,
 					ModItems.FRIED_RICE, ModItems.ORANGE_CHICKEN, ModItems.RICE_PUDDING);
 			cookedFoods(Tab.SIDES, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.FRIES, ModItems.HASH_BROWN, ModItems.ROASTED_CARROT, ModItems.GRILLED_CORN, ModItems.GRILLED_EGGPLANT, ModItems.POPCORN,
 					ModItems.COOKED_RICE, ModItems.BAKED_PEAR, ModItems.GRILLED_CACTUS, Items.BAKED_POTATO, Items.DRIED_KELP);
+			dish(Tab.SIDES, new ItemStackTemplate(ModItems.FALAFEL, 3), List.of(some(ModItems.CHICKPEAS, 2), some(ModItems.PARSLEY, 1), some(ModItems.ONION_SLICES, 1)));
 			cookedFoods(Tab.MEATS, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON,
 					ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP, ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG, ModItems.COD_FILLET, ModItems.SALMON_SLICE);
 		}

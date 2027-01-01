@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:pita_bread",
+    "jehomestead:falafel",
+    "jehomestead:falafel",
+    "jehomestead:tomato_slices",
+    "jehomestead:parsley"
+  ],
+  "result": {
+    "id": "jehomestead:falafel_wrap"
+  }
+}

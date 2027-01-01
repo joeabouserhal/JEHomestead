@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:chickpeas",
+    "jehomestead:chickpeas",
+    "jehomestead:lemon",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:hummus"
+  }
+}

@@ -65,10 +65,11 @@ public class PlateScreenshotTest implements FabricClientGameTest {
 			view(context, world, "0.5 -59.0 1.4 180 50", "placed");
 
 			clear(server);
-			List<String> riceAndFish = List.of("salmon_rice_bowl", "fried_rice", "fish_stew", "orange_chicken", "rice_pudding");
+			List<String> riceAndFish = List.of("salmon_rice_bowl", "fried_rice", "fish_stew", "orange_chicken", "rice_pudding",
+					"hummus", "moutabal", "tabbouleh", "caesar_salad", "chicken_caesar_salad");
 
 			for (int i = 0; i < riceAndFish.size(); i++) {
-				server.runCommand("setblock " + (i - 2) + " -59 0 jehomestead:placed_bowl{food:{id:\"jehomestead:" + riceAndFish.get(i) + "\",count:1}}");
+				server.runCommand("setblock " + (i % 5 - 2) + " -59 " + (i / 5 - 1) + " jehomestead:placed_bowl{food:{id:\"jehomestead:" + riceAndFish.get(i) + "\",count:1}}");
 			}
 
 			view(context, world, "0.5 -59.2 1.7 180 50", "placed_2");

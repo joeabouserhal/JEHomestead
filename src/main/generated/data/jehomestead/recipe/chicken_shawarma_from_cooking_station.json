@@ -1,0 +1,41 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pita_bread"
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chicken_strip",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_chicken",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_chicken_strip"
+        },
+        {
+          "ingredient": "minecraft:chicken",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": "jehomestead:cucumber_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:cucumber",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:chicken_shawarma"
+  },
+  "tab": "sandwiches"
+}

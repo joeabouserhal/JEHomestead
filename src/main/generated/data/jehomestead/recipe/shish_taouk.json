@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:chicken_strip",
+    "jehomestead:chicken_strip",
+    "jehomestead:lemon",
+    "jehomestead:bell_pepper",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "jehomestead:shish_taouk"
+  }
+}

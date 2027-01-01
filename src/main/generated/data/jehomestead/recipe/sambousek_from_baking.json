@@ -1,0 +1,20 @@
+{
+  "type": "jehomestead:baking",
+  "experience": 0.35,
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pie_crust"
+    },
+    {
+      "ingredient": "jehomestead:beef_patty"
+    },
+    {
+      "ingredient": "jehomestead:onion_slices"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:sambousek"
+  },
+  "tab": "pastries"
+}

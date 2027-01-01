@@ -1,0 +1,40 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:beef_patty",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_beef",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_beef_patty"
+        },
+        {
+          "ingredient": "minecraft:beef",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:parsley"
+    },
+    {
+      "ingredient": "jehomestead:onion_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:onion",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:kafta_skewer"
+  },
+  "tab": "mains"
+}

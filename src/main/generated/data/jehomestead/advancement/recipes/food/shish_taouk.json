@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chicken_strip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "jehomestead:chicken_strip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "jehomestead:shish_taouk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chicken_strip"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "jehomestead:shish_taouk"
+    ]
+  }
+}

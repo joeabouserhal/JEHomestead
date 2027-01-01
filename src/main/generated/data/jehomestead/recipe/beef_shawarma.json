@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:pita_bread",
+    "jehomestead:beef_patty",
+    "jehomestead:tomato_slices",
+    "jehomestead:onion_slices",
+    "jehomestead:parsley"
+  ],
+  "result": {
+    "id": "jehomestead:beef_shawarma"
+  }
+}
