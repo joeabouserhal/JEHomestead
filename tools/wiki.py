@@ -110,6 +110,11 @@ def entries(raw):
             for make in makes:
                 if '/' in make['item']:
                     names[make['item']] += f', {names["minecraft:" + make["top"]]} Top'
+        elif piece['name'] == 'pendant_lamp':
+            axes.append({'name': 'Trim', 'options': [[make['trim'].removesuffix(' Trim'), make['item']] for make in makes]})
+            names |= {make['item']: f'{piece["title"]}, {make["trim"]}' for make in makes[1:]}
+        elif piece['name'] == 'curtain':
+            axes.append({'name': 'Color', 'options': [[names[item].removesuffix(' Curtain'), item] for item in items]})
         elif styles > 1:
             axes.append({'name': 'Style', 'options': [[names[item], item] for item in items]})
 
@@ -118,10 +123,19 @@ def entries(raw):
 
     for design in raw['windows']:
         windows = design['windows']
-        items = [window['item'] for window in windows]
+        items = [trim['item'] for window in windows for trim in window['trims']]
         glass = ['Clear' if window['glass'] == 'clear' else window['glass'].replace('_', ' ').title() for window in windows]
-        found[items[0]] = {'title': names[items[0]], 'items': items, 'axes': [{'name': 'Glass', 'options': [[name, window['pane']] for name, window in zip(glass, windows)]}]}
-        recipes += [{'type': 'windows', 'in': [{'items': [window['pane']], 'count': 1}], 'out': window['item'], 'count': 1} for window in windows]
+        found[items[0]] = {'title': names[items[0]], 'items': items, 'axes': [
+            {'name': 'Glass', 'options': [[name, window['plain']] for name, window in zip(glass, windows)]},
+            {'name': 'Trim', 'options': [[trim['title'].removesuffix(' Trim'), trim['item']] for trim in windows[0]['trims']]}]}
+
+        for window in windows:
+            for trim in window['trims']:
+                if '/' in trim['item']:
+                    names[trim['item']] += f', {trim["title"]}'
+
+                costs = [window['plain'], *([trim['nugget']] if 'nugget' in trim else [])]
+                recipes.append({'type': 'windows', 'in': [{'items': [cost], 'count': 1} for cost in costs], 'out': trim['item'], 'count': 1})
 
     return found, recipes, names
 
@@ -178,7 +192,7 @@ def tabs(raw, found):
     groups = {piece['group']: piece['groupTitle'] for piece in raw['furniture']}
     of_group = {group: [id for id, entry in found.items() if entry['items'][0] in {p['makes'][0]['item'] for p in raw['furniture'] if p['group'] == group}] for group in groups}
     # Made with the furniture, but people look for them next to the chests.
-    cold = ['fridge', 'chest_freezer']
+    cupboards = ['fridge', 'chest_freezer', 'pantry']
     out = [
         {'id': 'plants', 'title': 'Plants', 'sections': [
             section('Vegetables', [plant['food'] for plant in plants if 'leaves' not in plant]),
@@ -195,11 +209,13 @@ def tabs(raw, found):
             section('Cut on the Cutting Board', ordered(r['out'] for r in raw['recipes'] if r['type'] == 'cutting')),
             section('Basics', foods)]},
         {'id': 'furniture', 'title': 'Furniture', 'sections': [
-            section('Tools and Workstations', raw['tools']), *(section(title, [id for id in of_group[group] if id not in cold]) for group, title in groups.items())]},
+            section('Tools and Workstations', raw['tools']), *(section(title, [id for id in of_group[group] if id not in cupboards]) for group, title in groups.items())]},
         {'id': 'storage', 'title': 'Storage', 'sections': [
-            section('Chests', [chest['chest'] for chest in raw['chests']]), section('Fridges and Freezers', cold),
+            section('Chests', [chest['chest'] for chest in raw['chests']]), section('Fridges, Freezers and Pantries', cupboards),
             section('Upgrades', [chest['upgrade'] for chest in raw['chests']])]},
-        {'id': 'windows', 'title': 'Windows', 'sections': [section('Made at the Glass Cutter', [design['windows'][0]['item'] for design in raw['windows']])]},
+        {'id': 'windows', 'title': 'Windows', 'sections': [
+            section(title, [design['windows'][0]['trims'][0]['item'] for design in raw['windows'] if design['shape'] == shape])
+            for shape, title in (('pane', 'Windows'), ('block', 'Glass Blocks'))]},
     ]
     out.sort(key=lambda tab: ('meals', 'baking', 'drinks', 'ingredients', 'plants', 'furniture', 'storage', 'windows').index(tab['id']))
     next(tab for tab in out if tab['id'] == 'ingredients')['sections'].reverse()
@@ -246,7 +262,7 @@ def pack():
     for name, content in {'items.json': data, 'models.json': shapes}.items():
         (OUT / name).write_text(json.dumps(content, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
-    for name in ('icons.png', 'variants.png', 'models.png'):
+    for name in ('icons.png', 'variants.png', 'windows.png', 'models.png'):
         smaller(RAW / name, OUT / name)
 
     print(f'{len(raw["recipes"])} recipes of the game, {len(recipes)} with furniture and windows, {len(items)} items, '

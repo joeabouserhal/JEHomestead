@@ -1,5 +1,8 @@
 """The written parts of the web wiki. Everything else comes from the game. Change these together with docs/guide.md."""
 
+CHANGE_TRIM = ('A placed one can still change: use black or white dye, a gold nugget or a copper nugget on it, and the whole piece gets that trim. '
+               'Oxidized copper only comes from the cutter.')
+
 # What is special about an entry, by its id. The popup shows it, and the tab "How to" lists those in HOW_TO.
 ABOUT = {
     'install': [
@@ -38,11 +41,12 @@ ABOUT = {
     'furniture_workbench': [
         'Choose a wood, a piece and, for counters, the top. It takes what the piece needs from your inventory.',
         'Shift-click to make as many as possible.',
-        'Tables, chairs, counters, sinks, cabinets, display cases, wooden plates and trays come in all 13 woods.',
+        'Wooden furniture comes in all 13 woods, curtains in every wool color, and lamps in five trims.',
     ],
     'glass_cutter': [
-        'Put in any glass pane and choose a design. It stays chosen, so other colors can follow.',
-        'Shift-click to cut the whole stack.',
+        'Put in panes or blocks of glass, then choose a design and a trim. They stay chosen, so other colors can follow.',
+        'Black and white trims are free. Gold and both coppers take a nugget from your inventory for each one.',
+        'Shift-click to cut as many as you can. Glass that was cut before can go in again.',
     ],
     'buffs': [
         'Sweets give Haste, for digging faster.',
@@ -60,12 +64,19 @@ ABOUT = {
         'To pick up a whole one or what is left of it, sneak and use an empty hand.',
     ],
     'iron_storage_upgrade': [
-        'Sneak and use an upgrade on a placed chest, fridge, freezer, wall cabinet or counter with storage. What is inside stays there.',
+        'Sneak and use an upgrade on a placed chest, fridge, freezer, pantry, wall cabinet or counter with storage. What is inside stays there.',
         'Iron comes first, then gold, diamond and netherite. A double chest needs two.',
-        'Furniture holds as much as a chest of the same tier, and a fridge a bit more.',
+        'Furniture holds as much as a chest of the same tier, and a fridge or a pantry a bit more.',
         'The small button at the top right of the screen sorts what is inside.',
     ],
-    'table': ['Tables of the same wood join in every direction, with legs only at the outer corners.'],
+    'table': [
+        'Tables of the same wood join in every direction, with legs only at the outer corners.',
+        'Use a carpet on a table for a tablecloth. It covers one block, so a stripe down the middle works too. Shears take it off.',
+    ],
+    'bar_stool': [
+        'A high seat for counters. Use it to sit down, and sneak to stand up. It turns to a counter or table next to it.',
+        'Use wool on it for a cushion, and shears to take it off.',
+    ],
     'chair': [
         'Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it.',
         'Chairs side by side join into a bench. Sneak while placing to keep them apart.',
@@ -79,6 +90,18 @@ ABOUT = {
     'counter_with_doors': ['Holds 27 stacks, and more with storage upgrades.'],
     'sink': ['Use a bucket or a glass bottle on it to fill it. It never runs dry.', 'It fits into a row of counters.'],
     'wall_cabinet': ['Hangs on the side of a block and holds 27 stacks. Rows join around the corners of a room.'],
+    'pantry': ['Two blocks high, and holds 54 stacks. It takes storage upgrades and works with hoppers.'],
+    'range_hood': [
+        'Hangs in a row with the wall cabinets. Use it to turn its light on or off.',
+        'With one up to three blocks above a stove or oven, no smoke rises into the room.',
+    ],
+    'drinks_rack': ['Hangs on a wall and shows six drinks, jams or honey bottles. Point at a place to fill or empty it.', 'It works with hoppers.'],
+    'utensil_rail': ['Hangs on a wall with four hooks, each for any one item. Point at a hook to hang or take something.'],
+    'curtain': [
+        'Hangs flat against a wall, in front of a window. The same color joins sideways and down.',
+        'Use it to open or close the whole curtain. Open ones gather at the two ends.',
+    ],
+    'pendant_lamp': ['Hangs from a ceiling or a chain, as bright as a lantern. Use it to turn it off or on.'],
     'fridge': ['Two blocks high, and holds 54 stacks of anything. It needs no power, because food doesn\'t spoil.'],
     'chest_freezer': ['Holds 27 stacks of anything. Two side by side join into one with 54, like chests.'],
     'display_case': ['Four places for a stack of food each. Point at a place to fill or empty it.', 'Cases of the same wood side by side join into one.'],
@@ -89,13 +112,14 @@ ABOUT = {
     'wooden_plate': ['Use food on a plate to serve it.'],
     'tray': ['Holds a food. Trays of the same wood side by side join into one long tray.'],
     'knife': ['Cuts food on a cutting board, and slices off cakes, pies, loaves and pizza.'],
-    'grid_window': ['Windows of the same design join in every direction. Only the outside gets a frame.',
-                    'Use white dye on a window for a white frame, and black dye for a dark one.'],
+    'grid_window': ['Windows with the same design and trim join in every direction. Only the outside gets a frame.', CHANGE_TRIM],
+    'grid_glass': ['Blocks with the same design and trim join in every direction. Only the outer edges get bars.',
+                   'They don\'t join with windows. They drop without Silk Touch and color beacon beams.', CHANGE_TRIM],
     'netherite_chest': ['No explosion breaks it, and its item doesn\'t burn.'],
     'grilled_cactus': ['A furnace turns cactus into green dye, so use a smoker, a stove or a campfire.'],
     'rice': ['Has to be cooked before you can eat it.'],
 }
-ABOUT |= {f'{design}_window': ABOUT['grid_window'] for design in ('lattice', 'gothic', 'scalloped', 'star', 'rose')}
+ABOUT |= {f'{design}_{shape}': ABOUT[f'grid_{shape}'] for design in ('lattice', 'gothic', 'scalloped', 'star', 'rose') for shape in ('window', 'glass')}
 
 # The tab "How to": a title and the entry that it is about.
 HOW_TO = [
@@ -108,6 +132,6 @@ HOW_TO = [
     ('Choose food for its buff', 'buffs'),
     ('Serve food and share cakes', 'plate'),
     ('Build furniture', 'furniture_workbench'),
-    ('Cut windows', 'glass_cutter'),
+    ('Cut windows and glass', 'glass_cutter'),
     ('Upgrade storage', 'iron_storage_upgrade'),
 ]

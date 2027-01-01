@@ -187,7 +187,7 @@ function showTab(id) {
 /** Everything in the order of the tabs, with its name and its ingredients' names to search in. */
 const searchable = tabs.flatMap(tab => tab.sections).flatMap(part => part.entries).map(entry => {
 	const kinds = entries[entry]?.items ?? [entry];
-	const ingredients = (recipesFor[firstItem(entry)] ?? []).flatMap(recipe => recipe.in)
+	const ingredients = kinds.flatMap(kind => recipesFor[kind] ?? []).flatMap(recipe => recipe.in)
 		.flatMap(part => [part, ...part.or ?? []]).filter(part => part.items.length < 5).flatMap(part => part.items);
 	return {kinds, called: [title(entry), ...kinds.map(name)].map(simple), with: [...new Set(ingredients)].map(name).map(simple)};
 });

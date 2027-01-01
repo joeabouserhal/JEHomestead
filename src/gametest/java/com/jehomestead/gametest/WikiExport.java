@@ -9,6 +9,7 @@ import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,8 +26,10 @@ import com.jehomestead.block.Countertop;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.PlacedFoodBlock;
 import com.jehomestead.block.PlateBlock;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
@@ -68,6 +71,7 @@ import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.core.BlockBox;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -166,13 +170,19 @@ public class WikiExport implements FabricClientGameTest {
 		return key(new ItemStack(item));
 	}
 
-	/** The item's id without the mod's own name, and with the top of a counter. Remembers the item. */
+	/** The item's id without the mod's own name, and with the top of a counter or the trim of a lamp or window. Remembers the item. */
 	private String key(ItemStack stack) {
 		Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		Countertop top = Countertop.of(stack);
-		String key = (id.getNamespace().equals(JEHomestead.id("").getNamespace()) ? id.getPath() : id.toString()) + (top == Countertop.WOOD ? "" : "/" + top.getSerializedName());
+		Trim trim = trim(stack);
+		String key = (id.getNamespace().equals(JEHomestead.id("").getNamespace()) ? id.getPath() : id.toString())
+				+ (top == Countertop.WOOD ? "" : "/" + top.getSerializedName()) + (trim == Trim.BLACK ? "" : "/" + trim.id());
 		items.putIfAbsent(key, stack.copyWithCount(1));
 		return key;
+	}
+
+	private static Trim trim(ItemStack stack) {
+		return Trim.of(stack, stack.is(ModBlocks.PENDANT_LAMP_ITEM) ? PendantLampBlock.TRIM : Trim.PROPERTY);
 	}
 
 	private Map<String, Object> facts() {
@@ -223,7 +233,7 @@ public class WikiExport implements FabricClientGameTest {
 			for (int wood = 0; wood < (piece.wooden() ? piece.makes().size() : 1); wood++) {
 				for (int style = 0; style < piece.styles(); style++) {
 					Furniture.Make make = piece.in(wood, style);
-					makes.add(Map.of("item", key(make.result()), "count", make.count(), "top", make.top().getSerializedName(),
+					makes.add(Map.of("item", key(make.result()), "count", make.count(), "top", make.top().getSerializedName(), "trim", make.trim().title().getString(),
 							"costs", make.costs().stream().map(cost -> slot(cost.stacks())).toList()));
 				}
 			}
@@ -238,9 +248,23 @@ public class WikiExport implements FabricClientGameTest {
 	private List<Object> windows() {
 		List<Object> out = new ArrayList<>();
 
-		for (WindowDesign design : WindowDesign.values()) {
-			out.add(Map.of("design", design.getSerializedName(), "windows", Windows.of(Windows.Shape.PANE, design).stream()
-					.map(window -> Map.of("glass", window.glass(), "item", key(window.block()), "pane", key(window.plain()))).toList()));
+		for (Windows.Shape shape : Windows.Shape.values()) {
+			for (WindowDesign design : WindowDesign.values()) {
+				out.add(Map.of("shape", shape.getSerializedName(), "windows", Windows.of(shape, design).stream()
+						.map(window -> Map.of("glass", window.glass(), "plain", key(window.plain()), "trims", Arrays.stream(Trim.values()).map(trim -> trimmed(window, trim)).toList())).toList()));
+			}
+		}
+
+		return out;
+	}
+
+	private Map<String, String> trimmed(Windows.Window window, Trim trim) {
+		Map<String, String> out = new LinkedHashMap<>();
+		out.put("title", trim.title().getString());
+		out.put("item", key(window.with(trim)));
+
+		if (trim.nugget() != null) {
+			out.put("nugget", key(trim.nugget()));
 		}
 
 		return out;
@@ -400,7 +424,13 @@ public class WikiExport implements FabricClientGameTest {
 		}
 
 		ModPlants.FRUITS.forEach(fruit -> out.put(key(fruit.sapling()), model(minecraft, fruit.sapling().defaultBlockState(), 0)));
-		Windows.ALL.forEach(window -> out.put(key(window.block()), wall(minecraft, window.block())));
+
+		for (Windows.Window window : Windows.ALL) {
+			for (Trim trim : Trim.values()) {
+				out.put(key(window.with(trim)), glass(minecraft, window, trim));
+			}
+		}
+
 		return out;
 	}
 
@@ -456,27 +486,27 @@ public class WikiExport implements FabricClientGameTest {
 		return out;
 	}
 
-	/** Two by two windows that join. */
-	private List<Object[]> wall(Minecraft minecraft, Block window) {
-		BlockState state = window.defaultBlockState().setValue(CrossCollisionBlock.EAST, true).setValue(CrossCollisionBlock.WEST, true);
+	/** Two by two windows that join, or eight glass blocks. */
+	private List<Object[]> glass(Minecraft minecraft, Windows.Window window, Trim trim) {
+		boolean pane = window.shape() == Windows.Shape.PANE;
+		BlockState trimmed = window.block().defaultBlockState().setValue(Trim.PROPERTY, trim);
+		BlockState state = pane ? trimmed.setValue(CrossCollisionBlock.EAST, true).setValue(CrossCollisionBlock.WEST, true) : trimmed;
+		BlockBox inside = BlockBox.of(BlockPos.ZERO, new BlockPos(1, 1, pane ? 0 : 1));
 		BlockStateModel model = minecraft.getModelManager().getBlockStateModelSet().get(state);
 		BlockAndTintGetter level = (BlockAndTintGetter) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] {BlockAndTintGetter.class}, (proxy, method, arguments) -> {
 			if (method.getName().equals("getBlockState")) {
-				BlockPos pos = (BlockPos) arguments[0];
-				return pos.getZ() == 0 && pos.getX() >= 0 && pos.getX() < 2 && pos.getY() >= 0 && pos.getY() < 2 ? state : AIR;
+				return inside.contains((BlockPos) arguments[0]) ? state : AIR;
 			}
 
 			return method.invoke(BlockAndTintGetter.EMPTY, arguments);
 		});
 		List<Object[]> out = new ArrayList<>();
 
-		for (int x = 0; x < 2; x++) {
-			for (int y = 0; y < 2; y++) {
-				Vector3f offset = new Vector3f(x, y, 0);
-				MutableMesh mesh = Renderer.get().mutableMesh();
-				model.emitQuads(mesh.emitter(), level, new BlockPos(x, y, 0), state, RandomSource.create(0), side -> false);
-				mesh.immutableCopy().forEach(quad -> out.add(quad(model, quad, offset)));
-			}
+		for (BlockPos pos : inside) {
+			Vector3f offset = new Vector3f(pos.getX(), pos.getY(), pos.getZ());
+			MutableMesh mesh = Renderer.get().mutableMesh();
+			model.emitQuads(mesh.emitter(), level, pos.immutable(), state, RandomSource.create(0), side -> false);
+			mesh.immutableCopy().forEach(quad -> out.add(quad(model, quad, offset)));
 		}
 
 		return out;
@@ -634,23 +664,27 @@ public class WikiExport implements FabricClientGameTest {
 		return out;
 	}
 
-	/** What the pickers lead to is on a sheet of its own, which the site's list doesn't need. */
-	private boolean isVariant(ItemStack stack) {
-		return Countertop.of(stack) != Countertop.WOOD
-				|| Furniture.PIECES.stream().anyMatch(piece -> piece.makes().stream().skip(1).anyMatch(make -> stack.is(make.item().asItem())))
-				|| Windows.ALL.stream().anyMatch(window -> window.color() != null && stack.is(window.block().asItem()));
+	/** What the pickers lead to is on sheets of its own, which the site's list doesn't need. */
+	private static String sheet(ItemStack stack) {
+		for (Windows.Window window : Windows.ALL) {
+			if (stack.is(window.block().asItem())) {
+				return window.color() == null && trim(stack) == Trim.BLACK ? "icons" : "windows";
+			}
+		}
+
+		return Countertop.of(stack) != Countertop.WOOD || trim(stack) != Trim.BLACK || Furniture.PIECES.stream().map(Furniture.Piece::makes)
+				.anyMatch(makes -> !stack.is(makes.getFirst().item().asItem()) && makes.stream().anyMatch(make -> stack.is(make.item().asItem()))) ? "variants" : "icons";
 	}
 
 	private Map<String, Object> icons(ClientGameTestContext context, Path folder) throws IOException {
 		Map<String, Object> out = new LinkedHashMap<>();
-		Map<Boolean, List<Map.Entry<String, ItemStack>>> sheets = items.entrySet().stream().collect(Collectors.partitioningBy(entry -> isVariant(entry.getValue())));
+		Map<String, List<Map.Entry<String, ItemStack>>> sheets = items.entrySet().stream().collect(Collectors.groupingBy(entry -> sheet(entry.getValue())));
 		// Larger than players can choose in a window of this size.
 		context.runOnClient(minecraft -> minecraft.getWindow().setGuiScale(ICON_SCALE));
 
-		for (boolean variants : new boolean[] {false, true}) {
-			String name = variants ? "variants" : "icons";
-			writeIcons(context, folder, name + ".png", sheets.get(variants).stream().map(Map.Entry::getValue).toList());
-			out.put(name, sheets.get(variants).stream().map(Map.Entry::getKey).toList());
+		for (String name : List.of("icons", "variants", "windows")) {
+			writeIcons(context, folder, name + ".png", sheets.get(name).stream().map(Map.Entry::getValue).toList());
+			out.put(name, sheets.get(name).stream().map(Map.Entry::getKey).toList());
 		}
 
 		context.setScreen(() -> null);

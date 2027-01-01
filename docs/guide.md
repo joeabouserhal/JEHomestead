@@ -36,12 +36,14 @@ A small tab with thirteen goals leads through the mod. The first one is finding 
 
 ## Furniture
 
-All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and chairs, the kitchen, the bakery, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and seats, the kitchen, walls and ceiling, the bakery, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates, curtains and lamps the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
 
-Tables, chairs, counters, sinks, wall cabinets, display cases, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
+Tables, chairs, bar stools, counters, sinks, pantries, wall cabinets, drinks racks, display cases, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
 
 - **Table:** three planks. Tables of the same wood join in every direction, with legs only at the outer corners.
+- **Tablecloth:** use a carpet on a table. It covers one block, so a stripe down the middle works too. On joined tables the cloth hangs down only at the outside. Plates and trays stand on it, and shears take it off.
 - **Chair:** two planks. Use one to sit down, and sneak to stand up. Next to a table, a chair turns to it. Chairs side by side join into a bench: sneak while placing to keep them apart. Use wool on a chair for a cushion in its color, and shears to take it off.
+- **Bar Stool:** a plank and two sticks. A high seat without a back. It turns to a counter or table next to it, and takes a cushion like a chair.
 - **Plates:** white, white with a rim in 15 colors, glazed in 15 colors, round or square stoneware (terracotta and deepslate), and wood. Three bricks and a dye (or bone meal for white), one block of the stone or one plank make two.
 - **Tray:** one plank. Trays of the same wood side by side join into one long tray, with feet only at its ends: sneak while placing to keep them apart. Each one holds a food.
 - **Counter:** four planks and two stripped logs make four. Where a row goes around a corner, they join by themselves, like stairs.
@@ -50,8 +52,14 @@ Tables, chairs, counters, sinks, wall cabinets, display cases, wooden plates and
 - **Counter with Doors:** four planks, a chest and a trapdoor of the same wood. Holds 27 stacks.
 - **Sink:** four planks and three iron ingots. It fits into a row of counters. Use a bucket or a glass bottle on it to fill it, as often as you like. A water bucket is emptied into it.
 - **Wall Cabinet:** three planks, a chest and a trapdoor of the same wood. Hangs on the side of a block and holds 27 stacks. Rows join around the corners of a room and around pillars.
+- **Range Hood:** four iron ingots and a torch. It hangs in a row with the wall cabinets. Use it to turn its light on or off. With one up to three blocks above a stove or baker's oven, no smoke rises into the room.
+- **Drinks Rack:** three planks. Hangs on a wall and shows six drinks, jams or honey bottles on two shelves. Point at a place to fill or empty it.
+- **Utensil Rail:** two iron ingots. Hangs on a wall with four hooks, each for any one item. Point at a hook to hang or take something.
+- **Curtain:** one wool and a stick make two. Hangs flat against a wall, in front of a window. Curtains of the same color join sideways and down. Using one opens or closes all of it: open curtains gather at the two ends, and you can reach and walk through what is between them.
+- **Pendant Lamp:** an ingot and a torch: iron with black or white dye, gold, or copper, which also makes the oxidized one. Hangs from a ceiling or a chain, as bright as a lantern. Use it to turn it off or on.
 - **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
+- **Pantry:** six planks, two chests and two trapdoors of the same wood. As high and deep as the fridge, and also holds 54 stacks.
 - **Baker's Oven:** four brick blocks, two iron ingots and a furnace. It fits into a row of counters. See [Baking](#baking).
 - **Cooking Station:** a stove, a cutting board, two diamonds, four copper blocks and a netherite ingot, made in a crafting table. It fits into a row of counters. See [Cooking station](#cooking-station).
 - **Display Case:** three planks and two glass. As high as a counter, with four places on two shelves, each for a stack of food. Point at a place and use food to put it in, or an empty hand to take it out. Cases of the same wood side by side join into one.
@@ -59,13 +67,13 @@ Tables, chairs, counters, sinks, wall cabinets, display cases, wooden plates and
 - **Bread Basket:** four sticks and two wheat. Holds six small foods or loaves of any kind. An empty hand takes out the last one, or all of them when sneaking.
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
-Hoppers and comparators work with everything that has storage, and with both halves of the fridge. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
+Hoppers and comparators work with everything that has storage, and with both halves of the fridge and the pantry. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
 
 ## Storage
 
 Chests come in four more tiers. They have the wood of vanilla's chest with metal edges, join into double chests, and do everything that vanilla's do.
 
-| | Slots | Double chest | Fridge of this tier |
+| | Slots | Double chest | Fridge or pantry of this tier |
 |---|---|---|---|
 | **Iron Chest** | 72 | 144 | 108 |
 | **Golden Chest** | 108 | 216 | 144 |
@@ -75,19 +83,26 @@ Chests come in four more tiers. They have the wood of vanilla's chest with metal
 No explosion breaks a netherite chest, and its item doesn't burn.
 
 - **Storage upgrades:** four iron ingots, gold ingots or diamonds in the corners and four planks between them. The netherite one has a netherite ingot in the middle, obsidian in the corners and four planks. A chest and the next upgrade also make the next chest in the crafting grid.
-- **Upgrading:** sneak and use an upgrade on a chest, fridge, chest freezer, wall cabinet or counter with drawers or doors that is already placed. What is inside stays there, and so do its name and direction. The tiers go in order. Furniture holds as much as a chest of the same tier, and a fridge a bit more. A double chest needs two upgrades. Joined freezers are upgraded one at a time.
+- **Upgrading:** sneak and use an upgrade on a chest, fridge, pantry, chest freezer, wall cabinet or counter with drawers or doors that is already placed. What is inside stays there, and so do its name and direction. The tiers go in order. Furniture holds as much as a chest of the same tier, and a fridge or a pantry a bit more. A double chest needs two upgrades. Joined freezers are upgraded one at a time.
 - **Upgraded furniture** looks the same from outside, and has handles and edges of metal in its screen. When it is broken, it drops what is inside but keeps its upgrade.
 - **Sorting:** the small button at the top right of these screens fills up stacks and puts similar items together. Double chests and joined freezers are sorted as one. Your inventory stays as it is.
 
 What doesn't fit in the window scrolls with the mouse wheel or the bar at the side.
 
-## Windows
+## Windows and glass
 
-Six designs to put in place of glass panes: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. They drop when broken, even without Silk Touch.
+Six designs to put in place of glass panes and glass blocks: Grid, Lattice, Gothic, Scalloped, Star and Rose, each in clear glass and in vanilla's 16 colors. They drop when broken, even without Silk Touch.
 
-- **Glass Cutter:** an iron ingot and glass over four planks. Put any glass pane in it and choose a design, with a picture of the finished window next to it. The design stays chosen while it is open, so other colors can follow, and shift-clicking cuts the whole stack.
-- **Joining:** windows of the same design become one, in every direction and around corners. The pattern goes on, and only the outside gets a frame. The color of the glass doesn't matter, so colors can be mixed. Gothic windows have their arches at the top.
-- **Frames** are dark. Use white dye on a window to turn its whole frame white, or black dye to turn it back.
+- **Glass Cutter:** an iron ingot and glass over four planks. Put any glass panes or blocks in it and choose a design and a trim, with a picture of the result next to them. They stay chosen while it is open, so other colors can follow, and shift-clicking cuts as many as you can. Glass that was cut before can go in again.
+- **Joining:** windows with the same design and trim become one, in every direction and around corners. The pattern goes on, and only the outside gets a frame. The color of the glass doesn't matter, so colors can be mixed. Gothic windows have their arches at the top. Glass blocks join in the same way, but not with windows.
+- **Trims** are the frame and the bars between the pieces of glass. Copper never changes by itself.
+
+| Trim | In the cutter | On a placed window or glass |
+|---|---|---|
+| **Black, white** | free | black or white dye |
+| **Gold** | a gold nugget each | a gold nugget for the whole window |
+| **Copper** | a copper nugget each | a copper nugget for the whole window |
+| **Oxidized copper** | a copper nugget each | only from the cutter |
 
 ## Cutting board
 

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/kitchen.jpg" alt="A kitchen with a stove, sink, oven and fridge, and a table with a hamburger, falafel, hummus and a chicken shawarma" width="100%">
+  <img src="docs/kitchen.jpg" alt="A kitchen with a stove, sink, oven, pantry and fridge, a rail with utensils, a rack with drinks, curtains, a copper lamp, and a table with a hamburger, falafel, hummus and a chicken shawarma" width="100%">
 </p>
 
 Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick lemons from a tree, bake a cake, cut it into slices and serve it on a plate. Everything is drawn to look at home next to vanilla's own blocks and items.
@@ -51,10 +51,11 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
 
 ### Furnish your home
 
-- **Kitchens and dining rooms** in all 13 vanilla woods: counters, sinks, cabinets, tables and chairs that join up by themselves.
-- **Places for your food:** plates, trays, cake stands, bread baskets and glass display cases.
-- **Storage:** a fridge, a chest freezer, and iron, golden, diamond and netherite chests. Upgrades work on what you have already placed.
-- **Windows:** six patterns in every glass color.
+- **Kitchens and dining rooms** in all 13 vanilla woods: counters, sinks, cabinets, tables and chairs that join up by themselves, and stools for the counter.
+- **Walls and light:** a range hood that keeps the smoke out, racks for drinks and utensils, curtains that open with one click, and pendant lamps.
+- **Places for your food:** tablecloths, plates, trays, cake stands, bread baskets and glass display cases.
+- **Storage:** a fridge, a chest freezer, a pantry, and iron, golden, diamond and netherite chests. Upgrades work on what you have already placed.
+- **Windows:** six patterns in every glass color, as panes and as blocks, with a black, white, gold or copper trim.
 
 ### Grow your own
 
