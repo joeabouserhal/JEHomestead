@@ -252,8 +252,8 @@ export class Viewer {
 			}
 		});
 		['pointerup', 'pointercancel'].forEach(name => canvas.addEventListener(name, event => fingers.delete(event.pointerId)));
-		// Two fingers zoom the model, not the website.
-		canvas.addEventListener('touchmove', event => event.touches.length > 1 && event.preventDefault(), {passive: false});
+		// Fingers turn and zoom the model, and don't scroll the page. Older browsers don't know "touch-action" in style.css.
+		canvas.addEventListener('touchmove', event => event.preventDefault(), {passive: false});
 		canvas.addEventListener('wheel', event => {
 			event.preventDefault();
 			this.turn(0, 0, Math.exp(-event.deltaY * 0.0015));

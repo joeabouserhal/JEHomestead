@@ -192,7 +192,9 @@ a {
 	display: flex;
 	gap: 8px;
 	overflow-x: auto;
-	padding: 8px 20px 0;
+	/* The lower border lies on that of the board, until the tabs stay at the top of the window. */
+	margin-bottom: -4px;
+	padding: 8px 20px 4px;
 	scrollbar-width: none;
 }
 
@@ -200,7 +202,7 @@ a {
 	flex: none;
 	padding: 8px 14px 10px;
 	background: var(--patina);
-	box-shadow: inset 4px 4px 0 var(--patina-light), inset -4px 0 0 var(--patina-dark), 0 0 0 4px var(--soot);
+	box-shadow: inset 4px 4px 0 var(--patina-light), inset -4px -4px 0 var(--patina-dark), 0 0 0 4px var(--soot);
 	color: #0e231d;
 	font: 400 1.3rem/1.2 var(--pixel);
 	text-decoration: none;
@@ -212,7 +214,7 @@ a {
 
 .tab[aria-current] {
 	background: var(--copper);
-	box-shadow: inset 4px 4px 0 var(--copper-light), inset -4px 0 0 var(--copper-dark), 0 0 0 4px var(--soot);
+	box-shadow: inset 4px 4px 0 var(--copper-light), inset -4px -4px 0 var(--copper-dark), 0 0 0 4px var(--soot);
 	color: #24100a;
 }
 
@@ -483,7 +485,7 @@ figure {
 	background: #b9a47a;
 	box-shadow: inset 4px 4px 0 #7d6a47, inset -4px -4px 0 #f6e9c8;
 	cursor: grab;
-	touch-action: pan-y;
+	touch-action: none;
 }
 
 .model:active {
