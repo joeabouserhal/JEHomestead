@@ -346,6 +346,43 @@ button.slot {
 	margin-top: 18px;
 }
 
+/* Changelog */
+
+.changelog {
+	display: grid;
+	gap: 20px;
+	align-content: start;
+}
+
+.changelog h2 {
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 14px;
+}
+
+.changelog time {
+	color: var(--ink-soft);
+	font-size: 1.3rem;
+}
+
+.changelog ul {
+	max-width: 75ch;
+	padding-left: 1.2em;
+	list-style: square;
+}
+
+.changelog .row {
+	margin-top: 16px;
+}
+
+.changelog .small {
+	margin-top: 14px;
+}
+
+.changelog .small a {
+	color: var(--link);
+}
+
 /* The page of one item: paper in a leather cover */
 
 .page {

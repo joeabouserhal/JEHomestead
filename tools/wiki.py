@@ -2,10 +2,12 @@
 
 Run it after changing items, recipes, models or textures: python tools/wiki.py
 It starts the game for about half a minute, without touching any world. With --pack, it only repacks what the last run wrote.
+A new version of the mod needs an entry in wiki/changelog.json.
 The website itself is in wiki/, its texts are in tools/wiki_texts.py, and its wood and paper are drawn by tools/wiki_art.py.
 """
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -284,6 +286,16 @@ def check(raw, data, shapes):
 
     if fires + others != len(raw['recipes']):
         problems.append(f'{fires + others} of {len(raw["recipes"])} recipes')
+
+    # The changelog is written by hand.
+    changelog = json.loads((ROOT / 'wiki' / 'changelog.json').read_text(encoding='utf-8'))
+    version = re.search(r'^version=(.+)$', (ROOT / 'gradle.properties').read_text(encoding='utf-8'), re.M)[1].strip()
+
+    if changelog[0]['version'] != version:
+        problems.append(f'wiki/changelog.json says nothing about version {version}')
+
+    for item in [item for release in changelog for item in release.get('items', [])]:
+        needs(item, 'changelog')
 
     if problems:
         sys.exit('\n'.join(problems))

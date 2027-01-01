@@ -1,0 +1,26 @@
+[
+	{
+		"version": "1.0.1",
+		"date": "2027-01-01",
+		"changes": [
+			"Hummus, moutabal and tabbouleh use the same bowl as the soups, and the food in every salad and rice bowl curves the same way on both sides.",
+			"Cleaner pictures for the Lebanese breads, wraps and sweets, and straight baguettes and bacon.",
+			"Better 3D models: round falafel and awamat, rolled wraps with the filling in the open end, half-moon sambousek, rounder kafta, and hummus and moutabal with a pool of oil.",
+			"Nothing changes in your worlds, and all recipes stay the same."
+		],
+		"items": ["hummus", "moutabal", "tabbouleh", "garden_salad", "fresh_salad", "chicken_salad", "fruit_salad", "caesar_salad", "chicken_caesar_salad", "fried_rice", "orange_chicken", "pita_bread", "manoushe_jebneh", "lahm_bi_ajin", "sambousek", "falafel_wrap", "chicken_shawarma", "beef_shawarma", "raw_falafel", "falafel", "kafta_skewer", "maamoul", "awamat", "baguette", "raw_bacon", "bacon"]
+	},
+	{
+		"version": "1.0.0",
+		"date": "2027-01-01",
+		"changes": [
+			"The first release.",
+			"178 foods, drinks and ingredients, from sandwiches, sushi and cakes to Lebanese dishes. Foods can be served on plates as 3D models.",
+			"Crops and fruit trees that grow wild: ten vegetables, and fruit on vanilla's trees.",
+			"Kitchen blocks: stove, baker's oven, cooking station, blender, cutting board, sink, fridge and freezer.",
+			"Furniture in every wood: counters, cabinets, tables, chairs, display cases and trays. Also glass panes with designs.",
+			"Chests in four more tiers, with upgrades for the other storage.",
+			"A guidebook with every recipe and where each plant grows."
+		]
+	}
+]

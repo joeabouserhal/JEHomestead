@@ -19,7 +19,7 @@ const MILLIS_PER_ITEM = 1200;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = id => document.getElementById(id);
 
-const wiki = await fetch('data/items.json').then(answer => answer.json());
+const [wiki, changelog] = await Promise.all(['data/items.json', 'changelog.json'].map(file => fetch(file).then(answer => answer.json())));
 const {items, entries, tabs, recipes, plants, about, howTo} = wiki;
 /** Which entry an item belongs to: itself, or the piece of furniture that it is one kind of. */
 const entryOf = {};
@@ -154,11 +154,24 @@ function howToPages() {
 		entry === 'install' ? el('a', {class: 'plate-button', href: 'https://github.com/joeabouserhal/JEHomestead/releases/latest'}, 'Download the mod') : null));
 }
 
+const dateFormat = new Intl.DateTimeFormat('en', {dateStyle: 'long', timeZone: 'UTC'});
+
+function changelogPages() {
+	return changelog.map(({version, date, changes, items: changed}) => el('article', {class: 'recipe-card'},
+		el('h2', {}, 'Version ' + version, el('time', {datetime: date}, dateFormat.format(new Date(date)))),
+		el('ul', {}, ...changes.map(line => el('li', {}, line))),
+		changed ? el('div', {class: 'row'}, ...changed.map(item => slot([item]))) : null,
+		el('p', {class: 'small'}, el('a', {href: 'https://github.com/joeabouserhal/JEHomestead/releases/tag/v' + version}, `Get ${version} on GitHub`))));
+}
+
+/** The tabs with text instead of items. */
+const textPages = {'how-to': howToPages, changelog: changelogPages};
+
 function tabContent(tab) {
 	return tab.sections.map(part => section(part.title, tiles(part.entries.map(firstItem))));
 }
 
-const allTabs = [{id: '', title: 'All'}, ...tabs, {id: 'how-to', title: 'How to'}];
+const allTabs = [{id: '', title: 'All'}, ...tabs, {id: 'how-to', title: 'How to'}, {id: 'changelog', title: 'Changelog'}];
 let openTab = '';
 
 function showTab(id) {
@@ -167,8 +180,8 @@ function showTab(id) {
 	$('tabs').replaceChildren(...allTabs.map(tab => el('a', {class: 'tab', href: '#/' + tab.id, 'aria-current': tab.id === openTab ? 'page' : undefined}, tab.title)));
 	$('tabs').querySelector('[aria-current]').scrollIntoView({block: 'nearest', inline: 'center'});
 	const tab = tabs.find(entry => entry.id === openTab);
-	$('board').className = openTab === 'how-to' ? 'board how-to' : 'board';
-	$('board').replaceChildren(...openTab === 'how-to' ? howToPages() : tab ? tabContent(tab) : tabs.flatMap(tabContent));
+	$('board').className = textPages[openTab] ? 'board ' + openTab : 'board';
+	$('board').replaceChildren(...textPages[openTab] ? textPages[openTab]() : tab ? tabContent(tab) : tabs.flatMap(tabContent));
 }
 
 /** Everything in the order of the tabs, with its name and its ingredients' names to search in. */
