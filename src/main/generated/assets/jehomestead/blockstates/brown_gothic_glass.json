@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "jehomestead:window",
+      "design": "gothic",
+      "glass": "brown",
+      "shape": "block"
+    }
+  }
+}

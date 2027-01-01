@@ -4,8 +4,10 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import com.jehomestead.JEHomestead;
-import com.jehomestead.block.WindowBlock;
+import com.jehomestead.block.PatternedGlass;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -36,7 +38,7 @@ import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Draws a window by looking at the blocks around it: the glass goes on into windows of the same design,
+ * Draws a window by looking at the blocks around it: the glass goes on into windows of the same design and trim,
  * and a frame runs around the outside. Block states for all of that would be too many.
  * Lengths are in pixels. The middle of the block is at 8.
  */
@@ -53,16 +55,16 @@ public final class WindowModel implements BlockStateModel {
 	private final Material.Baked frame;
 
 	/** @param glass the name of its color, or "clear" */
-	public record Unbaked(WindowDesign design, String glass) implements CustomUnbakedBlockStateModel {
+	public record Unbaked(Windows.Shape shape, WindowDesign design, String glass) implements CustomUnbakedBlockStateModel {
 		public static final Identifier ID = JEHomestead.id("window");
 		public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Windows.Shape.CODEC.fieldOf("shape").forGetter(Unbaked::shape),
 				WindowDesign.CODEC.fieldOf("design").forGetter(Unbaked::design),
 				Codec.STRING.fieldOf("glass").forGetter(Unbaked::glass)).apply(instance, Unbaked::new));
 
-		/** The textures are made from tools/window_art.py's palettes, one for each kind of glass and frame. */
-		public static Material pattern(WindowDesign design, boolean top, String glass, boolean whiteFrame) {
-			return new Material(JEHomestead.id("window/" + design.getSerializedName() + (top && design.hasTop() ? "_top" : "")
-					+ "_" + glass + (whiteFrame ? "_white_frame" : "")), true);
+		/** The textures are made from tools/window_art.py's palettes, one for each kind of glass and trim. */
+		public static Material pattern(WindowDesign design, boolean top, String glass, Trim trim) {
+			return new Material(JEHomestead.id("window/" + design.getSerializedName() + (top && design.hasTop() ? "_top" : "") + "_" + glass + "_" + trim.id()), true);
 		}
 
 		@Override
@@ -84,12 +86,12 @@ public final class WindowModel implements BlockStateModel {
 			return new Root(this);
 		}
 
-		private WindowModel bake(BlockState state, ModelBaker baker) {
-			boolean white = state.getValue(WindowBlock.WHITE_FRAME);
-			return new WindowModel(state,
-					baker.materials().get(pattern(design, false, glass, white), ID::toString),
-					baker.materials().get(pattern(design, true, glass, white), ID::toString),
-					baker.materials().get(new Material(JEHomestead.id("block/window_frame" + (white ? "_white" : ""))), ID::toString));
+		private BlockStateModel bake(BlockState state, ModelBaker baker) {
+			Trim trim = state.getValue(Trim.PROPERTY);
+			Material.Baked side = baker.materials().get(pattern(design, false, glass, trim), ID::toString);
+			Material.Baked top = baker.materials().get(pattern(design, true, glass, trim), ID::toString);
+			Material.Baked frame = baker.materials().get(new Material(JEHomestead.id("block/window_frame_" + trim.id())), ID::toString);
+			return shape == Windows.Shape.PANE ? new WindowModel(state, side, top, frame) : new GlassBlockModel(side, top, frame);
 		}
 	}
 
@@ -134,7 +136,7 @@ public final class WindowModel implements BlockStateModel {
 			@Override
 			public boolean joined(Direction side) {
 				BlockState neighbor = level.getBlockState(pos.relative(side));
-				return WindowBlock.joins(state, neighbor) && (side.getAxis().isVertical() || arm(neighbor, side.getOpposite()));
+				return PatternedGlass.joins(state, neighbor) && (side.getAxis().isVertical() || arm(neighbor, side.getOpposite()));
 			}
 
 			@Override
@@ -217,7 +219,7 @@ public final class WindowModel implements BlockStateModel {
 			}
 
 			for (Direction face : List.of(arm.getClockWise(), arm.getCounterClockWise())) {
-				face(emitter, neighbors, above ? glass : top, face, corners(arm, post, end, low, high, HALF_GLASS_DEPTH), MutableQuadView.BAKE_ROTATE_NONE);
+				face(emitter, neighbors.same(face), above ? glass : top, face, corners(arm, post, end, low, high, HALF_GLASS_DEPTH), MutableQuadView.BAKE_ROTATE_NONE, TriState.FALSE);
 			}
 		}
 	}
@@ -242,7 +244,8 @@ public final class WindowModel implements BlockStateModel {
 				emitter.shadeDirectionOverride(arm.getClockWise()).multiplyColor(INSIDE);
 			}
 
-			face(emitter, neighbors, frame, face, corners, face.getAxis().isVertical() ? flat : rotation);
+			// The shadows that the game draws in corners would make the front of a frame darker than its inside.
+			face(emitter, neighbors.same(face), frame, face, corners, face.getAxis().isVertical() ? flat : rotation, TriState.FALSE);
 		}
 	}
 
@@ -257,7 +260,11 @@ public final class WindowModel implements BlockStateModel {
 				: new float[] {8 - halfDepth, low, start, 8 + halfDepth, high, end};
 	}
 
-	private static void face(QuadEmitter emitter, Neighbors neighbors, Material.Baked material, Direction face, float[] corners, int rotation) {
+	/**
+	 * @param always  whether to draw it even if the block in front of it would hide it
+	 * @param corners the lowest x, y and z of the box that it is a side of, then the highest
+	 */
+	static void face(QuadEmitter emitter, boolean always, Material.Baked material, Direction face, float[] corners, int rotation, TriState shadows) {
 		float[] c = new float[6];
 
 		for (int i = 0; i < 6; i++) {
@@ -273,11 +280,10 @@ public final class WindowModel implements BlockStateModel {
 			case EAST -> emitter.square(face, 1 - c[5], c[1], 1 - c[2], c[4], 1 - c[3]);
 		}
 
-		if (neighbors.same(face)) {
+		if (always) {
 			emitter.cullFace(null);
 		}
 
-		// The shadows that the game draws in corners would make the front of a frame darker than its inside.
-		emitter.materialBake(material, MutableQuadView.BAKE_LOCK_UV | rotation).shadeMode(ShadeMode.VANILLA).ambientOcclusion(TriState.FALSE).emit();
+		emitter.materialBake(material, MutableQuadView.BAKE_LOCK_UV | rotation).shadeMode(ShadeMode.VANILLA).ambientOcclusion(shadows).emit();
 	}
 }

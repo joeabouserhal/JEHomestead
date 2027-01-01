@@ -8,6 +8,7 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -27,6 +28,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD)).add(key(ModBlocks.GLASS_CUTTER)).add(key(ModBlocks.FURNITURE_WORKBENCH)).add(key(ModBlocks.BREAD_BASKET));
+		// Like vanilla's glass, no water drips through it.
+		Windows.ALL.stream().filter(window -> window.shape() == Windows.Shape.BLOCK).forEach(window -> builder(BlockTags.IMPERMEABLE).add(key(window.block())));
 		Counters.displayCases().forEach(display -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(display)));
 		Dining.blocks().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Tableware.wooden().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));

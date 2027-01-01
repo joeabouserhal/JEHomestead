@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/lime_rose_window"
+    "type": "jehomestead:window",
+    "design": "rose",
+    "glass": "lime",
+    "shape": "pane"
   }
 }

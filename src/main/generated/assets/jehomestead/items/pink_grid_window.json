@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/pink_grid_window"
+    "type": "jehomestead:window",
+    "design": "grid",
+    "glass": "pink",
+    "shape": "pane"
   }
 }

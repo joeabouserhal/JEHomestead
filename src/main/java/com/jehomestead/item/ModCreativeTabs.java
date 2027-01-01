@@ -1,5 +1,7 @@
 package com.jehomestead.item;
 
+import java.util.Arrays;
+
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
@@ -8,6 +10,8 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.TrayBlock;
+import com.jehomestead.block.Trim;
+import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
 
@@ -30,7 +34,7 @@ public final class ModCreativeTabs {
 	public static final String FURNITURE_TITLE_KEY = "itemGroup.jehomestead.furniture";
 	public static final ResourceKey<CreativeModeTab> FURNITURE =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("furniture"));
-	/** The glass cutter, and windows in every design and color. */
+	/** The glass cutter, and windows and glass blocks in every design and color. */
 	public static final String WINDOWS_TITLE_KEY = "itemGroup.jehomestead.windows";
 	public static final ResourceKey<CreativeModeTab> WINDOWS =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, JEHomestead.id("windows"));
@@ -82,7 +86,19 @@ public final class ModCreativeTabs {
 				.icon(() -> new ItemStack(Windows.ALL.getFirst().block()))
 				.displayItems((parameters, output) -> {
 					output.accept(ModBlocks.GLASS_CUTTER_ITEM);
-					Windows.ALL.forEach(window -> output.accept(window.block()));
+
+					for (Windows.Shape shape : Windows.Shape.values()) {
+						Windows.ALL.stream().filter(window -> window.shape() == shape).forEach(window -> output.accept(window.block()));
+					}
+
+					// Every other trim once in each design. The cutter needs no nuggets in creative mode and makes all others.
+					for (Windows.Shape shape : Windows.Shape.values()) {
+						for (Trim trim : Trim.values()) {
+							if (trim != Trim.BLACK) {
+								Arrays.stream(WindowDesign.values()).forEach(design -> output.accept(Windows.of(shape, design).getFirst().with(trim)));
+							}
+						}
+					}
 				})
 				.build());
 	}

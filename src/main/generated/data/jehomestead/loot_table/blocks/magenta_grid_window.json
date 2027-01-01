@@ -1,5 +1,22 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:magenta_grid_window",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:magenta_grid_window",
+        "state": {
+          "white_frame": "false"
+        }
+      }
+    },
+    "properties": [
+      "white_frame"
+    ]
+  },
   "pools": [
     {
       "condition": {

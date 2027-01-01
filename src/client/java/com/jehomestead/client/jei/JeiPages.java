@@ -14,7 +14,7 @@ import com.jehomestead.block.Furniture;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
-import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.jehomestead.client.screen.BakersOvenScreen;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.StorageScreen;
@@ -65,7 +65,7 @@ public class JeiPages implements IModPlugin {
 	static final IRecipeHolderType<BlendingRecipe> BLENDING = IRecipeHolderType.create(ModRecipes.BLENDING);
 
 	/** Not from recipes: the glass cutter and the furniture workbench know by themselves what they make. */
-	static final IRecipeType<WindowDesign> GLASS_CUTTING = IRecipeType.create(JEHomestead.id("glass_cutting"), WindowDesign.class);
+	static final IRecipeType<GlassCuttingPage.Cut> GLASS_CUTTING = IRecipeType.create(JEHomestead.id("glass_cutting"), GlassCuttingPage.Cut.class);
 	static final IRecipeType<Furniture.Piece> FURNITURE = IRecipeType.create(JEHomestead.id("furniture"), Furniture.Piece.class);
 
 	private static final int PLAYER_SLOTS = 36;
@@ -75,10 +75,11 @@ public class JeiPages implements IModPlugin {
 		return JEHomestead.id("pages");
 	}
 
-	/** Counters with other tops are the same item. */
+	/** Counters with other tops are the same item, and so are windows with other trims. */
 	@Override
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
 		Counters.blocks().forEach(counter -> registration.registerFromDataComponentTypes(counter.asItem(), DataComponents.BLOCK_STATE));
+		Windows.ALL.forEach(window -> registration.registerFromDataComponentTypes(window.block().asItem(), DataComponents.BLOCK_STATE));
 	}
 
 	@Override
@@ -98,7 +99,7 @@ public class JeiPages implements IModPlugin {
 				.toList());
 		registration.addRecipes(BAKING, batches(BatchRecipe.Kind.BAKING));
 		registration.addRecipes(COOKING, batches(BatchRecipe.Kind.COOKING));
-		registration.addRecipes(GLASS_CUTTING, List.of(WindowDesign.values()));
+		registration.addRecipes(GLASS_CUTTING, GlassCuttingPage.Cut.all());
 		registration.addRecipes(FURNITURE, Furniture.PIECES.stream().flatMap(piece -> Stream.concat(Stream.of(piece), piece.withStoneTop())).toList());
 	}
 

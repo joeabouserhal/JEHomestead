@@ -12,6 +12,7 @@ import com.jehomestead.block.Dining;
 import com.jehomestead.block.FridgeBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.FruitLeavesBlock;
@@ -69,7 +70,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		Counters.ALL.stream().flatMap(counter -> Stream.of(counter.plain(), counter.sink())).forEach(counter -> add(counter, createSingleItemTable(counter).apply(top(counter))));
 		Counters.wallCabinets().forEach(cabinet -> add(cabinet, storage(cabinet)));
 		Counters.storageBlocks().forEach(counter -> add(counter, storage(counter).apply(top(counter))));
-		Windows.ALL.forEach(window -> dropSelf(window.block()));
+		Windows.ALL.forEach(window -> add(window.block(), createSingleItemTable(window.block()).apply(trim(window.block()))));
 		add(ModBlocks.FREEZER, storage(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
 		// Only the lower half drops it.
@@ -102,6 +103,12 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	private LootItemConditionalFunction.Builder<?> top(Block counter) {
 		return CopyBlockState.copyState(counter).copy(Countertop.PROPERTY).when(MatchBlock.blockMatches(blocks, counter,
 				StatePropertiesPredicate.Builder.properties().hasProperty(Countertop.PROPERTY, Countertop.WOOD)).invert());
+	}
+
+	/** Keeps the trim. Black windows stay the same as new ones, so that they stack. */
+	private LootItemConditionalFunction.Builder<?> trim(Block window) {
+		return CopyBlockState.copyState(window).copy(Trim.PROPERTY).when(MatchBlock.blockMatches(blocks, window,
+				StatePropertiesPredicate.Builder.properties().hasProperty(Trim.PROPERTY, Trim.BLACK)).invert());
 	}
 
 	/** Drops the wool of its cushion too. */

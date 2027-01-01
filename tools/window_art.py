@@ -1,7 +1,7 @@
 """The windows' patterns, frames and palettes. Used by textures.py.
 
 A pattern is a tile that goes on in the next block. The game itself makes a texture
-for every glass and frame from it and the palettes: see atlases/blocks.json.
+for every glass and trim from it and the palettes: see atlases/blocks.json.
 
 # +  lead, and lead that catches the light
 a s  glass, and the short streaks on it
@@ -154,11 +154,17 @@ PANE, STREAK, EDGE = 102, 155, 163
 # Vanilla's clear glass, but hardly visible where it isn't lit.
 CLEAR = (208, 234, 233)
 
-LEAD = {"": ((42, 42, 48, 255), (51, 51, 58, 255)), "_white_frame": ((218, 218, 214, 255), (229, 229, 225, 255))}
+# The trims of Trim.java. Gold and copper have the colors of vanilla's blocks. The lead is a little darker than the frame.
+LEAD = {"black": ((42, 42, 48, 255), (51, 51, 58, 255)), "white": ((218, 218, 214, 255), (229, 229, 225, 255)),
+        "gold": ((220, 160, 40, 255), (249, 205, 55, 255)), "copper": ((167, 90, 64, 255), (200, 116, 86, 255)),
+        "oxidized_copper": ((62, 129, 107, 255), (83, 167, 138, 255))}
 ROSES = [(74, 143, 40, 255), (43, 112, 42, 255), (224, 64, 72, 255), (176, 34, 58, 255), (255, 213, 74, 255)]
 # Lit edge, middle, shaded edge and grain.
-FRAMES = {"": ((56, 56, 64), (50, 50, 57), (45, 45, 51), (54, 54, 61)),
-          "_white": ((236, 236, 232), (229, 229, 225), (221, 221, 217), (234, 234, 230))}
+FRAMES = {"black": ((56, 56, 64), (50, 50, 57), (45, 45, 51), (54, 54, 61)),
+          "white": ((236, 236, 232), (229, 229, 225), (221, 221, 217), (234, 234, 230)),
+          "gold": ((255, 236, 79), (245, 204, 39), (211, 150, 50), (254, 220, 66)),
+          "copper": ((227, 130, 108), (194, 107, 76), (154, 80, 56), (210, 120, 90)),
+          "oxidized_copper": ((110, 197, 159), (79, 171, 144), (57, 110, 89), (89, 178, 146))}
 
 
 # The glass cutter: spruce wood in vanilla's colors, a pane that is being cut, and finished panes on the shelf.
@@ -261,8 +267,8 @@ def frame(light, middle, dark, grain):
     return [[(*color, 255) for color in row] for row in rows]
 
 
-def item_frame():
-    light, _, dark, _ = FRAMES[""]
+def item_frame(light, _, dark, __):
+    """Around the icon of a window, and around the picture in the cutter's menu."""
     edge = [(*light, 255)] + [(0, 0, 0, 0)] * 14 + [(*dark, 255)]
     return [[(*light, 255)] * 16] + [edge] * 14 + [[(*dark, 255)] * 16]
 
@@ -270,12 +276,12 @@ def item_frame():
 def textures():
     """All pictures, by their path in the folder of textures."""
     pictures = {f"window/{name}": [[key_color(key) for key in row] for row in pattern.split()] for name, pattern in PATTERNS.items()}
-    pictures |= {f"block/window_frame{suffix}": frame(*colors) for suffix, colors in FRAMES.items()}
-    pictures["block/window_item_frame"] = item_frame()
+    pictures |= {f"block/window_frame_{trim}": frame(*colors) for trim, colors in FRAMES.items()}
+    pictures |= {f"block/window_item_frame_{trim}": item_frame(*colors) for trim, colors in FRAMES.items()}
     pictures["palettes/window/key"] = [[key_color(key) for key in KEYS]]
     for name in ("clear", *STAINED):
-        for suffix, lead in LEAD.items():
-            pictures[f"palettes/window/{name}{suffix}"] = [[*lead, *glass(name), *ROSES]]
+        for trim, lead in LEAD.items():
+            pictures[f"palettes/window/{name}_{trim}"] = [[*lead, *glass(name), *ROSES]]
     return pictures
 
 
@@ -285,18 +291,18 @@ def atlas(mod):
         "type": "minecraft:paletted_permutations",
         "textures": [f"{mod}:window/{name}" for name in PATTERNS],
         "palette_key": f"{mod}:window/key",
-        "permutations": {name + suffix: f"{mod}:window/{name}{suffix}" for name in ("clear", *STAINED) for suffix in LEAD},
+        "permutations": {f"{name}_{trim}": f"{mod}:window/{name}_{trim}" for name in ("clear", *STAINED) for trim in LEAD},
     }]}, indent=2) + "\n"
 
 
 # The menu of the glass cutter, which GlassCutterMenu and GlassCutterScreen describe.
-MENU_HEIGHT, MENU_PANE, MENU_PICTURE, MENU_RESULT = 84, (20, 34), (128, 14, 32, 32), (136, 57)
+MENU_HEIGHT, MENU_GLASS, MENU_PICTURE, MENU_RESULT = 84, (20, 27), (128, 14, 32, 32), (136, 57)
 
 
 def menu():
     """The cutter's table with a sheet of glass, the cutter itself, and a frame for the finished window."""
     c = table(MENU_HEIGHT)
-    x, y = MENU_PANE
+    x, y = MENU_GLASS
     c.fill(x - 7, y - 7, x + 25, y + 25, dark(90))
     c.fill(x - 8, y - 8, x + 24, y + 24, solid("a9cdd6"))
     c.frame(x - 8, y - 8, x + 24, y + 24, solid("e4f2f5"), solid("7fa3ad"))
@@ -305,8 +311,8 @@ def menu():
         c.fill(x + 17 + step, y + 21 - step, x + 19 + step, y + 22 - step, solid("d6eef2"))
     sunken(c, x, y, 16, 16, solid("8fb4be"), solid("6b8f99"), solid("d6eef2"))
     # The cutter: a brass head with a small wheel, and a wooden handle.
-    for x0, y0, x1, y1, color in ((62, 69, 106, 74, dark(100)), (60, 67, 64, 72, solid("c4c4c4")), (60, 67, 63, 68, solid("ececec")), (64, 68, 72, 72, solid("d8a93a")),
-                                  (64, 68, 72, 69, solid("f2d06b")), (72, 67, 104, 73, solid("a85f32")), (72, 67, 104, 68, solid("c97f4b")), (72, 72, 104, 73, solid("7d4322"))):
+    for x0, y0, x1, y1, color in ((10, 66, 41, 71, dark(100)), (8, 64, 12, 69, solid("c4c4c4")), (8, 64, 11, 65, solid("ececec")), (12, 65, 18, 69, solid("d8a93a")),
+                                  (12, 65, 18, 66, solid("f2d06b")), (18, 64, 39, 70, solid("a85f32")), (18, 64, 39, 65, solid("c97f4b")), (18, 69, 39, 70, solid("7d4322"))):
         c.fill(x0, y0, x1, y1, color)
     x, y, width, height = MENU_PICTURE
     c.fill(x - 2, y - 2, x + width + 3, y + height + 3, dark(110))

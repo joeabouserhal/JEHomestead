@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/blue_star_window"
+    "type": "jehomestead:window",
+    "design": "star",
+    "glass": "blue",
+    "shape": "pane"
   }
 }

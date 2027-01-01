@@ -5,10 +5,13 @@ import java.util.List;
 import java.util.function.Function;
 
 import com.jehomestead.JEHomestead;
+import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.CabinetBlockEntity;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
-import com.jehomestead.block.CabinetBlock;
+import com.jehomestead.block.Trim;
+import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -323,8 +326,10 @@ public class FurnitureScreenshotTest implements FabricClientGameTest {
 
 		List<Item> all = BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(JEHomestead.MOD_ID)).toList();
 
-		// One counter comes with every stone too.
-		if (shown.size() != all.size() + Countertop.stones().count() || !shown.containsAll(all)) {
+		// One counter comes with every stone too, and a clear window and glass block of each design with the other trims.
+		int trimmed = WindowDesign.values().length * Windows.Shape.values().length * (Trim.values().length - 1);
+
+		if (shown.size() != all.size() + Countertop.stones().count() + trimmed || !shown.containsAll(all)) {
 			throw new AssertionError("The creative menus show " + shown.size() + " of " + all.size() + " items");
 		}
 

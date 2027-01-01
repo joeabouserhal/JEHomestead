@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/light_gray_grid_window"
+    "type": "jehomestead:window",
+    "design": "grid",
+    "glass": "light_gray",
+    "shape": "pane"
   }
 }

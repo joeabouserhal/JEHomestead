@@ -3,6 +3,7 @@ package com.jehomestead.gametest;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import com.jehomestead.block.GlassCutterMenu;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
 import com.jehomestead.client.screen.GlassCutterScreen;
@@ -14,6 +15,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /** Pictures of the glass cutter and its menu, which is used with real clicks. */
 public class GlassCutterScreenshotTest implements FabricClientGameTest {
@@ -85,10 +87,32 @@ public class GlassCutterScreenshotTest implements FabricClientGameTest {
 		quickMove(context, GlassCutterMenu.RESULT);
 		quickMove(context, HOTBAR + 2);
 		shoot(context, 5, -20, "cutter_menu_rose_red");
+
+		// Gold without a nugget, then every trim with one, on a glass block.
+		server.runCommand("item replace entity @p hotbar.3 with minecraft:yellow_stained_glass 9");
+		quickMove(context, GlassCutterMenu.GLASS);
+		context.waitTicks(4);
+		quickMove(context, HOTBAR + 3);
+		click(context, trim(Trim.GOLD)[0], trim(Trim.GOLD)[1]);
+		shoot(context, 144, 55, "cutter_menu_missing");
+		server.runCommand("give @p minecraft:gold_nugget 3");
+		server.runCommand("give @p minecraft:copper_nugget 3");
+		context.waitTicks(4);
+
+		for (Trim trim : Trim.values()) {
+			click(context, trim(trim)[0], trim(trim)[1]);
+			shoot(context, trim(trim)[0], trim(trim)[1], "cutter_menu_trim_" + trim.id());
+			click(context, 144, 55);
+			quickMove(context, 10);
+			shoot(context, 5, -20, "cutter_menu_took_" + trim.id());
+			server.runOnServer(minecraft -> minecraft.getPlayerList().getPlayers().getFirst().containerMenu.setCarried(ItemStack.EMPTY));
+			context.waitTicks(3);
+		}
+
 		context.setScreen(() -> null);
 		context.waitTicks(5);
 		server.runCommand("setblock 0 -59 0 minecraft:air");
-		Item gothic = Windows.of(WindowDesign.GOTHIC).getFirst().block().asItem();
+		Item gothic = Windows.of(Windows.Shape.PANE, WindowDesign.GOTHIC).getFirst().block().asItem();
 		server.runOnServer(minecraft -> {
 			var inventory = minecraft.getPlayerList().getPlayers().getFirst().getInventory();
 			int windows = inventory.countItem(gothic);
@@ -101,7 +125,11 @@ public class GlassCutterScreenshotTest implements FabricClientGameTest {
 
 	/** The middle of a design's button. The menu is 20 pixels higher than the inventory. */
 	private static int[] button(int design) {
-		return new int[] {60 + design % 3 * 16 + 8, 24 + design / 3 * 18 + 9 - 10};
+		return new int[] {60 + design % 3 * 16 + 8, 17 + design / 3 * 18 + 9 - 10};
+	}
+
+	private static int[] trim(Trim trim) {
+		return new int[] {44 + trim.ordinal() * 16 + 8, 59 + 9 - 10};
 	}
 
 	private static void click(ClientGameTestContext context, int x, int y) {

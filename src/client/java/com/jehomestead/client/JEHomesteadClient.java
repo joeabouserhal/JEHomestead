@@ -39,6 +39,7 @@ import com.jehomestead.client.render.BakersOvenRenderer;
 import com.jehomestead.client.render.StoveRenderState;
 import com.jehomestead.client.render.StoveRenderer;
 import com.jehomestead.client.render.TierChestRenderer;
+import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.client.screen.BlenderScreen;
 import com.jehomestead.client.screen.CookingStationScreen;
@@ -113,6 +114,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
+		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, JEHomestead.id("window"), WindowItemModel.Unbaked.CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(GuidebookPayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new GuidebookScreen(new Guidebook(context.client().font, context.player().level(), payload.recipes()))));
 	}

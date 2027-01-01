@@ -1,0 +1,221 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"particle": "#pattern"
+	},
+	"elements": [
+		{
+			"name": "glass",
+			"from": [
+				1,
+				1,
+				7.5
+			],
+			"to": [
+				15,
+				15,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#pattern"
+				},
+				"north": {
+					"texture": "#pattern"
+				}
+			}
+		},
+		{
+			"name": "top",
+			"from": [
+				0,
+				15,
+				7.5
+			],
+			"to": [
+				16,
+				16,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#frame"
+				},
+				"north": {
+					"texture": "#frame"
+				},
+				"up": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					]
+				},
+				"down": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					]
+				},
+				"west": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						0,
+						1,
+						1
+					]
+				},
+				"east": {
+					"texture": "#frame",
+					"uv": [
+						15,
+						0,
+						16,
+						1
+					]
+				}
+			}
+		},
+		{
+			"name": "bottom",
+			"from": [
+				0,
+				0,
+				7.5
+			],
+			"to": [
+				16,
+				1,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#frame"
+				},
+				"north": {
+					"texture": "#frame"
+				},
+				"up": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						15,
+						1,
+						16
+					]
+				},
+				"east": {
+					"texture": "#frame",
+					"uv": [
+						15,
+						15,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "left",
+			"from": [
+				0,
+				1,
+				7.5
+			],
+			"to": [
+				1,
+				15,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#frame"
+				},
+				"north": {
+					"texture": "#frame"
+				},
+				"west": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						1,
+						1,
+						15
+					]
+				},
+				"east": {
+					"texture": "#frame",
+					"uv": [
+						0,
+						1,
+						1,
+						15
+					]
+				}
+			}
+		},
+		{
+			"name": "right",
+			"from": [
+				15,
+				1,
+				7.5
+			],
+			"to": [
+				16,
+				15,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"texture": "#frame"
+				},
+				"north": {
+					"texture": "#frame"
+				},
+				"west": {
+					"texture": "#frame",
+					"uv": [
+						15,
+						1,
+						16,
+						15
+					]
+				},
+				"east": {
+					"texture": "#frame",
+					"uv": [
+						15,
+						1,
+						16,
+						15
+					]
+				}
+			}
+		}
+	]
+}

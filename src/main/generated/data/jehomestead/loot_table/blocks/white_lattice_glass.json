@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:white_lattice_glass",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:white_lattice_glass",
+        "state": {
+          "white_frame": "false"
+        }
+      }
+    },
+    "properties": [
+      "white_frame"
+    ]
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jehomestead:white_lattice_glass"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,5 +1,22 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "jehomestead:pink_rose_window",
+    "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:match_block",
+        "blocks": "jehomestead:pink_rose_window",
+        "state": {
+          "white_frame": "false"
+        }
+      }
+    },
+    "properties": [
+      "white_frame"
+    ]
+  },
   "pools": [
     {
       "condition": {

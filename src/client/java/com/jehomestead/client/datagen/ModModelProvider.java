@@ -32,6 +32,7 @@ import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.client.render.ChestTrimRenderer;
 import com.jehomestead.client.render.CountertopModel;
+import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.plant.Fruit;
@@ -211,7 +212,7 @@ public class ModModelProvider extends FabricModelProvider {
 		generators.itemModelOutput.accept(chest.block().asItem(), ItemModelUtils.composite(wood, ItemModelUtils.specialModel(base, new ChestTrimRenderer.Unbaked(chest.tier()))));
 	}
 
-	/** WindowModel draws the block. The item is flat, like that of vanilla's panes, with a frame around it. */
+	/** WindowModel and GlassBlockModel draw the block, and WindowItemModel the item. */
 	private static void window(BlockModelGenerators generators, Windows.Window window) {
 		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
 			@Override
@@ -222,12 +223,10 @@ public class ModModelProvider extends FabricModelProvider {
 			@Override
 			public BlockStateModelDispatcher create() {
 				return new BlockStateModelDispatcher(Optional.of(new BlockStateModelDispatcher.SimpleModelSelectors(
-						Map.of("", new WindowModel.Unbaked(window.design(), window.glass())))), Optional.empty());
+						Map.of("", new WindowModel.Unbaked(window.shape(), window.design(), window.glass())))), Optional.empty());
 			}
 		});
-		generators.itemModelOutput.accept(window.block().asItem(), ItemModelUtils.plainModel(ModelTemplates.TWO_LAYERED_ITEM.create(
-				window.block().asItem(), TextureMapping.layered(WindowModel.Unbaked.pattern(window.design(), true, window.glass(), false),
-						new Material(JEHomestead.id("block/window_item_frame"))), generators.modelOutput)));
+		generators.itemModelOutput.accept(window.block().asItem(), new WindowItemModel.Unbaked(window.shape(), window.design(), window.glass()));
 	}
 
 	private static Map<Countertop, Identifier> stoneTops(BlockModelGenerators generators, String name) {

@@ -240,8 +240,8 @@ public class WikiExport implements FabricClientGameTest {
 		List<Object> out = new ArrayList<>();
 
 		for (WindowDesign design : WindowDesign.values()) {
-			out.add(Map.of("design", design.getSerializedName(), "windows", Windows.of(design).stream()
-					.map(window -> Map.of("glass", window.glass(), "item", key(window.block()), "pane", key(window.pane()))).toList()));
+			out.add(Map.of("design", design.getSerializedName(), "windows", Windows.of(Windows.Shape.PANE, design).stream()
+					.map(window -> Map.of("glass", window.glass(), "item", key(window.block()), "pane", key(window.plain()))).toList()));
 		}
 
 		return out;

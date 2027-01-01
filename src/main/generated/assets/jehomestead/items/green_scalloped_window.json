@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/green_scalloped_window"
+    "type": "jehomestead:window",
+    "design": "scalloped",
+    "glass": "green",
+    "shape": "pane"
   }
 }

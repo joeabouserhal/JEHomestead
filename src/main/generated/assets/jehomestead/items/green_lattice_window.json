@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/green_lattice_window"
+    "type": "jehomestead:window",
+    "design": "lattice",
+    "glass": "green",
+    "shape": "pane"
   }
 }

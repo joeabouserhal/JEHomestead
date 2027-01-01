@@ -240,12 +240,12 @@ public final class Guidebook {
 		paragraph(page, Component.translatable(KEY + "storage_sorting"), y + 5);
 	}
 
-	/** One row for each design, with the colors in turn. */
+	/** One row for each design, with the colors in turn, each as a window and as a glass block. */
 	private void windows() {
 		List<WindowDesign> designs = List.of(WindowDesign.values());
 		rows(designs, design -> Windows.of(design).getFirst().block().asItem(), (page, y, design) -> {
 			List<Windows.Window> windows = Windows.of(design);
-			page.slot(windows.stream().map(window -> new ItemStack(window.pane())).toList(), 0, y);
+			page.slot(windows.stream().map(window -> new ItemStack(window.plain())).toList(), 0, y);
 			page.arrow(22, y + 4);
 			page.slot(windows.stream().map(window -> new ItemStack(window.block())).toList(), 40, y);
 			page.icon(new ItemStack(ModBlocks.GLASS_CUTTER_ITEM), 63, y + 1);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "jehomestead:window",
+      "design": "scalloped",
+      "glass": "light_gray",
+      "shape": "block"
+    }
+  }
+}

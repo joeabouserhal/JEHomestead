@@ -8,6 +8,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TierChestBlock;
+import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
@@ -81,8 +82,14 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.furniture.counter_with_stone_top", "Counter with Stone Top");
 		builder.add(ModBlocks.SEAT, "Seat");
 
+		for (Trim trim : Trim.values()) {
+			builder.add(Trim.KEY + trim.id(), words(trim.id()) + " Trim");
+		}
+
+		builder.add("jehomestead.glass_cutter.needs", "Needs 1 %s");
+
 		for (Windows.Window window : Windows.ALL) {
-			builder.add(window.block(), words((window.color() == null ? "" : window.glass() + "_") + window.design().getSerializedName()) + " Window");
+			builder.add(window.block(), words((window.color() == null ? "" : window.glass() + "_") + window.design().getSerializedName()) + (window.shape() == Windows.Shape.PANE ? " Window" : " Glass"));
 		}
 
 		builder.add(ModItems.TOMATO, "Tomato");
@@ -328,7 +335,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.guidebook.storage_furniture", "Furniture holds as much as a chest of the same tier, and a fridge a bit more. It keeps its upgrade when it is broken, but drops what is inside.");
 		builder.add("jehomestead.guidebook.storage_sorting", "The small button at the top right sorts what is inside.");
 		builder.add("jehomestead.guidebook.windows", "Windows");
-		builder.add("jehomestead.guidebook.window_frames", "Windows of the same design join. Use white dye on one for a white frame, and black dye for a dark one.");
+		builder.add("jehomestead.guidebook.window_frames", "Panes and glass blocks can be cut. Gold and copper trims need a nugget. Dye or a nugget also changes a placed window.");
 		builder.add("jehomestead.guidebook.vegetables", "Vegetables");
 		builder.add("jehomestead.guidebook.fruit", "Fruit Trees");
 		builder.add("jehomestead.guidebook.biomes", "Biomes");

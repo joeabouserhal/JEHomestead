@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "jehomestead:window",
+    "design": "scalloped",
+    "glass": "lime",
+    "shape": "block"
+  }
+}

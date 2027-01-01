@@ -3,7 +3,8 @@
     "": {
       "fabric:type": "jehomestead:window",
       "design": "star",
-      "glass": "black"
+      "glass": "black",
+      "shape": "pane"
     }
   }
 }

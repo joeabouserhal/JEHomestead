@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "jehomestead:window",
+      "design": "grid",
+      "glass": "light_blue",
+      "shape": "block"
+    }
+  }
+}

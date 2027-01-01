@@ -1,6 +1,8 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "jehomestead:item/blue_gothic_window"
+    "type": "jehomestead:window",
+    "design": "gothic",
+    "glass": "blue",
+    "shape": "pane"
   }
 }

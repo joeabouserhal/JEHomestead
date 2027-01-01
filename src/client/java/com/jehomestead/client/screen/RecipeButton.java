@@ -18,7 +18,7 @@ final class RecipeButton {
 	static final int WIDTH = 16;
 	static final int HEIGHT = 18;
 	private static final int OUTLINE = 0xFF2E2112;
-	private static final WidgetSprites SPRITES = new WidgetSprites(
+	static final WidgetSprites SPRITES = new WidgetSprites(
 			Identifier.withDefaultNamespace("container/stonecutter/recipe_selected"),
 			Identifier.withDefaultNamespace("container/stonecutter/recipe"),
 			Identifier.withDefaultNamespace("container/stonecutter/recipe_selected"),
