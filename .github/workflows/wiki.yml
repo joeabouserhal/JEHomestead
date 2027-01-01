@@ -24,6 +24,9 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
+      # A new address for each update, so that browsers don't show old pictures they have kept.
+      - name: stamp the files with this version
+        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" wiki/index.html wiki/app.js wiki/viewer.js
       - name: pack the wiki
         uses: actions/upload-pages-artifact@v5
         with:

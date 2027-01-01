@@ -1,4 +1,4 @@
-import {Viewer} from './viewer.js';
+import {Viewer} from './viewer.js?v=dev';
 
 const SHEET = {columns: 32, step: 72, gap: 4, size: 64};
 const CRAFTING_TABLE = 'minecraft:crafting_table';
@@ -19,7 +19,7 @@ const MILLIS_PER_ITEM = 1200;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = id => document.getElementById(id);
 
-const [wiki, changelog] = await Promise.all(['data/items.json', 'changelog.json'].map(file => fetch(file).then(answer => answer.json())));
+const [wiki, changelog] = await Promise.all(['data/items.json?v=dev', 'changelog.json?v=dev'].map(file => fetch(file).then(answer => answer.json())));
 const {items, entries, tabs, recipes, plants, about, howTo} = wiki;
 /** Which entry an item belongs to: itself, or the piece of furniture that it is one kind of. */
 const entryOf = {};
@@ -79,7 +79,7 @@ function setIcon(node, item, size) {
 	const scale = size / SHEET.size;
 	const x = (index % SHEET.columns * SHEET.step + SHEET.gap) * scale;
 	const y = (Math.floor(index / SHEET.columns) * SHEET.step + SHEET.gap) * scale;
-	node.style.cssText = `width:${size}px;height:${size}px;background:url(data/${sheet}.png) -${x}px -${y}px / ${SHEET.columns * SHEET.step * scale}px ${rows * SHEET.step * scale}px`;
+	node.style.cssText = `width:${size}px;height:${size}px;background:url(data/${sheet}.png?v=dev) -${x}px -${y}px / ${SHEET.columns * SHEET.step * scale}px ${rows * SHEET.step * scale}px`;
 }
 
 function icon(item, size) {

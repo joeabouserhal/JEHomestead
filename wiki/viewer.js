@@ -58,12 +58,12 @@ let loading;
 
 function load() {
 	loading ??= Promise.all([
-		fetch('data/models.json').then(answer => answer.json()),
+		fetch('data/models.json?v=dev').then(answer => answer.json()),
 		new Promise((resolve, reject) => {
 			const image = new Image();
 			image.onload = () => resolve(image);
 			image.onerror = reject;
-			image.src = 'data/models.png';
+			image.src = 'data/models.png?v=dev';
 		}),
 	]);
 	return loading;
