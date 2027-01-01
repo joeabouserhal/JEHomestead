@@ -165,8 +165,15 @@ def same_by_fire(recipes):
     return out
 
 
+# The menus in the game don't tell sweet from savory. These are listed elsewhere in the wiki.
+SAVORY_BAKES = ['pizza', 'manoushe_jebneh', 'lahm_bi_ajin', 'sambousek', 'rakakat', 'rabbit_pot_pie']
+SWEETS = ['knafeh', 'knafeh_sandwich', 'baklawa', 'maamoul', 'awamat', 'rice_pudding', 'baked_pear', 'chocolate_bar', 'melon_popsicle']
+SWEET_LOAVES = ['banana_bread']
+SAVORY_SLICES = ['pizza_slice', 'rabbit_pot_pie_slice', 'cornbread_slice']
+
+
 def tabs(raw, found):
-    """What is listed where. Foods go where the oven or the cooking station lists them."""
+    """What is listed where. Foods go where the oven or the cooking station lists them, except for the ones above."""
     batches = {kind: defaultdict(list) for kind in ('cooking', 'baking')}
 
     for recipe in raw['recipes']:
@@ -189,6 +196,11 @@ def tabs(raw, found):
         assert set(groups) == set(names), groups.keys()
         return [section(groups[name][0], ordered(groups[name][1])) for name in names]
 
+    # These come first, so that the menus' groups only list what is left.
+    savory, sweets = section('Pizza and Savory Bakes', SAVORY_BAKES), section('Sweets', SWEETS)
+    batches['baking']['cakes', 'Cakes'] += SWEET_LOAVES
+    savory_slices = section('Savory Slices', SAVORY_SLICES)
+    cakes, bread, pastries, pies = order('baking', 'cakes', 'bread', 'pastries', 'pies')
     plants = raw['plants']
     drinks = [recipe['out'] for recipe in raw['recipes'] if recipe['type'] == 'blending']
     groups = {piece['group']: piece['groupTitle'] for piece in raw['furniture']}
@@ -203,9 +215,7 @@ def tabs(raw, found):
             section('Saplings and Leaves', [item for plant in plants if 'leaves' in plant for item in (plant['from'], plant['leaves'])])]},
         {'id': 'meals', 'title': 'Meals', 'sections': order('cooking', 'breakfast', 'sandwiches', 'bowls', 'mains', 'rice', 'sides', 'meats')},
         {'id': 'baking', 'title': 'Baking and Sweets', 'sections': [
-            *order('baking', 'bread', 'pastries', 'cakes', 'pies'),
-            section('Slices', [good['slice'] for good in raw['slices']]),
-            section('Sweets', ['chocolate_bar', 'melon_popsicle'])]},
+            bread, savory, savory_slices, pastries, cakes, pies, section('Pastry Slices', [good['slice'] for good in raw['slices']]), sweets]},
         {'id': 'drinks', 'title': 'Drinks', 'sections': [section('From the Blender', ordered(drinks))]},
         {'id': 'ingredients', 'title': 'Ingredients', 'sections': [
             section('Cut on the Cutting Board', ordered(r['out'] for r in raw['recipes'] if r['type'] == 'cutting')),
