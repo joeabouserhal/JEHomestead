@@ -4,13 +4,13 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
       "ingredient": "minecraft:sugar"
     },
     {
-      "ingredient": "minecraft:honey_bottle"
+      "ingredient": "#c:drinks/honey"
     }
   ],
   "result": {

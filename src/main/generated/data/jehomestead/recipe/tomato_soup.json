@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:tomato",
-    "jehomestead:tomato",
-    "jehomestead:tomato",
-    "jehomestead:onion",
+    "#c:crops/tomato",
+    "#c:crops/tomato",
+    "#c:crops/tomato",
+    "#c:crops/onion",
     "minecraft:bowl"
   ],
   "result": {

@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:lemon",
-    "jehomestead:lemon",
-    "jehomestead:lemon"
+    "#c:crops/lemon",
+    "#c:crops/lemon",
+    "#c:crops/lemon"
   ],
   "result": {
     "id": "jehomestead:limonada"

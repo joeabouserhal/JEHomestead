@@ -19,13 +19,13 @@
       ]
     },
     {
-      "ingredient": "jehomestead:lemon"
+      "ingredient": "#c:crops/lemon"
     },
     {
-      "ingredient": "jehomestead:bell_pepper"
+      "ingredient": "#c:crops/bell_pepper"
     },
     {
-      "ingredient": "minecraft:stick"
+      "ingredient": "#c:rods/wooden"
     }
   ],
   "result": {

@@ -1,12 +1,14 @@
 package com.jehomestead.worldgen;
 
+import java.util.function.Predicate;
+
 import com.jehomestead.JEHomestead;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -38,14 +40,19 @@ public final class ModWorldGen {
 
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
 			for (Vegetable.Rarity rarity : Vegetable.Rarity.ALL) {
-				BiomeModifications.addFeature(BiomeSelectors.tag(vegetable.biomes(rarity)), GenerationStep.Decoration.VEGETAL_DECORATION, vegetable.patch(rarity));
+				BiomeModifications.addFeature(like(vegetable.biomes(rarity)), GenerationStep.Decoration.VEGETAL_DECORATION, vegetable.patch(rarity));
 			}
 		}
 		// Added features run after the biome's own, so its trees are already standing.
 		BiomeModifications.addFeature(
-				context -> ModPlants.FRUITS.stream().anyMatch(fruit -> context.hasTag(fruit.commonBiomes()) || context.hasTag(fruit.uncommonBiomes())),
+				context -> ModPlants.FRUITS.stream().anyMatch(fruit -> like(fruit.commonBiomes()).or(like(fruit.uncommonBiomes())).test(context)),
 				GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_FRUIT_TREES);
-		BiomeModifications.addFeature(BiomeSelectors.tag(GROWS_VANILLA), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_VANILLA_ORCHIDS);
+		BiomeModifications.addFeature(like(GROWS_VANILLA), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_VANILLA_ORCHIDS);
+	}
+
+	/** The biomes in a tag, and those of other mods that are like one of them. */
+	private static Predicate<BiomeSelectionContext> like(TagKey<Biome> tag) {
+		return context -> Habitat.of(context.getBiomeHolder(), context.getRegistryAccess()).is(tag);
 	}
 
 	public static FruitTree tree(Fruit fruit) {

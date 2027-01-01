@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:orange",
-    "jehomestead:orange",
-    "jehomestead:orange"
+    "#c:crops/orange",
+    "#c:crops/orange",
+    "#c:crops/orange"
   ],
   "result": {
     "id": "jehomestead:orange_juice"

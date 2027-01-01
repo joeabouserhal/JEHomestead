@@ -25,7 +25,7 @@
           "ingredient": "jehomestead:raw_fries"
         },
         {
-          "ingredient": "minecraft:potato"
+          "ingredient": "#c:crops/potato"
         }
       ]
     }

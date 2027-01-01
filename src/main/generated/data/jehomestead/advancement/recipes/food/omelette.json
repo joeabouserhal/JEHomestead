@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:cheese"
+            "items": "#c:cheeses"
           }
         ]
       },

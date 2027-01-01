@@ -7,7 +7,7 @@
       "minecraft:snowball",
       "minecraft:ice_ball"
     ],
-    "minecraft:stick"
+    "#c:rods/wooden"
   ],
   "result": {
     "id": "jehomestead:melon_popsicle"

@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:sweet_berries",
     "minecraft:glow_berries",
-    "jehomestead:cherries"
+    "#c:crops/cherry"
   ],
   "result": {
     "id": "jehomestead:berry_smoothie"

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:lemon",
-    "jehomestead:lemon",
-    "minecraft:milk_bucket",
+    "#c:crops/lemon",
+    "#c:crops/lemon",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

@@ -79,6 +79,7 @@ public final class ModFoods {
 	public static final FoodProperties STEAK_SANDWICH = food(13, 0.8F);
 	public static final FoodProperties PORK_SANDWICH = food(13, 0.8F);
 	public static final FoodProperties BLT_SANDWICH = food(14, 0.8F);
+	public static final FoodProperties CHICKEN_CAESAR_SANDWICH = food(14, 0.8F);
 	public static final FoodProperties CHEESE_SANDWICH = food(8, 0.6F);
 	public static final FoodProperties EGG_ON_TOAST = food(8, 0.6F);
 	public static final FoodProperties BUTTERED_TOAST = food(5, 0.6F);

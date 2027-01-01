@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:crimson_fungus",
     "minecraft:warped_fungus",
-    "minecraft:stick"
+    "#c:rods/wooden"
   ],
   "result": {
     "id": "jehomestead:fungus_skewer"

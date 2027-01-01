@@ -10,13 +10,13 @@
       ]
     },
     {
-      "ingredient": "minecraft:carrot"
+      "ingredient": "#c:crops/carrot"
     },
     {
       "ingredient": "minecraft:baked_potato",
       "substitutes": [
         {
-          "ingredient": "minecraft:potato"
+          "ingredient": "#c:crops/potato"
         }
       ]
     },

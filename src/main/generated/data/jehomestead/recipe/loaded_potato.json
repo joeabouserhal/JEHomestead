@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:baked_potato",
-    "jehomestead:bacon",
-    "jehomestead:cheese"
+    "#c:foods/cooked_bacon",
+    "#c:cheeses"
   ],
   "result": {
     "id": "jehomestead:loaded_potato"

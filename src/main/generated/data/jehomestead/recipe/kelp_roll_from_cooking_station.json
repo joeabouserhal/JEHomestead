@@ -17,7 +17,7 @@
       ]
     },
     {
-      "ingredient": "minecraft:carrot"
+      "ingredient": "#c:crops/carrot"
     }
   ],
   "result": {

@@ -4,7 +4,7 @@ Everything in the mod, in detail. For recipes and 3D models, see the [wiki](http
 
 ## Foods
 
-Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 254 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, ice cream, crepes, and foods from the Nether and End. A dish restores at least as much hunger as its ingredients, and mostly more. Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 255 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, ice cream, crepes, and foods from the Nether and End. A dish restores at least as much hunger as its ingredients, and mostly more. Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ### Buffs
 
@@ -145,7 +145,7 @@ A bell rings when everything on a stove or in a baker's oven is done, or when th
 
 ## Cooking station
 
-Makes 141 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
+Makes 142 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
 
 1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, Meat and Fish, Crepes, or Ice Cream. What you have the ingredients for comes first, and the rest is faded. Scroll if a tab has more than fits.
 2. Choose a dish. Below the list are the items that it will take. What is missing is red and has a mark. Point at an ingredient to see what else will do.
@@ -208,6 +208,8 @@ These appear only in newly generated land.
 
 Data packs can change where plants grow with the biome tags `jehomestead:grows_<plant>_common`, `_uncommon` and `_rare` (and `_riverbank`), and `jehomestead:grows_vanilla`.
 
+In biomes of other mods, each plant grows as it does in the vanilla biome that is most alike, going by the shared biome tags (`c:is_plains`, `c:is_savanna` and so on). To decide it yourself, put the biome in any of the tags above. To keep our plants out of it, put it in `jehomestead:no_wild_plants`.
+
 ## Villages and chests
 
 - **Farmers** buy tomatoes, onions, corn, bell peppers and rice. Some sell seeds of one vegetable (level 2) or a fruit sapling (level 4).
@@ -216,3 +218,9 @@ Data packs can change where plants grow with the biome tags `jehomestead:grows_<
 - **Chests** in village houses, butchers' and fishers' huts, shipwrecks and jungle temples have a 60 % chance of one extra stack of food or seeds.
 
 Data packs can change the trades with vanilla's `villager_trade` tags, and the chests with the loot tables in `jehomestead:chests/`.
+
+## With other mods
+
+Our crops and basic ingredients are in the item tags that food mods share, such as `c:crops/tomato`, `c:seeds/tomato`, `c:flour`, `c:cheeses` and `c:foods/cooked_rice`. Dishes, baking, drinks and furniture accept anything in those tags, so a tomato from another mod works too, and ours work in the recipes of mods that use the same tags. Without other mods, each tag holds just the one item.
+
+Recipes with a single ingredient, such as flour from wheat or anything in a furnace, only take the exact item. That way they don't clash with another mod's recipe for its own item.

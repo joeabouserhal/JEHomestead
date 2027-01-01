@@ -14,6 +14,7 @@ import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.RiceBlock;
 import com.jehomestead.plant.Vegetable;
 import com.jehomestead.worldgen.FruitTreesFeature;
+import com.jehomestead.worldgen.Habitat;
 import com.jehomestead.worldgen.ModWorldGen;
 
 import net.fabricmc.fabric.api.entity.FakePlayer;
@@ -468,6 +469,8 @@ public class PlantGameTests {
 	@GameTest
 	public void plantsGrowInTheirBiomesOnly(GameTestHelper helper) {
 		helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).listElements().forEach(biome -> {
+			// Another mod's biome is like one of vanilla's.
+			Holder<Biome> like = Habitat.of(biome, helper.getLevel().registryAccess());
 			Predicate<ResourceKey<PlacedFeature>> has = key -> biome.value().getGenerationSettings().features().stream()
 					.anyMatch(step -> step.stream().anyMatch(feature -> feature.is(key)));
 
@@ -475,7 +478,7 @@ public class PlantGameTests {
 				int chances = 0;
 
 				for (Vegetable.Rarity rarity : Vegetable.Rarity.ALL) {
-					boolean listed = biome.is(vegetable.biomes(rarity));
+					boolean listed = like.is(vegetable.biomes(rarity));
 					chances += listed ? 1 : 0;
 					helper.assertValueEqual(has.test(vegetable.patch(rarity)), listed, vegetable.name() + " " + rarity + " in " + biome.key());
 				}
@@ -483,10 +486,10 @@ public class PlantGameTests {
 				helper.assertTrue(chances <= 1, vegetable.name() + " is listed twice for " + biome.key());
 			}
 
-			boolean fruit = ModPlants.FRUITS.stream().anyMatch(entry -> biome.is(entry.commonBiomes()) || biome.is(entry.uncommonBiomes()));
+			boolean fruit = ModPlants.FRUITS.stream().anyMatch(entry -> like.is(entry.commonBiomes()) || like.is(entry.uncommonBiomes()));
 			helper.assertValueEqual(has.test(ModWorldGen.PLACED_FRUIT_TREES), fruit, "fruit trees in " + biome.key());
-			helper.assertValueEqual(has.test(ModWorldGen.PLACED_VANILLA_ORCHIDS), biome.is(ModWorldGen.GROWS_VANILLA), "vanilla orchids in " + biome.key());
-			helper.assertFalse(fruit && !biome.is(BiomeTags.IS_OVERWORLD), "fruit trees outside of the Overworld in " + biome.key());
+			helper.assertValueEqual(has.test(ModWorldGen.PLACED_VANILLA_ORCHIDS), like.is(ModWorldGen.GROWS_VANILLA), "vanilla orchids in " + biome.key());
+			helper.assertFalse(fruit && !like.is(BiomeTags.IS_OVERWORLD), "fruit trees outside of the Overworld in " + biome.key());
 		});
 
 		assertUsed(helper, ModWorldGen.GROWS_VANILLA);

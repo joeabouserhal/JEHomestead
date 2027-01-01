@@ -106,6 +106,7 @@ public final class ModItems {
 	public static final Item STEAK_SANDWICH = registerFood("steak_sandwich", ModFoods.STEAK_SANDWICH, FoodBuffs.LIGHT_RED_MEAT);
 	public static final Item PORK_SANDWICH = registerFood("pork_sandwich", ModFoods.PORK_SANDWICH, FoodBuffs.LIGHT_MEAL);
 	public static final Item BLT_SANDWICH = registerFood("blt_sandwich", ModFoods.BLT_SANDWICH, FoodBuffs.MEAL);
+	public static final Item CHICKEN_CAESAR_SANDWICH = registerFood("chicken_caesar_sandwich", ModFoods.CHICKEN_CAESAR_SANDWICH, FoodBuffs.MEAL);
 	public static final Item CHEESE_SANDWICH = registerFood("cheese_sandwich", ModFoods.CHEESE_SANDWICH);
 	public static final Item GRILLED_CHEESE = registerFood("grilled_cheese", ModFoods.GRILLED_CHEESE);
 

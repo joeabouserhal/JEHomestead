@@ -5,7 +5,7 @@
     "jehomestead:beef_patty",
     "jehomestead:tomato_slices",
     "jehomestead:onion_slices",
-    "jehomestead:parsley"
+    "#c:crops/parsley"
   ],
   "result": {
     "id": "jehomestead:beef_shawarma"

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:banana",
-    "jehomestead:banana",
-    "minecraft:milk_bucket",
+    "#c:crops/banana",
+    "#c:crops/banana",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

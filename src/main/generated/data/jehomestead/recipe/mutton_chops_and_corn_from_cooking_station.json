@@ -22,7 +22,7 @@
       "ingredient": "jehomestead:grilled_corn",
       "substitutes": [
         {
-          "ingredient": "jehomestead:corn"
+          "ingredient": "#c:crops/corn"
         }
       ]
     }

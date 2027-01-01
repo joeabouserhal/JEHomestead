@@ -23,6 +23,7 @@ import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.item.IceCream;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.SharedTags;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.recipe.BatchRecipe;
@@ -37,6 +38,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -50,6 +52,7 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -156,7 +159,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHEESE, 3)
-					.requires(Items.MILK_BUCKET)
+					.requires(any(Items.MILK_BUCKET))
 					.requires(Items.BROWN_MUSHROOM)
 					.unlockedBy(getHasName(Items.MILK_BUCKET), has(Items.MILK_BUCKET))
 					.save(output);
@@ -171,23 +174,23 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.RAW_HASH_BROWN, 2)
-					.requires(Items.POTATO, 2)
-					.requires(ModItems.BUTTER)
+					.requires(any(Items.POTATO), 2)
+					.requires(any(ModItems.BUTTER))
 					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.NETHER_WART_JAM)
-					.requires(Items.NETHER_WART, 3)
+					.requires(any(Items.NETHER_WART), 3)
 					.requires(Items.SUGAR)
 					.requires(Items.GLASS_BOTTLE)
 					.unlockedBy(getHasName(Items.NETHER_WART), has(Items.NETHER_WART))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.PIE_CRUST, 2)
-					.requires(ModItems.FLOUR, 3)
-					.requires(ModItems.BUTTER)
+					.requires(any(ModItems.FLOUR), 3)
+					.requires(any(ModItems.BUTTER))
 					.unlockedBy(getHasName(ModItems.BUTTER), has(ModItems.BUTTER))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.PLUM_JAM)
-					.requires(ModItems.PLUM, 3)
+					.requires(any(ModItems.PLUM), 3)
 					.requires(Items.SUGAR)
 					.requires(Items.GLASS_BOTTLE)
 					.unlockedBy(getHasName(ModItems.PLUM), has(ModItems.PLUM))
@@ -243,7 +246,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		private void toasts() {
 			shapeless(RecipeCategory.FOOD, ModItems.BUTTERED_TOAST)
 					.requires(ModItems.TOAST)
-					.requires(ModItems.BUTTER)
+					.requires(any(ModItems.BUTTER))
 					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.JAM_ON_TOAST, 3)
@@ -255,12 +258,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.EGG_ON_TOAST)
 					.requires(ModItems.TOAST)
-					.requires(ModItems.FRIED_EGG)
+					.requires(any(ModItems.FRIED_EGG))
 					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.MUSHROOMS_ON_TOAST)
 					.requires(ModItems.TOAST)
-					.requires(ModItems.BUTTER)
+					.requires(any(ModItems.BUTTER))
 					.requires(tag(ItemTags.MUSHROOMS))
 					.unlockedBy(getHasName(ModItems.TOAST), has(ModItems.TOAST))
 					.save(output);
@@ -268,36 +271,36 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		private void mealsFromCuts() {
 			shapeless(RecipeCategory.FOOD, ModItems.BACON_AND_EGGS)
-					.requires(ModItems.BACON, 2)
-					.requires(ModItems.FRIED_EGG)
+					.requires(any(ModItems.BACON), 2)
+					.requires(any(ModItems.FRIED_EGG))
 					.unlockedBy(getHasName(ModItems.BACON), has(ModItems.BACON))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FULL_BREAKFAST)
-					.requires(ModItems.BACON)
-					.requires(ModItems.FRIED_EGG)
+					.requires(any(ModItems.BACON))
+					.requires(any(ModItems.FRIED_EGG))
 					.requires(ModItems.TOAST)
 					.requires(ModItems.HASH_BROWN)
 					.unlockedBy(getHasName(ModItems.BACON), has(ModItems.BACON))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.LOADED_POTATO)
 					.requires(Items.BAKED_POTATO)
-					.requires(ModItems.BACON)
-					.requires(ModItems.CHEESE)
+					.requires(any(ModItems.BACON))
+					.requires(any(ModItems.CHEESE))
 					.unlockedBy(getHasName(Items.BAKED_POTATO), has(Items.BAKED_POTATO))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.HAMBURGER)
 					.requires(ModItems.BURGER_BUN)
 					.requires(ModItems.BEEF_PATTY)
-					.requires(ModItems.LETTUCE)
-					.requires(Ingredient.of(ModItems.TOMATO, ModItems.TOMATO_SLICES))
-					.requires(Ingredient.of(ModItems.ONION, ModItems.ONION_SLICES))
+					.requires(any(ModItems.LETTUCE))
+					.requires(tag(SharedTags.TOMATOES))
+					.requires(tag(SharedTags.ONIONS))
 					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.BACON_CHEESEBURGER)
 					.requires(ModItems.BURGER_BUN)
 					.requires(ModItems.BEEF_PATTY)
-					.requires(ModItems.BACON)
-					.requires(ModItems.CHEESE)
+					.requires(any(ModItems.BACON))
+					.requires(any(ModItems.CHEESE))
 					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_AND_FRIES)
@@ -317,60 +320,67 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_SALAD)
 					.requires(ModItems.CHICKEN_STRIP, 2)
-					.requires(ModItems.LETTUCE)
-					.requires(Ingredient.of(ModItems.CUCUMBER, ModItems.CUCUMBER_SLICES))
+					.requires(any(ModItems.LETTUCE))
+					.requires(tag(SharedTags.CUCUMBERS))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_CAESAR_SALAD)
 					.requires(ModItems.CHICKEN_STRIP, 2)
-					.requires(ModItems.LETTUCE)
+					.requires(any(ModItems.LETTUCE))
 					.requires(ModItems.TOAST)
-					.requires(ModItems.CHEESE)
+					.requires(any(ModItems.CHEESE))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
 					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_CAESAR_SANDWICH)
+					.requires(ModItems.TOAST, 2)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(any(ModItems.LETTUCE))
+					.requires(any(ModItems.CHEESE))
+					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
+					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.BEEF_TACOS)
-					.requires(ModItems.CORN)
+					.requires(any(ModItems.CORN))
 					.requires(ModItems.BEEF_PATTY)
-					.requires(ModItems.LETTUCE)
+					.requires(any(ModItems.LETTUCE))
 					.requires(ModItems.TOMATO_SLICES)
 					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.OMELETTE)
 					.requires(tag(ItemTags.EGGS))
-					.requires(ModItems.CHEESE)
-					.requires(ModItems.BELL_PEPPER)
+					.requires(any(ModItems.CHEESE))
+					.requires(any(ModItems.BELL_PEPPER))
 					.unlockedBy(getHasName(ModItems.CHEESE), has(ModItems.CHEESE))
 					.save(output);
 		}
 
 		private void lebanese() {
 			shapeless(RecipeCategory.FOOD, ModItems.HUMMUS)
-					.requires(ModItems.CHICKPEAS, 2)
-					.requires(ModItems.LEMON)
+					.requires(any(ModItems.CHICKPEAS), 2)
+					.requires(any(ModItems.LEMON))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHICKPEAS), has(ModItems.CHICKPEAS))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.MOUTABAL)
 					.requires(ModItems.GRILLED_EGGPLANT)
-					.requires(ModItems.LEMON)
+					.requires(any(ModItems.LEMON))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.GRILLED_EGGPLANT), has(ModItems.GRILLED_EGGPLANT))
 					.save(output);
 			// The wheat becomes bulgur.
 			shapeless(RecipeCategory.FOOD, ModItems.TABBOULEH)
-					.requires(ModItems.PARSLEY, 2)
+					.requires(any(ModItems.PARSLEY), 2)
 					.requires(ModItems.TOMATO_SLICES)
 					.requires(ModItems.ONION_SLICES)
-					.requires(ModItems.LEMON)
-					.requires(Items.WHEAT)
+					.requires(any(ModItems.LEMON))
+					.requires(any(Items.WHEAT))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.PARSLEY), has(ModItems.PARSLEY))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.RAW_FALAFEL, 3)
-					.requires(ModItems.CHICKPEAS, 2)
-					.requires(ModItems.PARSLEY)
+					.requires(any(ModItems.CHICKPEAS), 2)
+					.requires(any(ModItems.PARSLEY))
 					.requires(ModItems.ONION_SLICES)
 					.unlockedBy(getHasName(ModItems.CHICKPEAS), has(ModItems.CHICKPEAS))
 					.save(output);
@@ -378,13 +388,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.PITA_BREAD)
 					.requires(ModItems.FALAFEL, 2)
 					.requires(ModItems.TOMATO_SLICES)
-					.requires(ModItems.PARSLEY)
+					.requires(any(ModItems.PARSLEY))
 					.unlockedBy(getHasName(ModItems.FALAFEL), has(ModItems.FALAFEL))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_SHAWARMA)
 					.requires(ModItems.PITA_BREAD)
 					.requires(ModItems.CHICKEN_STRIP, 2)
-					.requires(ModItems.LETTUCE)
+					.requires(any(ModItems.LETTUCE))
 					.requires(ModItems.CUCUMBER_SLICES)
 					.unlockedBy(getHasName(ModItems.PITA_BREAD), has(ModItems.PITA_BREAD))
 					.save(output);
@@ -393,7 +403,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.BEEF_PATTY)
 					.requires(ModItems.TOMATO_SLICES)
 					.requires(ModItems.ONION_SLICES)
-					.requires(ModItems.PARSLEY)
+					.requires(any(ModItems.PARSLEY))
 					.unlockedBy(getHasName(ModItems.PITA_BREAD), has(ModItems.PITA_BREAD))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.KNAFEH_SANDWICH)
@@ -403,50 +413,50 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.SHISH_TAOUK)
 					.requires(ModItems.CHICKEN_STRIP, 2)
-					.requires(ModItems.LEMON)
-					.requires(ModItems.BELL_PEPPER)
-					.requires(Items.STICK)
+					.requires(any(ModItems.LEMON))
+					.requires(any(ModItems.BELL_PEPPER))
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.KAFTA_SKEWER)
 					.requires(ModItems.BEEF_PATTY)
-					.requires(ModItems.PARSLEY)
+					.requires(any(ModItems.PARSLEY))
 					.requires(ModItems.ONION_SLICES)
-					.requires(Items.STICK)
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(ModItems.BEEF_PATTY), has(ModItems.BEEF_PATTY))
 					.save(output);
 		}
 
 		private void fishAndRice() {
 			shapeless(RecipeCategory.FOOD, ModItems.SALMON_ROLL, 2)
-					.requires(ModItems.COOKED_RICE)
+					.requires(any(ModItems.COOKED_RICE))
 					.requires(Items.DRIED_KELP)
 					.requires(ModItems.RAW_SALMON_SLICE)
 					.requires(ModItems.CUCUMBER_SLICES)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.GARDEN_ROLL, 2)
-					.requires(ModItems.COOKED_RICE)
+					.requires(any(ModItems.COOKED_RICE))
 					.requires(Items.DRIED_KELP)
 					.requires(ModItems.CUCUMBER_SLICES)
 					.requires(ModItems.CARROT_STICKS)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.SALMON_NIGIRI)
-					.requires(ModItems.COOKED_RICE)
+					.requires(any(ModItems.COOKED_RICE))
 					.requires(ModItems.RAW_SALMON_SLICE)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.SALMON_RICE_BOWL)
-					.requires(ModItems.COOKED_RICE)
+					.requires(any(ModItems.COOKED_RICE))
 					.requires(ModItems.SALMON_SLICE, 2)
 					.requires(ModItems.CUCUMBER_SLICES)
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FRIED_RICE)
-					.requires(ModItems.COOKED_RICE)
-					.requires(ModItems.FRIED_EGG)
+					.requires(any(ModItems.COOKED_RICE))
+					.requires(any(ModItems.FRIED_EGG))
 					.requires(ModItems.CARROT_STICKS)
 					.requires(ModItems.ONION_SLICES)
 					.requires(Items.BOWL)
@@ -465,26 +475,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.BURGER_BUN)
 					.requires(ModItems.COD_FILLET)
 					.requires(ModItems.TOMATO_SLICES)
-					.requires(ModItems.LETTUCE)
+					.requires(any(ModItems.LETTUCE))
 					.unlockedBy(getHasName(ModItems.COD_FILLET), has(ModItems.COD_FILLET))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FISH_TACOS)
-					.requires(ModItems.CORN)
+					.requires(any(ModItems.CORN))
 					.requires(ModItems.COD_FILLET)
 					.requires(ModItems.TOMATO_SLICES)
 					.requires(ModItems.ONION_SLICES)
 					.unlockedBy(getHasName(ModItems.COD_FILLET), has(ModItems.COD_FILLET))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.ORANGE_CHICKEN)
-					.requires(ModItems.COOKED_RICE)
+					.requires(any(ModItems.COOKED_RICE))
 					.requires(ModItems.CHICKEN_STRIP, 2)
-					.requires(ModItems.ORANGE)
+					.requires(any(ModItems.ORANGE))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.RICE_PUDDING)
-					.requires(ModItems.COOKED_RICE)
-					.requires(Items.MILK_BUCKET)
+					.requires(any(ModItems.COOKED_RICE))
+					.requires(any(Items.MILK_BUCKET))
 					.requires(Items.SUGAR)
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.COOKED_RICE), has(ModItems.COOKED_RICE))
@@ -500,39 +510,39 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			shapeless(RecipeCategory.FOOD, ModItems.KELP_ROLL, 2)
 					.requires(Items.DRIED_KELP, 2)
 					.requires(Ingredient.of(Items.SALMON, Items.TROPICAL_FISH))
-					.requires(Items.CARROT)
+					.requires(any(Items.CARROT))
 					.unlockedBy(getHasName(Items.DRIED_KELP), has(Items.DRIED_KELP))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.MUTTON_SKEWER)
 					.requires(Items.COOKED_MUTTON)
-					.requires(Items.CARROT)
-					.requires(Items.STICK)
+					.requires(any(Items.CARROT))
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(Items.COOKED_MUTTON), has(Items.COOKED_MUTTON))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FUNGUS_SKEWER)
 					.requires(Items.CRIMSON_FUNGUS)
 					.requires(Items.WARPED_FUNGUS)
-					.requires(Items.STICK)
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(Items.WARPED_FUNGUS), has(Items.WARPED_FUNGUS))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.GARDEN_SALAD)
-					.requires(Items.CARROT)
-					.requires(Items.BEETROOT, 2)
+					.requires(any(Items.CARROT))
+					.requires(any(Items.BEETROOT), 2)
 					.requires(Items.DANDELION)
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.PUMPKIN_SOUP)
-					.requires(Items.PUMPKIN)
-					.requires(ModItems.BUTTER)
+					.requires(any(Items.PUMPKIN))
+					.requires(any(ModItems.BUTTER))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(Items.PUMPKIN), has(Items.PUMPKIN))
 					.save(output);
 			shaped(RecipeCategory.FOOD, ModItems.BLT_SANDWICH)
 					.define('B', ModItems.BREAD_SLICE)
-					.define('L', ModItems.LETTUCE)
-					.define('P', ModItems.BACON)
-					.define('T', Ingredient.of(ModItems.TOMATO, ModItems.TOMATO_SLICES))
+					.define('L', any(ModItems.LETTUCE))
+					.define('P', any(ModItems.BACON))
+					.define('T', tag(SharedTags.TOMATOES))
 					.pattern(" B ")
 					.pattern("LPT")
 					.pattern(" B ")
@@ -540,45 +550,45 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(ModItems.TOMATO), has(ModItems.TOMATO))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.STUFFED_PEPPER)
-					.requires(ModItems.BELL_PEPPER)
+					.requires(any(ModItems.BELL_PEPPER))
 					.requires(Items.COOKED_BEEF)
-					.requires(ModItems.CHEESE)
+					.requires(any(ModItems.CHEESE))
 					.unlockedBy(getHasName(ModItems.BELL_PEPPER), has(ModItems.BELL_PEPPER))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.VEGETABLE_SKEWER)
-					.requires(ModItems.BELL_PEPPER)
-					.requires(Ingredient.of(ModItems.ONION, ModItems.ONION_SLICES))
-					.requires(Ingredient.of(ModItems.TOMATO, ModItems.TOMATO_SLICES))
-					.requires(Items.STICK)
+					.requires(any(ModItems.BELL_PEPPER))
+					.requires(tag(SharedTags.ONIONS))
+					.requires(tag(SharedTags.TOMATOES))
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(ModItems.BELL_PEPPER), has(ModItems.BELL_PEPPER))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FRESH_SALAD)
-					.requires(ModItems.LETTUCE)
-					.requires(Ingredient.of(ModItems.TOMATO, ModItems.TOMATO_SLICES))
-					.requires(Ingredient.of(ModItems.CUCUMBER, ModItems.CUCUMBER_SLICES))
-					.requires(Ingredient.of(ModItems.ONION, ModItems.ONION_SLICES))
+					.requires(any(ModItems.LETTUCE))
+					.requires(tag(SharedTags.TOMATOES))
+					.requires(tag(SharedTags.CUCUMBERS))
+					.requires(tag(SharedTags.ONIONS))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
 					.save(output);
 			// The toast becomes croutons.
 			shapeless(RecipeCategory.FOOD, ModItems.CAESAR_SALAD)
-					.requires(ModItems.LETTUCE)
+					.requires(any(ModItems.LETTUCE))
 					.requires(ModItems.TOAST)
-					.requires(ModItems.CHEESE)
+					.requires(any(ModItems.CHEESE))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FRUIT_SALAD)
-					.requires(ModItems.PEAR)
-					.requires(ModItems.ORANGE)
-					.requires(ModItems.BANANA)
-					.requires(ModItems.CHERRIES)
+					.requires(any(ModItems.PEAR))
+					.requires(any(ModItems.ORANGE))
+					.requires(any(ModItems.BANANA))
+					.requires(any(ModItems.CHERRIES))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHERRIES), has(ModItems.CHERRIES))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.TOMATO_SOUP)
-					.requires(ModItems.TOMATO, 3)
-					.requires(ModItems.ONION)
+					.requires(any(ModItems.TOMATO), 3)
+					.requires(any(ModItems.ONION))
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.TOMATO), has(ModItems.TOMATO))
 					.save(output);
@@ -586,29 +596,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		private void sweets() {
 			shapeless(RecipeCategory.FOOD, ModItems.PANCAKES, 2)
-					.requires(ModItems.FLOUR, 2)
+					.requires(any(ModItems.FLOUR), 2)
 					.requires(tag(ItemTags.EGGS))
-					.requires(Items.MILK_BUCKET)
-					.requires(Items.HONEY_BOTTLE)
+					.requires(any(Items.MILK_BUCKET))
+					.requires(any(Items.HONEY_BOTTLE))
 					.unlockedBy(getHasName(Items.HONEY_BOTTLE), has(Items.HONEY_BOTTLE))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_BAR, 3)
-					.requires(Items.COCOA_BEANS, 3)
+					.requires(any(Items.COCOA_BEANS), 3)
 					.requires(Items.SUGAR)
-					.requires(Items.MILK_BUCKET)
+					.requires(any(Items.MILK_BUCKET))
 					.unlockedBy(getHasName(Items.COCOA_BEANS), has(Items.COCOA_BEANS))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.MELON_POPSICLE)
 					.requires(Items.MELON_SLICE, 2)
 					.requires(Ingredient.of(Items.SNOWBALL, Items.ICE_BALL))
-					.requires(Items.STICK)
+					.requires(any(Items.STICK))
 					.unlockedBy(getHasName(Items.MELON_SLICE), has(Items.MELON_SLICE))
 					.save(output);
 		}
 
 		private void iceCream() {
 			shapeless(RecipeCategory.FOOD, ModItems.VANILLA_EXTRACT)
-					.requires(ModPlants.VANILLA_BEANS, 2)
+					.requires(any(ModPlants.VANILLA_BEANS), 2)
 					.requires(Items.GLASS_BOTTLE)
 					.unlockedBy(getHasName(ModPlants.VANILLA_BEANS), has(ModPlants.VANILLA_BEANS))
 					.save(output);
@@ -619,17 +629,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(ModItems.CHOCOLATE_BAR), has(ModItems.CHOCOLATE_BAR))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.CREPE, 3)
-					.requires(ModItems.FLOUR)
+					.requires(any(ModItems.FLOUR))
 					.requires(tag(ItemTags.EGGS))
-					.requires(Items.MILK_BUCKET)
-					.requires(ModItems.BUTTER)
+					.requires(any(Items.MILK_BUCKET))
+					.requires(any(ModItems.BUTTER))
 					.unlockedBy(getHasName(ModItems.FLOUR), has(ModItems.FLOUR))
 					.save(output);
 
 			for (IceCream flavor : ModItems.ICE_CREAMS) {
 				shapeless(RecipeCategory.FOOD, flavor.scoop(), 3)
-						.requires(flavor.from(), flavor.count())
-						.requires(Items.MILK_BUCKET)
+						.requires(any(flavor.from()), flavor.count())
+						.requires(any(Items.MILK_BUCKET))
 						.requires(Items.SUGAR)
 						.requires(Ingredient.of(Items.SNOWBALL, Items.ICE_BALL))
 						.unlockedBy(getHasName(flavor.from()), has(flavor.from()))
@@ -650,25 +660,25 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 			Item vanilla = scoop("vanilla");
 			shapeless(RecipeCategory.FOOD, ModItems.WAFFLE_CONE, 4)
-					.requires(ModItems.FLOUR, 2)
+					.requires(any(ModItems.FLOUR), 2)
 					.requires(Items.SUGAR)
-					.requires(ModItems.BUTTER)
+					.requires(any(ModItems.BUTTER))
 					.unlockedBy(getHasName(ModItems.FLOUR), has(ModItems.FLOUR))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.BANANA_SPLIT, 2)
-					.requires(ModItems.BANANA)
+					.requires(any(ModItems.BANANA))
 					.requires(vanilla)
 					.requires(scoop("chocolate"))
 					.requires(scoop("sweet_berry"))
 					.requires(ModItems.CHOCOLATE_SAUCE)
-					.requires(ModItems.CHERRIES)
+					.requires(any(ModItems.CHERRIES))
 					.unlockedBy(getHasName(vanilla), has(vanilla))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.BROWNIE_SUNDAE)
 					.requires(ModItems.BROWNIE)
 					.requires(vanilla)
 					.requires(ModItems.CHOCOLATE_SAUCE)
-					.requires(ModItems.CHERRIES)
+					.requires(any(ModItems.CHERRIES))
 					.unlockedBy(getHasName(vanilla), has(vanilla))
 					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.ICE_CREAM_SANDWICH)
@@ -756,7 +766,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			dishes(Tab.BREAKFAST, ModItems.BUTTERED_TOAST, ModItems.JAM_ON_TOAST, ModItems.EGG_ON_TOAST, ModItems.MUSHROOMS_ON_TOAST,
 					ModItems.BACON_AND_EGGS, ModItems.OMELETTE, ModItems.FULL_BREAKFAST, ModItems.PANCAKES);
 			dishes(Tab.SANDWICHES, ModItems.FRIED_EGG_SANDWICH, ModItems.CHICKEN_SANDWICH, ModItems.STEAK_SANDWICH, ModItems.PORK_SANDWICH,
-					ModItems.CHEESE_SANDWICH, ModItems.FISH_SANDWICH, ModItems.BLT_SANDWICH, ModItems.HAMBURGER, ModItems.BACON_CHEESEBURGER,
+					ModItems.CHEESE_SANDWICH, ModItems.FISH_SANDWICH, ModItems.BLT_SANDWICH, ModItems.CHICKEN_CAESAR_SANDWICH, ModItems.HAMBURGER, ModItems.BACON_CHEESEBURGER,
 					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS, ModItems.CHICKEN_SHAWARMA, ModItems.BEEF_SHAWARMA, ModItems.FALAFEL_WRAP,
 					ModItems.KNAFEH_SANDWICH);
 			dish(Tab.SANDWICHES, new ItemStackTemplate(ModItems.GRILLED_CHEESE), List.of(some(ModItems.BREAD_SLICE, 2), some(ModItems.CHEESE, 1)));
@@ -791,7 +801,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		}
 
 		private void source(ItemLike food, Ingredient source, int pieces, boolean raw) {
-			sources.computeIfAbsent(food.asItem(), item -> new ArrayList<>()).add(new Source(source, pieces, raw));
+			Item item = singleItem(source);
+			sources.computeIfAbsent(food.asItem(), key -> new ArrayList<>()).add(new Source(item == null ? source : any(item), pieces, raw));
 		}
 
 		private void dishes(Tab tab, ItemLike... dishes) {
@@ -849,10 +860,32 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			return found.stream().sorted(Comparator.comparing(Source::raw)).map(food -> new Substitute(food.ingredient(), food.pieces())).toList();
 		}
 
-		/** Nothing for tags, which are still empty here, and for ingredients with a choice, which already have the whole food in them. */
+		/** Nothing for ingredients with a choice, which already have the whole food in them. */
 		private static @Nullable Item singleItem(Ingredient ingredient) {
-			return ingredient.display() instanceof SlotDisplay.TagSlotDisplay(HolderSet<Item> items) && items instanceof HolderSet.Direct && items.size() == 1
-					? items.get(0).value() : null;
+			if (!(ingredient.display() instanceof SlotDisplay.TagSlotDisplay(HolderSet<Item> items))) {
+				return null;
+			}
+
+			if (items instanceof HolderSet.Named<Item> tag) {
+				return SharedTags.item(tag.key());
+			}
+
+			return items.size() == 1 ? items.get(0).value() : null;
+		}
+
+		/**
+		 * The same thing from any mod. Recipes that take only one item, like those of furnaces, don't use this,
+		 * because another mod could have its own for that item.
+		 */
+		private Ingredient any(ItemLike item) {
+			TagKey<Item> tag = SharedTags.of(item);
+			return tag == null ? Ingredient.of(item) : tag(tag);
+		}
+
+		@Override
+		public Criterion<InventoryChangeTrigger.TriggerInstance> has(ItemLike item) {
+			TagKey<Item> tag = SharedTags.of(item);
+			return tag == null ? super.has(item) : has(tag);
 		}
 
 		private void slices() {
@@ -862,12 +895,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output));
 		}
 
-		private static Portion flour(int count) {
+		private Portion flour(int count) {
 			return some(ModItems.FLOUR, count);
 		}
 
-		private static Portion some(ItemLike ingredient, int count) {
-			return new Portion(Ingredient.of(ingredient), count);
+		private Portion some(ItemLike ingredient, int count) {
+			return new Portion(any(ingredient), count);
 		}
 
 		private void bake(Tab tab, ItemLike result, int count, Portion... ingredients) {
@@ -883,21 +916,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy("has_wooden_slab", has(ItemTags.WOODEN_SLABS))
 					.save(output);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.BLENDER_ITEM)
-					.define('G', Items.GLASS)
-					.define('I', Items.IRON_INGOT)
-					.define('C', Items.COPPER_INGOT)
-					.define('R', Items.REDSTONE)
+					.define('G', any(Items.GLASS))
+					.define('I', any(Items.IRON_INGOT))
+					.define('C', any(Items.COPPER_INGOT))
+					.define('R', any(Items.REDSTONE))
 					.pattern("GIG")
 					.pattern("G G")
 					.pattern("CRC")
 					.unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
 					.save(output);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.COOKING_STATION_ITEM)
-					.define('D', Items.DIAMOND)
+					.define('D', any(Items.DIAMOND))
 					.define('B', ModBlocks.CUTTING_BOARD_ITEM)
 					.define('C', Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected(), Items.COPPER_BLOCK.waxed().unaffected()))
 					.define('S', ModBlocks.STOVE_ITEM)
-					.define('N', Items.NETHERITE_INGOT)
+					.define('N', any(Items.NETHERITE_INGOT))
 					.pattern("DBD")
 					.pattern("CSC")
 					.pattern("CNC")
@@ -905,8 +938,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 			// Windows have no recipes of their own: the glass cutter knows all of them.
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.FURNITURE_WORKBENCH_ITEM)
-					.define('I', Items.IRON_INGOT)
-					.define('S', Items.STICK)
+					.define('I', any(Items.IRON_INGOT))
+					.define('S', any(Items.STICK))
 					.define('P', ItemTags.PLANKS)
 					.pattern("IS")
 					.pattern("PP")
@@ -914,8 +947,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
 					.save(output);
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.GLASS_CUTTER_ITEM)
-					.define('I', Items.IRON_INGOT)
-					.define('G', Items.GLASS)
+					.define('I', any(Items.IRON_INGOT))
+					.define('G', any(Items.GLASS))
 					.define('P', ItemTags.PLANKS)
 					.pattern("IG")
 					.pattern("PP")
@@ -924,7 +957,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.save(output);
 			shaped(RecipeCategory.TOOLS, ModItems.KNIFE)
 					.define('I', ItemTags.IRON_TOOL_MATERIALS)
-					.define('S', Items.STICK)
+					.define('S', any(Items.STICK))
 					.pattern("I")
 					.pattern("S")
 					.unlockedBy(getHasName(Items.IRON_INGOT), has(ItemTags.IRON_TOOL_MATERIALS))
@@ -936,12 +969,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				Item material = chest.tier().material();
 				boolean netherite = chest.tier() == StorageTier.NETHERITE;
 				ShapedRecipeBuilder upgrade = shaped(RecipeCategory.DECORATIONS, chest.upgrade())
-						.define('M', netherite ? Items.OBSIDIAN : material)
+						.define('M', any(netherite ? Items.OBSIDIAN : material))
 						.define('P', ItemTags.PLANKS)
 						.pattern("MPM");
 
 				if (netherite) {
-					upgrade.define('N', material).pattern("PNP");
+					upgrade.define('N', any(material)).pattern("PNP");
 				} else {
 					upgrade.pattern("P P");
 				}
@@ -970,7 +1003,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		private void cut(ItemLike input, ItemLike piece, int count) {
 			source(piece, Ingredient.of(input), count, false);
 			output.accept(ResourceKey.create(Registries.RECIPE, JEHomestead.id(getItemName(piece) + "_from_cutting")),
-					new CuttingRecipe(new Recipe.CommonInfo(false), Ingredient.of(input), new ItemStackTemplate(piece.asItem(), count)), null);
+					new CuttingRecipe(new Recipe.CommonInfo(false), any(input), new ItemStackTemplate(piece.asItem(), count)), null);
 		}
 
 		private void drinks() {
@@ -995,7 +1028,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		}
 
 		private void blend(ItemLike drink, ItemLike... fruit) {
-			blend(drink, Stream.of(fruit).map(Ingredient::of).toList(), false);
+			blend(drink, Stream.of(fruit).map(this::any).toList(), false);
 		}
 
 		private void blend(ItemLike drink, List<Ingredient> fruit, boolean fallback) {

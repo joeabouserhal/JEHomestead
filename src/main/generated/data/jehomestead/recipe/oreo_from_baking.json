@@ -4,11 +4,11 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
       "count": 2,
-      "ingredient": "minecraft:cocoa_beans"
+      "ingredient": "#c:crops/cocoa_bean"
     },
     {
       "ingredient": "minecraft:sugar"

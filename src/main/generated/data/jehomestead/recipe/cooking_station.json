@@ -6,8 +6,8 @@
       "minecraft:copper_block",
       "minecraft:waxed_copper_block"
     ],
-    "D": "minecraft:diamond",
-    "N": "minecraft:netherite_ingot",
+    "D": "#c:gems/diamond",
+    "N": "#c:ingots/netherite",
     "S": "jehomestead:stove"
   },
   "pattern": [

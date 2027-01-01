@@ -1,11 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:cocoa_beans",
-    "minecraft:cocoa_beans",
-    "minecraft:cocoa_beans",
+    "#c:crops/cocoa_bean",
+    "#c:crops/cocoa_bean",
+    "#c:crops/cocoa_bean",
     "minecraft:sugar",
-    "minecraft:milk_bucket"
+    "#c:buckets/milk"
   ],
   "result": {
     "count": 3,

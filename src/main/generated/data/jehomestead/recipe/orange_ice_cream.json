@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:orange",
-    "jehomestead:orange",
-    "minecraft:milk_bucket",
+    "#c:crops/orange",
+    "#c:crops/orange",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

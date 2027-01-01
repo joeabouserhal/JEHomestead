@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:plum",
-    "jehomestead:plum",
-    "minecraft:milk_bucket",
+    "#c:crops/plum",
+    "#c:crops/plum",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

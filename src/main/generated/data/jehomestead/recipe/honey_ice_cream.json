@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:honey_bottle",
-    "minecraft:milk_bucket",
+    "#c:drinks/honey",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

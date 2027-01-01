@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:plum",
-    "jehomestead:plum",
-    "jehomestead:plum",
+    "#c:crops/plum",
+    "#c:crops/plum",
+    "#c:crops/plum",
     "minecraft:sugar",
     "minecraft:glass_bottle"
   ],

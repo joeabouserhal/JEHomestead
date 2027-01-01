@@ -2,7 +2,7 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:raw_bacon",
+      "ingredient": "#c:foods/raw_bacon",
       "substitutes": [
         {
           "ingredient": "minecraft:porkchop",

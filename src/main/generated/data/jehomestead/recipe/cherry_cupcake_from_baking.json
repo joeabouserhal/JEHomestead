@@ -4,7 +4,7 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
       "ingredient": "minecraft:sugar"
@@ -14,7 +14,7 @@
     },
     {
       "count": 2,
-      "ingredient": "jehomestead:cherries"
+      "ingredient": "#c:crops/cherry"
     }
   ],
   "result": {

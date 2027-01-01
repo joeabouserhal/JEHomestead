@@ -5,12 +5,12 @@
       "ingredient": "jehomestead:grilled_eggplant",
       "substitutes": [
         {
-          "ingredient": "jehomestead:eggplant"
+          "ingredient": "#c:crops/eggplant"
         }
       ]
     },
     {
-      "ingredient": "jehomestead:lemon"
+      "ingredient": "#c:crops/lemon"
     },
     {
       "ingredient": "minecraft:bowl"

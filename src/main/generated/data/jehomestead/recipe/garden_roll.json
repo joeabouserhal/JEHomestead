@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:cooked_rice",
+    "#c:foods/cooked_rice",
     "minecraft:dried_kelp",
     "jehomestead:cucumber_slices",
     "jehomestead:carrot_sticks"

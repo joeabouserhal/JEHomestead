@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:chorus_fruit",
     "minecraft:chorus_fruit",
-    "minecraft:milk_bucket",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

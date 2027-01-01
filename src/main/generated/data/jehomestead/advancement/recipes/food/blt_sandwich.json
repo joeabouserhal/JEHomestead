@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:lettuce"
+            "items": "#c:crops/lettuce"
           }
         ]
       },
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:tomato"
+            "items": "#c:crops/tomato"
           }
         ]
       },

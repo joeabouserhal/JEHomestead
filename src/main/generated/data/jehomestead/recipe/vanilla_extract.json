@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:vanilla_beans",
-    "jehomestead:vanilla_beans",
+    "#c:crops/vanilla",
+    "#c:crops/vanilla",
     "minecraft:glass_bottle"
   ],
   "result": {

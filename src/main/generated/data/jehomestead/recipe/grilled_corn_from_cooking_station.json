@@ -2,7 +2,7 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:corn"
+      "ingredient": "#c:crops/corn"
     }
   ],
   "result": {

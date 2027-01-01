@@ -2,8 +2,8 @@
   "type": "jehomestead:blending",
   "ingredients": [
     "minecraft:apple",
-    "jehomestead:pear",
-    "jehomestead:plum"
+    "#c:crops/pear",
+    "#c:crops/plum"
   ],
   "result": {
     "id": "jehomestead:orchard_smoothie"

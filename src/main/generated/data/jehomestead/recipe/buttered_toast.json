@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jehomestead:toast",
-    "jehomestead:butter"
+    "#c:butters"
   ],
   "result": {
     "id": "jehomestead:buttered_toast"

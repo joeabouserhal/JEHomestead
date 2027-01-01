@@ -2,11 +2,11 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "minecraft:carrot"
+      "ingredient": "#c:crops/carrot"
     },
     {
       "count": 2,
-      "ingredient": "minecraft:beetroot"
+      "ingredient": "#c:crops/beetroot"
     },
     {
       "ingredient": "minecraft:dandelion"

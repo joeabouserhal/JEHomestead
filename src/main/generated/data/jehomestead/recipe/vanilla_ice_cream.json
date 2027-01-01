@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jehomestead:vanilla_extract",
-    "minecraft:milk_bucket",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

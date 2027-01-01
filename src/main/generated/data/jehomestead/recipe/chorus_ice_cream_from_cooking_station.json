@@ -6,7 +6,7 @@
       "ingredient": "minecraft:chorus_fruit"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

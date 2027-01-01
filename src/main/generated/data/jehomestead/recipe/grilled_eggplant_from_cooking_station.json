@@ -2,7 +2,7 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:eggplant"
+      "ingredient": "#c:crops/eggplant"
     }
   ],
   "result": {

@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:raw_bacon"
+            "items": "#c:foods/raw_bacon"
           }
         ]
       },

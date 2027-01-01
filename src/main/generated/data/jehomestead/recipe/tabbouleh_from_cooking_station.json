@@ -3,13 +3,13 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:parsley"
+      "ingredient": "#c:crops/parsley"
     },
     {
       "ingredient": "jehomestead:tomato_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:tomato",
+          "ingredient": "#c:crops/tomato",
           "pieces": 2
         }
       ]
@@ -18,16 +18,16 @@
       "ingredient": "jehomestead:onion_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:onion",
+          "ingredient": "#c:crops/onion",
           "pieces": 2
         }
       ]
     },
     {
-      "ingredient": "jehomestead:lemon"
+      "ingredient": "#c:crops/lemon"
     },
     {
-      "ingredient": "minecraft:wheat"
+      "ingredient": "#c:crops/wheat"
     },
     {
       "ingredient": "minecraft:bowl"

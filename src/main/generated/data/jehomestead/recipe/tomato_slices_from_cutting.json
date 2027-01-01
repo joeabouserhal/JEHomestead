@@ -1,6 +1,6 @@
 {
   "type": "jehomestead:cutting",
-  "ingredient": "jehomestead:tomato",
+  "ingredient": "#c:crops/tomato",
   "result": {
     "count": 2,
     "id": "jehomestead:tomato_slices"

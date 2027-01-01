@@ -5,7 +5,6 @@
         "model": "jehomestead:block/church_candle_1"
       },
       "when": {
-        "candles": "1|2|3|4|5|6|7|8|9",
         "lit": "false"
       }
     },
@@ -86,7 +85,6 @@
         "model": "jehomestead:block/church_candle_1_lit"
       },
       "when": {
-        "candles": "1|2|3|4|5|6|7|8|9",
         "lit": "true"
       }
     },

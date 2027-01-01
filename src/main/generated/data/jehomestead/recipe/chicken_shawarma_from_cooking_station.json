@@ -22,13 +22,13 @@
       ]
     },
     {
-      "ingredient": "jehomestead:lettuce"
+      "ingredient": "#c:crops/lettuce"
     },
     {
       "ingredient": "jehomestead:cucumber_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:cucumber",
+          "ingredient": "#c:crops/cucumber",
           "pieces": 2
         }
       ]

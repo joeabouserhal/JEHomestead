@@ -1,5 +1,6 @@
 package com.jehomestead.block;
 
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,7 +8,15 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
+import com.jehomestead.item.SharedTags;
+import org.jspecify.annotations.Nullable;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -159,10 +168,19 @@ public final class Furniture {
 		}
 	}
 
-	/** @param items any of these */
-	public record Cost(int count, List<Item> items) {
+	/**
+	 * @param exact any of these
+	 * @param tag   if not null, anything in it instead
+	 */
+	public record Cost(int count, List<Item> exact, @Nullable TagKey<Item> tag) {
+		/** Tags are only known once a world is open. */
+		public List<Item> items() {
+			return tag == null ? exact : StreamSupport.stream(BuiltInRegistries.ITEM.getTagOrEmpty(tag).spliterator(), false)
+					.sorted(Comparator.comparing(SharedTags::isForeign)).map(Holder::value).toList();
+		}
+
 		public List<ItemStack> stacks() {
-			return items.stream().map(item -> new ItemStack(item, count)).toList();
+			return items().stream().map(item -> new ItemStack(item, count)).toList();
 		}
 
 		public int owned(Inventory inventory) {
@@ -170,7 +188,7 @@ public final class Furniture {
 		}
 
 		private boolean fits(ItemStack stack) {
-			return items.stream().anyMatch(stack::is);
+			return tag == null ? exact.stream().anyMatch(stack::is) : stack.is(tag);
 		}
 	}
 
@@ -192,8 +210,7 @@ public final class Furniture {
 	/** Egg paint and gold on wood, as real ones. */
 	private static Piece icons(String name, Function<Icons.Icon, ItemLike> size, int count) {
 		return new Piece(name, Icons.ALL.stream().map(icon -> new Make(size.apply(icon), count, List.of(
-				cost(1, Counters.ALL.stream().map(Counters.Counter::planks).toArray(ItemLike[]::new)),
-				cost(1, Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG), cost(1, Items.GOLD_NUGGET)))).toList());
+				new Cost(1, List.of(), ItemTags.PLANKS), new Cost(1, List.of(), ItemTags.EGGS), cost(1, Items.GOLD_NUGGET)))).toList());
 	}
 
 	/** @param plates in the order of the dyes, but white comes last, and needs only bone meal */
@@ -210,6 +227,6 @@ public final class Furniture {
 	}
 
 	private static Cost cost(int count, ItemLike... items) {
-		return new Cost(count, List.of(items).stream().map(ItemLike::asItem).toList());
+		return new Cost(count, Stream.of(items).map(ItemLike::asItem).toList(), items.length == 1 ? SharedTags.of(items[0]) : null);
 	}
 }

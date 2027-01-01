@@ -10,10 +10,10 @@
       ]
     },
     {
-      "ingredient": "minecraft:carrot"
+      "ingredient": "#c:crops/carrot"
     },
     {
-      "ingredient": "minecraft:stick"
+      "ingredient": "#c:rods/wooden"
     }
   ],
   "result": {

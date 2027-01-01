@@ -72,7 +72,8 @@ public class PlacedFoodBlock extends FoodHolderBlock {
 		ItemStack stack = context.getItemInHand();
 		Block block = forItem(stack);
 
-		if (block == null || player == null) {
+		// Other mods can have food in bowls that is a block of its own.
+		if (block == null || player == null || stack.getItem() instanceof BlockItem) {
 			return InteractionResult.PASS;
 		}
 

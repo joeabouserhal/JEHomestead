@@ -6,7 +6,7 @@
       "ingredient": "minecraft:melon_slice"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

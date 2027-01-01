@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:bacon",
-    "jehomestead:bacon",
-    "jehomestead:fried_egg"
+    "#c:foods/cooked_bacon",
+    "#c:foods/cooked_bacon",
+    "#c:foods/cooked_egg"
   ],
   "result": {
     "id": "jehomestead:bacon_and_eggs"

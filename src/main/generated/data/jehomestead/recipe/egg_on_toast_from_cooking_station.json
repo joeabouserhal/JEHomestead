@@ -14,7 +14,7 @@
       ]
     },
     {
-      "ingredient": "jehomestead:fried_egg",
+      "ingredient": "#c:foods/cooked_egg",
       "substitutes": [
         {
           "ingredient": "#minecraft:eggs"

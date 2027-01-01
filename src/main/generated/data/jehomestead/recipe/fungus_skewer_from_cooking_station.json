@@ -8,7 +8,7 @@
       "ingredient": "minecraft:warped_fungus"
     },
     {
-      "ingredient": "minecraft:stick"
+      "ingredient": "#c:rods/wooden"
     }
   ],
   "result": {

@@ -5,10 +5,10 @@
       "ingredient": "#minecraft:eggs"
     },
     {
-      "ingredient": "jehomestead:cheese"
+      "ingredient": "#c:cheeses"
     },
     {
-      "ingredient": "jehomestead:bell_pepper"
+      "ingredient": "#c:crops/bell_pepper"
     }
   ],
   "result": {

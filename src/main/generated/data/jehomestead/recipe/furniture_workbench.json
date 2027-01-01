@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "I": "minecraft:iron_ingot",
+    "I": "#c:ingots/iron",
     "P": "#minecraft:planks",
-    "S": "minecraft:stick"
+    "S": "#c:rods/wooden"
   },
   "pattern": [
     "IS",

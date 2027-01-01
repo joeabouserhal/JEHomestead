@@ -4,10 +4,10 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
-      "ingredient": "jehomestead:butter"
+      "ingredient": "#c:butters"
     }
   ],
   "result": {

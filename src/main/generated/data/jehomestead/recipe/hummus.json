@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:chickpeas",
-    "jehomestead:chickpeas",
-    "jehomestead:lemon",
+    "#c:crops/chickpea",
+    "#c:crops/chickpea",
+    "#c:crops/lemon",
     "minecraft:bowl"
   ],
   "result": {

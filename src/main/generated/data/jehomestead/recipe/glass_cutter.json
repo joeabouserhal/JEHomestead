@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "G": "minecraft:glass",
-    "I": "minecraft:iron_ingot",
+    "G": "#c:glass_blocks/colorless",
+    "I": "#c:ingots/iron",
     "P": "#minecraft:planks"
   },
   "pattern": [

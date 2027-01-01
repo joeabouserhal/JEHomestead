@@ -5,7 +5,7 @@
       "ingredient": "jehomestead:vanilla_extract"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

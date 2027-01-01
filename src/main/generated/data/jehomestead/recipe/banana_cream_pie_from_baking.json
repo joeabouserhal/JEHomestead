@@ -7,10 +7,10 @@
     },
     {
       "count": 2,
-      "ingredient": "jehomestead:banana"
+      "ingredient": "#c:crops/banana"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

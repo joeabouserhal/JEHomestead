@@ -6,7 +6,7 @@
       "ingredient": "jehomestead:pie_crust"
     },
     {
-      "ingredient": "jehomestead:cheese"
+      "ingredient": "#c:cheeses"
     }
   ],
   "result": {

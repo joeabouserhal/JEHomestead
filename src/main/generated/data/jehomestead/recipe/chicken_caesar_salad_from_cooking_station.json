@@ -19,7 +19,7 @@
       ]
     },
     {
-      "ingredient": "jehomestead:lettuce"
+      "ingredient": "#c:crops/lettuce"
     },
     {
       "ingredient": "jehomestead:toast",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "ingredient": "jehomestead:cheese"
+      "ingredient": "#c:cheeses"
     },
     {
       "ingredient": "minecraft:bowl"

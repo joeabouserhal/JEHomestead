@@ -3,10 +3,10 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:cherries"
+      "ingredient": "#c:crops/cherry"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import com.jehomestead.item.SharedTags;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -13,12 +14,14 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -123,7 +126,7 @@ public record BatchRecipe(Tab tab, List<Portion> ingredients, ItemStackTemplate 
 
 		/** Every item that will do as it is, as many as are needed. */
 		public List<ItemStack> stacks() {
-			return ingredient.items().map(item -> new ItemStack(item, count)).toList();
+			return items(ingredient).map(item -> new ItemStack(item, count)).toList();
 		}
 
 	}
@@ -148,8 +151,12 @@ public record BatchRecipe(Tab tab, List<Portion> ingredients, ItemStackTemplate 
 
 		/** Every item that will do, as many as it takes. */
 		public List<ItemStack> stacks(int count) {
-			return ingredient.items().map(item -> new ItemStack(item, needed(count))).toList();
+			return items(ingredient).map(item -> new ItemStack(item, needed(count))).toList();
 		}
+	}
+
+	private static Stream<Holder<Item>> items(Ingredient ingredient) {
+		return ingredient.items().sorted(Comparator.comparing(SharedTags::isForeign));
 	}
 
 	/** Every recipe for one block, tab by tab, those with few ingredients first. The order is the same on the server and on clients, so menus can use its numbers. */

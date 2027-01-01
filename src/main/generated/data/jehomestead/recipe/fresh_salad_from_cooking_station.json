@@ -2,25 +2,16 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:lettuce"
+      "ingredient": "#c:crops/lettuce"
     },
     {
-      "ingredient": [
-        "jehomestead:tomato",
-        "jehomestead:tomato_slices"
-      ]
+      "ingredient": "#jehomestead:tomatoes"
     },
     {
-      "ingredient": [
-        "jehomestead:cucumber",
-        "jehomestead:cucumber_slices"
-      ]
+      "ingredient": "#jehomestead:cucumbers"
     },
     {
-      "ingredient": [
-        "jehomestead:onion",
-        "jehomestead:onion_slices"
-      ]
+      "ingredient": "#jehomestead:onions"
     },
     {
       "ingredient": "minecraft:bowl"

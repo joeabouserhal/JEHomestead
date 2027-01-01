@@ -3,16 +3,16 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:chickpeas"
+      "ingredient": "#c:crops/chickpea"
     },
     {
-      "ingredient": "jehomestead:parsley"
+      "ingredient": "#c:crops/parsley"
     },
     {
       "ingredient": "jehomestead:onion_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:onion",
+          "ingredient": "#c:crops/onion",
           "pieces": 2
         }
       ]

@@ -3,9 +3,9 @@
   "ingredients": [
     "jehomestead:chicken_strip",
     "jehomestead:chicken_strip",
-    "jehomestead:lettuce",
+    "#c:crops/lettuce",
     "jehomestead:toast",
-    "jehomestead:cheese",
+    "#c:cheeses",
     "minecraft:bowl"
   ],
   "result": {

@@ -6,7 +6,7 @@
       "ingredient": "minecraft:glow_berries"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

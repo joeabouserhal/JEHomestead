@@ -3,12 +3,14 @@ package com.jehomestead.client.datagen;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
+import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
+import com.jehomestead.block.TallCabinetBlock;
 import com.jehomestead.block.Tableware;
 import com.jehomestead.block.Windows;
 import com.jehomestead.plant.ModPlants;
@@ -21,6 +23,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 
 public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 	public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -29,6 +33,10 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
+		BuiltInRegistries.BLOCK.stream().filter(block -> key(block).identifier().getNamespace().equals(JEHomestead.MOD_ID) && isSolid(block))
+				.forEach(block -> builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(key(block)));
+		// Mods that move blocks would tear the halves apart.
+		BuiltInRegistries.BLOCK.stream().filter(TallCabinetBlock.class::isInstance).forEach(block -> builder(ConventionalBlockTags.RELOCATION_NOT_SUPPORTED).add(key(block)));
 		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModBlocks.CUTTING_BOARD)).add(key(ModBlocks.GLASS_CUTTER)).add(key(ModBlocks.FURNITURE_WORKBENCH)).add(key(ModBlocks.BREAD_BASKET));
 		// Like vanilla's glass, no water drips through it.
 		Windows.ALL.stream().filter(window -> window.shape() == Windows.Shape.BLOCK).forEach(window -> builder(BlockTags.IMPERMEABLE).add(key(window.block())));
@@ -51,6 +59,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 			builder(BlockTags.MINEABLE_WITH_AXE).add(key(chest));
 			builder(BlockTags.GUARDED_BY_PIGLINS).add(key(chest));
 			builder(ConventionalBlockTags.CHESTS).add(key(chest));
+			builder(BlockTags.CATS_CAN_SIT_ON).add(key(chest));
+			builder(BlockTags.JUKEBOX_CONTAINERS).add(key(chest));
 		});
 		// These would break it no matter how much it withstands.
 		builder(BlockTags.WITHER_IMMUNE).add(key(Chests.of(StorageTier.NETHERITE).block()));
@@ -60,19 +70,39 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 			builder(BlockTags.SWORD_EFFICIENT).add(key(vegetable.wild()));
 			// Like flowers and grass, these may not get in the way of a growing tree.
 			builder(BlockTags.REPLACEABLE_BY_TREES).add(key(vegetable.wild()));
+			builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(key(vegetable.wild()));
 
 			if (!vegetable.growsInWater()) {
+				builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(key(vegetable.crop())).add(key(vegetable.wild()));
 				builder(BlockTags.MAINTAINS_FARMLAND).add(key(vegetable.crop()));
 			}
 		});
 		// Like cocoa.
 		builder(BlockTags.MINEABLE_WITH_AXE).add(key(ModPlants.VANILLA_ORCHID));
 		builder(BlockTags.SWORD_EFFICIENT).add(key(ModPlants.VANILLA_ORCHID));
+		builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(key(ModPlants.VANILLA_ORCHID));
+		builder(BlockTags.PATHFINDING_AVOID_IN_AIR).add(key(ModPlants.VANILLA_ORCHID));
 		ModPlants.FRUITS.forEach(fruit -> {
 			builder(BlockTags.LEAVES).add(key(fruit.leaves()));
 			builder(BlockTags.SAPLINGS).add(key(fruit.sapling()));
 			builder(BlockTags.FLOWER_POTS).add(key(fruit.pottedSapling()));
+
+			// Bees like these, as they do vanilla's.
+			if (fruit.treeLeaves() == Blocks.CHERRY_LEAVES) {
+				builder(BlockTags.FLOWERS).add(key(fruit.leaves()));
+				builder(BlockTags.BEE_ATTRACTIVE).add(key(fruit.leaves()));
+				builder(ConventionalBlockTags.FLOWERS).add(key(fruit.leaves()));
+			}
 		});
+	}
+
+	/**
+	 * The game looks in tags to find out what stops rain, or what endermen can land on.
+	 * Vanilla's lists follow this rule, which depends on how big a block is. Leaves have a list of their own.
+	 */
+	@SuppressWarnings("deprecation")
+	private static boolean isSolid(Block block) {
+		return !(block instanceof LeavesBlock) && block.defaultBlockState().isSolid();
 	}
 
 	private static ResourceKey<Block> key(Block block) {

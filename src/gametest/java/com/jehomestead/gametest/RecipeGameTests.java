@@ -37,10 +37,10 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 56 for ice cream and what is made with it, 141 dishes at the cooking station, 41 baked goods, 31 drinks,
+		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 46 meals, 3 sweets, 56 for ice cream and what is made with it, 142 dishes at the cooking station, 41 baked goods, 31 drinks,
 		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 444L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 446L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -90,6 +90,7 @@ public class RecipeGameTests {
 		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
 		craft(helper, ModItems.CAESAR_SALAD, 1, List.of(), ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
 		craft(helper, ModItems.CHICKEN_CAESAR_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
+		craft(helper, ModItems.CHICKEN_CAESAR_SANDWICH, 1, List.of(), ModItems.TOAST, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CHEESE, ModItems.CHICKEN_STRIP, ModItems.TOAST);
 		helper.succeed();
 	}
 

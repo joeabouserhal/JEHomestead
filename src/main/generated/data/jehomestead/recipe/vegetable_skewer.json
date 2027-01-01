@@ -1,16 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:bell_pepper",
-    [
-      "jehomestead:onion",
-      "jehomestead:onion_slices"
-    ],
-    [
-      "jehomestead:tomato",
-      "jehomestead:tomato_slices"
-    ],
-    "minecraft:stick"
+    "#c:crops/bell_pepper",
+    "#jehomestead:onions",
+    "#jehomestead:tomatoes",
+    "#c:rods/wooden"
   ],
   "result": {
     "id": "jehomestead:vegetable_skewer"

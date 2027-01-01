@@ -1,14 +1,76 @@
 {
   "values": [
     "minecraft:apple",
-    "jehomestead:pear",
-    "jehomestead:cherries",
-    "jehomestead:plum",
-    "jehomestead:orange",
-    "jehomestead:lemon",
-    "jehomestead:banana",
+    "#c:crops/pear",
+    "#c:crops/cherry",
+    "#c:crops/plum",
+    "#c:crops/orange",
+    "#c:crops/lemon",
+    "#c:crops/banana",
     "minecraft:melon_slice",
-    "minecraft:sweet_berries",
-    "minecraft:glow_berries"
+    {
+      "id": "#c:foods/berry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/apricot",
+      "required": false
+    },
+    {
+      "id": "#c:crops/blackberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/blueberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/coconut",
+      "required": false
+    },
+    {
+      "id": "#c:crops/dragonfruit",
+      "required": false
+    },
+    {
+      "id": "#c:crops/grape",
+      "required": false
+    },
+    {
+      "id": "#c:crops/grapefruit",
+      "required": false
+    },
+    {
+      "id": "#c:crops/kiwi",
+      "required": false
+    },
+    {
+      "id": "#c:crops/lime",
+      "required": false
+    },
+    {
+      "id": "#c:crops/mango",
+      "required": false
+    },
+    {
+      "id": "#c:crops/peach",
+      "required": false
+    },
+    {
+      "id": "#c:crops/persimmon",
+      "required": false
+    },
+    {
+      "id": "#c:crops/pineapple",
+      "required": false
+    },
+    {
+      "id": "#c:crops/raspberry",
+      "required": false
+    },
+    {
+      "id": "#c:crops/strawberry",
+      "required": false
+    }
   ]
 }

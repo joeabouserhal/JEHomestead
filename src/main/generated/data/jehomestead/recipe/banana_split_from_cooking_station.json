@@ -2,7 +2,7 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:banana"
+      "ingredient": "#c:crops/banana"
     },
     {
       "ingredient": "jehomestead:vanilla_ice_cream"
@@ -17,7 +17,7 @@
       "ingredient": "jehomestead:chocolate_sauce"
     },
     {
-      "ingredient": "jehomestead:cherries"
+      "ingredient": "#c:crops/cherry"
     }
   ],
   "result": {

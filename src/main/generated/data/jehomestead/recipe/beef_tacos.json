@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:corn",
+    "#c:crops/corn",
     "jehomestead:beef_patty",
-    "jehomestead:lettuce",
+    "#c:crops/lettuce",
     "jehomestead:tomato_slices"
   ],
   "result": {

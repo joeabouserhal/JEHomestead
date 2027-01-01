@@ -4,7 +4,7 @@
     "jehomestead:burger_bun",
     "jehomestead:cod_fillet",
     "jehomestead:tomato_slices",
-    "jehomestead:lettuce"
+    "#c:crops/lettuce"
   ],
   "result": {
     "id": "jehomestead:fish_burger"

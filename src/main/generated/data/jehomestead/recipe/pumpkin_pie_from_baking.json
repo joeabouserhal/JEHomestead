@@ -6,7 +6,7 @@
       "ingredient": "jehomestead:pie_crust"
     },
     {
-      "ingredient": "minecraft:pumpkin"
+      "ingredient": "#c:crops/pumpkin"
     },
     {
       "ingredient": "minecraft:sugar"

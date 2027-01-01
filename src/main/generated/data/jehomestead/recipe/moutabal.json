@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jehomestead:grilled_eggplant",
-    "jehomestead:lemon",
+    "#c:crops/lemon",
     "minecraft:bowl"
   ],
   "result": {

@@ -1,0 +1,23 @@
+{
+  "values": [
+    "jehomestead:tomato_crop",
+    "jehomestead:wild_tomato",
+    "jehomestead:lettuce_crop",
+    "jehomestead:wild_lettuce",
+    "jehomestead:onion_crop",
+    "jehomestead:wild_onion",
+    "jehomestead:corn_crop",
+    "jehomestead:wild_corn",
+    "jehomestead:bell_pepper_crop",
+    "jehomestead:wild_bell_pepper",
+    "jehomestead:cucumber_crop",
+    "jehomestead:wild_cucumber",
+    "jehomestead:chickpea_crop",
+    "jehomestead:wild_chickpea",
+    "jehomestead:parsley_crop",
+    "jehomestead:wild_parsley",
+    "jehomestead:eggplant_crop",
+    "jehomestead:wild_eggplant",
+    "jehomestead:vanilla_orchid"
+  ]
+}

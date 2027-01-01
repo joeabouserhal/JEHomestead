@@ -5,7 +5,7 @@
       "ingredient": "jehomestead:raw_fries",
       "substitutes": [
         {
-          "ingredient": "minecraft:potato"
+          "ingredient": "#c:crops/potato"
         }
       ]
     }

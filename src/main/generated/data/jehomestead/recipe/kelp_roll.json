@@ -7,7 +7,7 @@
       "minecraft:salmon",
       "minecraft:tropical_fish"
     ],
-    "minecraft:carrot"
+    "#c:crops/carrot"
   ],
   "result": {
     "count": 2,

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:potato",
-    "minecraft:potato",
-    "jehomestead:butter"
+    "#c:crops/potato",
+    "#c:crops/potato",
+    "#c:butters"
   ],
   "result": {
     "count": 2,

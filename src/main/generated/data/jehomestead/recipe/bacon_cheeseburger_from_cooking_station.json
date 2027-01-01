@@ -21,14 +21,14 @@
       ]
     },
     {
-      "ingredient": "jehomestead:bacon",
+      "ingredient": "#c:foods/cooked_bacon",
       "substitutes": [
         {
           "ingredient": "minecraft:cooked_porkchop",
           "pieces": 3
         },
         {
-          "ingredient": "jehomestead:raw_bacon"
+          "ingredient": "#c:foods/raw_bacon"
         },
         {
           "ingredient": "minecraft:porkchop",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "ingredient": "jehomestead:cheese"
+      "ingredient": "#c:cheeses"
     }
   ],
   "result": {

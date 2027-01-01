@@ -4,10 +4,10 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
-      "ingredient": "minecraft:wheat_seeds"
+      "ingredient": "#c:seeds/wheat"
     }
   ],
   "result": {

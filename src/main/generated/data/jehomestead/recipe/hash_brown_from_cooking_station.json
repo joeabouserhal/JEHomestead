@@ -5,7 +5,7 @@
       "ingredient": "jehomestead:raw_hash_brown",
       "substitutes": [
         {
-          "ingredient": "minecraft:potato"
+          "ingredient": "#c:crops/potato"
         }
       ]
     }

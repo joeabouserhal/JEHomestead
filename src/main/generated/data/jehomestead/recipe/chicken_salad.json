@@ -3,11 +3,8 @@
   "ingredients": [
     "jehomestead:chicken_strip",
     "jehomestead:chicken_strip",
-    "jehomestead:lettuce",
-    [
-      "jehomestead:cucumber",
-      "jehomestead:cucumber_slices"
-    ],
+    "#c:crops/lettuce",
+    "#jehomestead:cucumbers",
     "minecraft:bowl"
   ],
   "result": {

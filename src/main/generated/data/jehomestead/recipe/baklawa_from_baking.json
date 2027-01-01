@@ -6,14 +6,14 @@
       "ingredient": "jehomestead:pie_crust"
     },
     {
-      "ingredient": "jehomestead:butter"
+      "ingredient": "#c:butters"
     },
     {
-      "ingredient": "minecraft:honey_bottle"
+      "ingredient": "#c:drinks/honey"
     },
     {
       "count": 2,
-      "ingredient": "minecraft:pumpkin_seeds"
+      "ingredient": "#c:seeds/pumpkin"
     }
   ],
   "result": {

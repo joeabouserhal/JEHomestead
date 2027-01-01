@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:carrot",
-    "minecraft:beetroot",
-    "minecraft:beetroot",
+    "#c:crops/carrot",
+    "#c:crops/beetroot",
+    "#c:crops/beetroot",
     "minecraft:dandelion",
     "minecraft:bowl"
   ],

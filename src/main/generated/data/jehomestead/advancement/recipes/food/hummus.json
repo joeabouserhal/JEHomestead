@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:chickpeas"
+            "items": "#c:crops/chickpea"
           }
         ]
       },

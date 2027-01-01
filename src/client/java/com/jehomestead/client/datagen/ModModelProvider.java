@@ -460,8 +460,14 @@ public class ModModelProvider extends FabricModelProvider {
 				Identifier model = ModelLocationUtils.getModelLocation(ModBlocks.CHURCH_CANDLE, "_" + (place + 1) + (lit ? "_lit" : ""));
 				JsonObject json = churchCandle(ChurchCandleBlock.PLACES.get(place), TextureMapping.getBlockTexture(ModBlocks.CHURCH_CANDLE, lit ? "_lit" : ""));
 				generators.modelOutput.accept(model, () -> json);
-				parts.with(BlockModelGenerators.condition(ChurchCandleBlock.LIT, lit).term(ChurchCandleBlock.CANDLES, place + 1,
-						IntStream.rangeClosed(place + 2, ChurchCandleBlock.PLACES.size()).boxed().toArray(Integer[]::new)), BlockModelGenerators.plainVariant(model));
+				var condition = BlockModelGenerators.condition(ChurchCandleBlock.LIT, lit);
+
+				// The first one is always there.
+				if (place > 0) {
+					condition.term(ChurchCandleBlock.CANDLES, place + 1, IntStream.rangeClosed(place + 2, ChurchCandleBlock.PLACES.size()).boxed().toArray(Integer[]::new));
+				}
+
+				parts.with(condition, BlockModelGenerators.plainVariant(model));
 			}
 		}
 

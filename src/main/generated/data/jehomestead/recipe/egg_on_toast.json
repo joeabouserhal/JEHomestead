@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "jehomestead:toast",
-    "jehomestead:fried_egg"
+    "#c:foods/cooked_egg"
   ],
   "result": {
     "id": "jehomestead:egg_on_toast"

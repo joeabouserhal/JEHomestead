@@ -2,10 +2,10 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:flour",
+      "ingredient": "#c:flour",
       "substitutes": [
         {
-          "ingredient": "minecraft:wheat"
+          "ingredient": "#c:crops/wheat"
         }
       ]
     },
@@ -13,10 +13,10 @@
       "ingredient": "#minecraft:eggs"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
-      "ingredient": "jehomestead:butter"
+      "ingredient": "#c:butters"
     }
   ],
   "result": {

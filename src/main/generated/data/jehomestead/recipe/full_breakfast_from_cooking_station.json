@@ -2,14 +2,14 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:bacon",
+      "ingredient": "#c:foods/cooked_bacon",
       "substitutes": [
         {
           "ingredient": "minecraft:cooked_porkchop",
           "pieces": 3
         },
         {
-          "ingredient": "jehomestead:raw_bacon"
+          "ingredient": "#c:foods/raw_bacon"
         },
         {
           "ingredient": "minecraft:porkchop",
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "ingredient": "jehomestead:fried_egg",
+      "ingredient": "#c:foods/cooked_egg",
       "substitutes": [
         {
           "ingredient": "#minecraft:eggs"
@@ -44,7 +44,7 @@
           "ingredient": "jehomestead:raw_hash_brown"
         },
         {
-          "ingredient": "minecraft:potato"
+          "ingredient": "#c:crops/potato"
         }
       ]
     }

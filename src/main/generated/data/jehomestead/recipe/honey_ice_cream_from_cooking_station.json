@@ -2,10 +2,10 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "minecraft:honey_bottle"
+      "ingredient": "#c:drinks/honey"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

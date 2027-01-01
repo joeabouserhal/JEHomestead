@@ -3,10 +3,10 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:chickpeas"
+      "ingredient": "#c:crops/chickpea"
     },
     {
-      "ingredient": "jehomestead:lemon"
+      "ingredient": "#c:crops/lemon"
     },
     {
       "ingredient": "minecraft:bowl"

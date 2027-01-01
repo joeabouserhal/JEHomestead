@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:cooked_rice",
+    "#c:foods/cooked_rice",
     "jehomestead:raw_salmon_slice"
   ],
   "result": {

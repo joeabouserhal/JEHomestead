@@ -1,6 +1,6 @@
 {
   "type": "jehomestead:cutting",
-  "ingredient": "minecraft:potato",
+  "ingredient": "#c:crops/potato",
   "result": {
     "id": "jehomestead:raw_fries"
   },

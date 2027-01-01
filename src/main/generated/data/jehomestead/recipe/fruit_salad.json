@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:pear",
-    "jehomestead:orange",
-    "jehomestead:banana",
-    "jehomestead:cherries",
+    "#c:crops/pear",
+    "#c:crops/orange",
+    "#c:crops/banana",
+    "#c:crops/cherry",
     "minecraft:bowl"
   ],
   "result": {

@@ -2,15 +2,15 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:cooked_rice",
+      "ingredient": "#c:foods/cooked_rice",
       "substitutes": [
         {
-          "ingredient": "jehomestead:rice"
+          "ingredient": "#c:crops/rice"
         }
       ]
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

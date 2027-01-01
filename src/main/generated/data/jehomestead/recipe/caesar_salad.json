@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:lettuce",
+    "#c:crops/lettuce",
     "jehomestead:toast",
-    "jehomestead:cheese",
+    "#c:cheeses",
     "minecraft:bowl"
   ],
   "result": {

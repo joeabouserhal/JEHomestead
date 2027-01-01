@@ -5,6 +5,9 @@
 	"name": "JEHomestead Game Tests",
 	"environment": "*",
 	"entrypoints": {
+		"main": [
+			"com.jehomestead.gametest.OtherMod"
+		],
 		"fabric-gametest": [
 			"com.jehomestead.gametest.RecipeGameTests",
 			"com.jehomestead.gametest.FoodGameTests",
@@ -31,7 +34,8 @@
 			"com.jehomestead.gametest.WindowGameTests",
 			"com.jehomestead.gametest.OldNameGameTests",
 			"com.jehomestead.gametest.VillageGameTests",
-			"com.jehomestead.gametest.VanillaRulesGameTests"
+			"com.jehomestead.gametest.VanillaRulesGameTests",
+			"com.jehomestead.gametest.SharingGameTests"
 		],
 		"fabric-client-gametest": [
 			"com.jehomestead.gametest.PlateScreenshotTest",

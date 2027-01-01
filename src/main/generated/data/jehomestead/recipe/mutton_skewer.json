@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:cooked_mutton",
-    "minecraft:carrot",
-    "minecraft:stick"
+    "#c:crops/carrot",
+    "#c:rods/wooden"
   ],
   "result": {
     "id": "jehomestead:mutton_skewer"

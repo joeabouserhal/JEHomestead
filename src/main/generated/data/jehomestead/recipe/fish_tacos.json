@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:corn",
+    "#c:crops/corn",
     "jehomestead:cod_fillet",
     "jehomestead:tomato_slices",
     "jehomestead:onion_slices"

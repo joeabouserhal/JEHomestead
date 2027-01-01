@@ -3,7 +3,7 @@
   "ingredients": [
     "minecraft:sweet_berries",
     "minecraft:sweet_berries",
-    "minecraft:milk_bucket",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

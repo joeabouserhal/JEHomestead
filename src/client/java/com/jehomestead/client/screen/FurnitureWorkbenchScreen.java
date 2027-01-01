@@ -13,6 +13,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /** A tab for each group, a button for each wood, each piece and each style, and a plan of the piece with the list of what it needs. */
@@ -134,6 +135,8 @@ public class FurnitureWorkbenchScreen extends StationScreen<FurnitureWorkbenchMe
 
 	/** When any of several items will do, they take turns. */
 	private static ItemStack costItem(Furniture.Cost cost) {
-		return new ItemStack(cost.items().get((int) (Util.getMillis() / 1000 % cost.items().size())));
+		List<Item> items = cost.items();
+		// A data pack can leave none.
+		return items.isEmpty() ? ItemStack.EMPTY : new ItemStack(items.get((int) (Util.getMillis() / 1000 % items.size())));
 	}
 }

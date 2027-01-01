@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:plum"
+            "items": "#c:crops/plum"
           }
         ]
       },

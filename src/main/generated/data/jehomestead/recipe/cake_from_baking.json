@@ -4,7 +4,7 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
       "count": 2,
@@ -14,7 +14,7 @@
       "ingredient": "#minecraft:eggs"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     }
   ],
   "result": {

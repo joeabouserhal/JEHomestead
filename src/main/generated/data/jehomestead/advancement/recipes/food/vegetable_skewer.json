@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "jehomestead:bell_pepper"
+            "items": "#c:crops/bell_pepper"
           }
         ]
       },

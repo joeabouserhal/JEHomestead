@@ -94,7 +94,7 @@ public final class Payment {
 
 			if (left < 0) {
 				int pieces = -left;
-				portion.ingredient().items().findFirst().ifPresent(item -> leftovers.add(new ItemStack(item, pieces)));
+				portion.stacks().stream().findFirst().ifPresent(stack -> leftovers.add(stack.copyWithCount(pieces)));
 			}
 		}
 

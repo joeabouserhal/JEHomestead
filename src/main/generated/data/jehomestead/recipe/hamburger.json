@@ -3,15 +3,9 @@
   "ingredients": [
     "jehomestead:burger_bun",
     "jehomestead:beef_patty",
-    "jehomestead:lettuce",
-    [
-      "jehomestead:tomato",
-      "jehomestead:tomato_slices"
-    ],
-    [
-      "jehomestead:onion",
-      "jehomestead:onion_slices"
-    ]
+    "#c:crops/lettuce",
+    "#jehomestead:tomatoes",
+    "#jehomestead:onions"
   ],
   "result": {
     "id": "jehomestead:hamburger"

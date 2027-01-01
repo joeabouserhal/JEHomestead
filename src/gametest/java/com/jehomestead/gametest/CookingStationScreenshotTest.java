@@ -97,7 +97,8 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		choose(context, ModItems.FISH_STEW);
 		List<String> tooltip = context.computeOnClient(minecraft -> new ItemStack(ModItems.FISH_STEW).getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL)
 				.stream().map(Component::getString).toList());
-		Checks.check(tooltip.equals(List.of("Fish Stew", "Water Breathing (03:00)")), "fish stew should show its buff, not " + tooltip);
+		// Other mods can add lines of their own.
+		Checks.check(tooltip.size() > 1 && tooltip.subList(0, 2).equals(List.of("Fish Stew", "Water Breathing (03:00)")), "fish stew should show its buff, not " + tooltip);
 		shoot(context, 5, -20, "station_menu_six_ingredients");
 		shoot(context, CookingStationScreen.INGREDIENTS_X + 18 + 8, CookingStationScreen.INGREDIENTS_Y + 8, "station_menu_missing");
 		shoot(context, CookingStationScreen.BUTTON_X + 20, CookingStationScreen.BUTTON_Y + 8, "station_menu_reason");

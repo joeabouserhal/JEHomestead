@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:cocoa_beans",
-    "minecraft:cocoa_beans",
-    "minecraft:milk_bucket",
+    "#c:crops/cocoa_bean",
+    "#c:crops/cocoa_bean",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

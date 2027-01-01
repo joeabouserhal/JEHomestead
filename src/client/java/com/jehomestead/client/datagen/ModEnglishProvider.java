@@ -3,12 +3,17 @@ package com.jehomestead.client.datagen;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
 
+import com.jehomestead.block.BlenderBlockEntity;
+import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.PlateBlock;
 import com.jehomestead.block.TierChestBlock;
 import com.jehomestead.block.Trim;
 import com.jehomestead.block.Windows;
@@ -22,6 +27,7 @@ import com.jehomestead.block.Tableware;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.item.SharedTags;
 import com.jehomestead.item.StorageUpgradeItem;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
@@ -32,6 +38,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 
 public class ModEnglishProvider extends FabricLanguageProvider {
 	public ModEnglishProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -43,6 +50,19 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModCreativeTabs.TITLE_KEY, "JEHomestead Food & Plants");
 		builder.add(ModCreativeTabs.FURNITURE_TITLE_KEY, "JEHomestead Furniture & Tools");
 		builder.add(ModCreativeTabs.WINDOWS_TITLE_KEY, "JEHomestead Windows");
+
+		builder.add(BlenderBlockEntity.BLENDABLE, "Blendable");
+		builder.add(BlenderBlockEntity.BLENDABLE_FRUIT, "Blendable Fruit");
+		builder.add(BlenderBlockEntity.ICE_CREAM, "Ice Cream");
+		builder.add(CuttingBoardBlock.KNIVES, "Knives");
+		builder.add(ModItemTagProvider.COMMON_KNIVES, "Knives");
+		builder.add(PlateBlock.PLATE_FOODS, "Foods for Plates");
+		builder.add(ModItemTagProvider.BELLPEPPER, "Bell Pepper Crops");
+		builder.add(SharedTags.TOMATOES, "Tomatoes");
+		builder.add(SharedTags.ONIONS, "Onions");
+		builder.add(SharedTags.CUCUMBERS, "Cucumbers");
+		Stream.of(SharedTags.ours().values().stream(), ModPlants.VEGETABLES.stream().map(ModItemTagProvider::seeds), ModItemTagProvider.MORE.keySet().stream().sorted().map(name -> SharedTags.common("foods/" + name)))
+				.flatMap(Function.identity()).forEach(tag -> builder.add(tag, tagName(tag.location().getPath())));
 
 		builder.add(ModBlocks.STOVE, "Stove");
 		builder.add(ModBlocks.BAKERS_OVEN, "Baker's Oven");
@@ -182,6 +202,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.STEAK_SANDWICH, "Steak Sandwich");
 		builder.add(ModItems.PORK_SANDWICH, "Pork Sandwich");
 		builder.add(ModItems.BLT_SANDWICH, "BLT Sandwich");
+		builder.add(ModItems.CHICKEN_CAESAR_SANDWICH, "Chicken Caesar Sandwich");
 		builder.add(ModItems.CHEESE_SANDWICH, "Cheese Sandwich");
 		builder.add(ModItems.GRILLED_CHEESE, "Grilled Cheese");
 		builder.add(ModItems.MUSHROOMS_ON_TOAST, "Mushrooms on Toast");
@@ -425,5 +446,12 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(fruit.leaves(), title + " Leaves");
 		builder.add(fruit.sapling(), title + " Sapling");
 		builder.add(fruit.pottedSapling(), "Potted " + title + " Sapling");
+	}
+
+	/** Such as "Tomato Crops" for crops/tomato, but "Cooked Rice" for foods/cooked_rice. */
+	private static String tagName(String path) {
+		String[] parts = path.split("/");
+		String name = parts[parts.length - 1] + (parts[0].equals("crops") || parts[0].equals("seeds") ? "_" + parts[0] : "");
+		return Arrays.stream(name.split("_")).map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1)).collect(Collectors.joining(" "));
 	}
 }

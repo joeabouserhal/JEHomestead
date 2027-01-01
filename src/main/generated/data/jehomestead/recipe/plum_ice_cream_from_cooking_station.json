@@ -3,10 +3,10 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": "jehomestead:plum"
+      "ingredient": "#c:crops/plum"
     },
     {
-      "ingredient": "minecraft:milk_bucket"
+      "ingredient": "#c:buckets/milk"
     },
     {
       "ingredient": "minecraft:sugar"

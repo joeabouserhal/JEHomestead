@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:pear",
-    "jehomestead:pear",
-    "jehomestead:pear"
+    "#c:crops/pear",
+    "#c:crops/pear",
+    "#c:crops/pear"
   ],
   "result": {
     "id": "jehomestead:pear_juice"

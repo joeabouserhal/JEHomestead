@@ -11,7 +11,7 @@
       "ingredient": "jehomestead:chocolate_sauce"
     },
     {
-      "ingredient": "jehomestead:cherries"
+      "ingredient": "#c:crops/cherry"
     }
   ],
   "result": {

@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:flour",
+    "#c:flour",
     "#minecraft:eggs",
-    "minecraft:milk_bucket",
-    "jehomestead:butter"
+    "#c:buckets/milk",
+    "#c:butters"
   ],
   "result": {
     "count": 3,

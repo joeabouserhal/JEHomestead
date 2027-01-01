@@ -5,13 +5,17 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.BlenderMenu;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
+import com.jehomestead.block.FoodHolderBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.block.Tableware;
+import com.jehomestead.block.WindowDesign;
+import com.jehomestead.block.Windows;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.Fruit;
@@ -29,6 +33,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.PlayerAdvancements;
@@ -37,6 +42,7 @@ import net.minecraft.stats.Stat;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.behavior.HarvestFarmland;
@@ -55,8 +61,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LiquidBlockContainer;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -139,6 +148,86 @@ public class VanillaRulesGameTests {
 				&& new ItemStack(ModItems.APPLE_PIE).is(ConventionalItemTags.PIE_FOODS) && new ItemStack(ModItems.TOMATO_SOUP).is(ConventionalItemTags.SOUP_FOODS)
 				&& new ItemStack(ModItems.PIZZA).is(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS)
 				&& new ItemStack(ModItems.ORANGE_JUICE).is(ConventionalItemTags.DRINK_CONTAINING_BOTTLE), "the shared tags should have foods of this mod");
+		BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(JEHomestead.MOD_ID)).map(ItemStack::new)
+				.forEach(stack -> helper.assertValueEqual(stack.is(ConventionalItemTags.FOODS) || stack.is(ConventionalItemTags.DRINKS),
+						FoodHolderBlock.isEdible(stack) || Sliceable.of(stack) != null, stack + " in the shared tags"));
+		helper.succeed();
+	}
+
+	/** The game looks up in tags what stops rain and water. They have to agree with the size of each block, as they do for vanilla's. */
+	@GameTest
+	@SuppressWarnings("deprecation")
+	public void solidBlocksHaveTags(GameTestHelper helper) {
+		List<Block> blocks = BuiltInRegistries.BLOCK.stream().filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(JEHomestead.MOD_ID)).toList();
+		helper.assertTrue(blocks.size() > 500, "only " + blocks.size() + " blocks");
+
+		for (Block block : blocks) {
+			BlockState state = block.defaultBlockState();
+			boolean solid = state.isSolid();
+
+			for (TagKey<Block> tag : List.of(BlockTags.BLOCKS_MOTION, BlockTags.BLOCKS_FLUID_FLOW, BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP, BlockTags.ENTITIES_CAN_TELEPORT_TO)) {
+				helper.assertValueEqual(state.is(tag), solid, block + " in " + tag.location());
+			}
+
+			// Like ladders, the rail stays where it is.
+			helper.assertValueEqual(state.is(BlockTags.WASHED_AWAY_BY_FLUIDS), !solid && !(block instanceof LiquidBlockContainer) && block != ModBlocks.UTENSIL_RAIL || block == ModBlocks.CHURCH_CANDLE, block + " washed away by water");
+		}
+
+		Windows.ALL.forEach(window -> helper.assertTrue(!window.block().defaultBlockState().isSuffocating(helper.getLevel(), helper.absolutePos(ABOVE)), "nobody should suffocate in " + window.block()));
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void roofsKeepRainOut(GameTestHelper helper) {
+		for (Block block : List.of(Windows.of(Windows.Shape.BLOCK, WindowDesign.values()[0]).getFirst().block(), Counters.ALL.getFirst().plain(), ModBlocks.FRIDGE, ModPlants.FRUITS.getFirst().leaves())) {
+			helper.assertTrue(Heightmap.Types.MOTION_BLOCKING.isOpaque().test(block.defaultBlockState()), "rain falls through " + block);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 100)
+	public void waterWashesPlantsAway(GameTestHelper helper) {
+		Vegetable vegetable = ModPlants.VEGETABLES.getFirst();
+		BlockPos wild = ABOVE.east(2);
+		helper.setBlock(FLOOR, Blocks.FARMLAND);
+		helper.setBlock(FLOOR.east(), Blocks.STONE);
+		helper.setBlock(FLOOR.east(2), Blocks.GRASS_BLOCK);
+		// Otherwise all of the water runs down the sides.
+		helper.setBlock(ABOVE.east().north(), Blocks.STONE);
+		helper.setBlock(ABOVE.east().south(), Blocks.STONE);
+		helper.setBlock(ABOVE, vegetable.crop());
+		helper.setBlock(wild, vegetable.wild());
+		helper.setBlock(ABOVE.east(), Blocks.WATER);
+		helper.succeedWhen(() -> {
+			helper.assertBlockPresent(Blocks.WATER, ABOVE);
+			helper.assertBlockPresent(Blocks.WATER, wild);
+			helper.assertItemEntityPresent(vegetable.seeds(), ABOVE, 5);
+		});
+	}
+
+	@GameTest
+	public void beesLikeCherryTrees(GameTestHelper helper) {
+		for (Fruit fruit : ModPlants.FRUITS) {
+			helper.assertValueEqual(fruit.leaves().defaultBlockState().is(BlockTags.BEE_ATTRACTIVE), fruit.treeLeaves() == Blocks.CHERRY_LEAVES, "bees like " + fruit.leaves());
+			helper.assertValueEqual(new ItemStack(fruit.leaves()).is(ItemTags.BEE_FOOD), fruit.treeLeaves() == Blocks.CHERRY_LEAVES, "bees eat " + fruit.leaves());
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void jukeboxesPlayFromChests(GameTestHelper helper) {
+		helper.setBlock(FLOOR, Blocks.JUKEBOX);
+
+		for (Chests.Chest chest : Chests.ALL) {
+			helper.setBlock(ABOVE, chest.block());
+			helper.assertTrue(JukeboxBlockEntity.isInPlaylistMode(helper.getLevel(), helper.absolutePos(FLOOR)), chest.block() + " above a jukebox");
+			helper.assertTrue(chest.block().defaultBlockState().is(BlockTags.CATS_CAN_SIT_ON), "cats should sit on " + chest.block());
+			helper.setBlock(ABOVE, Blocks.AIR);
+		}
+
 		helper.succeed();
 	}
 

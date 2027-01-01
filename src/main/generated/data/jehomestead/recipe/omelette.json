@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "#minecraft:eggs",
-    "jehomestead:cheese",
-    "jehomestead:bell_pepper"
+    "#c:cheeses",
+    "#c:crops/bell_pepper"
   ],
   "result": {
     "id": "jehomestead:omelette"

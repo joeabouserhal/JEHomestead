@@ -2,10 +2,10 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:cooked_rice",
+      "ingredient": "#c:foods/cooked_rice",
       "substitutes": [
         {
-          "ingredient": "jehomestead:rice"
+          "ingredient": "#c:crops/rice"
         }
       ]
     },
@@ -21,7 +21,7 @@
       "ingredient": "jehomestead:cucumber_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:cucumber",
+          "ingredient": "#c:crops/cucumber",
           "pieces": 2
         }
       ]
@@ -30,7 +30,7 @@
       "ingredient": "jehomestead:carrot_sticks",
       "substitutes": [
         {
-          "ingredient": "minecraft:carrot",
+          "ingredient": "#c:crops/carrot",
           "pieces": 3
         }
       ]

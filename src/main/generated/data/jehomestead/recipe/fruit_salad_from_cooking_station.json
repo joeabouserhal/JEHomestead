@@ -2,16 +2,16 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "jehomestead:pear"
+      "ingredient": "#c:crops/pear"
     },
     {
-      "ingredient": "jehomestead:orange"
+      "ingredient": "#c:crops/orange"
     },
     {
-      "ingredient": "jehomestead:banana"
+      "ingredient": "#c:crops/banana"
     },
     {
-      "ingredient": "jehomestead:cherries"
+      "ingredient": "#c:crops/cherry"
     },
     {
       "ingredient": "minecraft:bowl"

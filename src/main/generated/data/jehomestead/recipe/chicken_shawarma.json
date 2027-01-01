@@ -4,7 +4,7 @@
     "jehomestead:pita_bread",
     "jehomestead:chicken_strip",
     "jehomestead:chicken_strip",
-    "jehomestead:lettuce",
+    "#c:crops/lettuce",
     "jehomestead:cucumber_slices"
   ],
   "result": {

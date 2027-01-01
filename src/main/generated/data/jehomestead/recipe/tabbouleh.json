@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:parsley",
-    "jehomestead:parsley",
+    "#c:crops/parsley",
+    "#c:crops/parsley",
     "jehomestead:tomato_slices",
     "jehomestead:onion_slices",
-    "jehomestead:lemon",
-    "minecraft:wheat",
+    "#c:crops/lemon",
+    "#c:crops/wheat",
     "minecraft:bowl"
   ],
   "result": {

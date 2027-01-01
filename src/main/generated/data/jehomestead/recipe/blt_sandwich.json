@@ -2,12 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": "jehomestead:bread_slice",
-    "L": "jehomestead:lettuce",
-    "P": "jehomestead:bacon",
-    "T": [
-      "jehomestead:tomato",
-      "jehomestead:tomato_slices"
-    ]
+    "L": "#c:crops/lettuce",
+    "P": "#c:foods/cooked_bacon",
+    "T": "#jehomestead:tomatoes"
   },
   "pattern": [
     " B ",

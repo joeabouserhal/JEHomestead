@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:banana",
-    "jehomestead:banana",
-    "jehomestead:banana"
+    "#c:crops/banana",
+    "#c:crops/banana",
+    "#c:crops/banana"
   ],
   "result": {
     "id": "jehomestead:banana_smoothie"

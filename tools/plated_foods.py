@@ -2088,6 +2088,19 @@ def chicken_salad(m):
         m.box("lettuce_core", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
 
 
+@food("jehomestead", "chicken_caesar_sandwich")
+def chicken_caesar_sandwich(m):
+    def filling(m):
+        m.box("cheese", 8.5, 0.3, 4.1, 0, 1, 0.3)
+        for x in (-2.8, 0, 2.8):
+            m.box("cooked_chicken", 2.3, 0.85, 4.1, x, 1.3, 0.4)
+            m.box("cooked_chicken_meat", 1.7, 0.5, 0.1, x, 1.45, 2.47)
+        m.box("lettuce", 8.9, 0.4, 4.2, 0, 2.15, 0.35)
+        for x, width in ((-1.4, 0.9), (2.1, 0.7)):
+            m.box("cream", width, 0.8, 0.2, x, 1.5, 2.55)
+    sandwich(m, TOAST, 1.55, filling)
+
+
 def caesar(m, croutons, shavings):
     """Romaine with cubes of toast, shaved cheese and a little dressing."""
     bowl(m, "lettuce", ())

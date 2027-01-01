@@ -3,9 +3,9 @@
   "ingredients": [
     "jehomestead:chicken_strip",
     "jehomestead:chicken_strip",
-    "jehomestead:lemon",
-    "jehomestead:bell_pepper",
-    "minecraft:stick"
+    "#c:crops/lemon",
+    "#c:crops/bell_pepper",
+    "#c:rods/wooden"
   ],
   "result": {
     "id": "jehomestead:shish_taouk"

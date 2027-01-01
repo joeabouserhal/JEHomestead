@@ -3,10 +3,10 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": "jehomestead:tomato"
+      "ingredient": "#c:crops/tomato"
     },
     {
-      "ingredient": "jehomestead:onion"
+      "ingredient": "#c:crops/onion"
     },
     {
       "ingredient": "minecraft:bowl"

@@ -1,8 +1,8 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:orange",
-    "jehomestead:banana",
+    "#c:crops/orange",
+    "#c:crops/banana",
     "minecraft:melon_slice"
   ],
   "result": {

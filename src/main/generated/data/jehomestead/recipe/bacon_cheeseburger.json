@@ -3,8 +3,8 @@
   "ingredients": [
     "jehomestead:burger_bun",
     "jehomestead:beef_patty",
-    "jehomestead:bacon",
-    "jehomestead:cheese"
+    "#c:foods/cooked_bacon",
+    "#c:cheeses"
   ],
   "result": {
     "id": "jehomestead:bacon_cheeseburger"

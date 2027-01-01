@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:cherries",
-    "jehomestead:cherries",
-    "jehomestead:cherries"
+    "#c:crops/cherry",
+    "#c:crops/cherry",
+    "#c:crops/cherry"
   ],
   "result": {
     "id": "jehomestead:cherry_juice"

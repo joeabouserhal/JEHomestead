@@ -24,13 +24,13 @@
       "ingredient": "jehomestead:tomato_slices",
       "substitutes": [
         {
-          "ingredient": "jehomestead:tomato",
+          "ingredient": "#c:crops/tomato",
           "pieces": 2
         }
       ]
     },
     {
-      "ingredient": "jehomestead:lettuce"
+      "ingredient": "#c:crops/lettuce"
     }
   ],
   "result": {

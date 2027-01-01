@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:honey_bottle"
+            "items": "#c:drinks/honey"
           }
         ]
       },

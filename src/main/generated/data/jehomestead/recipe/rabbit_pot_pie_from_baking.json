@@ -9,7 +9,7 @@
       "ingredient": "minecraft:cooked_rabbit"
     },
     {
-      "ingredient": "minecraft:carrot"
+      "ingredient": "#c:crops/carrot"
     },
     {
       "ingredient": "#minecraft:mushrooms"

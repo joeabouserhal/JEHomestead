@@ -2,10 +2,10 @@
   "type": "jehomestead:cooking",
   "ingredients": [
     {
-      "ingredient": "minecraft:pumpkin"
+      "ingredient": "#c:crops/pumpkin"
     },
     {
-      "ingredient": "jehomestead:butter"
+      "ingredient": "#c:butters"
     },
     {
       "ingredient": "minecraft:bowl"

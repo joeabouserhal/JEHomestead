@@ -42,7 +42,7 @@ public class PlateGameTests {
 		FoodBlockEntity plate = placePlate(helper);
 		List<Item> foods = BuiltInRegistries.ITEM.stream()
 				.filter(item -> new ItemStack(item).has(DataComponents.FOOD) && new ItemStack(item).has(DataComponents.CONSUMABLE) || Sliceable.of(new ItemStack(item)) != null)
-				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item))
+				.filter(item -> !PlacedFoodGameTests.FOODS.containsKey(item) && !OtherMod.has(item))
 				.toList();
 		helper.assertTrue(ModItems.ALL.stream().allMatch(item -> foods.contains(item) || RecipeGameTests.NOT_EDIBLE.contains(item) || PlacedFoodGameTests.FOODS.containsKey(item)), "every edible JEHomestead item without a bowl or jar should be plate food");
 		long vanilla = foods.stream().filter(item -> !ModItems.ALL.contains(item)).count();
@@ -68,7 +68,7 @@ public class PlateGameTests {
 	@GameTest
 	public void everyFoodHasA3dModel(GameTestHelper helper) {
 		List<String> missing = BuiltInRegistries.ITEM.stream()
-				.filter(item -> PlateBlock.canHold(new ItemStack(item)) || PlacedFoodBlock.forItem(new ItemStack(item)) != null)
+				.filter(item -> !OtherMod.has(item) && (PlateBlock.canHold(new ItemStack(item)) || PlacedFoodBlock.forItem(new ItemStack(item)) != null))
 				.map(item -> (PlateBlock.canHold(new ItemStack(item)) ? "plated/" : "placed/")
 						+ BuiltInRegistries.ITEM.getKey(item).toString().replace(':', '/'))
 				.filter(food -> getClass().getResource("/assets/jehomestead/items/" + food + ".json") == null

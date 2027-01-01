@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:pumpkin",
-    "minecraft:milk_bucket",
+    "#c:crops/pumpkin",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

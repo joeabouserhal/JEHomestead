@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:bacon",
-    "jehomestead:fried_egg",
+    "#c:foods/cooked_bacon",
+    "#c:foods/cooked_egg",
     "jehomestead:toast",
     "jehomestead:hash_brown"
   ],

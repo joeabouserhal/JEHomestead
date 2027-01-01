@@ -3,7 +3,7 @@
   "ingredients": [
     "jehomestead:oreo",
     "jehomestead:oreo",
-    "minecraft:milk_bucket",
+    "#c:buckets/milk",
     "minecraft:sugar",
     [
       "minecraft:snowball",

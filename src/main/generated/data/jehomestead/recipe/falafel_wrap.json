@@ -5,7 +5,7 @@
     "jehomestead:falafel",
     "jehomestead:falafel",
     "jehomestead:tomato_slices",
-    "jehomestead:parsley"
+    "#c:crops/parsley"
   ],
   "result": {
     "id": "jehomestead:falafel_wrap"

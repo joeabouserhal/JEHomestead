@@ -3,7 +3,7 @@
   "ingredients": [
     {
       "count": 6,
-      "ingredient": "minecraft:beetroot"
+      "ingredient": "#c:crops/beetroot"
     },
     {
       "ingredient": "minecraft:bowl"

@@ -1,9 +1,9 @@
 {
   "type": "jehomestead:blending",
   "ingredients": [
-    "jehomestead:plum",
-    "jehomestead:plum",
-    "jehomestead:plum"
+    "#c:crops/plum",
+    "#c:crops/plum",
+    "#c:crops/plum"
   ],
   "result": {
     "id": "jehomestead:plum_juice"

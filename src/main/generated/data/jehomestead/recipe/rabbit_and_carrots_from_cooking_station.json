@@ -21,7 +21,7 @@
       "ingredient": "jehomestead:roasted_carrot",
       "substitutes": [
         {
-          "ingredient": "minecraft:carrot"
+          "ingredient": "#c:crops/carrot"
         }
       ]
     }

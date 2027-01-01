@@ -53,7 +53,7 @@ public record FruitTreesFeature(List<Entry> trees, float commonChance, float unc
 
 	private boolean growOnTrunk(WorldGenLevel level, RandomSource random, BlockPos trunk) {
 		BlockState log = level.getBlockState(trunk);
-		Holder<Biome> biome = level.getBiome(trunk);
+		Holder<Biome> biome = Habitat.of(level.getBiome(trunk), level.registryAccess());
 		// Several fruits can share a kind of tree, but each tree bears only one.
 		for (Entry entry : trees) {
 			if (log.is(entry.tree().log())) {

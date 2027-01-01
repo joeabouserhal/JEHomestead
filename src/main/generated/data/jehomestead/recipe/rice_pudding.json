@@ -1,8 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "jehomestead:cooked_rice",
-    "minecraft:milk_bucket",
+    "#c:foods/cooked_rice",
+    "#c:buckets/milk",
     "minecraft:sugar",
     "minecraft:bowl"
   ],

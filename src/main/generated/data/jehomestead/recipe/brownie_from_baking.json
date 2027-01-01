@@ -3,14 +3,14 @@
   "experience": 0.35,
   "ingredients": [
     {
-      "ingredient": "jehomestead:flour"
+      "ingredient": "#c:flour"
     },
     {
       "count": 2,
-      "ingredient": "minecraft:cocoa_beans"
+      "ingredient": "#c:crops/cocoa_bean"
     },
     {
-      "ingredient": "jehomestead:butter"
+      "ingredient": "#c:butters"
     },
     {
       "ingredient": "minecraft:sugar"

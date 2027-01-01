@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:nether_wart",
-    "minecraft:nether_wart",
-    "minecraft:nether_wart",
+    "#c:crops/nether_wart",
+    "#c:crops/nether_wart",
+    "#c:crops/nether_wart",
     "minecraft:sugar",
     "minecraft:glass_bottle"
   ],
