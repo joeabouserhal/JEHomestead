@@ -177,6 +177,8 @@ def tabs(raw, found):
     drinks = [recipe['out'] for recipe in raw['recipes'] if recipe['type'] == 'blending']
     groups = {piece['group']: piece['groupTitle'] for piece in raw['furniture']}
     of_group = {group: [id for id, entry in found.items() if entry['items'][0] in {p['makes'][0]['item'] for p in raw['furniture'] if p['group'] == group}] for group in groups}
+    # Made with the furniture, but people look for them next to the chests.
+    cold = ['fridge', 'chest_freezer']
     out = [
         {'id': 'plants', 'title': 'Plants', 'sections': [
             section('Vegetables', [plant['food'] for plant in plants if 'leaves' not in plant]),
@@ -193,9 +195,10 @@ def tabs(raw, found):
             section('Cut on the Cutting Board', ordered(r['out'] for r in raw['recipes'] if r['type'] == 'cutting')),
             section('Basics', foods)]},
         {'id': 'furniture', 'title': 'Furniture', 'sections': [
-            section('Tools and Workstations', raw['tools']), *(section(title, of_group[group]) for group, title in groups.items())]},
+            section('Tools and Workstations', raw['tools']), *(section(title, [id for id in of_group[group] if id not in cold]) for group, title in groups.items())]},
         {'id': 'storage', 'title': 'Storage', 'sections': [
-            section('Chests', [chest['chest'] for chest in raw['chests']]), section('Upgrades', [chest['upgrade'] for chest in raw['chests']])]},
+            section('Chests', [chest['chest'] for chest in raw['chests']]), section('Fridges and Freezers', cold),
+            section('Upgrades', [chest['upgrade'] for chest in raw['chests']])]},
         {'id': 'windows', 'title': 'Windows', 'sections': [section('Made at the Glass Cutter', [design['windows'][0]['item'] for design in raw['windows']])]},
     ]
     out.sort(key=lambda tab: ('meals', 'baking', 'drinks', 'ingredients', 'plants', 'furniture', 'storage', 'windows').index(tab['id']))
