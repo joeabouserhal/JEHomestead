@@ -26,6 +26,7 @@ import sys
 
 import food_painting as painting
 import kitchen_art as kitchen
+import overlaps
 from textures import png
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -162,24 +163,6 @@ class Model:
                 self.box(key[char], (right - left) * cell, height, (bottom - top) * cell,
                          x + ((left + right) / 2 - width / 2) * cell, y, z + ((top + bottom) / 2 - depth / 2) * cell)
 
-    def problems(self):
-        """Surfaces that would flicker: different ones in the same place, facing the same way."""
-        for _, _, boxes in self.groups:
-            for i, a in enumerate(boxes):
-                for b in boxes[i + 1:]:
-                    for face, (axis, side) in AXES.items():
-                        edge = a[1 + (side > 0)][axis]
-                        others = [n for n in range(3) if n != axis]
-                        low = [max(a[1][n], b[1][n]) for n in range(3)]
-                        high = [min(a[2][n], b[2][n]) for n in range(3)]
-                        if (a[0] == b[0] or abs(edge - b[1 + (side > 0)][axis]) > 0.01
-                                or any(high[n] - low[n] < 0.01 for n in others)):
-                            continue
-                        point = [(low[n] + high[n]) / 2 for n in range(3)]
-                        point[axis] = edge + side * 0.02
-                        if not any(all(c[1][n] < point[n] < c[2][n] for n in range(3)) for c in boxes):
-                            yield f"{a[0]} and {b[0]} share their {face} side near {[round(p, 2) for p in point]}"
-
     def build(self, texture_name):
         """Returns the model and its texture."""
         found, index = [], -1
@@ -222,6 +205,7 @@ class Model:
                 picture = pictures[index, face]
                 element["faces"][face] = {"uv": [n * pixel for n in (x, y, x + len(picture[0]), y + len(picture))], "texture": "#food"}
             elements.append(element)
+        overlaps.separate(elements)
         return {"textures": {"food": texture_name, "particle": texture_name}, "elements": elements}, texture
 
 
@@ -1185,7 +1169,7 @@ def pie(m, filling, edge=None):
         ccccccccc
         .ccccccc.
         ..ccccc..""", {"c": "pie_crust"}, 0.5, cell=0.95)
-    m.layer("""
+    inside = """
         ..ccccc..
         .ceeeeec.
         ceefffeec
@@ -1194,7 +1178,8 @@ def pie(m, filling, edge=None):
         cefffffec
         ceefffeec
         .ceeeeec.
-        ..ccccc..""", {"c": "pie_crust", "f": filling, "e": edge or filling}, 1.1, 0.5, cell=0.95)
+        ..ccccc.."""
+    m.layer(inside if edge else inside.replace("e", "f"), {"c": "pie_crust", "f": filling, "e": edge}, 1.1, 0.5, cell=0.95)
     m.layer("""
         ..ccccc..
         .c.....c.
@@ -2433,7 +2418,7 @@ def make(food):
     file.write_bytes(png(texture))
     write(ASSETS / f"models/block/{path}.json", built)
     write(ASSETS / f"items/{path}.json", {"model": {"type": "minecraft:model", "model": f"jehomestead:block/{path}"}})
-    return len(built["elements"]), [f"{path}: {problem}" for problem in model.problems()]
+    return len(built["elements"]), [f"{path}: {problem}" for problem in overlaps.find(built["elements"])]
 
 
 def main(names):
