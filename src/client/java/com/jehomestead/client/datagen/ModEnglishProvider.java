@@ -190,6 +190,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.PIZZA, "Pizza");
 		builder.add(ModItems.PIZZA_SLICE, "Pizza Slice");
 		builder.add(ModItems.PITA_BREAD, "Pita Bread");
+		builder.add(ModItems.KAAK, "Kaak");
 		builder.add(ModItems.MANOUSHE_JEBNEH, "Man'oushe Jebneh");
 		builder.add(ModItems.LAHM_BI_AJIN, "Lahm bi Ajin");
 		builder.add(ModItems.SAMBOUSEK, "Sambousek");
@@ -249,6 +250,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.CORNBREAD_SLICE, "Slice of Cornbread");
 		builder.add(ModItems.KNAFEH, "Knafeh");
 		builder.add(ModItems.KNAFEH_SLICE, "Slice of Knafeh");
+		builder.add(ModItems.KNAFEH_SANDWICH, "Knafeh Sandwich");
 		builder.add(ModItems.BAKLAWA, "Baklawa");
 		builder.add(ModItems.MAAMOUL, "Ma'amoul");
 		builder.add(ModItems.AWAMAT, "Awamat");

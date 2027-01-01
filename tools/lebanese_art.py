@@ -60,6 +60,7 @@ WRAP = """
 ...pppp.........
 """
 WRAPPED = {**FLATBREAD, "m": "#c08a42"}
+KAAK = {"o": "#8a4f1e", "p": "#57300f", "h": "#f0b868", "g": "#dd9a4a", "f": "#c47f36", "e": "#a86526", "s": "#fff0c8"}
 KNAFEH = {"o": "#8a4410", "p": "#54280a", "h": "#ffb95a", "g": "#f09030", "f": "#d87420", "e": "#b05814", "l": "#ffc878", "s": "#d87420",
           "G": "#7fae3c", "n": "#a9cf5e", "N": "#5b8429", "w": "#fff3d0", "c": "#ecd9a0", "d": "#cdb474"}
 
@@ -168,6 +169,44 @@ owwp......
         "falafel_wrap": (WRAP, {**WRAPPED, "F": "#b8782f", "D": "#7d4a1a", "W": "#ee4232", "w": "#b8231c", "G": "#6dbb3a", "j": "#3f8a2a"}),
         "chicken_shawarma": (WRAP, {**WRAPPED, "F": "#e0a878", "D": "#b8683a", "W": "#a8d466", "w": "#6ba536", "G": "#dcefb4", "j": "#5f9a3e"}),
         "beef_shawarma": (WRAP, {**WRAPPED, "F": "#84503b", "D": "#532c1f", "W": "#ee4232", "w": "#b8231c", "G": "#fbf2f8", "j": "#cdb4c8"}),
+        # A sesame bread with a handle
+        "kaak": ("""
+.....oooooo.....
+...oohhshgoo....
+..ohhgooooggfo..
+..osgo....ogfo..
+.ohggo....oggfo.
+.ohgo......osfo.
+.oggo......ogfo.
+ohsggo....ogggfo
+ohgggsoooogsggfo
+oggshggsgggggsfo
+oggggggghggsgffo
+osgghgsgggggfgeo
+.ogggggggsgffep.
+.offsgggfgffsep.
+..oeeffffffeep..
+....pppppppp....
+""", KAAK),
+        # The same bread, cut open
+        "knafeh_sandwich": ("""
+.....oooooo.....
+...oohshhgoo....
+..ohhgooooggso..
+..ohgo....ogfo..
+.ohhgo....oggfo.
+.ohsggoooogggfo.
+ohggghggshggsffo
+ogsggggghgggffeo
+oegghggsgggffeep
+.oeeggggfffeeep.
+.CABBGBABBABGCC.
+.wWWwWWWwWWWWwd.
+oWwwWWwwWWwwWwdp
+offdfffffdffffep
+.oeffffffffeeep.
+...pppppppppp...
+""", {**KAAK, "A": KNAFEH["h"], "B": KNAFEH["g"], "C": KNAFEH["e"], "W": KNAFEH["w"], "w": KNAFEH["c"], "d": KNAFEH["d"], "G": "#5f9a2c"}),
         "kafta_skewer": ("""
 ................
 .............tT.

@@ -63,7 +63,7 @@ public class CookingStationGameTests {
 	/** The crafting grid makes the same dishes from the same ingredients, and as many. Grilled cheese, falafel and cooked food come from the smoker instead. */
 	@GameTest
 	public void dishesCanStillBeCrafted(GameTestHelper helper) {
-		helper.assertValueEqual(dishes(helper).size(), 86, "dishes");
+		helper.assertValueEqual(dishes(helper).size(), 87, "dishes");
 		List<CraftingRecipe> crafting = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.value() instanceof CraftingRecipe && !recipe.value().isSpecial()).map(recipe -> (CraftingRecipe) recipe.value()).toList();
 
@@ -238,7 +238,7 @@ public class CookingStationGameTests {
 	@GameTest
 	public void ovenAndStationKeepTheirRecipesApart(GameTestHelper helper) {
 		Set<Item> dishes = dishes(helper).stream().map(CookingStationGameTests::result).collect(Collectors.toSet());
-		helper.assertValueEqual(dishes.size(), 86, "different dishes");
+		helper.assertValueEqual(dishes.size(), 87, "different dishes");
 		BatchRecipe.all(helper.getLevel(), BatchRecipe.Kind.BAKING).forEach(baked -> helper.assertTrue(!dishes.contains(result(baked.value())), "made in both: " + result(baked.value())));
 		RecipeGameTests.craft(helper, ModBlocks.COOKING_STATION_ITEM, 1, List.of(), Items.DIAMOND, ModBlocks.CUTTING_BOARD_ITEM, Items.DIAMOND,
 				Items.COPPER_BLOCK.weathering().unaffected(), ModBlocks.STOVE_ITEM, Items.COPPER_BLOCK.waxed().unaffected(),

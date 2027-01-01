@@ -152,6 +152,7 @@ public final class ModItems {
 
 	// Lebanese dishes
 	public static final Item PITA_BREAD = registerBaked("pita_bread", ModFoods.PITA_BREAD);
+	public static final Item KAAK = registerBaked("kaak", ModFoods.KAAK);
 	public static final Item MANOUSHE_JEBNEH = registerBaked("manoushe_jebneh", ModFoods.MANOUSHE_JEBNEH);
 	public static final Item LAHM_BI_AJIN = registerFood("lahm_bi_ajin", ModFoods.LAHM_BI_AJIN);
 	public static final Item SAMBOUSEK = registerFood("sambousek", ModFoods.SAMBOUSEK);
@@ -221,6 +222,9 @@ public final class ModItems {
 	public static final Item CORNBREAD_SLICE = registerBaked("cornbread_slice", ModFoods.CORNBREAD_SLICE);
 	public static final Item KNAFEH = registerWhole("knafeh");
 	public static final Item KNAFEH_SLICE = registerBaked("knafeh_slice", ModFoods.KNAFEH_SLICE);
+	public static final Item KNAFEH_SANDWICH = register("knafeh_sandwich", new Item.Properties()
+			.food(ModFoods.KNAFEH_SANDWICH, givesEffect(MobEffects.HASTE, 180))
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 	public static final Item BAKLAWA = registerBaked("baklawa", ModFoods.BAKLAWA);
 	public static final Item MAAMOUL = registerBaked("maamoul", ModFoods.MAAMOUL);
 	public static final Item AWAMAT = registerBaked("awamat", ModFoods.AWAMAT);

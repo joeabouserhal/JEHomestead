@@ -41,10 +41,10 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 44 meals, 3 sweets, 86 dishes at the cooking station, 39 baked goods, 14 drinks,
+		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 87 dishes at the cooking station, 40 baked goods, 14 drinks,
 		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench, guidebook,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 314L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 317L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -105,7 +105,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 228, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 230, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -154,6 +154,7 @@ public class RecipeGameTests {
 		craft(helper, ModItems.FALAFEL_WRAP, 1, List.of(), ModItems.PITA_BREAD, ModItems.FALAFEL, ModItems.FALAFEL, ModItems.TOMATO_SLICES, ModItems.PARSLEY);
 		craft(helper, ModItems.CHICKEN_SHAWARMA, 1, List.of(), ModItems.PITA_BREAD, ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER_SLICES);
 		craft(helper, ModItems.BEEF_SHAWARMA, 1, List.of(), ModItems.PITA_BREAD, ModItems.BEEF_PATTY, ModItems.TOMATO_SLICES, ModItems.ONION_SLICES, ModItems.PARSLEY);
+		craft(helper, ModItems.KNAFEH_SANDWICH, 1, List.of(), ModItems.KAAK, ModItems.KNAFEH_SLICE);
 		craft(helper, ModItems.SHISH_TAOUK, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LEMON, ModItems.BELL_PEPPER, Items.STICK);
 		craft(helper, ModItems.KAFTA_SKEWER, 1, List.of(), ModItems.BEEF_PATTY, ModItems.PARSLEY, ModItems.ONION_SLICES, Items.STICK);
 		helper.succeed();
@@ -310,6 +311,7 @@ public class RecipeGameTests {
 		Map<Item, MobEffectInstance> effects = Map.of(
 				ModItems.PUMPKIN_SOUP, new MobEffectInstance(MobEffects.REGENERATION, 100),
 				ModItems.CHOCOLATE_BAR, new MobEffectInstance(MobEffects.SPEED, 200),
+				ModItems.KNAFEH_SANDWICH, new MobEffectInstance(MobEffects.HASTE, 3600),
 				ModItems.GLOW_BERRY_MUFFIN, new MobEffectInstance(MobEffects.GLOWING, 200),
 				ModItems.FUNGUS_SKEWER, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200),
 				ModItems.CHORUS_TART, new MobEffectInstance(MobEffects.SLOW_FALLING, 200));

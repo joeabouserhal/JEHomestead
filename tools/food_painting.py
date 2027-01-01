@@ -211,6 +211,7 @@ SURFACES = {
     "lemon_shine": (SPECKLE, "fff7a8:4 fffccc:2"),
     "pita": (PATCHES, "d3a55c:3 e8c07c:6 f5dca4:3"),
     "pita_browned": (SPECKLE, "b98642:3 c9974e:4"),
+    "kaak": (PATCHES, "b8702c:3 d08a40:6 e4a85c:3"),
     "white_cheese": (PATCHES, "ecdcae:3 f8eed0:6 fffae8:3"),
     "minced_meat": (SPECKLE, "853320:3 a84a2e:6 c0603c:3"),
     "fried_pastry": (PATCHES, "c4853a:3 dca450:6 f0c678:3"),

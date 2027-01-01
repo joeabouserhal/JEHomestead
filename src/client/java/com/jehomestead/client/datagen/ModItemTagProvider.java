@@ -41,7 +41,7 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 			ModItems.ORCHARD_SMOOTHIE, ModItems.MIXED_FRUIT_SMOOTHIE);
 
 	private static final List<Item> BREADS = List.of(ModItems.BREAD_SLICE, ModItems.TOAST, ModItems.BURGER_BUN, ModItems.BAGUETTE, ModItems.PRETZEL,
-			ModItems.CHEESE_ROLL, ModItems.CROISSANT, ModItems.BANANA_BREAD, ModItems.CORNBREAD, ModItems.PITA_BREAD);
+			ModItems.CHEESE_ROLL, ModItems.CROISSANT, ModItems.BANANA_BREAD, ModItems.CORNBREAD, ModItems.PITA_BREAD, ModItems.KAAK);
 	private static final List<Item> SOUPS = List.of(ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW);
 
 	public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

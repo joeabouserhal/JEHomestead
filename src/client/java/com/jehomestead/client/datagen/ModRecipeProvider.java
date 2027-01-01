@@ -394,6 +394,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(ModItems.PARSLEY)
 					.unlockedBy(getHasName(ModItems.PITA_BREAD), has(ModItems.PITA_BREAD))
 					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.KNAFEH_SANDWICH)
+					.requires(ModItems.KAAK)
+					.requires(ModItems.KNAFEH_SLICE)
+					.unlockedBy(getHasName(ModItems.KNAFEH_SLICE), has(ModItems.KNAFEH_SLICE))
+					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.SHISH_TAOUK)
 					.requires(ModItems.CHICKEN_STRIP, 2)
 					.requires(ModItems.LEMON)
@@ -614,6 +619,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.BREAD, ModItems.CORNBREAD, 1, flour(2), some(ModItems.CORN, 2), egg);
 			bake(Tab.BREAD, ModItems.PIZZA, 1, flour(3), some(ModItems.TOMATO_SLICES, 1), some(ModItems.CHEESE, 1));
 			bake(Tab.BREAD, ModItems.PITA_BREAD, 2, flour(2));
+			// The seeds stand in for sesame.
+			bake(Tab.BREAD, ModItems.KAAK, 2, flour(2), some(Items.WHEAT_SEEDS, 1));
 			bake(Tab.BREAD, ModItems.MANOUSHE_JEBNEH, 1, flour(2), some(ModItems.CHEESE, 1));
 			bake(Tab.BREAD, ModItems.LAHM_BI_AJIN, 2, flour(2), some(ModItems.BEEF_PATTY, 1), some(ModItems.TOMATO_SLICES, 1), some(ModItems.ONION_SLICES, 1));
 			bake(Tab.PASTRIES, ModItems.SAMBOUSEK, 2, crust, some(ModItems.BEEF_PATTY, 1), some(ModItems.ONION_SLICES, 1));
@@ -666,7 +673,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					ModItems.BACON_AND_EGGS, ModItems.OMELETTE, ModItems.FULL_BREAKFAST, ModItems.PANCAKES);
 			dishes(Tab.SANDWICHES, ModItems.FRIED_EGG_SANDWICH, ModItems.CHICKEN_SANDWICH, ModItems.STEAK_SANDWICH, ModItems.PORK_SANDWICH,
 					ModItems.CHEESE_SANDWICH, ModItems.FISH_SANDWICH, ModItems.BLT_SANDWICH, ModItems.HAMBURGER, ModItems.BACON_CHEESEBURGER,
-					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS, ModItems.CHICKEN_SHAWARMA, ModItems.BEEF_SHAWARMA, ModItems.FALAFEL_WRAP);
+					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS, ModItems.CHICKEN_SHAWARMA, ModItems.BEEF_SHAWARMA, ModItems.FALAFEL_WRAP,
+					ModItems.KNAFEH_SANDWICH);
 			dish(Tab.SANDWICHES, new ItemStackTemplate(ModItems.GRILLED_CHEESE), List.of(some(ModItems.BREAD_SLICE, 2), some(ModItems.CHEESE, 1)));
 			dishes(Tab.BOWLS, ModItems.GARDEN_SALAD, ModItems.FRESH_SALAD, ModItems.CHICKEN_SALAD, ModItems.CAESAR_SALAD, ModItems.CHICKEN_CAESAR_SALAD,
 					ModItems.FRUIT_SALAD, ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW, ModItems.TABBOULEH, ModItems.HUMMUS, ModItems.MOUTABAL);

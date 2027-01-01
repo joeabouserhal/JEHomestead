@@ -2464,6 +2464,41 @@ def beef_shawarma(m):
     wrap(m, "beef_patty", "tomato", "onion_inside", "parsley")
 
 
+KAAK = "....ccc.... ..ccccccc.. .ccc...ccc. .cc.....cc. .cc.....cc. cccc...cccc ccccccccccc ccccccccccc .ccccccccc. ..ccccccc.."
+KAAK_TOP = "........... ...ccccc... ..c.....c.. ..c.....c.. ..c.....c.. .cc.....cc. .ccccccccc. ..ccccccc.. ...ccccc... ..........."
+
+
+@food("jehomestead", "kaak")
+def kaak_bread(m):
+    with m.at(yaw=-24, scale=1.08):
+        kaak(m)
+
+
+def kaak(m):
+    """A small sesame bread with a handle."""
+    m.layer(KAAK, {"c": "kaak"}, 0.8, cell=0.84)
+    m.layer(KAAK_TOP, {"c": "kaak"}, 0.3, 0.8, cell=0.84)
+    for x, z, yaw in ((-3, 0.6, 20), (-1.6, 1.9, 60), (0.2, 0.9, 10), (1.4, 2.2, 40), (2.9, 0.9, 75), (-0.5, 2.9, 30), (-2.6, 2.1, 50), (0.8, -3, 15), (-1.2, -2.9, 70),
+                      (-2.6, -1.6, 30), (2.6, -1.4, 55), (2.4, 1.7, 5), (-1.9, 0.9, 35), (1.2, 1, 65), (0.5, 2, 80), (-0.7, 1.6, 15), (1.6, 3, 25), (-1.7, 2.9, 5),
+                      (1.9, -2.8, 50), (-2.5, -0.5, 80), (2.6, -0.3, 20)):
+        m.box("sesame", 0.55, 0.15, 0.35, x, 1.1, z, yaw=yaw)
+
+
+@food("jehomestead", "knafeh_sandwich")
+def knafeh_sandwich(m):
+    """Kaak cut open at the wide side, with the cheese running out."""
+    with m.at(yaw=-24, z=0.1):
+        m.layer(KAAK, {"c": "kaak"}, 0.8, cell=0.84)
+        m.layer("ccccccc ccccccc ccccccc .ccccc.", {"c": "white_cheese"}, 1.15, 0.8, z=2.25, cell=1.06)
+        m.layer("ccccccc ccccccc ccccccc .ccccc.", {"c": "kataifi"}, 0.45, 1.95, z=2.15, cell=1.02)
+        for x, z, width, height in ((-1.8, 4.4, 1, 1), (1.1, 4.45, 1.3, 1.5)):
+            m.box("white_cheese", width, height, 0.6, x, 1.6 - height, z)
+        with m.at(y=0.95, z=-4.2, pitch=-15), m.at(z=4.2):
+            kaak(m)
+        for x, z, yaw, size in ((-2.2, 3.75, 20, 0.6), (-0.3, 3.8, 45, 0.5), (1.7, 3.7, 10, 0.7)):
+            m.box("pistachio", size, 0.25, size * 0.8, x, 2.4, z, yaw=yaw)
+
+
 @food("jehomestead", "shish_taouk")
 def shish_taouk(m):
     skewer(m, (("cooked_chicken", 2.1, 2.6), ("bell_pepper", 1.2, 2.3), ("cooked_chicken", 2.1, 2.5), ("bell_pepper", 1.2, 2.3), ("cooked_chicken", 2, 2.4)))

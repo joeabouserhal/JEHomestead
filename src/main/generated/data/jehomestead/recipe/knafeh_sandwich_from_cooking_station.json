@@ -1,0 +1,15 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:kaak"
+    },
+    {
+      "ingredient": "jehomestead:knafeh_slice"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:knafeh_sandwich"
+  },
+  "tab": "sandwiches"
+}

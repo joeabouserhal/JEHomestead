@@ -121,6 +121,7 @@ public final class ModFoods {
 
 	// Lebanese dishes
 	public static final FoodProperties PITA_BREAD = food(3, 0.6F);
+	public static final FoodProperties KAAK = food(4, 0.6F);
 	public static final FoodProperties MANOUSHE_JEBNEH = food(8, 0.6F);
 	public static final FoodProperties LAHM_BI_AJIN = food(6, 0.7F);
 	public static final FoodProperties SAMBOUSEK = food(4, 0.6F);
@@ -173,6 +174,7 @@ public final class ModFoods {
 	public static final FoodProperties BANANA_BREAD_SLICE = food(3, 0.5F);
 	public static final FoodProperties CORNBREAD_SLICE = food(3, 0.5F);
 	public static final FoodProperties KNAFEH_SLICE = food(4, 0.5F);
+	public static final FoodProperties KNAFEH_SANDWICH = food(10, 0.6F);
 	public static final FoodProperties BAKLAWA = food(3, 0.4F);
 	public static final FoodProperties MAAMOUL = food(3, 0.4F);
 	public static final FoodProperties AWAMAT = food(4, 0.3F);

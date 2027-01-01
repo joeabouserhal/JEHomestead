@@ -63,6 +63,7 @@ public class BakingGameTests {
 				new Baked(ModItems.PRETZEL, 2, List.of(flour(2), some(ModItems.BUTTER, 1)), List.of()),
 				new Baked(ModItems.CHEESE_ROLL, 2, List.of(flour(2), some(ModItems.CHEESE, 1)), List.of()),
 				new Baked(ModItems.PITA_BREAD, 2, List.of(flour(2)), List.of()),
+				new Baked(ModItems.KAAK, 2, List.of(flour(2), some(Items.WHEAT_SEEDS, 1)), List.of()),
 				new Baked(ModItems.MANOUSHE_JEBNEH, 1, List.of(flour(2), some(ModItems.CHEESE, 1)), List.of()),
 				new Baked(ModItems.LAHM_BI_AJIN, 2, List.of(flour(2), some(ModItems.BEEF_PATTY, 1), some(ModItems.TOMATO_SLICES, 1), some(ModItems.ONION_SLICES, 1)), List.of()),
 				new Baked(ModItems.SAMBOUSEK, 2, List.of(some(ModItems.PIE_CRUST, 1), some(ModItems.BEEF_PATTY, 1), some(ModItems.ONION_SLICES, 1)), List.of()),
