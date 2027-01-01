@@ -125,7 +125,7 @@ public class StoveScreenshotTest implements FabricClientGameTest {
 		context.waitForScreen(FurnitureWorkbenchScreen.class);
 		DiningScreenshotTest.click(context, -15, 4 + 27 + 13);
 		DiningScreenshotTest.shoot(context, 5, -20, "stove_workbench_counter");
-		DiningScreenshotTest.click(context, 8 + 5 * 16 + 8, 57 + 9);
+		DiningScreenshotTest.click(context, 8 + 5 * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 		DiningScreenshotTest.shoot(context, 5, -20, "stove_workbench");
 		context.setScreen(() -> null);
 	}

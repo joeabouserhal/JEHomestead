@@ -1,6 +1,5 @@
 package com.jehomestead.client.screen;
 
-import com.jehomestead.JEHomestead;
 import com.jehomestead.block.GlassCutterMenu;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
@@ -8,7 +7,6 @@ import com.jehomestead.client.render.WindowModel;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
@@ -18,9 +16,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** A button for each design, and a picture of the window that it makes. The background is drawn by tools/textures.py. */
-public class GlassCutterScreen extends AbstractContainerScreen<GlassCutterMenu> {
-	private static final Identifier BACKGROUND = JEHomestead.id("textures/gui/container/glass_cutter.png");
+/** The table with a sheet of glass, a button for each design, and a frame with a picture of the window that it makes. */
+public class GlassCutterScreen extends StationScreen<GlassCutterMenu> {
 	private static final int BUTTONS_X = 60;
 	private static final int BUTTONS_Y = 24;
 	private static final int COLUMNS = 3;
@@ -35,7 +32,8 @@ public class GlassCutterScreen extends AbstractContainerScreen<GlassCutterMenu> 
 	private Item pane = Items.GLASS_PANE;
 
 	public GlassCutterScreen(GlassCutterMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title);
+		super(menu, inventory, title, "glass_cutter", GlassCutterMenu.INVENTORY_TOP);
+		titleColor = LIGHT_TEXT;
 	}
 
 	@Override
@@ -68,9 +66,14 @@ public class GlassCutterScreen extends AbstractContainerScreen<GlassCutterMenu> 
 	}
 
 	@Override
+	protected void extractMaterial(GuiGraphicsExtractor graphics) {
+		tile(graphics, "spruce_planks", 0);
+	}
+
+	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
-		graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+		RecipeButton.outline(graphics, leftPos + BUTTONS_X, topPos + BUTTONS_Y, WindowDesign.values().length, COLUMNS);
 		menu.getDesign().flatMap(design -> Windows.cut(menu.getPane(), design)).ifPresent(window -> picture(graphics, window));
 	}
 

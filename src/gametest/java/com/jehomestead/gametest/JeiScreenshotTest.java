@@ -158,7 +158,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(BlenderScreen.class);
 		context.takeScreenshot("jei_blender_menu");
-		KitchenScreenshotTest.point(context, 101, 45);
+		KitchenScreenshotTest.point(context, BlenderScreen.ARROW_X + 5, BlenderScreen.ARROW_Y + 7 - 10);
 		context.waitTick();
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);

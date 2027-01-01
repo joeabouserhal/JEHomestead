@@ -59,6 +59,17 @@ class Canvas:
 WOOD_SLOT = dict(inside=dark(110), top_left=dark(190), bottom_right=light(45))
 
 
+def sunken(canvas, x, y, width, height, inside, shade, shine):
+    canvas.fill(x - 1, y - 1, x + width + 1, y + height + 1, inside)
+    canvas.frame(x - 1, y - 1, x + width + 1, y + height + 1, shade, shine)
+
+
+def arrow(canvas, x, y, color):
+    canvas.fill(x, y + 6, x + 15, y + 9, color)
+    for column in range(8):
+        canvas.fill(x + 15 + column, y + column, x + 16 + column, y + 15 - column, color)
+
+
 def drawers():
     """Three drawers from above, each with its front below the slots."""
     c = Canvas()
@@ -454,7 +465,50 @@ def stove_sprites():
     return {"cook_progress": [row[:11] for row in arrow.pixels[:9]], "burner_on": [row[:28] for row in ring.pixels[:28]]}
 
 MENUS = {"container/counter_with_drawers": drawers, "container/counter_with_doors": doors, "container/fridge": fridge,
-         "container/stove": stove, "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137)}
+         "container/stove": stove, "container/chest_freezer": lambda: freezer(1, 24, 16, 89), "container/large_chest_freezer": lambda: freezer(2, 18, 13, 137),
+         "container/furniture_workbench": lambda: workbench()}
+
+
+def table(height):
+    """The edges of a wooden table from above, as see-through shading. The game puts vanilla's planks below it."""
+    c = Canvas()
+    front = height - 5
+    c.frame(1, 1, 175, front, light(70), dark(50))
+    c.fill(1, front, 175, height - 1, dark(90))
+    c.fill(1, front, 175, front + 1, light(45))
+    c.frame(0, 0, 176, height, OUTLINE, OUTLINE)
+    return c
+
+
+# The menu of the furniture workbench, which FurnitureWorkbenchScreen describes: the picture, the list of what it needs, and the result.
+WORKBENCH_HEIGHT, WORKBENCH_PICTURE, WORKBENCH_COSTS_Y, WORKBENCH_RESULT = 134, (134, 14, 32, 32), 112, (145, 84)
+PAPER_LIGHT, PAPER, PAPER_LINE, PAPER_EDGE = (solid(color) for color in ("fbf5e4", "f1e8d0", "dfd3b4", "b7a47c"))
+
+
+def paper(canvas, x0, y0, x1, y1):
+    """A sheet with a shadow and one corner folded over."""
+    canvas.fill(x0 + 1, y0 + 1, x1 + 1, y1 + 1, dark(90))
+    canvas.fill(x0, y0, x1, y1, PAPER)
+    canvas.frame(x0, y0, x1, y1, PAPER_LIGHT, PAPER_EDGE)
+    for step in range(5):
+        canvas.fill(x1 - 5 + step, y0 + step, x1, y0 + step + 1, HOLE if step < 1 else PAPER_LINE)
+        canvas.fill(x1 - 5 + step, y0 + step, x1 - 4 + step, y0 + step + 1, PAPER_EDGE)
+        canvas.fill(x1 - 4 + step, y0 + step, x1, y0 + step + 1, HOLE)
+        canvas.fill(x1 - 5, y0 + step, x1 - 5 + step, y0 + step + 1, PAPER_LINE)
+
+
+def workbench():
+    """A plan of the piece and the list of what it needs, on sheets of paper. The buttons lie on the wood."""
+    c = table(WORKBENCH_HEIGHT)
+    x, y, width, height = WORKBENCH_PICTURE
+    paper(c, x - 4, y - 5, x + width + 4, y + height + 4)
+    for line in range(4, 40, 8):
+        c.fill(x - 3, y - 4 + line, x + width + 3 - (5 if line < 5 else 0), y - 3 + line, PAPER_LINE)
+        c.fill(x - 4 + line, y - 4, x - 3 + line, y + height + 3, PAPER_LINE)
+    paper(c, 5, WORKBENCH_COSTS_Y, 170, WORKBENCH_COSTS_Y + 17)
+    x, y = WORKBENCH_RESULT
+    sunken(c, x - 4, y - 4, 24, 24, **{"inside": dark(110), "shade": dark(190), "shine": light(60)})
+    return c.pixels
 
 
 # The top of the furniture workbench: a saw, a ruler and nails on vanilla's oak planks.

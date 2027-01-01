@@ -3,6 +3,7 @@ package com.jehomestead.client.screen;
 import java.util.function.BooleanSupplier;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.inventory.IconRadioButton;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 final class RecipeButton {
 	static final int WIDTH = 16;
 	static final int HEIGHT = 18;
+	private static final int OUTLINE = 0xFF2E2112;
 	private static final WidgetSprites SPRITES = new WidgetSprites(
 			Identifier.withDefaultNamespace("container/stonecutter/recipe_selected"),
 			Identifier.withDefaultNamespace("container/stonecutter/recipe"),
@@ -23,6 +25,14 @@ final class RecipeButton {
 			Identifier.withDefaultNamespace("container/stonecutter/recipe_highlighted"));
 
 	private RecipeButton() {
+	}
+
+	/** A dark line around a grid of buttons, so that they stand out on wood. */
+	static void outline(GuiGraphicsExtractor graphics, int x, int y, int count, int columns) {
+		for (int row = 0; row * columns < count; row++) {
+			int top = y + row * HEIGHT;
+			graphics.fill(x - 1, top - 1, x + Math.min(columns, count - row * columns) * WIDTH + 1, top + HEIGHT + 1, OUTLINE);
+		}
 	}
 
 	/** @param index its place in a grid of buttons that starts at x and y */

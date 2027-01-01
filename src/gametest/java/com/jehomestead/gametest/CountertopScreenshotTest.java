@@ -141,11 +141,11 @@ public class CountertopScreenshotTest implements FabricClientGameTest {
 		top(context, Countertop.GRANITE);
 		DiningScreenshotTest.shoot(context, 5, -20, "stone_menu_granite");
 		piece(context, 2);
-		DiningScreenshotTest.shoot(context, 148, 96, "stone_menu_doors");
+		DiningScreenshotTest.shoot(context, 148, 92, "stone_menu_doors");
 		piece(context, 1);
 		top(context, Countertop.BRICKS);
 		DiningScreenshotTest.quickMove(context, 0);
-		DiningScreenshotTest.shoot(context, 8 + 7 * 18 + 8, 208 + 8, "stone_menu_tooltip");
+		DiningScreenshotTest.shoot(context, 8 + 7 * 18 + 8, 212 + 8, "stone_menu_tooltip");
 		context.setScreen(() -> null);
 		context.waitTicks(5);
 		server.runOnServer(minecraft -> {
@@ -159,11 +159,11 @@ public class CountertopScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void piece(ClientGameTestContext context, int piece) {
-		DiningScreenshotTest.click(context, 8 + piece * 16 + 8, 57 + 9);
+		DiningScreenshotTest.click(context, 8 + piece * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 	}
 
 	private static void top(ClientGameTestContext context, Countertop top) {
-		DiningScreenshotTest.click(context, 8 + top.ordinal() % 8 * 16 + 8, 79 + top.ordinal() / 8 * 18 + 9);
+		DiningScreenshotTest.click(context, 8 + top.ordinal() % 8 * 16 + 8, FurnitureWorkbenchScreen.STYLES_Y + top.ordinal() / 8 * 18 + 9);
 	}
 
 	private static void screens(ClientGameTestContext context, TestSingleplayerContext world) {

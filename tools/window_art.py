@@ -10,6 +10,8 @@ g G R r Y  leaves and roses, always in the same colors
 """
 import json
 
+from furniture_art import dark, light, solid, sunken, table
+
 KEYS = "#+asbcgGRrY"
 
 PATTERNS = {
@@ -285,3 +287,32 @@ def atlas(mod):
         "palette_key": f"{mod}:window/key",
         "permutations": {name + suffix: f"{mod}:window/{name}{suffix}" for name in ("clear", *STAINED) for suffix in LEAD},
     }]}, indent=2) + "\n"
+
+
+# The menu of the glass cutter, which GlassCutterMenu and GlassCutterScreen describe.
+MENU_HEIGHT, MENU_PANE, MENU_PICTURE, MENU_RESULT = 84, (20, 34), (128, 14, 32, 32), (136, 57)
+
+
+def menu():
+    """The cutter's table with a sheet of glass, the cutter itself, and a frame for the finished window."""
+    c = table(MENU_HEIGHT)
+    x, y = MENU_PANE
+    c.fill(x - 7, y - 7, x + 25, y + 25, dark(90))
+    c.fill(x - 8, y - 8, x + 24, y + 24, solid("a9cdd6"))
+    c.frame(x - 8, y - 8, x + 24, y + 24, solid("e4f2f5"), solid("7fa3ad"))
+    for step in range(5):
+        c.fill(x - 6 + step, y - 2 - step, x - 4 + step, y - 1 - step, solid("d6eef2"))
+        c.fill(x + 17 + step, y + 21 - step, x + 19 + step, y + 22 - step, solid("d6eef2"))
+    sunken(c, x, y, 16, 16, solid("8fb4be"), solid("6b8f99"), solid("d6eef2"))
+    # The cutter: a brass head with a small wheel, and a wooden handle.
+    for x0, y0, x1, y1, color in ((62, 69, 106, 74, dark(100)), (60, 67, 64, 72, solid("c4c4c4")), (60, 67, 63, 68, solid("ececec")), (64, 68, 72, 72, solid("d8a93a")),
+                                  (64, 68, 72, 69, solid("f2d06b")), (72, 67, 104, 73, solid("a85f32")), (72, 67, 104, 68, solid("c97f4b")), (72, 72, 104, 73, solid("7d4322"))):
+        c.fill(x0, y0, x1, y1, color)
+    x, y, width, height = MENU_PICTURE
+    c.fill(x - 2, y - 2, x + width + 3, y + height + 3, dark(110))
+    c.fill(x - 3, y - 3, x + width + 3, y + height + 3, solid("c29d62"))
+    c.frame(x - 3, y - 3, x + width + 3, y + height + 3, solid("d9b87c"), solid("7e6237"))
+    sunken(c, x, y, width, height, solid("3d2b17"), solid("2e2112"), solid("67502c"))
+    x, y = MENU_RESULT
+    sunken(c, x - 4, y - 4, 24, 24, dark(110), dark(190), light(60))
+    return c.pixels

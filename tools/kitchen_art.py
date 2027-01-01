@@ -1,4 +1,5 @@
-"""The pictures of the cuts of meat, the dishes made from them, the knife and the cutting board, used by textures.py."""
+"""The pictures of the cuts of meat, the dishes made from them, the knife and the cutting board, and the blender with its menu. Used by textures.py."""
+from furniture_art import Canvas, arrow, flecks, solid, sunken
 
 # One wavy strip with two bands of fat.
 BACON = """
@@ -521,6 +522,82 @@ deeedffg........
 ................
 ................
 """, {"a": "#e3826c", "b": "#d67b5b", "c": "#c87456", "d": "#c26b4c", "e": "#a75a40", "f": "#b26247", "g": "#904931"})
+
+
+# The menu of the blender, which BlenderMenu and BlenderScreen describe: the first fruit, the bottle, the drink, the arrow and the button.
+MENU_HEIGHT, MENU_FRUIT, MENU_BOTTLE, MENU_RESULT, MENU_ARROW, MENU_BUTTON = 84, (24, 23), (42, 58), (138, 42), (98, 42), (20, 63)
+
+
+def blender_menu():
+    """The iron housing with a jar in a copper ring. The bottle stands below its spout."""
+    outline, shine, bright, iron, shade, edge = (solid(color) for color in ("3b3b3b", "ffffff", "e6e6e6", "dcdcdc", "c1c1c1", "a9a8a8"))
+    copper_light, copper, copper_shade, copper_dark = (solid(color) for color in ("e3826c", "c87456", "a75a40", "6e3626"))
+    glass, glass_light, glass_shade = solid("cfe3e8"), solid("eef8fa"), solid("a3c3cb")
+    c = Canvas()
+    c.rounded(0, 0, 176, MENU_HEIGHT, 4, outline)
+    c.rounded(1, 1, 175, MENU_HEIGHT - 1, 3, edge)
+    c.rounded(1, 1, 174, MENU_HEIGHT - 2, 3, shine)
+    c.rounded(2, 2, 174, MENU_HEIGHT - 2, 3, iron)
+    flecks(c, bright, (90, 5, 30), (120, 18, 40), (100, 30, 24), (132, 74, 32), (92, 66, 22), (6, 50, 9))
+    flecks(c, shade, (104, 12, 22), (140, 26, 26), (94, 76, 26), (5, 74, 12))
+
+    # The jar with its lid, handle and ring.
+    x, y = MENU_FRUIT
+    left, right = x - 6, x + 58
+    c.rounded(left - 1, y - 9, right + 1, y + 29, 2, copper_dark)
+    c.fill(right + 1, y - 1, right + 9, y + 20, copper_dark)
+    c.fill(right + 1, y, right + 8, y + 19, copper)
+    c.fill(right + 1, y, right + 8, y + 1, copper_light)
+    c.fill(right + 1, y + 4, right + 4, y + 15, iron)
+    c.frame(right + 1, y + 3, right + 5, y + 16, copper_dark, copper_dark)
+    for top in (y - 8, y + 23):
+        c.fill(left, top, right, top + 5, copper)
+        c.fill(left, top, right, top + 1, copper_light)
+        c.fill(left, top + 4, right, top + 5, copper_shade)
+    c.fill(left, y - 3, right, y + 22, glass)
+    c.frame(left, y - 3, right, y + 22, glass_light, glass_shade)
+    c.fill(left, y + 22, right, y + 23, copper_dark)
+    for slot in range(3):
+        sunken(c, x + slot * 18, y, 16, 16, solid("b9d2d9"), glass_shade, glass_light)
+    # The blades below the fruit.
+    c.fill(x + 16, y + 19, x + 36, y + 20, solid("8e8e8e"))
+    c.fill(x + 16, y + 18, x + 24, y + 19, shine)
+    c.fill(x + 24, y + 18, x + 28, y + 22, solid("8e8e8e"))
+
+    # The spout, and the bottle below it.
+    x, y = MENU_BOTTLE
+    c.rounded(x - 5, y - 6, x + 21, y + 21, 3, outline)
+    c.rounded(x - 4, y - 5, x + 20, y + 20, 2, solid("6f7072"))
+    c.fill(x - 4, y - 5, x + 20, y - 3, solid("545557"))
+    c.fill(x + 5, y - 6, x + 11, y - 2, copper_dark)
+    c.fill(x + 6, y - 6, x + 10, y - 3, copper)
+    c.fill(x + 6, y - 6, x + 7, y - 3, copper_light)
+    sunken(c, x, y, 16, 16, solid("8b8b8b"), solid("545557"), solid("a9a8a8"))
+
+    x, y = MENU_BUTTON
+    c.fill(x - 1, y - 1, x + 9, y + 7, outline)
+    button(c, x, y, BUTTON_OFF)
+    arrow(c, *MENU_ARROW, solid("8e8e8e"))
+    x, y = MENU_RESULT
+    c.rounded(x - 7, y - 7, x + 23, y + 23, 2, copper_dark)
+    c.frame(x - 6, y - 6, x + 22, y + 22, copper_light, copper_shade)
+    sunken(c, x - 4, y - 4, 24, 24, solid("8b8b8b"), solid("373737"), solid("e6e6e6"))
+    return c.pixels
+
+
+def button(canvas, x, y, colors):
+    light, middle, shade = (solid(colors[key][1:]) for key in "Rrq")
+    canvas.fill(x, y, x + 8, y + 6, middle)
+    canvas.frame(x, y, x + 8, y + 6, light, shade)
+
+
+def blender_sprites():
+    """What moves in the menu: the arrow that fills up, and the button that glows."""
+    progress, lit = Canvas(), Canvas()
+    arrow(progress, 0, 0, solid("d6724f"))
+    button(lit, 0, 0, BUTTON_ON)
+    return {"blend_progress": [row[:23] for row in progress.pixels[:15]], "button_on": [row[:8] for row in lit.pixels[:6]]}
+
 
 # Every drink is in the same bottle. Smoothies have a swirl (p) in them.
 JUICE = """

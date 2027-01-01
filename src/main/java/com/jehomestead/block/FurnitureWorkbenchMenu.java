@@ -14,6 +14,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** The player chooses a wood, a piece and its style: the top of a counter, or the color of a plate. Taking the result pays for it from the player's inventory. */
 public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
+	/** Where the panel with the player's inventory starts. The screen above it looks like the block. */
+	public static final int INVENTORY_TOP = 136;
 	public static final int RESULT = 0;
 	/** Buttons below this number are woods, then come the pieces, and then the styles. */
 	public static final int PIECE_BUTTONS = 100;
@@ -45,7 +47,7 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 		addDataSlot(wood);
 		addDataSlot(piece);
 		addDataSlot(style);
-		addStandardInventorySlots(inventory, 8, 150);
+		addStandardInventorySlots(inventory, 8, INVENTORY_TOP + 18);
 		update();
 	}
 
@@ -144,7 +146,7 @@ public class FurnitureWorkbenchMenu extends AbstractContainerMenu {
 
 	private class ResultSlot extends Slot {
 		ResultSlot() {
-			super(results, 0, 145, 88, Section.RESULT);
+			super(results, 0, 145, 84, Section.RESULT);
 		}
 
 		@Override

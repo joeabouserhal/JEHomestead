@@ -232,17 +232,17 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 		click(context, -15, 4 + 27 + 13);
 
 		for (int piece = 1; piece < 7; piece++) {
-			click(context, 8 + piece * 16 + 8, 57 + 9);
+			click(context, 8 + piece * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 			shoot(context, 5, -20, "workbench_menu_" + piece);
 		}
 
 		// The missing trapdoor, and then drawers in cherry, for which the planks are too few.
-		click(context, 8 + 2 * 16 + 8, 57 + 9);
-		shoot(context, 8 + 88, 127, "workbench_menu_tooltip");
-		click(context, 8 + 16 + 8, 57 + 9);
+		click(context, 8 + 2 * 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
+		shoot(context, 8 + 88, 120, "workbench_menu_tooltip");
+		click(context, 8 + 16 + 8, FurnitureWorkbenchScreen.PIECES_Y + 9);
 		quickMove(context, FurnitureWorkbenchMenu.RESULT);
-		shoot(context, 148, 96, "workbench_menu_made");
-		click(context, 8 + 8, 17 + 18 + 9);
+		shoot(context, 148, 92, "workbench_menu_made");
+		click(context, 8 + 8, FurnitureWorkbenchScreen.WOODS_Y + 18 + 9);
 		shoot(context, 5, -20, "workbench_menu_cherry");
 		context.setScreen(() -> null);
 		context.waitTicks(5);
@@ -255,7 +255,7 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 	}
 
 	static void click(ClientGameTestContext context, int x, int y) {
-		point(context, x, y);
+		hover(context, x, y);
 		context.waitTick();
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(4);
@@ -268,7 +268,7 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 	}
 
 	static void shoot(ClientGameTestContext context, int x, int y, String name) {
-		point(context, x, y);
+		hover(context, x, y);
 		context.waitTicks(3);
 		context.runOnClient(minecraft -> minecraft.gui.toastManager().clear());
 		context.waitTick();
@@ -276,8 +276,8 @@ public class DiningScreenshotTest implements FabricClientGameTest {
 	}
 
 	/** The menu is 66 pixels higher than most. */
-	private static void point(ClientGameTestContext context, int x, int y) {
-		KitchenScreenshotTest.point(context, x, y - 33);
+	static void hover(ClientGameTestContext context, int x, int y) {
+		KitchenScreenshotTest.point(context, x, y - 35);
 	}
 
 	private static void clear(TestSingleplayerContext world) {

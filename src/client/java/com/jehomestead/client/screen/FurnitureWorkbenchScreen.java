@@ -3,7 +3,6 @@ package com.jehomestead.client.screen;
 import java.util.List;
 import java.util.Map;
 
-import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Furniture;
@@ -11,28 +10,23 @@ import com.jehomestead.block.FurnitureWorkbenchMenu;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-/** A tab for each group, a button for each wood, each piece and each style, a picture of the piece, and what it needs. The background is drawn by tools/textures.py. */
-public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureWorkbenchMenu> {
-	private static final Identifier BACKGROUND = JEHomestead.id("textures/gui/container/furniture_workbench.png");
-	private static final int WIDTH = 176;
-	private static final int HEIGHT = 232;
+/** A tab for each group, a button for each wood, each piece and each style, and a plan of the piece with the list of what it needs. */
+public class FurnitureWorkbenchScreen extends StationScreen<FurnitureWorkbenchMenu> {
 	private static final int BUTTONS_X = 8;
-	private static final int WOODS_Y = 17;
-	private static final int PIECES_Y = 57;
-	private static final int STYLES_Y = 79;
+	public static final int WOODS_Y = 13;
+	public static final int PIECES_Y = 52;
+	public static final int STYLES_Y = 73;
 	private static final int WOOD_COLUMNS = 7;
 	private static final int COLUMNS = 8;
-	private static final int PICTURE_X = 132;
-	private static final int PICTURE_Y = 18;
+	private static final int PICTURE_X = 134;
+	private static final int PICTURE_Y = 14;
 	private static final int PICTURE_SCALE = 2;
-	private static final int COSTS_Y = 119;
+	private static final int COSTS_Y = 112;
 	private static final int COST_WIDTH = 40;
 	private static final int ITEM = 16;
 	private static final int ENOUGH = 0xFF404040;
@@ -44,8 +38,9 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	private int shownStyle;
 
 	public FurnitureWorkbenchScreen(FurnitureWorkbenchMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title, WIDTH, HEIGHT);
-		inventoryLabelY = HEIGHT - 94;
+		super(menu, inventory, title, "furniture_workbench", FurnitureWorkbenchMenu.INVENTORY_TOP);
+		titleColor = DARK_TEXT;
+		titleLabelY = 3;
 	}
 
 	@Override
@@ -105,9 +100,18 @@ public class FurnitureWorkbenchScreen extends AbstractContainerScreen<FurnitureW
 	}
 
 	@Override
+	protected void extractMaterial(GuiGraphicsExtractor graphics) {
+		tile(graphics, "oak_planks", 0);
+	}
+
+	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
-		graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+		Furniture.Piece chosen = Furniture.PIECES.get(shownPiece);
+		int pieces = Furniture.GROUPS.values().stream().filter(group -> group.contains(chosen)).findFirst().orElseThrow().size();
+		RecipeButton.outline(graphics, leftPos + BUTTONS_X, topPos + WOODS_Y, chosen.wooden() ? Counters.ALL.size() : 0, WOOD_COLUMNS);
+		RecipeButton.outline(graphics, leftPos + BUTTONS_X, topPos + PIECES_Y, pieces, COLUMNS);
+		RecipeButton.outline(graphics, leftPos + BUTTONS_X, topPos + STYLES_Y, chosen.styles() > 1 ? chosen.styles() : 0, COLUMNS);
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(leftPos + PICTURE_X, topPos + PICTURE_Y);
 		graphics.pose().scale(PICTURE_SCALE);

@@ -150,13 +150,13 @@ public class KitchenScreenshotTest implements FabricClientGameTest {
 		context.waitForScreen(BlenderScreen.class);
 		context.takeScreenshot("blender_menu_empty");
 		// Picks up the oranges and puts two in each slot, one at a time.
-		clickMenu(context, 34, 150, InputConstants.MOUSE_BUTTON_LEFT);
+		clickMenu(context, 34, 160, InputConstants.MOUSE_BUTTON_LEFT);
 
 		for (int orange = 0; orange < 6; orange++) {
-			clickMenu(context, 38 + orange % 3 * 18, 32, InputConstants.MOUSE_BUTTON_RIGHT);
+			clickMenu(context, 32 + orange % 3 * 18, 21, InputConstants.MOUSE_BUTTON_RIGHT);
 		}
 
-		clickMenu(context, 34, 150, InputConstants.MOUSE_BUTTON_LEFT);
+		clickMenu(context, 34, 160, InputConstants.MOUSE_BUTTON_LEFT);
 		// The test framework can't hold shift while clicking, so this does what a shift-click on the bottles does.
 		context.runOnClient(minecraft -> minecraft.gameMode.handleContainerInput(minecraft.player.containerMenu.containerId,
 				BlenderBlockEntity.SLOTS + 27 + 2, 0, ContainerInput.QUICK_MOVE, minecraft.player));

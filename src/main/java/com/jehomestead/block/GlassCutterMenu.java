@@ -17,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** Works like a stonecutter, but the design stays chosen when another pane is put in. */
 public class GlassCutterMenu extends AbstractContainerMenu {
+	/** Where the panel with the player's inventory starts. The screen above it looks like the block. */
+	public static final int INVENTORY_TOP = 86;
 	public static final int PANE = 0;
 	public static final int RESULT = 1;
 	private static final int INVENTORY_START = 2;
@@ -45,7 +47,7 @@ public class GlassCutterMenu extends AbstractContainerMenu {
 		super(ModBlocks.GLASS_CUTTER_MENU, containerId);
 		this.access = access;
 		design.set(-1);
-		addSlot(new Slot(panes, 0, 24, 34, Slot.Section.INPUT) {
+		addSlot(new Slot(panes, 0, 20, 34, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return Windows.isPane(stack);
@@ -53,7 +55,7 @@ public class GlassCutterMenu extends AbstractContainerMenu {
 		});
 		addSlot(new ResultSlot());
 		addDataSlot(design);
-		addStandardInventorySlots(inventory, 8, 84);
+		addStandardInventorySlots(inventory, 8, INVENTORY_TOP + 18);
 	}
 
 	public ItemStack getPane() {

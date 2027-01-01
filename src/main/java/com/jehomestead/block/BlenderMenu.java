@@ -15,6 +15,8 @@ import net.minecraft.world.item.Items;
 
 /** Three fruits over a bottle, and the finished drinks next to them. */
 public class BlenderMenu extends AbstractContainerMenu {
+	/** Where the panel with the player's inventory starts. The screen above it looks like the block. */
+	public static final int INVENTORY_TOP = 86;
 	private static final int INVENTORY_START = BlenderBlockEntity.SLOTS;
 	private static final int HOTBAR_START = INVENTORY_START + 27;
 	private static final int END = HOTBAR_START + 9;
@@ -35,13 +37,13 @@ public class BlenderMenu extends AbstractContainerMenu {
 		this.data = data;
 
 		for (int slot = 0; slot < BlenderBlockEntity.FRUITS; slot++) {
-			addSlot(new BlenderSlot(blender, slot, 30 + slot * 18, 24, Slot.Section.INPUT, "ingredient"));
+			addSlot(new BlenderSlot(blender, slot, 24 + slot * 18, 23, Slot.Section.INPUT, "ingredient"));
 		}
 
-		addSlot(new BlenderSlot(blender, BlenderBlockEntity.BOTTLE, 48, 50, Slot.Section.SECOND_INPUT, "bottle"));
-		addSlot(new BlenderSlot(blender, BlenderBlockEntity.RESULT, 124, 37, Slot.Section.RESULT, "result"));
+		addSlot(new BlenderSlot(blender, BlenderBlockEntity.BOTTLE, 42, 58, Slot.Section.SECOND_INPUT, "bottle"));
+		addSlot(new BlenderSlot(blender, BlenderBlockEntity.RESULT, 138, 42, Slot.Section.RESULT, "result"));
 		addDataSlots(data);
-		addStandardInventorySlots(inventory, 8, 84);
+		addStandardInventorySlots(inventory, 8, INVENTORY_TOP + 18);
 	}
 
 	/** From 0 to 1. */

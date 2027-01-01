@@ -99,9 +99,9 @@ public class GlassCutterScreenshotTest implements FabricClientGameTest {
 		});
 	}
 
-	/** The middle of a design's button. */
+	/** The middle of a design's button. The menu is 20 pixels higher than the inventory. */
 	private static int[] button(int design) {
-		return new int[] {60 + design % 3 * 16 + 8, 24 + design / 3 * 18 + 9};
+		return new int[] {60 + design % 3 * 16 + 8, 24 + design / 3 * 18 + 9 - 10};
 	}
 
 	private static void click(ClientGameTestContext context, int x, int y) {
