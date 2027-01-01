@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.jehomestead.JEHomestead;
-import com.jehomestead.block.ModBlocks;
 import com.jehomestead.guide.GuidebookPayload;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
@@ -17,8 +16,6 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -248,7 +245,7 @@ public class RecipeGameTests {
 		player.getFoodData().setFoodLevel(10);
 		ItemStack left = new ItemStack(ModItems.SWEET_BERRY_JAM).finishUsingItem(helper.getLevel(), player);
 		helper.assertTrue(left.is(Items.GLASS_BOTTLE), "expected a glass bottle, got " + left);
-		helper.assertValueEqual(player.getFoodData().getFoodLevel(), 14, "food level after eating jam");
+		helper.assertValueEqual(player.getFoodData().getFoodLevel(), 16, "food level after eating jam");
 		helper.succeed();
 	}
 
@@ -300,40 +297,6 @@ public class RecipeGameTests {
 				ItemStack rest = new ItemStack(food).finishUsingItem(helper.getLevel(), helper.makeMockPlayer(GameType.SURVIVAL));
 				helper.assertTrue(rest.is(left.getOrDefault(food, Items.AIR)), "eating " + food + " left " + rest);
 			}
-		}
-
-		helper.succeed();
-	}
-
-	/** Every food is eaten, so one that gives an effect by mistake fails too. */
-	@GameTest
-	public void onlySpecialFoodsGiveEffects(GameTestHelper helper) {
-		Map<Item, MobEffectInstance> effects = Map.of(
-				ModItems.PUMPKIN_SOUP, new MobEffectInstance(MobEffects.REGENERATION, 100),
-				ModItems.CHOCOLATE_BAR, new MobEffectInstance(MobEffects.SPEED, 200),
-				ModItems.KNAFEH_SANDWICH, new MobEffectInstance(MobEffects.HASTE, 3600),
-				ModItems.GLOW_BERRY_MUFFIN, new MobEffectInstance(MobEffects.GLOWING, 200),
-				ModItems.FUNGUS_SKEWER, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200),
-				ModItems.CHORUS_TART, new MobEffectInstance(MobEffects.SLOW_FALLING, 200));
-
-		// Raw chicken only sometimes causes hunger, so it can't be checked by eating it.
-		helper.assertValueEqual(new ItemStack(ModItems.RAW_CHICKEN_STRIP).get(DataComponents.CONSUMABLE),
-				new ItemStack(Items.CHICKEN).get(DataComponents.CONSUMABLE), "effects of raw chicken strips");
-
-		for (Item food : ModItems.ALL) {
-			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-			ItemStack stack = new ItemStack(food);
-
-			if (food == ModItems.RAW_CHICKEN_STRIP) {
-				continue;
-			}
-
-			if (stack.has(DataComponents.CONSUMABLE)) {
-				stack.finishUsingItem(helper.getLevel(), player);
-			}
-
-			List<MobEffectInstance> expected = effects.containsKey(food) ? List.of(effects.get(food)) : List.of();
-			helper.assertValueEqual(List.copyOf(player.getActiveEffects()), expected, "effects of " + food);
 		}
 
 		helper.succeed();

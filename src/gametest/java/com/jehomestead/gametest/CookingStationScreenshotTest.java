@@ -20,8 +20,11 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 import net.minecraft.client.gui.components.inventory.IconRadioButton;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 
 /** Photographs cooking stations in a row of counters, cold and burning, and cooks with real clicks. */
 @SuppressWarnings("UnstableApiUsage")
@@ -94,6 +97,9 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		// The most ingredients there are have to fit next to each other. Its tooltips name what will do instead.
 		openTab(context, BatchRecipe.Tab.BOWLS);
 		choose(context, ModItems.FISH_STEW);
+		List<String> tooltip = context.computeOnClient(minecraft -> new ItemStack(ModItems.FISH_STEW).getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL)
+				.stream().map(Component::getString).toList());
+		GuidebookScreenshots.check(tooltip.equals(List.of("Fish Stew", "Water Breathing (03:00)")), "fish stew should show its buff, not " + tooltip);
 		shoot(context, 5, -20, "station_menu_six_ingredients");
 		shoot(context, CookingStationScreen.INGREDIENTS_X + 18 + 8, CookingStationScreen.INGREDIENTS_Y + 8, "station_menu_missing");
 		shoot(context, CookingStationScreen.BUTTON_X + 20, CookingStationScreen.BUTTON_Y + 8, "station_menu_reason");

@@ -53,6 +53,7 @@ import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.api.ClientModInitializer;
 
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
@@ -80,6 +81,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		ItemTooltipCallback.EVENT.register(FoodTooltips::add);
 		foodRenderer("plate", "plated", 1);
 		// The board is as high as the plate's hollow, so the same models fit on both.
 		foodRenderer("cutting_board", "plated", 1);

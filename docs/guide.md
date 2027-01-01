@@ -4,7 +4,31 @@ Everything in the mod, in detail. For recipes and 3D models, see the [wiki](http
 
 ## Foods
 
-Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 178 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 180 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. A dish restores at least as much hunger as its ingredients, and mostly more. Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+
+### Buffs
+
+Drinks, sweets and meals also give a level I effect. Point at a food in any menu to see its effect and how long it lasts. Eating the same kind again starts the time anew. Slices eaten from a table count too.
+
+| Food | Effect | Time |
+| --- | --- | --- |
+| Orange Juice, Limonada, Melon Juice | Speed | 2 min |
+| Other juices | Jump Boost | 2 min |
+| Glow Berry Juice | Night Vision | 2 min |
+| Smoothies | Speed and Jump Boost | 2 min, or 1 min for Banana and Mixed Fruit |
+| Sweets, and slices of cake and sweet pie | Haste | 1 min, 30 s for the Jam Cookie, 3 min for the Knafeh Sandwich |
+| Beef and mutton meals | Strength | 3 min, or 1.5 min for light ones |
+| Fish meals and sushi with salmon | Water Breathing | 3 min, or 1.5 min for light ones |
+| Rabbit meals | Jump Boost | 3 min, or 1.5 min for a slice of pot pie |
+| Other big meals | Absorption | 5 min, or 1.5 min for light ones |
+| Soups | Regeneration | 15 s |
+| Salads and dips | Regeneration | 10 s |
+| Chocolate Bar | Speed | 1 min |
+| Glow Berry Muffin | Night Vision | 1 min |
+| Fungus Skewer | Fire Resistance | 1 min |
+| Chorus Tart | Slow Falling | 1 min |
+
+Drinks also work on a full stomach. Plain breads, simple sides and ingredients only restore hunger, and so do slices of vanilla's cake and pumpkin pie.
 
 ## Guidebook
 

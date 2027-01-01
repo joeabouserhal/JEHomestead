@@ -119,6 +119,7 @@ public class SliceGameTests {
 			helper.assertTrue(there.getFoodData().getFoodLevel() > 5, good.slice() + " did not fill");
 			helper.assertValueEqual(there.getFoodData().getFoodLevel(), hand.getFoodData().getFoodLevel(), "hunger from " + good.slice());
 			helper.assertValueEqual(there.getFoodData().getSaturationLevel(), hand.getFoodData().getSaturationLevel(), "saturation from " + good.slice());
+			helper.assertValueEqual(List.copyOf(there.getActiveEffects()), List.copyOf(hand.getActiveEffects()), "effects of " + good.slice());
 		});
 		helper.succeed();
 	}

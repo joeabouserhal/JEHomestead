@@ -149,7 +149,7 @@ const howToTitle = Object.fromEntries(howTo.map(([text, entry]) => [entry, text]
 
 function howToPages() {
 	return howTo.map(([text, entry]) => el('article', {class: 'recipe-card', id: 'how-to-' + entry},
-		el('h2', {}, entry === 'install' ? el('img', {src: 'img/icon.png', alt: '', width: 48, height: 48}) : slot([firstItem(entry)]), text),
+		el('h2', {}, entry === 'install' ? el('img', {src: 'img/icon.png', alt: '', width: 48, height: 48}) : slot([entry === 'buffs' ? 'orange_juice' : firstItem(entry)]), text),
 		el(entry === 'install' ? 'ol' : 'ul', {}, ...about[entry].map(line => el('li', {}, line))),
 		entry === 'install' ? el('a', {class: 'plate-button', href: 'https://github.com/joeabouserhal/JEHomestead/releases/latest'}, 'Download the mod') : null));
 }
@@ -229,6 +229,10 @@ function hunger(points) {
 		...Array.from({length: Math.ceil(points / 2)}, (_, i) => el('img', {src: points - i * 2 === 1 ? 'img/hunger_half.png' : 'img/hunger.png', alt: '', width: 18, height: 18})));
 }
 
+function duration(seconds) {
+	return seconds < 60 ? `${seconds} seconds` : seconds === 60 ? '1 minute' : `${seconds / 60} minutes`;
+}
+
 function facts(item) {
 	const fact = items[item];
 	const rows = [];
@@ -239,7 +243,7 @@ function facts(item) {
 	}
 
 	for (const effect of fact.effects ?? []) {
-		row('Gives', `${effect.name} for ${effect.seconds} seconds${effect.chance < 1 ? `, ${Math.round(effect.chance * 100)} % of the time` : ''}`);
+		row('Gives', `${effect.name} for ${duration(effect.seconds)}${effect.chance < 1 ? `, ${Math.round(effect.chance * 100)} % of the time` : ''}`);
 	}
 
 	if (fact.remainder) {

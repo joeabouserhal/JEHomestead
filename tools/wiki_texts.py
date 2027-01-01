@@ -45,6 +45,14 @@ ABOUT = {
         'Put in any glass pane and choose a design. It stays chosen, so other colors can follow.',
         'Shift-click to cut the whole stack.',
     ],
+    'buffs': [
+        'Sweets give Haste, for digging faster.',
+        'Juices give Speed, Jump Boost or Night Vision, and smoothies give Speed and Jump Boost. You can also drink them on a full stomach.',
+        'Beef and mutton meals give Strength, and fish meals give Water Breathing.',
+        'Other big meals give Absorption, which is two extra hearts. Rabbit gives Jump Boost.',
+        'Soups and salads give a few seconds of Regeneration.',
+        'Point at a food in any menu to see its buff. Bigger meals give it for longer.',
+    ],
     'plate': [
         'Use food on a plate to serve it, and use an empty hand to take it back.',
         'Food in a bowl or a bottle needs no plate: sneak and use it on any surface.',
@@ -99,6 +107,7 @@ HOW_TO = [
     ('Use the stove', 'stove'),
     ('Cut food', 'cutting_board'),
     ('Blend drinks', 'blender'),
+    ('Choose food for its buff', 'buffs'),
     ('Serve food and share cakes', 'plate'),
     ('Build furniture', 'furniture_workbench'),
     ('Cut windows', 'glass_cutter'),

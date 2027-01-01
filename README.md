@@ -30,7 +30,9 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
   <img src="docs/foods_2.png" alt="Croissant, doughnut, cupcake, cakes, pie, baklawa, knafeh and drinks" width="708">
 </p>
 
-**178 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies and smoothies, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
+**180 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies and smoothies, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
+
+**Every kind of food has its own buff.** Sweets help you dig, drinks make you fast, beef makes you strong and fish lets you breathe under water.
 
 <p align="center">
   <img src="docs/table.jpg" alt="Falafel, hummus, shawarma, tabbouleh, a hamburger and limonada on a table" width="100%">
