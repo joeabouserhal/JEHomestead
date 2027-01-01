@@ -1,0 +1,107 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "2"
+                }
+              },
+              "count": 2
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "3"
+                }
+              },
+              "count": 3
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "4"
+                }
+              },
+              "count": 4
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "5"
+                }
+              },
+              "count": 5
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "6"
+                }
+              },
+              "count": 6
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "7"
+                }
+              },
+              "count": 7
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "8"
+                }
+              },
+              "count": 8
+            },
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "jehomestead:church_candle",
+                "state": {
+                  "candles": "9"
+                }
+              },
+              "count": 9
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "jehomestead:church_candle"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

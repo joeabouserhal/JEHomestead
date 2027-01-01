@@ -36,4 +36,10 @@ public final class Registering {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BuiltInRegistries.BLOCK.getKey(block));
 		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(block, properties.setId(key).useBlockDescriptionPrefix()));
 	}
+
+	/** One of several items for the same block, with a name of its own. */
+	static Item item(String name, Block block, BiFunction<Block, Item.Properties, Item> factory) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, JEHomestead.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(block, new Item.Properties().setId(key)));
+	}
 }

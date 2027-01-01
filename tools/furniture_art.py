@@ -276,6 +276,25 @@ FROST = solid("ffffff"), solid("e6f4f9")
 ICE, ICE_SHADE = solid("c3e1ec"), solid("a9cfdf")
 
 
+def church_candles():
+    """The four sides of a candle next to each other, its wick, its top, and the drop of wax below it. Lit ones glow through from the top."""
+    wax = ("f6d27c", "eec062", "e6b354", "dfa94a", "daa245", "d59c40", "d0963c", "cb9038", "c68a34", "c18430", "b97b2b")
+    glow = ("fff0b4", "ffe594", "ffd978", "fbcb66", "f2bd5a", "e6ae4e")
+    pictures = {}
+    for name, rows in {"": wax, "_lit": (*glow, *wax[5:])}.items():
+        c = Canvas()
+        for y, color in enumerate(map(solid, rows)):
+            c.fill(0, y + 1, 4, y + 2, color)
+            c.fill(y * 3 % 4, y + 1, y * 3 % 4 + 1, y + 2, solid(rows[max(y - 2, 0)]))
+        c.fill(5, 0, 6, 1, solid("2a2430"))
+        c.fill(6, 0, 7, 1, solid(rows[0]))
+        c.fill(8, 0, 10, 2, solid("dfa94a"))
+        c.fill(8, 0, 9, 1, solid("eec062"))
+        c.fill(8, 2, 10, 3, solid("c18430"))
+        pictures[f"church_candle{name}"] = cut(c)
+    return pictures
+
+
 def pendant_lamps(frames):
     """The shade in every trim, and what glows in it. The sides of the shade are in the lower rows, its top is above them."""
     pictures = {}

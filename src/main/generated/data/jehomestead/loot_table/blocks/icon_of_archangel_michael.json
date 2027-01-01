@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jehomestead:icon_of_archangel_michael"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

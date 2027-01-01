@@ -115,6 +115,8 @@ def entries(raw):
             names |= {make['item']: f'{piece["title"]}, {make["trim"]}' for make in makes[1:]}
         elif piece['name'] == 'curtain':
             axes.append({'name': 'Color', 'options': [[names[item].removesuffix(' Curtain'), item] for item in items]})
+        elif piece['name'] in ('icon', 'small_icon'):
+            axes.append({'name': 'Icon', 'options': [[names[item].removeprefix('Small ').removeprefix('Icon of ').removeprefix('the '), item] for item in items]})
         elif styles > 1:
             axes.append({'name': 'Style', 'options': [[names[item], item] for item in items]})
 

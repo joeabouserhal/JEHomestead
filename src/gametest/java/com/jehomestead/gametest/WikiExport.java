@@ -25,6 +25,7 @@ import com.jehomestead.block.Chests;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.Furniture;
+import com.jehomestead.block.ChurchCandleBlock;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.PlacedFoodBlock;
@@ -411,7 +412,7 @@ public class WikiExport implements FabricClientGameTest {
 			out.put(key, quads);
 		});
 
-		// Seeds and saplings are shown as what grows from them, and windows as they look in a wall.
+		// Seeds and saplings are shown as what grows from them, candles in a group, and windows as they look in a wall.
 		for (Vegetable vegetable : ModPlants.VEGETABLES) {
 			BlockState ripe = vegetable.crop().defaultBlockState().setValue(CropBlock.AGE, CropBlock.MAX_AGE);
 			List<Object[]> quads = model(minecraft, ripe, 0);
@@ -424,6 +425,7 @@ public class WikiExport implements FabricClientGameTest {
 		}
 
 		ModPlants.FRUITS.forEach(fruit -> out.put(key(fruit.sapling()), model(minecraft, fruit.sapling().defaultBlockState(), 0)));
+		out.put(key(ModBlocks.CHURCH_CANDLE_ITEM), model(minecraft, ModBlocks.CHURCH_CANDLE.defaultBlockState().setValue(ChurchCandleBlock.CANDLES, ChurchCandleBlock.PLACES.size()), 0));
 
 		for (Windows.Window window : Windows.ALL) {
 			for (Trim trim : Trim.values()) {

@@ -6,6 +6,7 @@ import java.util.stream.Stream;
 import com.jehomestead.block.Chests;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Dining;
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.StorageTier;
 import com.jehomestead.block.Tableware;
@@ -32,6 +33,9 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// Like vanilla's glass, no water drips through it.
 		Windows.ALL.stream().filter(window -> window.shape() == Windows.Shape.BLOCK).forEach(window -> builder(BlockTags.IMPERMEABLE).add(key(window.block())));
 		Counters.displayCases().forEach(display -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(display)));
+		// Lets flint and steel, fire charges and burning arrows light them.
+		builder(BlockTags.CANDLES).add(key(ModBlocks.CHURCH_CANDLE));
+		Icons.blocks().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Dining.blocks().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Tableware.wooden().forEach(block -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(block)));
 		Counters.blocks().forEach(counter -> builder(BlockTags.MINEABLE_WITH_AXE).add(key(counter)));

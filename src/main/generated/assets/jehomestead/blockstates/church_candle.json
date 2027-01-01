@@ -1,0 +1,166 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_1"
+      },
+      "when": {
+        "candles": "1|2|3|4|5|6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_2"
+      },
+      "when": {
+        "candles": "2|3|4|5|6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_3"
+      },
+      "when": {
+        "candles": "3|4|5|6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_4"
+      },
+      "when": {
+        "candles": "4|5|6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_5"
+      },
+      "when": {
+        "candles": "5|6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_6"
+      },
+      "when": {
+        "candles": "6|7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_7"
+      },
+      "when": {
+        "candles": "7|8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_8"
+      },
+      "when": {
+        "candles": "8|9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_9"
+      },
+      "when": {
+        "candles": "9",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_1_lit"
+      },
+      "when": {
+        "candles": "1|2|3|4|5|6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_2_lit"
+      },
+      "when": {
+        "candles": "2|3|4|5|6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_3_lit"
+      },
+      "when": {
+        "candles": "3|4|5|6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_4_lit"
+      },
+      "when": {
+        "candles": "4|5|6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_5_lit"
+      },
+      "when": {
+        "candles": "5|6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_6_lit"
+      },
+      "when": {
+        "candles": "6|7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_7_lit"
+      },
+      "when": {
+        "candles": "7|8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_8_lit"
+      },
+      "when": {
+        "candles": "8|9",
+        "lit": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "jehomestead:block/church_candle_9_lit"
+      },
+      "when": {
+        "candles": "9",
+        "lit": "true"
+      }
+    }
+  ]
+}

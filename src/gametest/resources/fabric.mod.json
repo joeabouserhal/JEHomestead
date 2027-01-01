@@ -41,6 +41,7 @@
 			"com.jehomestead.gametest.FurnitureScreenshotTest",
 			"com.jehomestead.gametest.DiningScreenshotTest",
 			"com.jehomestead.gametest.RoomScreenshotTest",
+			"com.jehomestead.gametest.IconScreenshotTest",
 			"com.jehomestead.gametest.FullKitchenScreenshotTest",
 			"com.jehomestead.gametest.FreezerScreenshotTest",
 			"com.jehomestead.gametest.BendScreenshotTest",

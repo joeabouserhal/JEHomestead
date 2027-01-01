@@ -4,12 +4,14 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 import com.jehomestead.block.Chests;
+import com.jehomestead.block.ChurchCandleBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.TallCabinetBlock;
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.SeatBlock;
@@ -58,6 +60,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		dropSelf(ModBlocks.CUTTING_BOARD);
 		dropSelf(ModBlocks.GLASS_CUTTER);
 		dropSelf(ModBlocks.CAKE_STAND);
+		add(ModBlocks.CHURCH_CANDLE, LootTable.lootTable().withPool(LootPool.lootPool().add(churchCandles())));
 		dropSelf(ModBlocks.BREAD_BASKET);
 		Counters.displayCases().forEach(this::dropSelf);
 		Counters.drinksRacks().forEach(this::dropSelf);
@@ -80,6 +83,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		Windows.ALL.forEach(window -> add(window.block(), createSingleItemTable(window.block()).apply(trim(window.block(), Trim.PROPERTY))));
 		add(ModBlocks.PENDANT_LAMP, createSingleItemTable(ModBlocks.PENDANT_LAMP).apply(trim(ModBlocks.PENDANT_LAMP, PendantLampBlock.TRIM)));
 		Curtains.blocks().forEach(this::dropSelf);
+		Icons.blocks().forEach(this::dropSelf);
 		add(ModBlocks.FREEZER, storage(ModBlocks.FREEZER));
 		Chests.blocks().forEach(chest -> add(chest, createNameableBlockEntityTable(chest)));
 		add(ModBlocks.FRIDGE, tallStorage(ModBlocks.FRIDGE));
@@ -95,6 +99,18 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 			dropSelf(fruit.sapling());
 			dropPottedContents(fruit.pottedSapling());
 		});
+	}
+
+	/** As many as stand there. */
+	private LootItem.Builder<?> churchCandles() {
+		LootItem.Builder<?> candle = LootItem.lootTableItem(ModBlocks.CHURCH_CANDLE);
+
+		for (int count = 2; count <= ChurchCandleBlock.PLACES.size(); count++) {
+			candle.apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(count)).when(MatchBlock.blockMatches(blocks, ModBlocks.CHURCH_CANDLE,
+					StatePropertiesPredicate.Builder.properties().hasProperty(ChurchCandleBlock.CANDLES, count))));
+		}
+
+		return applyExplosionDecay(ModBlocks.CHURCH_CANDLE, candle);
 	}
 
 	/** Keeps its name and its upgrade. The contents drop by themselves. */

@@ -1563,6 +1563,13 @@ SPRITES["shish_taouk"] = (SKEWER, {**STICK, "o": "#8b4420", "p": "#5a2c10", "a":
 SPRITES["caesar_salad"] = (overlay(BOWL_SHAPE, CAESAR_TOPPING), CAESAR)
 SPRITES["chicken_caesar_salad"] = (overlay(overlay(BOWL_SHAPE, CAESAR_TOPPING), CHICKEN_ON_CAESAR), {**CAESAR, "X": "#f0d3bf", "x": "#e6bea4", "M": "#d28e62", "m": "#c4713e"})
 
+# Thin like a stick, in the color of beeswax.
+SPRITES["church_candle"] = ("\n" + "\n".join(
+    ["................", "..............k.", ".............K.."]
+    + ["." * (14 - y) + ("hlp" if y < 5 or y % 4 == 2 else "lmp") + "." * (y - 1) for y in range(3, 14)]
+    + ["..pp............", "................"]) + "\n",
+    {"k": "#1d1a22", "K": "#3a3440", "h": "#ffe9a6", "l": "#f3c866", "m": "#dfa646", "s": "#c48a34", "p": "#8f5d1e"})
+
 BLOCKS = {
     "cutting_board": tableware.BOARD,
     "blender_base": (kitchen.BLENDER_BASE, kitchen.IRON | kitchen.BUTTON_OFF),
@@ -1609,7 +1616,7 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         for name in sprites:
             (folder / f"{name}.png").write_bytes(png(render(name)))
-    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | cooking_art.blocks() | {"sink": furniture.sink()} | furniture.range_hood() | furniture.pendant_lamps(window_art.FRAMES) | tableware.textures()
+    plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | cooking_art.blocks() | {"sink": furniture.sink()} | furniture.range_hood() | furniture.pendant_lamps(window_art.FRAMES) | furniture.church_candles() | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
     window_pictures = window_art.textures()

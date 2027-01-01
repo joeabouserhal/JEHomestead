@@ -36,7 +36,7 @@ A small tab with thirteen goals leads through the mod. The first one is finding 
 
 ## Furniture
 
-All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and seats, the kitchen, walls and ceiling, the bakery, and plates and trays. Choose a wood, a piece and, for counters, the top, or for plates, curtains and lamps the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
+All furniture is made at the **Furniture Workbench** (an iron ingot and a stick over four planks). It has tabs for tables and seats, the kitchen, walls and ceiling, the bakery, and plates, trays and candles. Choose a wood, a piece and, for counters, the top, or for plates, curtains and lamps the color: it shows a picture and what the piece needs, and takes that from your inventory when you take the piece. Shift-clicking makes as many as possible. In creative mode it is free.
 
 Tables, chairs, bar stools, counters, sinks, pantries, wall cabinets, drinks racks, display cases, wooden plates and trays come in all 13 vanilla woods. Plates, trays, cutting boards and blenders stand on tables and counters.
 
@@ -57,6 +57,8 @@ Tables, chairs, bar stools, counters, sinks, pantries, wall cabinets, drinks rac
 - **Utensil Rail:** two iron ingots. Hangs on a wall with four hooks, each for any one item. Point at a hook to hang or take something.
 - **Curtain:** one wool and a stick make two. Hangs flat against a wall, in front of a window. Curtains of the same color join sideways and down. Using one opens or closes all of it: open curtains gather at the two ends, and you can reach and walk through what is between them.
 - **Pendant Lamp:** an ingot and a torch: iron with black or white dye, gold, or copper, which also makes the oxidized one. Hangs from a ceiling or a chain, as bright as a lantern. Use it to turn it off or on.
+- **Icons:** any planks, an egg and a gold nugget, for egg paint and gilding. Fourteen to choose from: Christ Pantocrator, Christ of Sinai, Christ the Teacher, the Holy Face, the Mother of God, the Glykophilousa (the Mother of God kissing her child), Archangel Michael, Saints John the Baptist, George, Barbara, Spyridon, Paisios and Charbel, and Patriarch Elias Hoayek. Use one on a wall to hang it, or on top of a block, table or counter, where it leans back on a small leg. The same makes four small icons instead. Up to four of them fit in one block, on a wall or standing, in any mix: each goes where you point, and an empty hand takes it out again.
+- **Church Candle:** a honeycomb and a string make four, for the price of one of vanilla's candles. Thin beeswax candles, of which up to nine stand in one block. Use more on them to add them. They are lit and put out like vanilla's: with flint and steel, and with an empty hand. The more there are, the brighter it gets.
 - **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
 - **Pantry:** six planks, two chests and two trapdoors of the same wood. As high and deep as the fridge, and also holds 54 stacks.

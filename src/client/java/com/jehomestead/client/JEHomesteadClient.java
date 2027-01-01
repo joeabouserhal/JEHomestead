@@ -33,6 +33,7 @@ import com.jehomestead.client.render.FreezerRenderer;
 import com.jehomestead.client.render.ChestTrimModel;
 import com.jehomestead.client.render.ChestTrimRenderer;
 import com.jehomestead.client.render.CountertopModel;
+import com.jehomestead.client.render.SmallIconsModel;
 import com.jehomestead.client.render.BakersOvenRenderState;
 import com.jehomestead.client.render.BakersOvenRenderer;
 import com.jehomestead.client.render.StoveRenderState;
@@ -114,6 +115,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		leafColors();
 		CustomUnbakedBlockStateModel.register(CountertopModel.Unbaked.ID, CountertopModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(TableclothModel.Unbaked.ID, TableclothModel.Unbaked.CODEC);
+		CustomUnbakedBlockStateModel.register(SmallIconsModel.Unbaked.ID, SmallIconsModel.Unbaked.CODEC);
 		CustomUnbakedBlockStateModel.register(WindowModel.Unbaked.ID, WindowModel.Unbaked.CODEC);
 		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, JEHomestead.id("window"), WindowItemModel.Unbaked.CODEC);
 	}

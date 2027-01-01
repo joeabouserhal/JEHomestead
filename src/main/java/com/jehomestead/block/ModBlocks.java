@@ -176,6 +176,16 @@ public final class ModBlocks {
 
 	public static final Item CAKE_STAND_ITEM = Registering.item(CAKE_STAND);
 
+	public static final Block CHURCH_CANDLE = Registering.block("church_candle", ChurchCandleBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_YELLOW)
+			.sound(BlockSoundSets.CANDLE)
+			.strength(0.1F)
+			.noOcclusion()
+			.lightLevel(ChurchCandleBlock::light)
+			.pushReaction(PushReaction.POPPED));
+
+	public static final Item CHURCH_CANDLE_ITEM = Registering.item(CHURCH_CANDLE);
+
 	public static final Block BREAD_BASKET = Registering.block("bread_basket", BreadBasketBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD)
 			.instrument(NoteBlockInstrument.BASS)
@@ -293,6 +303,7 @@ public final class ModBlocks {
 		Windows.initialize();
 		Dining.initialize();
 		Curtains.initialize();
+		Icons.initialize();
 		Tableware.initialize();
 		PLATE_ENTITY.addValidBlock(CAKE_STAND);
 		UseBlockCallback.EVENT.register(PlacedFoodBlock::place);

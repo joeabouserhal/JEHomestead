@@ -18,6 +18,7 @@ Building needs JDK 25.
 - The stove and its pan are `stove.json` and `stove_pan.json` in `src/main/resources/assets/jehomestead/models/block/`. Both open in Blockbench
 - Redraw the textures: `python tools/textures.py`
 - The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)
+- The icons of saints are made from photos by `tools/icon_art.py`, and `tools/icon_gold.py` gives them all the same gold or silver. They write their textures and models
 - Rebuild the 3D foods and their textures: `python tools/plated_foods.py` (add names, such as `toast`, to rebuild only those)
 
 After changing items or recipes, run `runDatagen` before `build`.

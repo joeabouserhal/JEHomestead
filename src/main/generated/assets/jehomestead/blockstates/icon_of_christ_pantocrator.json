@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,standing=false": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator",
+      "y": 90
+    },
+    "facing=east,standing=true": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator_standing",
+      "y": 90
+    },
+    "facing=north,standing=false": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator"
+    },
+    "facing=north,standing=true": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator_standing"
+    },
+    "facing=south,standing=false": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator",
+      "y": 180
+    },
+    "facing=south,standing=true": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator_standing",
+      "y": 180
+    },
+    "facing=west,standing=false": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator",
+      "y": 270
+    },
+    "facing=west,standing=true": {
+      "model": "jehomestead:block/icon_of_christ_pantocrator_standing",
+      "y": 270
+    }
+  }
+}

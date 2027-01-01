@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
 
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.TierChestBlock;
 import com.jehomestead.block.Trim;
@@ -46,6 +47,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModBlocks.BAKERS_OVEN, "Baker's Oven");
 		builder.add(ModBlocks.COOKING_STATION, "Cooking Station");
 		builder.add(ModBlocks.CAKE_STAND, "Cake Stand");
+		builder.add(ModBlocks.CHURCH_CANDLE, "Church Candle");
 		builder.add(ModBlocks.BREAD_BASKET, "Bread Basket");
 		builder.add(ModBlocks.FRIDGE, "Fridge");
 		builder.add(ModBlocks.FREEZER, "Chest Freezer");
@@ -86,6 +88,12 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 			builder.add(curtain.block(), words(curtain.color().getSerializedName()) + " Curtain");
 		}
 
+		for (Icons.Icon icon : Icons.ALL) {
+			builder.add(icon.block(), "Icon of " + icon.title());
+			builder.add(icon.small(), "Small Icon of " + icon.title());
+		}
+
+		builder.add(Icons.SMALL, "Small Icons");
 		builder.add(ModBlocks.PENDANT_LAMP, "Pendant Lamp");
 		builder.add(ModBlocks.RANGE_HOOD, "Range Hood");
 		builder.add(ModBlocks.UTENSIL_RAIL, "Utensil Rail");
@@ -294,7 +302,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
 		builder.add("jehomestead.furniture_workbench.walls", "Walls and Ceiling");
 		builder.add("jehomestead.furniture_workbench.bakery", "Bakery");
-		builder.add("jehomestead.furniture_workbench.tableware", "Plates and Trays");
+		builder.add("jehomestead.furniture_workbench.tableware", "Plates, Trays and Candles");
 		builder.add("jehomestead.bakers_oven.bread", "Bread");
 		builder.add("jehomestead.bakers_oven.pastries", "Pastries");
 		builder.add("jehomestead.bakers_oven.cakes", "Cakes");

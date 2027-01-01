@@ -101,6 +101,15 @@ ABOUT = {
         'Hangs flat against a wall, in front of a window. The same color joins sideways and down.',
         'Use it to open or close the whole curtain. Open ones gather at the two ends.',
     ],
+    'icon': ['Use it on a wall to hang it. On top of a block, a table or a counter, it stands and leans back on a small leg.', 'Any planks and any egg will do.'],
+    'small_icon': [
+        'Up to four fit in one block, on a wall or standing on a surface, in any mix. Each goes where you point.',
+        'Use an empty hand on one to take it out again. Any planks and any egg will do.',
+    ],
+    'church_candle': [
+        'Up to nine stand in one block. Use more on them to add them.',
+        'Light them with flint and steel, and put them out with an empty hand. The more there are, the brighter it gets.',
+    ],
     'pendant_lamp': ['Hangs from a ceiling or a chain, as bright as a lantern. Use it to turn it off or on.'],
     'fridge': ['Two blocks high, and holds 54 stacks of anything. It needs no power, because food doesn\'t spoil.'],
     'chest_freezer': ['Holds 27 stacks of anything. Two side by side join into one with 54, like chests.'],

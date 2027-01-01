@@ -2,10 +2,16 @@ package com.jehomestead.gametest;
 
 import java.util.List;
 
+import com.jehomestead.block.ChurchCandleBlock;
+import com.jehomestead.block.Counters;
 import com.jehomestead.block.CurtainBlock;
 import com.jehomestead.block.Curtains;
+import com.jehomestead.block.Dining;
+import com.jehomestead.block.IconBlock;
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
+import com.jehomestead.block.SmallIconsBlockEntity;
 import com.jehomestead.block.Trim;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -16,15 +22,19 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Curtains and pendant lamps. */
+/** Curtains, pendant lamps, icons and church candles. */
 public class RoomGameTests {
 	private static final BlockPos CORNER = new BlockPos(2, 2, 3);
 	private static final Block CURTAIN = Curtains.ALL.getFirst().block();
@@ -51,6 +61,62 @@ public class RoomGameTests {
 
 	private static List<ItemStack> drops(GameTestHelper helper, BlockState state) {
 		return Block.getDrops(state, helper.getLevel(), helper.absolutePos(CORNER), null, null, ItemStack.EMPTY);
+	}
+
+	/** On everything that a candle would stand on, placed one by one, lit, put out and broken again. */
+	@GameTest
+	public void churchCandles(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		BlockPos pos = CORNER.above();
+		Block block = ModBlocks.CHURCH_CANDLE;
+		int most = ChurchCandleBlock.PLACES.size();
+
+		for (Block surface : List.of(Blocks.STONE, Dining.ALL.getFirst().table(), Counters.ALL.getFirst().plain())) {
+			helper.setBlock(CORNER, surface);
+			use(helper, player, new ItemStack(block), CORNER, Direction.UP);
+			helper.assertBlockPresent(block, pos);
+			helper.assertBlockProperty(pos, ChurchCandleBlock.CANDLES, 1);
+			helper.setBlock(pos, Blocks.AIR);
+		}
+
+		ItemStack candles = new ItemStack(block, 20);
+		use(helper, player, candles, CORNER, Direction.UP);
+
+		for (int count = 2; count <= most; count++) {
+			use(helper, player, candles, pos, Direction.UP);
+			helper.assertBlockProperty(pos, ChurchCandleBlock.CANDLES, count);
+
+			if (count == 4) {
+				use(helper, player, new ItemStack(Items.FLINT_AND_STEEL), pos, Direction.UP);
+			}
+
+			helper.assertBlockProperty(pos, ChurchCandleBlock.LIT, count >= 4);
+			helper.assertValueEqual(helper.getBlockState(pos).getLightEmission(), count < 4 ? 0 : (3 * count + 1) / 2, "light of " + count);
+			List<ItemStack> drops = drops(helper, helper.getBlockState(pos));
+			helper.assertTrue(drops.size() == 1 && drops.getFirst().is(block.asItem()) && drops.getFirst().getCount() == count, count + " drop " + drops);
+		}
+
+		helper.assertValueEqual(candles.getCount(), 20 - most, "candles left");
+		use(helper, player, candles, pos, Direction.UP);
+		helper.assertBlockProperty(pos, ChurchCandleBlock.CANDLES, most);
+		use(helper, player, ItemStack.EMPTY, pos, Direction.UP);
+		helper.assertBlockProperty(pos, ChurchCandleBlock.LIT, false);
+
+		// Water puts them out, and keeps them from being lit.
+		use(helper, player, new ItemStack(Items.FLINT_AND_STEEL), pos, Direction.UP);
+		BlockState lit = helper.getBlockState(pos);
+		helper.assertTrue(lit.getValue(ChurchCandleBlock.LIT), "should be lit again");
+		((ChurchCandleBlock) block).placeLiquid(helper.getLevel(), helper.absolutePos(pos), lit, Fluids.WATER.getSource());
+		helper.assertBlockProperty(pos, ChurchCandleBlock.LIT, false);
+		helper.assertBlockProperty(pos, ChurchCandleBlock.WATERLOGGED, true);
+		use(helper, player, new ItemStack(Items.FLINT_AND_STEEL), pos, Direction.UP);
+		helper.assertBlockProperty(pos, ChurchCandleBlock.LIT, false);
+
+		helper.setBlock(pos, block.defaultBlockState().setValue(ChurchCandleBlock.CANDLES, 5));
+		helper.setBlock(CORNER, Blocks.AIR);
+		helper.assertBlockPresent(Blocks.AIR, pos);
+		player.discard();
+		helper.succeedWhen(() -> helper.assertItemEntityCountIs(block.asItem(), pos, 3, 5));
 	}
 
 	/** Three wide and two high, on a wall in the north. */
@@ -144,6 +210,157 @@ public class RoomGameTests {
 		helper.succeed();
 	}
 
+	/** They hang on a wall or stand on a surface, and fall when that is gone. */
+	@GameTest
+	public void icons(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		BlockPos wall = CORNER.above().north();
+
+		for (Icons.Icon icon : Icons.ALL) {
+			Block block = icon.block();
+			helper.assertTrue(block.getName().getString().equals("Icon of " + icon.title()), icon + " is called " + block.getName().getString());
+			helper.assertTrue(block.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE), icon + " should be broken with an axe");
+
+			helper.setBlock(wall, Blocks.STONE);
+			use(helper, player, new ItemStack(block), wall, Direction.SOUTH);
+			helper.assertValueEqual(helper.getBlockState(CORNER.above()), block.defaultBlockState().setValue(IconBlock.FACING, Direction.SOUTH), "hanging icon");
+			helper.setBlock(wall, Blocks.AIR);
+			helper.assertBlockPresent(Blocks.AIR, CORNER.above());
+
+			helper.setBlock(CORNER, Blocks.STONE);
+			use(helper, player, new ItemStack(block), CORNER, Direction.UP);
+			helper.assertValueEqual(helper.getBlockState(CORNER.above()),
+					block.defaultBlockState().setValue(IconBlock.FACING, Direction.SOUTH).setValue(IconBlock.STANDING, true), "standing icon");
+			helper.setBlock(CORNER, Blocks.AIR);
+			helper.assertBlockPresent(Blocks.AIR, CORNER.above());
+			helper.assertItemEntityCountIs(block.asItem(), CORNER, 6, 2);
+		}
+
+		// On furniture too, but not in the air.
+		Block icon = Icons.ALL.getFirst().block();
+
+		for (Block surface : List.of(Dining.ALL.getFirst().table(), Counters.ALL.getFirst().plain())) {
+			helper.setBlock(CORNER, surface);
+			use(helper, player, new ItemStack(icon), CORNER, Direction.UP);
+			helper.assertBlockProperty(CORNER.above(), IconBlock.STANDING, true);
+			helper.setBlock(CORNER.above(), Blocks.AIR);
+		}
+
+		helper.setBlock(CORNER, Blocks.AIR);
+		helper.setBlock(CORNER.above(2), Blocks.STONE);
+		use(helper, player, new ItemStack(icon), CORNER.above(2), Direction.DOWN);
+		helper.assertBlockPresent(Blocks.AIR, CORNER.above());
+		player.discard();
+		helper.succeed();
+	}
+
+	/** Four fit in a block, each where the player points, and can be taken one by one. */
+	@GameTest
+	public void smallIcons(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		BlockPos pos = CORNER.above();
+
+		for (Icons.Icon icon : Icons.ALL) {
+			String name = new ItemStack(icon.small()).getHoverName().getString();
+			helper.assertTrue(name.equals("Small Icon of " + icon.title()), icon + " is called " + name);
+		}
+
+		for (boolean standing : new boolean[] {false, true}) {
+			BlockPos support = standing ? CORNER : pos.north();
+			Direction side = standing ? Direction.UP : Direction.SOUTH;
+			String where = standing ? "standing" : "hanging";
+			helper.setBlock(support, Blocks.STONE);
+
+			// From the last place to the first, so that it is not only the order that is right.
+			for (int place = 3; place >= 0; place--) {
+				ItemStack stack = new ItemStack(Icons.ALL.get(place).small(), 2);
+				use(helper, player, stack, support, side, quarter(standing, place));
+				helper.assertValueEqual(stack.getCount(), 1, "items left after placing a " + where + " icon");
+			}
+
+			helper.assertBlockProperty(pos, IconBlock.STANDING, standing);
+			helper.assertBlockProperty(pos, IconBlock.FACING, Direction.SOUTH);
+			check(helper, where, 0, 1, 2, 3);
+
+			// There is no room for a fifth one.
+			ItemStack fifth = new ItemStack(Icons.ALL.get(4).small());
+			use(helper, player, fifth, support, side, quarter(standing, 1));
+			helper.assertValueEqual(fifth.getCount(), 1, "fifth icon");
+			check(helper, where + " with a fifth", 0, 1, 2, 3);
+
+			// An empty hand takes the one that it points at, and a full hand takes none.
+			use(helper, player, new ItemStack(Blocks.DIRT), pos, side, quarter(standing, 2));
+			check(helper, where + " with dirt in the hand", 0, 1, 2, 3);
+			helper.setBlock(pos.above(), Blocks.AIR);
+			helper.setBlock(pos.south(), Blocks.AIR);
+			player.getInventory().clearContent();
+			use(helper, player, ItemStack.EMPTY, pos, side, quarter(standing, 2));
+			helper.assertTrue(player.getInventory().hasAnyMatching(stack -> stack.is(Icons.ALL.get(2).small())), "took another icon");
+			check(helper, where + " without the third", 0, 1, -1, 3);
+
+			// Where there is one already, it goes to the free place.
+			use(helper, player, new ItemStack(Icons.ALL.get(10).small()), pos, side, quarter(standing, 1));
+			check(helper, where + " with another", 0, 1, 10, 3);
+			BlockEntity loaded = BlockEntity.loadStatic(helper.absolutePos(pos), helper.getBlockState(pos),
+					helper.getBlockEntity(pos, SmallIconsBlockEntity.class).saveWithFullMetadata(helper.getLevel().registryAccess()), helper.getLevel().registryAccess());
+			helper.assertTrue(loaded instanceof SmallIconsBlockEntity icons && icons.get(2).is(Icons.ALL.get(10).small()), "icons should be saved");
+
+			// All fall down without support.
+			helper.setBlock(support, Blocks.AIR);
+			helper.assertBlockPresent(Blocks.AIR, pos);
+
+			for (int icon : new int[] {0, 1, 10, 3}) {
+				helper.assertItemEntityCountIs(Icons.ALL.get(icon).small(), pos, 3, 1);
+			}
+
+			helper.killAllEntitiesOfClass(ItemEntity.class);
+
+			// The last one that is taken leaves nothing behind.
+			helper.setBlock(support, Blocks.STONE);
+			use(helper, player, new ItemStack(Icons.ALL.get(5).small()), support, side, quarter(standing, 3));
+			check(helper, where + " alone", -1, -1, -1, 5);
+			use(helper, player, ItemStack.EMPTY, pos, side, quarter(standing, 0));
+			check(helper, where + " after pointing past it", -1, -1, -1, 5);
+			use(helper, player, ItemStack.EMPTY, pos, side, quarter(standing, 3));
+			helper.assertBlockPresent(Blocks.AIR, pos);
+
+			// Breaking them gives all back, but not in creative mode.
+			for (GameType mode : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+				player.setGameMode(mode);
+				use(helper, player, new ItemStack(Icons.ALL.get(6).small()), support, side, quarter(standing, 0));
+				use(helper, player, new ItemStack(Icons.ALL.get(6).small()), support, side, quarter(standing, 1));
+				check(helper, where + " twice", 6, 6, -1, -1);
+				player.gameMode.destroyBlock(helper.absolutePos(pos));
+				helper.assertBlockPresent(Blocks.AIR, pos);
+				helper.assertItemEntityCountIs(Icons.ALL.get(6).small(), pos, 3, mode == GameType.SURVIVAL ? 2 : 0);
+				helper.killAllEntitiesOfClass(ItemEntity.class);
+			}
+
+			player.setGameMode(GameType.SURVIVAL);
+			helper.setBlock(support, Blocks.AIR);
+		}
+
+		player.discard();
+		helper.succeed();
+	}
+
+	/** From the middle of the side that is clicked to the middle of a place, seen by someone who looks north. */
+	private static Vec3 quarter(boolean standing, int place) {
+		double x = place % 2 == 0 ? -0.25 : 0.25;
+		double row = place < 2 ? 0.25 : -0.25;
+		return standing ? new Vec3(x, 0, -row) : new Vec3(x, row, 0);
+	}
+
+	/** @param icons which one is in each place, or -1 */
+	private static void check(GameTestHelper helper, String where, int... icons) {
+		SmallIconsBlockEntity found = helper.getBlockEntity(CORNER.above(), SmallIconsBlockEntity.class);
+
+		for (int place = 0; place < icons.length; place++) {
+			ItemStack icon = found.get(place);
+			helper.assertTrue(icons[place] < 0 ? icon.isEmpty() : icon.is(Icons.ALL.get(icons[place]).small()), where + ": " + icon + " in place " + place);
+		}
+	}
+
 	private static ServerPlayer player(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
@@ -153,9 +370,13 @@ public class RoomGameTests {
 	}
 
 	private static void use(GameTestHelper helper, ServerPlayer player, ItemStack stack, BlockPos pos, Direction side) {
+		use(helper, player, stack, pos, side, Vec3.ZERO);
+	}
+
+	private static void use(GameTestHelper helper, ServerPlayer player, ItemStack stack, BlockPos pos, Direction side, Vec3 offset) {
 		BlockPos clicked = helper.absolutePos(pos);
 		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 		player.gameMode.useItemOn(player, helper.getLevel(), stack, InteractionHand.MAIN_HAND,
-				new BlockHitResult(Vec3.atCenterOf(clicked).relative(side, 0.5), side, clicked, false));
+				new BlockHitResult(Vec3.atCenterOf(clicked).relative(side, 0.5).add(offset), side, clicked, false));
 	}
 }

@@ -36,13 +36,14 @@ class FurniturePage extends AbstractRecipeCategory<Furniture.Piece> {
 	public void setRecipe(IRecipeLayoutBuilder builder, Furniture.Piece piece, IFocusGroup focuses) {
 		List<Furniture.Make> makes = piece.makes();
 		List<List<ItemStack>> costSlots = piece.costSlots();
-		Stream<IRecipeSlotBuilder> costs = IntStream.range(0, costSlots.size()).mapToObj(cost -> builder.addInputSlot(1 + cost * 18, 5)
-				.setStandardSlotBackground().addOptionalTypedIngredients(costSlots.get(cost).stream().map(this::typed).toList()));
+		List<IRecipeSlotBuilder> costs = IntStream.range(0, costSlots.size()).mapToObj(cost -> builder.addInputSlot(1 + cost * 18, 5)
+				.setStandardSlotBackground().addOptionalTypedIngredients(costSlots.get(cost).stream().map(this::typed).toList())).toList();
 		IRecipeSlotBuilder result = builder.addOutputSlot(115, 5).setOutputSlotBackground().addItemStacks(makes.stream().map(Furniture.Make::result).toList());
-		IIngredientAcceptor<?>[] slots = Stream.concat(costs, Stream.of(result)).toArray(IIngredientAcceptor[]::new);
+		// Only slots with one entry for each make can be linked, and not those that take any wood or egg.
+		IIngredientAcceptor<?>[] slots = Stream.concat(IntStream.range(0, costs.size()).filter(cost -> costSlots.get(cost).size() == makes.size()).mapToObj(costs::get),
+				Stream.of(result)).toArray(IIngredientAcceptor[]::new);
 
-		// Only slots with one entry for each wood can be linked.
-		if (makes.size() > 1) {
+		if (slots.length > 1) {
 			builder.createFocusLink(slots);
 		}
 	}

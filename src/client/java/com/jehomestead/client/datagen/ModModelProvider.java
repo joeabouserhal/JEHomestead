@@ -9,7 +9,11 @@ import java.util.TreeMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BarStoolBlock;
@@ -17,6 +21,7 @@ import com.jehomestead.block.BlenderBlock;
 import com.jehomestead.block.CabinetBlock;
 import com.jehomestead.block.ChairBlock;
 import com.jehomestead.block.Chests;
+import com.jehomestead.block.ChurchCandleBlock;
 import com.jehomestead.block.CounterBlock;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
@@ -25,6 +30,8 @@ import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Cushion;
 import com.jehomestead.block.Dining;
 import com.jehomestead.block.DisplayCaseBlock;
+import com.jehomestead.block.IconBlock;
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.RangeHoodBlock;
@@ -38,6 +45,7 @@ import com.jehomestead.block.Windows;
 import com.jehomestead.client.JEHomesteadClient;
 import com.jehomestead.client.render.ChestTrimRenderer;
 import com.jehomestead.client.render.CountertopModel;
+import com.jehomestead.client.render.SmallIconsModel;
 import com.jehomestead.client.render.TableclothModel;
 import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
@@ -65,6 +73,7 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -150,7 +159,10 @@ public class ModModelProvider extends FabricModelProvider {
 		});
 		dining(generators);
 		Curtains.ALL.forEach(curtain -> curtain(generators, curtain));
+		Icons.ALL.forEach(icon -> icon(generators, icon));
+		generators.blockStateOutput.accept(own(Icons.SMALL, new SmallIconsModel.Unbaked()));
 		pendantLamp(generators);
+		churchCandles(generators);
 		tableware(generators);
 		stove(generators, ModBlocks.STOVE);
 		bakersOven(generators);
@@ -255,18 +267,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	/** WindowModel and GlassBlockModel draw the block, and WindowItemModel the item. */
 	private static void window(BlockModelGenerators generators, Windows.Window window) {
-		generators.blockStateOutput.accept(new BlockModelDefinitionGenerator() {
-			@Override
-			public Block block() {
-				return window.block();
-			}
-
-			@Override
-			public BlockStateModelDispatcher create() {
-				return new BlockStateModelDispatcher(Optional.of(new BlockStateModelDispatcher.SimpleModelSelectors(
-						Map.of("", new WindowModel.Unbaked(window.shape(), window.design(), window.glass())))), Optional.empty());
-			}
-		});
+		generators.blockStateOutput.accept(own(window.block(), new WindowModel.Unbaked(window.shape(), window.design(), window.glass())));
 		generators.itemModelOutput.accept(window.block().asItem(), new WindowItemModel.Unbaked(window.shape(), window.design(), window.glass()));
 	}
 
@@ -445,6 +446,101 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 	}
 
+	/** One model for each place, so that the candles there are add up. */
+	private static void churchCandles(BlockModelGenerators generators) {
+		MultiPartGenerator parts = MultiPartGenerator.multiPart(ModBlocks.CHURCH_CANDLE);
+
+		for (boolean lit : new boolean[] {false, true}) {
+			for (int place = 0; place < ChurchCandleBlock.PLACES.size(); place++) {
+				Identifier model = ModelLocationUtils.getModelLocation(ModBlocks.CHURCH_CANDLE, "_" + (place + 1) + (lit ? "_lit" : ""));
+				JsonObject json = churchCandle(ChurchCandleBlock.PLACES.get(place), TextureMapping.getBlockTexture(ModBlocks.CHURCH_CANDLE, lit ? "_lit" : ""));
+				generators.modelOutput.accept(model, () -> json);
+				parts.with(BlockModelGenerators.condition(ChurchCandleBlock.LIT, lit).term(ChurchCandleBlock.CANDLES, place + 1,
+						IntStream.rangeClosed(place + 2, ChurchCandleBlock.PLACES.size()).boxed().toArray(Integer[]::new)), BlockModelGenerators.plainVariant(model));
+			}
+		}
+
+		generators.blockStateOutput.accept(parts);
+	}
+
+	/** A candle one pixel thick on a drop of wax, with a wick like vanilla's. */
+	private static JsonObject churchCandle(ChurchCandleBlock.Candle candle, Material texture) {
+		double x = candle.x(), z = candle.z();
+		int height = candle.height();
+		JsonObject textures = new JsonObject();
+		textures.addProperty("all", texture.sprite().toString());
+		textures.addProperty("particle", texture.sprite().toString());
+		JsonArray elements = new JsonArray();
+		JsonObject wax = box(x - 0.5, 0, z - 0.5, x + 0.5, height, z + 0.5);
+		JsonObject foot = box(x - 1, 0, z - 1, x + 1, 0.5, z + 1);
+
+		for (int side = 0; side < 4; side++) {
+			String name = List.of("north", "east", "south", "west").get(side);
+			face(wax, name, side, 1, side + 1, height + 1);
+			face(foot, name, 8, 2, 10, 2.5);
+		}
+
+		face(wax, "up", 6, 0, 7, 1);
+		face(foot, "up", 8, 0, 10, 2);
+		face(foot, "down", 8, 0, 10, 2);
+		elements.add(wax);
+		elements.add(foot);
+
+		for (int angle : new int[] {45, -45}) {
+			JsonObject wick = box(x - 0.5, height, z, x + 0.5, height + 1, z);
+			JsonObject rotation = new JsonObject();
+			rotation.addProperty("angle", angle);
+			rotation.addProperty("axis", "y");
+			rotation.add("origin", numbers(x, height, z));
+			wick.add("rotation", rotation);
+			face(wick, "north", 5, 0, 6, 1);
+			face(wick, "south", 6, 0, 5, 1);
+			elements.add(wick);
+		}
+
+		JsonObject model = new JsonObject();
+		model.addProperty("parent", "minecraft:block/block");
+		model.add("textures", textures);
+		model.add("elements", elements);
+		return model;
+	}
+
+	private static JsonObject box(double x0, double y0, double z0, double x1, double y1, double z1) {
+		JsonObject box = new JsonObject();
+		box.add("from", numbers(x0, y0, z0));
+		box.add("to", numbers(x1, y1, z1));
+		box.add("faces", new JsonObject());
+		return box;
+	}
+
+	private static void face(JsonObject box, String side, double... uv) {
+		JsonObject face = new JsonObject();
+		face.add("uv", numbers(uv));
+		face.addProperty("texture", "#all");
+		box.getAsJsonObject("faces").add(side, face);
+	}
+
+	private static JsonArray numbers(double... values) {
+		JsonArray numbers = new JsonArray();
+		Arrays.stream(values).forEach(numbers::add);
+		return numbers;
+	}
+
+	/** For blocks that are drawn by a model of the mod's own type alone. */
+	private static BlockModelDefinitionGenerator own(Block block, BlockStateModel.Unbaked model) {
+		return new BlockModelDefinitionGenerator() {
+			@Override
+			public Block block() {
+				return block;
+			}
+
+			@Override
+			public BlockStateModelDispatcher create() {
+				return new BlockStateModelDispatcher(Optional.of(new BlockStateModelDispatcher.SimpleModelSelectors(Map.of("", model))), Optional.empty());
+			}
+		};
+	}
+
 	/** Adds models of the mod's own types to those of a block. */
 	private static BlockModelDefinitionGenerator withOwn(Block block, MultiPartGenerator parts, Stream<Selector> own) {
 		return new BlockModelDefinitionGenerator() {
@@ -554,6 +650,15 @@ public class ModModelProvider extends FabricModelProvider {
 
 		generators.blockStateOutput.accept(parts);
 		generators.itemModelOutput.accept(curtain.block().asItem(), tinted(cloth.apply("_item")));
+	}
+
+	/** The models come from tools/icon_art.py. */
+	private static void icon(BlockModelGenerators generators, Icons.Icon icon) {
+		Identifier hanging = ModelLocationUtils.getModelLocation(icon.block());
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(icon.block())
+				.with(PropertyDispatch.initial(IconBlock.FACING, IconBlock.STANDING).generate((facing, standing) -> turned(standing ? hanging.withSuffix("_standing") : hanging, facing))));
+		generators.itemModelOutput.accept(icon.block().asItem(), ItemModelUtils.plainModel(hanging.withSuffix("_item")));
+		generators.itemModelOutput.accept(icon.small(), ItemModelUtils.plainModel(hanging.withSuffix("_small")));
 	}
 
 	/** While it is lit, its bulb and the inside of its shade glow. */
@@ -696,5 +801,6 @@ public class ModModelProvider extends FabricModelProvider {
 		ModItems.ALL.forEach(item -> generators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
 		Chests.ALL.forEach(chest -> generators.generateFlatItem(chest.upgrade(), ModelTemplates.FLAT_ITEM));
 		generators.generateFlatItem(ModItems.KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		generators.generateFlatItem(ModBlocks.CHURCH_CANDLE_ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}
 }

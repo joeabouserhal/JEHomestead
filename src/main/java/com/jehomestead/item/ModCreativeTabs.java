@@ -8,6 +8,7 @@ import com.jehomestead.block.Counters;
 import com.jehomestead.block.Countertop;
 import com.jehomestead.block.Curtains;
 import com.jehomestead.block.Dining;
+import com.jehomestead.block.Icons;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.block.PendantLampBlock;
 import com.jehomestead.block.Tableware;
@@ -78,6 +79,9 @@ public final class ModCreativeTabs {
 					Counters.displayCases().forEach(output::accept);
 					Arrays.stream(Trim.values()).forEach(trim -> output.accept(trim.on(new ItemStack(ModBlocks.PENDANT_LAMP_ITEM), PendantLampBlock.TRIM)));
 					Curtains.blocks().forEach(output::accept);
+					Icons.blocks().forEach(output::accept);
+					Icons.ALL.forEach(icon -> output.accept(icon.small()));
+					output.accept(ModBlocks.CHURCH_CANDLE_ITEM);
 					output.accept(ModBlocks.CAKE_STAND_ITEM);
 					output.accept(ModBlocks.BREAD_BASKET_ITEM);
 					Chests.blocks().forEach(output::accept);

@@ -46,7 +46,9 @@ public final class Furniture {
 			new Piece("stoneware_plate", Tableware.STONEWARE.stream().map(plate -> new Make(plate, 2,
 					List.of(cost(1, Tableware.STONEWARE.indexOf(plate) < 2 ? Items.TERRACOTTA : Items.POLISHED_DEEPSLATE)))).toList()),
 			tableware("wooden_plate", wooden -> new Make(wooden.plate(), 2, List.of(cost(1, wooden.counter().planks())))),
-			tableware("tray", wooden -> new Make(wooden.tray(), 1, List.of(cost(1, wooden.counter().planks())))));
+			tableware("tray", wooden -> new Make(wooden.tray(), 1, List.of(cost(1, wooden.counter().planks())))),
+			// What one of vanilla's candles costs.
+			new Piece("church_candle", List.of(new Make(ModBlocks.CHURCH_CANDLE_ITEM, 4, List.of(cost(1, Items.HONEYCOMB), cost(1, Items.STRING))))));
 	private static final List<Piece> WALLS = List.of(
 			wooden("wall_cabinet", (counter, set) -> new Make(counter.wallCabinet(), 1,
 					List.of(cost(3, counter.planks()), cost(1, Items.CHEST), cost(1, counter.trapdoor())))),
@@ -59,7 +61,9 @@ public final class Furniture {
 					lamp(Trim.WHITE, Items.IRON_INGOT, cost(1, Items.DYE.white())),
 					lamp(Trim.GOLD, Items.GOLD_INGOT),
 					lamp(Trim.COPPER, Items.COPPER_INGOT),
-					lamp(Trim.OXIDIZED_COPPER, Items.COPPER_INGOT))));
+					lamp(Trim.OXIDIZED_COPPER, Items.COPPER_INGOT))),
+			icons("icon", Icons.Icon::block, 1),
+			icons("small_icon", Icons.Icon::small, SmallIconsBlock.PLACES));
 	/** Each group has its own tab on the workbench. */
 	public static final Map<String, List<Piece>> GROUPS = new LinkedHashMap<>();
 	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, WALLS, BAKERY, TABLEWARE).flatMap(List::stream).toList();
@@ -183,6 +187,13 @@ public final class Furniture {
 
 	private static Piece tableware(String name, Function<Tableware.Wooden, Make> make) {
 		return new Piece(name, true, Tableware.WOODEN.stream().map(make).toList(), List.of());
+	}
+
+	/** Egg paint and gold on wood, as real ones. */
+	private static Piece icons(String name, Function<Icons.Icon, ItemLike> size, int count) {
+		return new Piece(name, Icons.ALL.stream().map(icon -> new Make(size.apply(icon), count, List.of(
+				cost(1, Counters.ALL.stream().map(Counters.Counter::planks).toArray(ItemLike[]::new)),
+				cost(1, Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG), cost(1, Items.GOLD_NUGGET)))).toList());
 	}
 
 	/** @param plates in the order of the dyes, but white comes last, and needs only bone meal */
