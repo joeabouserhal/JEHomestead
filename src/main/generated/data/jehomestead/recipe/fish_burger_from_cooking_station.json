@@ -1,0 +1,40 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:burger_bun"
+    },
+    {
+      "ingredient": "jehomestead:cod_fillet",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_cod",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_cod_fillet"
+        },
+        {
+          "ingredient": "minecraft:cod",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:tomato",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lettuce"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fish_burger"
+  },
+  "tab": "sandwiches"
+}

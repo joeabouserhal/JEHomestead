@@ -2,6 +2,8 @@ package com.jehomestead.gametest;
 
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import com.jehomestead.block.BakersOvenBlockEntity;
 import com.jehomestead.block.BakersOvenMenu;
 import com.jehomestead.client.screen.BakersOvenScreen;
@@ -143,7 +145,26 @@ public class BakingScreenshotTest implements FabricClientGameTest {
 				&& minecraft.player.getInventory().countItem(Items.COCOA_BEANS) == 2);
 		GuidebookScreenshots.check(back, "one batch of cookies should have come back");
 		DiningScreenshotTest.click(context, -15, 4 + 3 * 27 + 13);
-		DiningScreenshotTest.shoot(context, 5, -20, "oven_menu_pies");
+		DiningScreenshotTest.shoot(context, 89 + 20, 90 + 8, "oven_menu_busy");
+		// With the keyboard, the chosen recipe keeps the focus.
+		CookingStationScreenshotTest.focusRecipe(context);
+		context.getInput().pressKey(InputConstants.KEY_RIGHT);
+		context.waitTick();
+		String second = CookingStationScreenshotTest.focusedRecipe(context);
+		context.getInput().pressKey(InputConstants.KEY_RETURN);
+		context.waitTicks(3);
+		boolean kept = second != null && second.equals(CookingStationScreenshotTest.focusedRecipe(context)) && context.computeOnClient(minecraft -> {
+			BakersOvenMenu menu = (BakersOvenMenu) minecraft.player.containerMenu;
+			return menu.getRecipes().get(menu.getChosen()).value().result().create().getHoverName().getString().equals(second);
+		});
+		GuidebookScreenshots.check(kept, "the keyboard should choose and stay on " + second);
+
+		for (int place = 1; place <= 4; place++) {
+			server.runCommand("item replace block 0 -59 0 container." + place + " with minecraft:apple");
+		}
+
+		context.waitTicks(5);
+		DiningScreenshotTest.shoot(context, 98 + 11, 111 + 7, "oven_menu_full");
 		context.setScreen(() -> null);
 		context.waitTicks(20);
 		context.takeScreenshot("oven_in_use");

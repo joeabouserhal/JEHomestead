@@ -1,0 +1,19 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:tomato"
+    },
+    {
+      "ingredient": "jehomestead:onion"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:tomato_soup"
+  },
+  "tab": "bowls"
+}

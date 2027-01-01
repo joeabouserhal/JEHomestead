@@ -1,9 +1,20 @@
 package com.jehomestead.client.datagen;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
+
+import org.jspecify.annotations.Nullable;
 
 import com.jehomestead.JEHomestead;
 import com.jehomestead.block.BlenderBlockEntity;
@@ -13,9 +24,10 @@ import com.jehomestead.block.StorageTier;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
-import com.jehomestead.recipe.BakingRecipe;
-import com.jehomestead.recipe.BakingRecipe.Portion;
-import com.jehomestead.recipe.BakingRecipe.Tab;
+import com.jehomestead.recipe.BatchRecipe;
+import com.jehomestead.recipe.BatchRecipe.Portion;
+import com.jehomestead.recipe.BatchRecipe.Substitute;
+import com.jehomestead.recipe.BatchRecipe.Tab;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
 
@@ -24,6 +36,10 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -39,6 +55,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.ItemLike;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -64,8 +84,35 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 		private static final int SMOKER_TIME = 200;
 		private static final int CAMPFIRE_TIME = 600;
 
+		/** Every recipe so far. The cooking station makes the same dishes from the same ingredients as a crafting table. */
+		private final Map<ResourceKey<Recipe<?>>, Recipe<?>> made;
+		/** What each food is cut or cooked from. The cooking station does that by itself. */
+		private final Map<Item, List<Source>> sources = new HashMap<>();
+
 		Recipes(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
-			super(recipes, advancements);
+			this(new HashMap<>(), recipes, advancements);
+		}
+
+		private Recipes(Map<ResourceKey<Recipe<?>>, Recipe<?>> made, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+			super(new BootstrapContext<>() {
+				@Override
+				public Holder.Reference<Recipe<?>> register(ResourceKey<Recipe<?>> key, Recipe<?> recipe) {
+					made.put(key, recipe);
+					return recipes.register(key, recipe);
+				}
+
+				@Override
+				public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
+					return recipes.lookup(key);
+				}
+
+				@Deprecated
+				@Override
+				public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
+					return recipes.listContextElements(key);
+				}
+			}, advancements);
+			this.made = made;
 		}
 
 		@Override
@@ -89,6 +136,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			kitchen();
 			storage();
 			drinks();
+			dishes();
 		}
 
 		private void ingredients() {
@@ -269,6 +317,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
 					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.CHICKEN_CAESAR_SALAD)
+					.requires(ModItems.CHICKEN_STRIP, 2)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.TOAST)
+					.requires(ModItems.CHEESE)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.CHICKEN_STRIP), has(ModItems.CHICKEN_STRIP))
+					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.BEEF_TACOS)
 					.requires(ModItems.CORN)
 					.requires(ModItems.BEEF_PATTY)
@@ -427,6 +483,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.requires(Items.BOWL)
 					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
 					.save(output);
+			// The toast becomes croutons.
+			shapeless(RecipeCategory.FOOD, ModItems.CAESAR_SALAD)
+					.requires(ModItems.LETTUCE)
+					.requires(ModItems.TOAST)
+					.requires(ModItems.CHEESE)
+					.requires(Items.BOWL)
+					.unlockedBy(getHasName(ModItems.LETTUCE), has(ModItems.LETTUCE))
+					.save(output);
 			shapeless(RecipeCategory.FOOD, ModItems.FRUIT_SALAD)
 					.requires(ModItems.PEAR)
 					.requires(ModItems.ORANGE)
@@ -504,6 +568,115 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			bake(Tab.PIES, ModItems.CHORUS_TART, 1, crust, some(Items.POPPED_CHORUS_FRUIT, 2), sugar);
 		}
 
+		/** Everything on the cooking station's menu. Like the recipes of the oven, these are not in the recipe book. */
+		private void dishes() {
+			source(ModItems.BREAD_SLICE, Ingredient.of(Items.BREAD), 2, false);
+			source(ModItems.FLOUR, Ingredient.of(Items.WHEAT), 1, false);
+			source(Items.COOKED_BEEF, Ingredient.of(Items.BEEF), 1, true);
+			source(Items.COOKED_PORKCHOP, Ingredient.of(Items.PORKCHOP), 1, true);
+			source(Items.COOKED_CHICKEN, Ingredient.of(Items.CHICKEN), 1, true);
+			source(Items.COOKED_MUTTON, Ingredient.of(Items.MUTTON), 1, true);
+			source(Items.COOKED_RABBIT, Ingredient.of(Items.RABBIT), 1, true);
+			source(Items.COOKED_COD, Ingredient.of(Items.COD), 1, true);
+			source(Items.COOKED_SALMON, Ingredient.of(Items.SALMON), 1, true);
+			source(Items.BAKED_POTATO, Ingredient.of(Items.POTATO), 1, true);
+			source(Items.DRIED_KELP, Ingredient.of(Items.KELP), 1, true);
+			source(ModItems.RAW_HASH_BROWN, Ingredient.of(Items.POTATO), 1, false);
+
+			dishes(Tab.BREAKFAST, ModItems.BUTTERED_TOAST, ModItems.JAM_ON_TOAST, ModItems.EGG_ON_TOAST, ModItems.MUSHROOMS_ON_TOAST,
+					ModItems.BACON_AND_EGGS, ModItems.OMELETTE, ModItems.FULL_BREAKFAST, ModItems.PANCAKES);
+			dishes(Tab.SANDWICHES, ModItems.FRIED_EGG_SANDWICH, ModItems.CHICKEN_SANDWICH, ModItems.STEAK_SANDWICH, ModItems.PORK_SANDWICH,
+					ModItems.CHEESE_SANDWICH, ModItems.FISH_SANDWICH, ModItems.BLT_SANDWICH, ModItems.HAMBURGER, ModItems.BACON_CHEESEBURGER,
+					ModItems.FISH_BURGER, ModItems.BEEF_TACOS, ModItems.FISH_TACOS);
+			dish(Tab.SANDWICHES, new ItemStackTemplate(ModItems.GRILLED_CHEESE), List.of(some(ModItems.BREAD_SLICE, 2), some(ModItems.CHEESE, 1)));
+			dishes(Tab.BOWLS, ModItems.GARDEN_SALAD, ModItems.FRESH_SALAD, ModItems.CHICKEN_SALAD, ModItems.CAESAR_SALAD, ModItems.CHICKEN_CAESAR_SALAD,
+					ModItems.FRUIT_SALAD, ModItems.TOMATO_SOUP, ModItems.PUMPKIN_SOUP, ModItems.FISH_STEW);
+			dish(Tab.BOWLS, new ItemStackTemplate(Items.MUSHROOM_STEW), List.of(new Portion(tag(ItemTags.MUSHROOMS), 2), some(Items.BOWL, 1)));
+			dish(Tab.BOWLS, new ItemStackTemplate(Items.BEETROOT_SOUP), List.of(some(Items.BEETROOT, 6), some(Items.BOWL, 1)));
+			dish(Tab.BOWLS, new ItemStackTemplate(Items.RABBIT_STEW), List.of(some(Items.COOKED_RABBIT, 1), some(Items.CARROT, 1), some(Items.BAKED_POTATO, 1),
+					new Portion(tag(ItemTags.MUSHROOMS), 1), some(Items.BOWL, 1)));
+			dishes(Tab.MAINS, ModItems.FISH_AND_CHIPS, ModItems.LOADED_POTATO, ModItems.CHICKEN_AND_FRIES, ModItems.MUTTON_CHOPS_AND_CORN, ModItems.RABBIT_AND_CARROTS,
+					ModItems.STUFFED_PEPPER, ModItems.MUTTON_SKEWER, ModItems.FUNGUS_SKEWER, ModItems.VEGETABLE_SKEWER);
+			dishes(Tab.RICE, ModItems.KELP_ROLL, ModItems.SALMON_ROLL, ModItems.GARDEN_ROLL, ModItems.SALMON_NIGIRI, ModItems.SALMON_RICE_BOWL,
+					ModItems.FRIED_RICE, ModItems.ORANGE_CHICKEN, ModItems.RICE_PUDDING);
+			cookedFoods(Tab.SIDES, ModItems.FRIED_EGG, ModItems.TOAST, ModItems.FRIES, ModItems.HASH_BROWN, ModItems.ROASTED_CARROT, ModItems.GRILLED_CORN, ModItems.POPCORN,
+					ModItems.COOKED_RICE, ModItems.BAKED_PEAR, ModItems.GRILLED_CACTUS, Items.BAKED_POTATO, Items.DRIED_KELP);
+			cookedFoods(Tab.MEATS, Items.COOKED_BEEF, Items.COOKED_PORKCHOP, Items.COOKED_CHICKEN, Items.COOKED_MUTTON, Items.COOKED_RABBIT, Items.COOKED_COD, Items.COOKED_SALMON,
+					ModItems.BACON, ModItems.BEEF_PATTY, ModItems.CHICKEN_STRIP, ModItems.MUTTON_CHOP, ModItems.RABBIT_LEG, ModItems.COD_FILLET, ModItems.SALMON_SLICE);
+		}
+
+		/**
+		 * @param pieces how many of the food one of these is cut into
+		 * @param raw whether it is cooked too
+		 */
+		private record Source(Ingredient ingredient, int pieces, boolean raw) {
+		}
+
+		private void source(ItemLike food, Ingredient source, int pieces, boolean raw) {
+			sources.computeIfAbsent(food.asItem(), item -> new ArrayList<>()).add(new Source(source, pieces, raw));
+		}
+
+		private void dishes(Tab tab, ItemLike... dishes) {
+			for (ItemLike dish : dishes) {
+				Recipe<?> recipe = made.get(ResourceKey.create(Registries.RECIPE, JEHomestead.id(getItemName(dish))));
+				Map<Ingredient, Integer> ingredients = new LinkedHashMap<>();
+				RecipeDisplay display = recipe.display().getFirst();
+				List<SlotDisplay> slots = display instanceof ShapedCraftingRecipeDisplay shaped ? shaped.ingredients() : ((ShapelessCraftingRecipeDisplay) display).ingredients();
+
+				for (SlotDisplay slot : slots) {
+					if (slot instanceof SlotDisplay.TagSlotDisplay(HolderSet<Item> items)) {
+						ingredients.merge(Ingredient.of(items), 1, Integer::sum);
+					}
+				}
+
+				ItemStackTemplate result = ((SlotDisplay.ItemStackSlotDisplay) display.result()).stack();
+				dish(tab, result, ingredients.entrySet().stream().map(entry -> new Portion(entry.getKey(), entry.getValue())).toList());
+			}
+		}
+
+		/** What a furnace makes, from the same food. */
+		private void cookedFoods(Tab tab, ItemLike... foods) {
+			for (ItemLike food : foods) {
+				Ingredient raw = sources.get(food.asItem()).stream().filter(Source::raw).findFirst().orElseThrow().ingredient();
+				dish(tab, new ItemStackTemplate(food.asItem()), List.of(new Portion(raw, 1)));
+			}
+		}
+
+		private void dish(Tab tab, ItemStackTemplate result, List<Portion> ingredients) {
+			output.accept(ResourceKey.create(Registries.RECIPE, JEHomestead.id(getItemName(result.item().value()) + "_from_cooking_station")),
+					new BatchRecipe(tab, ingredients.stream().map(portion -> new Portion(portion.ingredient(), portion.count(), substitutes(portion.ingredient()))).toList(),
+							result, tab.kind.defaultTime, 0), null);
+		}
+
+		/** What the ingredient is made from, then what that is made from, and so on. */
+		private List<Substitute> substitutes(Ingredient ingredient) {
+			List<Source> found = new ArrayList<>();
+			Set<Ingredient> seen = new HashSet<>();
+			Deque<Source> left = new ArrayDeque<>(List.of(new Source(ingredient, 1, false)));
+
+			while (!left.isEmpty()) {
+				Source next = left.remove();
+				Item item = singleItem(next.ingredient());
+
+				for (Source source : sources.getOrDefault(item, List.of())) {
+					if (seen.add(source.ingredient())) {
+						Source substitute = new Source(source.ingredient(), source.pieces() * next.pieces(), source.raw() || next.raw());
+						found.add(substitute);
+						left.add(substitute);
+					}
+				}
+			}
+
+			// What is ready is used up first.
+			return found.stream().sorted(Comparator.comparing(Source::raw)).map(food -> new Substitute(food.ingredient(), food.pieces())).toList();
+		}
+
+		/** Nothing for tags, which are still empty here, and for ingredients with a choice, which already have the whole food in them. */
+		private static @Nullable Item singleItem(Ingredient ingredient) {
+			return ingredient.display() instanceof SlotDisplay.TagSlotDisplay(HolderSet<Item> items) && items instanceof HolderSet.Direct && items.size() == 1
+					? items.get(0).value() : null;
+		}
+
 		private void slices() {
 			Sliceable.ALL.forEach(good -> shapeless(RecipeCategory.FOOD, good.slice(), good.slices())
 					.requires(good.whole())
@@ -521,7 +694,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		private void bake(Tab tab, ItemLike result, int count, Portion... ingredients) {
 			output.accept(ResourceKey.create(Registries.RECIPE, JEHomestead.id(getItemName(result) + "_from_baking")),
-					new BakingRecipe(tab, List.of(ingredients), new ItemStackTemplate(result.asItem(), count), FURNACE_TIME, EXPERIENCE), null);
+					new BatchRecipe(tab, List.of(ingredients), new ItemStackTemplate(result.asItem(), count), tab.kind.defaultTime, EXPERIENCE), null);
 		}
 
 		private void kitchen() {
@@ -540,6 +713,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.pattern("G G")
 					.pattern("CRC")
 					.unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+					.save(output);
+			shaped(RecipeCategory.DECORATIONS, ModBlocks.COOKING_STATION_ITEM)
+					.define('D', Items.DIAMOND)
+					.define('B', ModBlocks.CUTTING_BOARD_ITEM)
+					.define('C', Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected(), Items.COPPER_BLOCK.waxed().unaffected()))
+					.define('S', ModBlocks.STOVE_ITEM)
+					.define('N', Items.NETHERITE_INGOT)
+					.pattern("DBD")
+					.pattern("CSC")
+					.pattern("CNC")
+					.unlockedBy(getHasName(ModBlocks.STOVE_ITEM), has(ModBlocks.STOVE_ITEM))
 					.save(output);
 			// Windows have no recipes of their own: the glass cutter knows all of them.
 			shaped(RecipeCategory.DECORATIONS, ModBlocks.FURNITURE_WORKBENCH_ITEM)
@@ -611,6 +795,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		/** Special recipes aren't in the recipe book, so nothing has to unlock them. */
 		private void cut(ItemLike input, ItemLike piece, int count) {
+			source(piece, Ingredient.of(input), count, false);
 			output.accept(ResourceKey.create(Registries.RECIPE, JEHomestead.id(getItemName(piece) + "_from_cutting")),
 					new CuttingRecipe(new Recipe.CommonInfo(false), Ingredient.of(input), new ItemStackTemplate(piece.asItem(), count)), null);
 		}
@@ -655,6 +840,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		/** Adds only the smoker and campfire recipes. */
 		private void cookOverFire(Ingredient input, String criterionName, Criterion<?> criterion, ItemLike result) {
+			source(result, input, 1, true);
 			String name = "jehomestead:" + getItemName(result);
 			SimpleCookingRecipeBuilder.smoking(input, RecipeCategory.FOOD, result, EXPERIENCE, SMOKER_TIME)
 					.unlockedBy(criterionName, criterion)

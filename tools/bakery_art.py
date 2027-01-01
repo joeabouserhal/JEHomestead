@@ -4,7 +4,7 @@ The bricks are vanilla's own texture, in the world and in the menu, so resource 
 """
 import random
 
-from furniture_art import Canvas, cut, dark, flecks, solid
+from furniture_art import Canvas, arrow, cut, dark, flecks, solid, sunken
 
 # The stone of the worktop, from light to dark, and the flour on it.
 STONE_LIGHT, STONE, STONE_SHADE, STONE_EDGE, STONE_DARK = (solid(color) for color in ("dcd6ca", "cfc8bb", "c2baac", "a89f90", "7d7568"))
@@ -142,15 +142,14 @@ ARROW = (98, 111)
 FUEL, RESULTS = (12, 112), [(134 + 18 * (i % 2), 93 + 18 * (i // 2)) for i in range(4)]
 
 
-def sunken(canvas, x, y, width, height, inside, shade, shine):
-    canvas.fill(x - 1, y - 1, x + width + 1, y + height + 1, inside)
-    canvas.frame(x - 1, y - 1, x + width + 1, y + height + 1, shade, shine)
-
-
-def arrow(canvas, x, y, color):
-    canvas.fill(x, y + 6, x + 15, y + 9, color)
-    for column in range(8):
-        canvas.fill(x + 15 + column, y + column, x + 16 + column, y + 15 - column, color)
+def board(c, x, y, width, height):
+    """A wooden board with its edge around this space."""
+    c.rounded(x - 3, y - 3, x + width + 3, y + height + 3, 3, WOOD_DARK)
+    c.rounded(x - 2, y - 2, x + width + 2, y + height + 2, 2, WOOD_LIGHT)
+    c.fill(x - 1, y - 1, x + width + 2, y + height + 2, WOOD)
+    for line in range(y + 3, y + height, 7):
+        for start in range(x + line * 5 % 11, x + width - 12, 31):
+            c.fill(start, line, start + 13, line + 1, WOOD_SHADE)
 
 
 def menu():
@@ -172,13 +171,7 @@ def menu():
     c.fill(1, COUNTER_HEIGHT - 4, WIDTH - 1, COUNTER_HEIGHT - 1, STONE_EDGE)
 
     # The recipes lie on a wooden board, and the chosen one in some flour.
-    x, y, width, height = RECIPES
-    c.rounded(x - 3, y - 3, x + width + 3, y + height + 3, 3, WOOD_DARK)
-    c.rounded(x - 2, y - 2, x + width + 2, y + height + 2, 2, WOOD_LIGHT)
-    c.fill(x - 1, y - 1, x + width + 2, y + height + 2, WOOD)
-    for line in range(y + 3, y + height, 7):
-        for start in range(x + line * 5 % 11, x + width - 12, 31):
-            c.fill(start, line, start + 13, line + 1, WOOD_SHADE)
+    board(c, *RECIPES)
     x, y, width, height = PICTURE
     middle_x, middle_y = x + width / 2, y + height / 2
     for row in range(y - 2, y + height + 2):
@@ -220,4 +213,4 @@ def sprites():
     flames(window, 0, height, [2 + (x * 7 % 5 + x * 3 % 4) for x in range(width)])
     window.fill(0, height - 9, width, height - 8, IRON_LIGHT)
     window.fill(0, height - 8, width, height - 7, IRON)
-    return {"window_on": [row[:width] for row in window.pixels[:height]], "bake_progress": [row[:23] for row in progress.pixels[:15]]}
+    return {"window_on": [row[:width] for row in window.pixels[:height]], "progress": [row[:23] for row in progress.pixels[:15]]}

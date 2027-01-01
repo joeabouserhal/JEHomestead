@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:pumpkin"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:pumpkin_soup"
+  },
+  "tab": "bowls"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:toast",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:bread_slice"
+        },
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:buttered_toast"
+  },
+  "tab": "breakfast"
+}

@@ -1,0 +1,46 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cooked_rice",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:rice"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:fried_egg",
+      "substitutes": [
+        {
+          "ingredient": "#minecraft:eggs"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:carrot_sticks",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:carrot",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:onion_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:onion",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fried_rice"
+  },
+  "tab": "rice"
+}

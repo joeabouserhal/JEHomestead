@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:chicken"
+    }
+  ],
+  "result": {
+    "id": "minecraft:cooked_chicken"
+  },
+  "tab": "meats"
+}

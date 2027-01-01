@@ -1,0 +1,26 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cooked_rice",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:rice"
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:rice_pudding"
+  },
+  "tab": "rice"
+}

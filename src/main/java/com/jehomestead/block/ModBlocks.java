@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -90,6 +91,9 @@ public final class ModBlocks {
 	public static final MenuType<BlenderMenu> BLENDER_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("blender"),
 			new MenuType<>(BlenderMenu::new, FeatureFlags.VANILLA_SET));
 
+	/** Rings when everything on a stove or in an oven is done. It is vanilla's note block: see sounds.json. */
+	public static final SoundEvent DONE_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEHomestead.id("block.kitchen.done"),
+			SoundEvent.createVariableRangeEvent(JEHomestead.id("block.kitchen.done")));
 	/** Vanilla's beehive sound, played faster: see sounds.json. */
 	public static final SoundEvent BLENDER_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, JEHomestead.id("block.blender.blend"),
 			SoundEvent.createVariableRangeEvent(JEHomestead.id("block.blender.blend")));
@@ -150,6 +154,17 @@ public final class ModBlocks {
 
 	public static final MenuType<BakersOvenMenu> BAKERS_OVEN_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("bakers_oven"),
 			new MenuType<>(BakersOvenMenu::new, FeatureFlags.VANILLA_SET));
+
+	public static final Block COOKING_STATION = Registering.block("cooking_station", properties -> new WorkstationBlock(
+			CounterBlock.SHAPES.get(Direction.NORTH), CookingStationMenu::new, properties), BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_ORANGE)
+			.sound(BlockSoundSets.METAL)
+			.strength(2.5F));
+
+	public static final Item COOKING_STATION_ITEM = Registering.item(COOKING_STATION);
+
+	public static final MenuType<CookingStationMenu> COOKING_STATION_MENU = Registry.register(BuiltInRegistries.MENU, JEHomestead.id("cooking_station"),
+			new MenuType<>(CookingStationMenu::new, FeatureFlags.VANILLA_SET));
 
 	public static final Block CAKE_STAND = Registering.block("cake_stand", CakeStandBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.QUARTZ)

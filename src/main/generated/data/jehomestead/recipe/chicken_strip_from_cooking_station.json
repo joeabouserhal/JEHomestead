@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_chicken_strip",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:chicken",
+          "pieces": 3
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:chicken_strip"
+  },
+  "tab": "meats"
+}

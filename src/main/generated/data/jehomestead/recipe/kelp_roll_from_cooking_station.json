@@ -1,0 +1,28 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:dried_kelp",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:kelp"
+        }
+      ]
+    },
+    {
+      "ingredient": [
+        "minecraft:salmon",
+        "minecraft:tropical_fish"
+      ]
+    },
+    {
+      "ingredient": "minecraft:carrot"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:kelp_roll"
+  },
+  "tab": "rice"
+}

@@ -1,0 +1,71 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cod_fillet",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_cod",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_cod_fillet"
+        },
+        {
+          "ingredient": "minecraft:cod",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:salmon_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_salmon",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_salmon_slice"
+        },
+        {
+          "ingredient": "minecraft:salmon",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:tomato_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:tomato",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:onion_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:onion",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:carrot_sticks",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:carrot",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fish_stew"
+  },
+  "tab": "bowls"
+}

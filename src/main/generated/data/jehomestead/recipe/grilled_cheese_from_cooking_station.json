@@ -1,0 +1,22 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:bread_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:grilled_cheese"
+  },
+  "tab": "sandwiches"
+}

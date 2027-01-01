@@ -1,0 +1,23 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:cooked_mutton",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:mutton"
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:carrot"
+    },
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:mutton_skewer"
+  },
+  "tab": "mains"
+}

@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** The fire of the stove and the baker's oven, which do their own cooking. The value of fuel and the experience are vanilla's. */
+/** The fire of the stove, the baker's oven and the cooking station, which do their own cooking. The value of fuel and the experience are vanilla's. */
 abstract class FireBlockEntity extends AbstractFurnaceBlockEntity {
 	/** The first numbers of the data: how long the fire still burns, and how long it did at first. */
 	static final int FIRE = 0;

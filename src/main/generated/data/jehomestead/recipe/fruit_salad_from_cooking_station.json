@@ -1,0 +1,24 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pear"
+    },
+    {
+      "ingredient": "jehomestead:orange"
+    },
+    {
+      "ingredient": "jehomestead:banana"
+    },
+    {
+      "ingredient": "jehomestead:cherries"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fruit_salad"
+  },
+  "tab": "bowls"
+}

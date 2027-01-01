@@ -1,0 +1,26 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cooked_rice",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:rice"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:raw_salmon_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:salmon",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:salmon_nigiri"
+  },
+  "tab": "rice"
+}

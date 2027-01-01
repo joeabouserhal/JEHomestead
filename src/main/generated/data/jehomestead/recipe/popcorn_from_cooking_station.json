@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:corn_seeds"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:popcorn"
+  },
+  "tab": "sides"
+}

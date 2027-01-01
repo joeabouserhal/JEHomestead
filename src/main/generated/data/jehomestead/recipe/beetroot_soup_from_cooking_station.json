@@ -1,0 +1,16 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 6,
+      "ingredient": "minecraft:beetroot"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "minecraft:beetroot_soup"
+  },
+  "tab": "bowls"
+}

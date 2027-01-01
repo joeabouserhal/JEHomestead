@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_cod_fillet",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cod",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:cod_fillet"
+  },
+  "tab": "meats"
+}

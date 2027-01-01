@@ -115,6 +115,26 @@ public class StoveGameTests {
 		helper.succeed();
 	}
 
+	/** The menu knows how long each burner takes, and what it waits for. */
+	@GameTest
+	public void menuSaysWhatIsGoingOn(GameTestHelper helper) {
+		StoveBlockEntity stove = place(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		StoveMenu menu = (StoveMenu) stove.createMenu(1, player.getInventory(), player);
+		stove.setItem(0, new ItemStack(Items.BEEF, 3));
+		stove.setItem(1, new ItemStack(Items.CHICKEN));
+		stove.setItem(RESULTS + 1, new ItemStack(Items.APPLE));
+		run(helper, stove, 2);
+		helper.assertTrue(menu.needsFuel() && !menu.isFull(0) && menu.isFull(1) && menu.getTicksLeft(0) == 0, "the beef should wait for fuel and the chicken for room");
+		stove.setItem(FUEL, new ItemStack(Items.COAL));
+		run(helper, stove, TIME + 10);
+		helper.assertTrue(!menu.needsFuel(), "there is fuel");
+		helper.assertValueEqual(menu.getTicksLeft(0), TIME * 2 - 10, "time left for the beef");
+		helper.assertValueEqual(menu.getTicksLeft(1), 0, "time left for the chicken");
+		helper.assertValueEqual(menu.getTicksLeft(2), 0, "time left for nothing");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void lavaLeavesItsBucket(GameTestHelper helper) {
 		StoveBlockEntity stove = place(helper);

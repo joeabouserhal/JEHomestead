@@ -1,0 +1,27 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:bread_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:fried_egg",
+      "substitutes": [
+        {
+          "ingredient": "#minecraft:eggs"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fried_egg_sandwich"
+  },
+  "tab": "sandwiches"
+}

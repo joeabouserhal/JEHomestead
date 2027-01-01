@@ -97,13 +97,17 @@ public class StoveScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		context.takeScreenshot("stove_menu_empty");
 		int hotbar = StoveBlockEntity.SLOTS + 27;
+		DiningScreenshotTest.quickMove(context, hotbar);
+		DiningScreenshotTest.shoot(context, 16 + 8, 60 + 8 + 25, "stove_menu_no_fuel");
 
-		for (int i = 0; i < 5; i++) {
+		for (int i = 1; i < 5; i++) {
 			DiningScreenshotTest.quickMove(context, hotbar + i);
 		}
 
 		context.waitTicks(330);
-		KitchenScreenshotTest.point(context, 54 + 30 + 8, 60 + 8 - 10);
+		server.runCommand("item replace block 0 -59 0 container.7 with minecraft:apple");
+		context.waitTicks(5);
+		KitchenScreenshotTest.point(context, StoveScreen.ARROWS_X + 5, StoveScreen.ARROWS_Y + 4 - 10);
 		context.waitTicks(3);
 		context.takeScreenshot("stove_menu_cooking");
 		DiningScreenshotTest.quickMove(context, StoveBlockEntity.RESULTS);

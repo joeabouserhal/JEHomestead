@@ -2,7 +2,7 @@
 
 A cooking, farming and kitchen mod for Minecraft 26.4.1 on Fabric. Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. Requires JDK 25 to build.
 
-There are 150 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+There are 152 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, sushi, salads, soups, breads, pastries, cakes, pies, sweets, and foods from the Nether and End. Most only restore hunger, about as much as their ingredients. Five also give a short level I effect: Pumpkin Soup (Regeneration), Chocolate Bar (Speed), Glow Berry Muffin (Glowing), Fungus Skewer (Fire Resistance) and Chorus Tart (Slow Falling). Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ## Guidebook
 
@@ -33,6 +33,7 @@ Tables, chairs, counters, sinks, wall cabinets, display cases, wooden plates and
 - **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
 - **Baker's Oven:** four brick blocks, two iron ingots and a furnace. It fits into a row of counters. See [Baking](#baking).
+- **Cooking Station:** a stove, a cutting board, two diamonds, four copper blocks and a netherite ingot, made in a crafting table. It fits into a row of counters. See [Cooking station](#cooking-station).
 - **Display Case:** three planks and two glass. As high as a counter, with four places on two shelves, each for a stack of food. Point at a place and use food to put it in, or an empty hand to take it out. Cases of the same wood side by side join into one.
 - **Cake Stand:** three bricks and a glass. Holds a whole cake or pie, with the same rules as a plate, or up to four small foods of one kind.
 - **Bread Basket:** four sticks and two wheat. Holds six small foods or loaves of any kind. An empty hand takes out the last one, or all of them when sneaking.
@@ -86,12 +87,26 @@ Four smokers over one fire. Every burner cooks its own stack at the speed of a s
 
 Shift-clicking puts each food on a burner of its own. Drag a stack over the burners to spread it. Hoppers put food in from above, spread over the burners, and fuel in from the sides, and take the finished food out below. Comparators show how full it is.
 
+A bell rings when everything on a stove or in a baker's oven is done, or when there is no room for more, and finished food steams until someone takes it. Point at an arrow or at the food in the menu to see how long it takes. A red mark shows what it waits for: fuel, or room for finished food.
+
+## Cooking station
+
+Makes 76 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
+
+1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, or Meat and Fish. What you have the ingredients for comes first, and the rest is faded.
+2. Choose a dish. Below the list are the items that it will take. What is missing is red and has a mark. Point at an ingredient to see what else will do.
+3. Click **Make**, or shift-click for up to a full stack, or up to eight of food that doesn't stack.
+
+Whole food is cut and raw food is cooked for you, and the pieces that are left over come back. Food that is ready is always used up first.
+
+Data packs can add more with recipes of the type `jehomestead:cooking`. Each tab has room for 20.
+
 ## Baking
 
 Make flour from wheat in the crafting grid, and a Baker's Oven at the Furniture Workbench. It takes the ingredients straight from your inventory.
 
 1. Choose a recipe in one of the four tabs: Bread, Pastries, Cakes and Pies.
-2. Click **Bake**, again for more, or shift-click for as many as possible (up to 8). Empty buckets and bottles come back to you.
+2. Click **Bake**, again for more, or shift-click for up to a full stack, or up to eight of what doesn't stack, like cakes. Up to 64 wait in line. Empty buckets and bottles come back to you.
 3. It bakes each batch in 10 seconds on any furnace fuel. Click the food in the window to take back the ingredients of what hasn't started yet.
 4. What is done cools on top until you take it out of the menu.
 
@@ -124,7 +139,7 @@ Data packs can add drinks with recipes of the type `jehomestead:blending` (three
 
 ## Just Enough Items
 
-With JEI installed, the stove is shown with the smoking recipes, and the arrows in its menu open them. The cutting board, the blender, the baker's oven, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
+With JEI installed, the stove is shown with the smoking recipes, and the arrows in its menu open them. The cutting board, the blender, the baker's oven, the cooking station, the glass cutter and the furniture workbench have their own recipe pages. Click the arrow in the blender's menu to see every drink, and the + button on a page to put its fruit and bottle in the blender.
 
 ## Plants
 
@@ -160,6 +175,7 @@ Data packs can change the trades with vanilla's `villager_trade` tags, and the c
 - So were the tables, chairs and cushions, and the furniture workbench: `tools/furniture/`. `Furniture.java` lists what the workbench makes and what it costs
 - The fridge is in `tools/fridge/` and the chest freezer in `tools/chest_freezer/`. Export each file under its own name, and keep the `textures` and `display` parts that are there now
 - The baker's oven, the display case, the cake stand and the bread basket are `bakers_oven.json`, `template_display_case*.json`, `cake_stand.json` and `bread_basket.json` in the same folder as the stove below. Their textures are drawn in `tools/bakery_art.py`
+- The cooking station is `cooking_station.json` in the same folder. Its textures are drawn in `tools/cooking_art.py`
 - The stove and its pan are `stove.json` and `stove_pan.json` in `src/main/resources/assets/jehomestead/models/block/`. Both open in Blockbench
 - Redraw the textures: `python tools/textures.py`
 - The windows' patterns and colors are in `tools/window_art.py`. The game makes a texture for every glass and frame from one picture of each pattern (`atlases/blocks.json`)

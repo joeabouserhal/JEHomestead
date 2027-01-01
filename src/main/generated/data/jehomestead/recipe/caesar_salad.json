@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:lettuce",
+    "jehomestead:toast",
+    "jehomestead:cheese",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:caesar_salad"
+  }
+}

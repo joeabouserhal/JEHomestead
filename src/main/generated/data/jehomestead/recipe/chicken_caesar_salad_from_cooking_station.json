@@ -1,0 +1,47 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chicken_strip",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_chicken",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_chicken_strip"
+        },
+        {
+          "ingredient": "minecraft:chicken",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": "jehomestead:toast",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:bread_slice"
+        },
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:chicken_caesar_salad"
+  },
+  "tab": "bowls"
+}

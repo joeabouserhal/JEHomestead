@@ -1,0 +1,46 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cooked_rice",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:rice"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:salmon_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_salmon",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_salmon_slice"
+        },
+        {
+          "ingredient": "minecraft:salmon",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cucumber_slices",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:cucumber",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:salmon_rice_bowl"
+  },
+  "tab": "rice"
+}

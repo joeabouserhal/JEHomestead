@@ -1,0 +1,47 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:burger_bun"
+    },
+    {
+      "ingredient": "jehomestead:beef_patty",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_beef",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_beef_patty"
+        },
+        {
+          "ingredient": "minecraft:beef",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:bacon",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_porkchop",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_bacon"
+        },
+        {
+          "ingredient": "minecraft:porkchop",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:bacon_cheeseburger"
+  },
+  "tab": "sandwiches"
+}

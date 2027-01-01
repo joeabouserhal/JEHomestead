@@ -1,0 +1,43 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:burger_bun"
+    },
+    {
+      "ingredient": "jehomestead:beef_patty",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_beef",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_beef_patty"
+        },
+        {
+          "ingredient": "minecraft:beef",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": [
+        "jehomestead:tomato",
+        "jehomestead:tomato_slices"
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:onion",
+        "jehomestead:onion_slices"
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:hamburger"
+  },
+  "tab": "sandwiches"
+}

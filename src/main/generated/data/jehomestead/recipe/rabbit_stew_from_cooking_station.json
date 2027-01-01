@@ -1,0 +1,34 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:cooked_rabbit",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:rabbit"
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:carrot"
+    },
+    {
+      "ingredient": "minecraft:baked_potato",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    },
+    {
+      "ingredient": "#minecraft:mushrooms"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "minecraft:rabbit_stew"
+  },
+  "tab": "bowls"
+}

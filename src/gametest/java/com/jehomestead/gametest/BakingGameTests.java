@@ -12,8 +12,9 @@ import com.jehomestead.block.BakersOvenBlock;
 import com.jehomestead.block.BakersOvenBlockEntity;
 import com.jehomestead.block.BakersOvenMenu;
 import com.jehomestead.block.ModBlocks;
+import com.jehomestead.block.RecipeMenu;
 import com.jehomestead.item.ModItems;
-import com.jehomestead.recipe.BakingRecipe;
+import com.jehomestead.recipe.BatchRecipe;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.advancements.AdvancementHolder;
@@ -41,7 +42,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 public class BakingGameTests {
-	private static final BlockPos OVEN = new BlockPos(3, 3, 3);
+	static final BlockPos OVEN = new BlockPos(3, 3, 3);
 	private static final int FUEL = BakersOvenBlockEntity.FUEL;
 	private static final int RESULTS = BakersOvenBlockEntity.RESULTS;
 	private static final int TIME = 200;
@@ -87,14 +88,14 @@ public class BakingGameTests {
 		return some(ModItems.FLOUR, count);
 	}
 
-	private static ItemStack some(Item item, int count) {
+	static ItemStack some(Item item, int count) {
 		return new ItemStack(item, count);
 	}
 
 	/** Exactly the ingredients are taken, and buckets and bottles come back. Without any one of them nothing happens. */
 	@GameTest
 	public void everyRecipeBakes(GameTestHelper helper) {
-		helper.assertValueEqual(BakingRecipe.all(helper.getLevel()).size(), recipes().size(), "baking recipes");
+		helper.assertValueEqual(BatchRecipe.all(helper.getLevel(), BatchRecipe.Kind.BAKING).size(), recipes().size(), "baking recipes");
 
 		for (Baked baked : recipes()) {
 			BakersOvenBlockEntity oven = place(helper);
@@ -136,19 +137,19 @@ public class BakingGameTests {
 	public void bakesManyBatchesAndGivesThemBack(GameTestHelper helper) {
 		BakersOvenBlockEntity oven = place(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		player.getInventory().add(flour(64));
+		IntStream.range(0, 3).forEach(stack -> player.getInventory().add(flour(64)));
 		player.getInventory().add(some(Items.COCOA_BEANS, 5));
 		BakersOvenMenu menu = open(oven, player);
 		choose(helper, menu, player, Items.BREAD);
 		menu.clickMenuButton(player, BakersOvenMenu.BAKE_ALL);
-		helper.assertValueEqual(menu.getBatches(), 8, "batches");
-		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 48, Items.COCOA_BEANS, 5), "left after eight breads");
-		helper.assertTrue(!menu.clickMenuButton(player, BakersOvenMenu.BAKE), "a ninth batch went in");
+		helper.assertValueEqual(menu.getBatches(), 64, "batches");
+		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 64, Items.COCOA_BEANS, 5), "left after a stack of bread");
+		helper.assertTrue(!menu.clickMenuButton(player, BakersOvenMenu.BAKE), "another batch went in");
 
 		// Nothing has started without fire, so all of it comes back.
 		run(helper, oven, 20);
 		menu.clickMenuButton(player, BakersOvenMenu.GIVE_BACK);
-		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 64, Items.COCOA_BEANS, 5), "given back");
+		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 192, Items.COCOA_BEANS, 5), "given back");
 		helper.assertTrue(oven.getGood().isEmpty() && !menu.clickMenuButton(player, BakersOvenMenu.GIVE_BACK), "the oven should be empty");
 
 		// As many as there are ingredients for, and nothing else in between.
@@ -165,7 +166,7 @@ public class BakingGameTests {
 		run(helper, oven, TIME + 50);
 		menu.clickMenuButton(player, BakersOvenMenu.GIVE_BACK);
 		helper.assertValueEqual(menu.getBatches(), 1, "batches after giving back");
-		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 60, Items.COCOA_BEANS, 3), "left after two batches of cookies");
+		helper.assertValueEqual(count(player), Map.of(ModItems.FLOUR, 188, Items.COCOA_BEANS, 3), "left after two batches of cookies");
 		helper.assertTrue(!menu.clickMenuButton(player, BakersOvenMenu.GIVE_BACK), "a started batch came back");
 		run(helper, oven, TIME - 50);
 		assertStack(helper, oven, RESULTS, Items.COOKIE, 20);
@@ -302,6 +303,34 @@ public class BakingGameTests {
 		helper.succeed();
 	}
 
+	/** The menu knows how long it takes, and what everything waits for. */
+	@GameTest
+	public void menuSaysWhatIsGoingOn(GameTestHelper helper) {
+		BakersOvenBlockEntity oven = place(helper);
+		Player player = creative(helper);
+		BakersOvenMenu menu = open(oven, player);
+		choose(helper, menu, player, Items.CAKE);
+		helper.assertTrue(!menu.needsFuel() && !menu.isFull() && !menu.isBusy() && menu.getTicksLeft() == 0, "an empty oven waits for nothing");
+		menu.clickMenuButton(player, BakersOvenMenu.BAKE_ALL);
+		menu.broadcastChanges();
+		run(helper, oven, 5);
+		helper.assertTrue(menu.needsFuel() && menu.getTicksLeft() == 0, "the cakes should wait for fuel");
+		oven.setItem(FUEL, some(Items.COAL, 1));
+		run(helper, oven, 10);
+		helper.assertTrue(!menu.needsFuel() && !menu.isFull(), "the cakes should bake");
+		helper.assertValueEqual(menu.getTicksLeft(), TIME * 8 - 10, "time left");
+		choose(helper, menu, player, Items.BREAD);
+		helper.assertTrue(menu.isBusy() && !menu.canBake(), "bread has to wait for the cakes");
+		run(helper, oven, TIME * 4);
+		helper.assertTrue(menu.isFull() && menu.getTicksLeft() == 0, "four cakes should fill the worktop");
+		run(helper, oven, TIME * 8);
+		helper.assertTrue(menu.isFull() && !menu.needsFuel(), "room comes before fuel");
+		oven.setItem(RESULTS, ItemStack.EMPTY);
+		run(helper, oven, 1);
+		helper.assertTrue(!menu.isFull() && menu.needsFuel(), "then it needs fuel");
+		helper.succeed();
+	}
+
 	/** Free, but nothing that was never paid comes back. */
 	@GameTest
 	public void creativeIsFree(GameTestHelper helper) {
@@ -367,7 +396,7 @@ public class BakingGameTests {
 	public void bakingReachesGoals(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
-		Set<ResourceKey<Recipe<?>>> recipes = BakingRecipe.all(helper.getLevel()).stream().map(RecipeHolder::id).collect(Collectors.toSet());
+		Set<ResourceKey<Recipe<?>>> recipes = BatchRecipe.all(helper.getLevel(), BatchRecipe.Kind.BAKING).stream().map(RecipeHolder::id).collect(Collectors.toSet());
 		AdvancementHolder bake = goal(player, "bake");
 		RecipeCraftedTrigger.TriggerInstance baked = (RecipeCraftedTrigger.TriggerInstance) bake.value().criteria().get("baked").triggerInstance();
 		helper.assertValueEqual(baked.recipes().stream().map(recipe -> recipe.unwrapKey().orElseThrow()).collect(Collectors.toSet()), recipes, "recipes that count");
@@ -392,7 +421,7 @@ public class BakingGameTests {
 		return player.level().getServer().getAdvancements().get(JEHomestead.id(name));
 	}
 
-	private static Player creative(GameTestHelper helper) {
+	static Player creative(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		GameType.CREATIVE.updatePlayerAbilities(player.getAbilities());
 		return player;
@@ -403,7 +432,7 @@ public class BakingGameTests {
 		return helper.getBlockEntity(OVEN, BakersOvenBlockEntity.class);
 	}
 
-	private static BakersOvenMenu open(BakersOvenBlockEntity oven, Player player) {
+	static BakersOvenMenu open(BakersOvenBlockEntity oven, Player player) {
 		return (BakersOvenMenu) oven.createMenu(1, player.getInventory(), player);
 	}
 
@@ -415,12 +444,12 @@ public class BakingGameTests {
 		baked.ingredients().forEach(stack -> player.getInventory().add(stack.copy()));
 	}
 
-	private static void choose(GameTestHelper helper, BakersOvenMenu menu, Player player, Item result) {
+	static void choose(GameTestHelper helper, RecipeMenu menu, Player player, Item result) {
 		int recipe = IntStream.range(0, menu.getRecipes().size()).filter(index -> menu.getRecipes().get(index).value().result().create().is(result)).findFirst().orElseThrow();
 		helper.assertTrue(menu.clickMenuButton(player, recipe) && menu.getChosen() == recipe, "can't choose " + result);
 	}
 
-	private static Map<Item, Integer> count(Player player) {
+	static Map<Item, Integer> count(Player player) {
 		Map<Item, Integer> items = new HashMap<>();
 		Inventory inventory = player.getInventory();
 		IntStream.range(0, inventory.getContainerSize()).mapToObj(inventory::getItem).filter(stack -> !stack.isEmpty())
@@ -429,7 +458,7 @@ public class BakingGameTests {
 	}
 
 	/** Runs the oven many times at once, so that a test doesn't have to wait. */
-	private static void run(GameTestHelper helper, BakersOvenBlockEntity oven, int ticks) {
+	static void run(GameTestHelper helper, BakersOvenBlockEntity oven, int ticks) {
 		for (int tick = 0; tick < ticks; tick++) {
 			BakersOvenBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(OVEN), helper.getBlockState(OVEN), oven);
 		}
@@ -439,12 +468,12 @@ public class BakingGameTests {
 		return helper.getBlockState(OVEN).getValue(BakersOvenBlock.LIT);
 	}
 
-	private static void assertStack(GameTestHelper helper, BakersOvenBlockEntity oven, int slot, Item item, int count) {
+	static void assertStack(GameTestHelper helper, BakersOvenBlockEntity oven, int slot, Item item, int count) {
 		ItemStack stack = oven.getItem(slot);
 		helper.assertTrue(stack.is(item) && stack.getCount() == count, "slot " + slot + " has " + stack + " instead of " + count + " " + item);
 	}
 
-	private static void assertDropped(GameTestHelper helper, Item item, int count) {
+	static void assertDropped(GameTestHelper helper, Item item, int count) {
 		int dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(2)).stream()
 				.map(ItemEntity::getItem).filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
 		helper.assertValueEqual(dropped, count, "dropped " + item);

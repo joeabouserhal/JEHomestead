@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_bacon",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:porkchop",
+          "pieces": 3
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:bacon"
+  },
+  "tab": "meats"
+}

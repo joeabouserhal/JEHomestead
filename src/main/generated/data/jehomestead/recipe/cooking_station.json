@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "jehomestead:cutting_board",
+    "C": [
+      "minecraft:copper_block",
+      "minecraft:waxed_copper_block"
+    ],
+    "D": "minecraft:diamond",
+    "N": "minecraft:netherite_ingot",
+    "S": "jehomestead:stove"
+  },
+  "pattern": [
+    "DBD",
+    "CSC",
+    "CNC"
+  ],
+  "result": {
+    "id": "jehomestead:cooking_station"
+  }
+}

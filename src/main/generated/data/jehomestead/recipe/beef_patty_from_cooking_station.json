@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_beef_patty",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:beef",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:beef_patty"
+  },
+  "tab": "meats"
+}

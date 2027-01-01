@@ -165,13 +165,13 @@ final class GuidebookScreenshots {
 		context.setScreen(() -> null);
 	}
 
-	private static void open(ClientGameTestContext context) {
+	static void open(ClientGameTestContext context) {
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(GuidebookScreen.class);
 		context.waitTicks(3);
 	}
 
-	private static void show(ClientGameTestContext context, ToIntFunction<GuidebookScreen> page) {
+	static void show(ClientGameTestContext context, ToIntFunction<GuidebookScreen> page) {
 		context.runOnClient(minecraft -> book(minecraft).showPage(page.applyAsInt(book(minecraft))));
 		context.waitTick();
 	}

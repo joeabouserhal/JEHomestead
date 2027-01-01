@@ -1,0 +1,30 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": "jehomestead:toast",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:bread_slice"
+        },
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:caesar_salad"
+  },
+  "tab": "bowls"
+}

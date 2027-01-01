@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_rabbit_leg",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:rabbit",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:rabbit_leg"
+  },
+  "tab": "meats"
+}

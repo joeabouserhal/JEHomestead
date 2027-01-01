@@ -7,23 +7,25 @@ import java.util.stream.IntStream;
 
 import org.jspecify.annotations.Nullable;
 
-import com.jehomestead.recipe.BakingRecipe;
+import com.jehomestead.recipe.BatchRecipe;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
@@ -42,7 +44,8 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 	public static final int RESULTS = 1;
 	public static final int COOLING_PLACES = 4;
 	public static final int SLOTS = RESULTS + COOLING_PLACES;
-	public static final int MAX_BATCHES = 8;
+	/** How many can be in line, with the one over the fire. */
+	public static final int MAX_BATCHES = 64;
 	/** What the menu needs to know after the fire: the progress and the time of the batch that is baking, and how many there are. */
 	static final int PROGRESS = FIRE_DATA;
 	static final int TIME = PROGRESS + 1;
@@ -66,20 +69,20 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 	private ItemStack good = ItemStack.EMPTY;
 	/** The ingredients of each batch, which are none in creative mode. The first one is baking. */
 	private final List<List<ItemStack>> batches = new ArrayList<>();
-	/** Buckets and bottles that wait for the next player who opens the menu. */
+	/** Buckets, bottles and unneeded pieces of food that wait for the next player who opens the menu. */
 	private final List<ItemStack> empties = new ArrayList<>();
 	private float experience;
-	/** What clients see on the worktop. */
+	/** What clients see. */
 	private List<ItemStack> shown = List.of();
 
-	public BakersOvenBlockEntity(BlockPos pos, BlockState state) {
+	BakersOvenBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.BAKERS_OVEN_ENTITY, pos, state, SLOTS, FUEL, DATA, "oven");
 	}
 
 	public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, BakersOvenBlockEntity oven) {
 		boolean burned = oven.burnDown();
-		RecipeHolder<BakingRecipe> recipe = oven.findRecipe(level);
-		boolean ready = recipe != null && oven.fits(recipe.value().result().create(), false);
+		RecipeHolder<BatchRecipe> recipe = oven.findRecipe(level);
+		boolean ready = recipe != null && fits(oven, recipe.value().result().create(), false);
 
 		if (ready && oven.data[FIRE] == 0) {
 			oven.lightFire(level, pos, PROGRESS, 1);
@@ -109,22 +112,22 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 		}
 	}
 
-	private @Nullable RecipeHolder<BakingRecipe> findRecipe(ServerLevel level) {
-		return batches.isEmpty() || recipe == null ? null : level.recipeAccess().byKey(recipe).flatMap(BakingRecipe::cast).orElse(null);
+	private @Nullable RecipeHolder<BatchRecipe> findRecipe(ServerLevel level) {
+		return batches.isEmpty() || recipe == null ? null : level.recipeAccess().byKey(recipe).flatMap(BatchRecipe::cast).orElse(null);
 	}
 
 	/** @param add whether to put it there too, if there is room for all of it */
-	private boolean fits(ItemStack result, boolean add) {
+	static boolean fits(Container worktop, ItemStack result, boolean add) {
 		int left = result.getCount();
 
 		for (int slot = RESULTS; slot < SLOTS && left > 0; slot++) {
-			ItemStack there = items.get(slot);
+			ItemStack there = worktop.getItem(slot);
 
 			if (there.isEmpty() || ItemStack.isSameItemSameComponents(there, result)) {
-				int added = Math.min(left, getMaxStackSize(result) - there.getCount());
+				int added = Math.min(left, worktop.getMaxStackSize(result) - there.getCount());
 
 				if (add && added > 0) {
-					items.set(slot, result.copyWithCount(there.getCount() + added));
+					worktop.setItem(slot, result.copyWithCount(there.getCount() + added));
 				}
 
 				left -= Math.max(0, added);
@@ -134,23 +137,21 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 		return left <= 0;
 	}
 
-	private void finish(RecipeHolder<BakingRecipe> recipe) {
-		fits(recipe.value().result().create(), true);
+	private void finish(RecipeHolder<BatchRecipe> recipe) {
+		ItemStack result = recipe.value().result().create();
+		fits(this, result, true);
 		experience += recipe.value().experience();
 		setRecipeUsed(recipe);
 
-		for (ItemStack ingredient : batches.removeFirst()) {
-			ItemStackTemplate remainder = ingredient.getItem().getCraftingRemainder();
-
-			if (remainder != null) {
-				ItemStack empty = remainder.create();
-				empties.add(empty.copyWithCount(empty.getCount() * ingredient.getCount()));
-			}
-		}
-
+		empties.addAll(Payment.remains(batches.removeFirst(), recipe.value()));
 		data[PROGRESS] = 0;
 		data[BATCHES] = batches.size();
 		forgetFinishedRecipe();
+
+		// Someone has to come, for the food or to make room for more.
+		if (batches.isEmpty() || !fits(this, result, false)) {
+			level.playSound(null, worldPosition, ModBlocks.DONE_SOUND, SoundSource.BLOCKS);
+		}
 	}
 
 	private void forgetFinishedRecipe() {
@@ -161,17 +162,18 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 	}
 
 	/** Only the same recipe can follow, until the oven is empty. */
-	public boolean canAdd(RecipeHolder<BakingRecipe> added) {
+	public boolean canAdd(RecipeHolder<BatchRecipe> added) {
 		return batches.size() < MAX_BATCHES && (batches.isEmpty() || added.id().equals(recipe));
 	}
 
 	/** Takes the ingredients of one batch from the player. Creative mode is free. */
-	public boolean add(RecipeHolder<BakingRecipe> added, Player player) {
+	public boolean add(RecipeHolder<BatchRecipe> added, Player player) {
 		if (!canAdd(added)) {
 			return false;
 		}
 
-		Optional<List<ItemStack>> ingredients = player.hasInfiniteMaterials() ? Optional.of(List.of()) : Payment.pay(player.getInventory(), added.value());
+		Optional<List<ItemStack>> ingredients = player.hasInfiniteMaterials() ? Optional.of(List.of())
+				: Payment.pay(player.getInventory(), added.value()).map(Payment.Paid::ingredients);
 
 		if (ingredients.isEmpty()) {
 			return false;
@@ -201,7 +203,7 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 		return true;
 	}
 
-	/** Gives the buckets and bottles of finished batches to a player who has the menu open. */
+	/** Gives the buckets, bottles and leftovers of finished batches to a player who has the menu open. */
 	void giveEmpties(Player player) {
 		if (!empties.isEmpty()) {
 			empties.forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
@@ -286,7 +288,10 @@ public class BakersOvenBlockEntity extends FireBlockEntity {
 		super.preRemoveSideEffects(pos, state);
 
 		if (level != null) {
-			batches.forEach(batch -> batch.forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack)));
+			// Up to a stack of everything is waiting, so it drops as stacks and not one by one.
+			SimpleContainer ingredients = new SimpleContainer(batches.stream().mapToInt(List::size).sum());
+			batches.forEach(batch -> batch.forEach(ingredients::addItem));
+			Containers.dropContents(level, pos, ingredients);
 			empties.forEach(stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
 			batches.clear();
 			empties.clear();

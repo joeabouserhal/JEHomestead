@@ -1,0 +1,22 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:carrot"
+    },
+    {
+      "count": 2,
+      "ingredient": "minecraft:beetroot"
+    },
+    {
+      "ingredient": "minecraft:dandelion"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:garden_salad"
+  },
+  "tab": "bowls"
+}

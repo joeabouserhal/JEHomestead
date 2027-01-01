@@ -1,0 +1,28 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:cooked_cod",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cod"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:fries",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:raw_fries"
+        },
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fish_and_chips"
+  },
+  "tab": "mains"
+}

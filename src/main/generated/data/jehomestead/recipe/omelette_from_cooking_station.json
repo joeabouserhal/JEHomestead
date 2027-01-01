@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    },
+    {
+      "ingredient": "jehomestead:bell_pepper"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:omelette"
+  },
+  "tab": "breakfast"
+}

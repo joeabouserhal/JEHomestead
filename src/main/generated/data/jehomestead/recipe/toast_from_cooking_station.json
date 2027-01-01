@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:bread_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:toast"
+  },
+  "tab": "sides"
+}

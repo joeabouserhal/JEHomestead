@@ -1,0 +1,34 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:bacon",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_porkchop",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_bacon"
+        },
+        {
+          "ingredient": "minecraft:porkchop",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:fried_egg",
+      "substitutes": [
+        {
+          "ingredient": "#minecraft:eggs"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:bacon_and_eggs"
+  },
+  "tab": "breakfast"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "jehomestead:toast",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:bread_slice"
+        },
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:sweet_berry_jam",
+        "jehomestead:plum_jam",
+        "jehomestead:nether_wart_jam"
+      ]
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "jehomestead:jam_on_toast"
+  },
+  "tab": "breakfast"
+}

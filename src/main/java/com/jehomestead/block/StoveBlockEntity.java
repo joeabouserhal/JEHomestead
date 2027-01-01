@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -69,26 +70,34 @@ public class StoveBlockEntity extends FireBlockEntity {
 
 		boolean burns = stove.data[FIRE] > 0;
 		boolean changed = burned || burns;
+		boolean finished = false;
 
 		for (int burner = 0; burner < BURNERS; burner++) {
 			RecipeHolder<SmokingRecipe> recipe = next.get(burner);
 			int progress = stove.data[PROGRESS + burner];
+			// None tells the menu that what is there can't cook now.
+			stove.data[TIME + burner] = recipe == null ? 0 : stove.cookingTime(recipe.value());
 
 			if (recipe == null) {
 				stove.data[PROGRESS + burner] = 0;
 			} else if (burns) {
-				stove.data[TIME + burner] = stove.cookingTime(recipe.value());
 				stove.data[PROGRESS + burner] = progress + 1;
 
 				if (progress + 1 >= stove.data[TIME + burner]) {
 					stove.data[PROGRESS + burner] = 0;
 					stove.finish(burner, recipe);
+					finished = true;
 				}
 			} else {
 				stove.data[PROGRESS + burner] = Math.max(0, progress - COOLING);
 			}
 
 			changed |= progress != stove.data[PROGRESS + burner];
+		}
+
+		// Someone has to come, for the food or to make room for more.
+		if (finished && Arrays.stream(BURNER_SLOTS).allMatch(burner -> stove.nextRecipe(level, burner) == null)) {
+			level.playSound(null, pos, ModBlocks.DONE_SOUND, SoundSource.BLOCKS);
 		}
 
 		state = setLit(level, pos, state, burns);

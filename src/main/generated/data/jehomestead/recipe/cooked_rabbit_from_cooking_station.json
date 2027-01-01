@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:rabbit"
+    }
+  ],
+  "result": {
+    "id": "minecraft:cooked_rabbit"
+  },
+  "tab": "meats"
+}

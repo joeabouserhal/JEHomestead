@@ -1,0 +1,17 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_hash_brown",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:hash_brown"
+  },
+  "tab": "sides"
+}

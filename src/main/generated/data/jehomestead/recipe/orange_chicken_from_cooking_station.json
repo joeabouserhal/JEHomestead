@@ -1,0 +1,40 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:cooked_rice",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:rice"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chicken_strip",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_chicken",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_chicken_strip"
+        },
+        {
+          "ingredient": "minecraft:chicken",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:orange"
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:orange_chicken"
+  },
+  "tab": "rice"
+}

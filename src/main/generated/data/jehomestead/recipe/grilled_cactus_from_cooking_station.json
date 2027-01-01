@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:cactus"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:grilled_cactus"
+  },
+  "tab": "sides"
+}

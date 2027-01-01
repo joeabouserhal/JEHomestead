@@ -1873,6 +1873,31 @@ def chicken_salad(m):
         m.box("lettuce_core", 2, 0.3, 1.3, x, 2.45, z, yaw=yaw, roll=roll)
 
 
+def caesar(m, croutons, shavings):
+    """Romaine with cubes of toast, shaved cheese and a little dressing."""
+    bowl(m, "lettuce", ())
+    for x, z, yaw, roll in ((-0.4, 2.2, 25, 12), (0.2, -2.1, -20, -12), (2.4, 0.4, 70, 10), (-2.3, -0.3, 80, -10)):
+        m.box("lettuce_core", 2, 0.3, 1.3, x, 2.4, z, yaw=yaw, roll=roll)
+    for x, z, yaw in croutons:
+        m.box("toast_crumb", 1.1, 1, 1.1, x, 2.3, z, yaw=yaw)
+        m.box("bread_crust_dark", 1.14, 0.3, 1.14, x, 2.28, z, yaw=yaw)
+    for x, y, z, yaw, roll in shavings:
+        m.box("cheese", 1.7, 0.2, 0.8, x, y, z, yaw=yaw, roll=roll)
+
+
+@food("jehomestead", "caesar_salad", folder="placed")
+def caesar_salad(m):
+    caesar(m, ((-1.4, 1.1, 20), (1.4, 1.3, -30), (0.9, -1.2, 40), (-1.3, -1.4, 5)),
+           ((0, 2.6, 0.1, 35, 6), (-0.2, 2.65, 1.9, -20, -8), (2, 2.65, -0.2, 75, 8), (-0.2, 2.65, -2, 10, 6)))
+
+
+@food("jehomestead", "chicken_caesar_salad", folder="placed")
+def chicken_caesar_salad(m):
+    caesar(m, ((-1.8, 1.4, 20), (1.9, 1.3, -30), (0.4, -2.1, 40)), ((-1.7, 2.65, -1.5, 30, 6), (0.2, 3.05, 1.2, -25, -6), (1.9, 2.65, -1, 75, 8)))
+    for x, z, yaw in ((-0.6, 0.5, 30), (0.5, 0, 25), (0.9, -0.9, 34)):
+        m.box("cooked_chicken", 2.8, 0.7, 0.9, x, 2.35, z, yaw=yaw)
+
+
 # --- Fish and rice -------------------------------------------------------------
 
 def maki(m, left, right):

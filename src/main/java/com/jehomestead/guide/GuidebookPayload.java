@@ -23,9 +23,10 @@ public record GuidebookPayload(List<RecipeHolder<?>> recipes) implements CustomP
 		PayloadTypeRegistry.clientboundPlay().register(TYPE, CODEC);
 	}
 
-	/** This mod's recipes, and what data packs add to the cutting board, the blender and the oven. */
+	/** This mod's recipes, and what data packs add to the cutting board, the blender and the oven. The cooking station makes what other recipes make. */
 	public static GuidebookPayload of(ServerLevel level) {
 		return new GuidebookPayload(List.copyOf(level.recipeAccess().getRecipes().stream()
+				.filter(recipe -> recipe.value().getType() != ModRecipes.COOKING)
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID)
 						|| recipe.value().getType() == ModRecipes.CUTTING
 						|| recipe.value().getType() == ModRecipes.BLENDING

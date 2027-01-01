@@ -1,0 +1,34 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:mutton_chop",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_mutton",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_mutton_chop"
+        },
+        {
+          "ingredient": "minecraft:mutton",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:grilled_corn",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:corn"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:mutton_chops_and_corn"
+  },
+  "tab": "mains"
+}

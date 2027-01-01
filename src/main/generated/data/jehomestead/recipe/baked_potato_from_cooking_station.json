@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:potato"
+    }
+  ],
+  "result": {
+    "id": "minecraft:baked_potato"
+  },
+  "tab": "sides"
+}

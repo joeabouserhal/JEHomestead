@@ -41,10 +41,10 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 33 meals, 3 sweets, 30 baked goods, 13 drinks,
-		// 19 cuts, 14 goods split into slices, plate, cutting board, knife, blender, glass cutter, furniture workbench, guidebook,
+		// 10 ingredients, 17 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 35 meals, 3 sweets, 76 dishes at the cooking station, 30 baked goods, 13 drinks,
+		// 19 cuts, 14 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench, guidebook,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 199L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 278L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -92,6 +92,8 @@ public class RecipeGameTests {
 		craft(helper, ModItems.MUTTON_CHOPS_AND_CORN, 1, List.of(), ModItems.MUTTON_CHOP, ModItems.MUTTON_CHOP, ModItems.GRILLED_CORN);
 		craft(helper, ModItems.RABBIT_AND_CARROTS, 1, List.of(), ModItems.RABBIT_LEG, ModItems.ROASTED_CARROT);
 		craft(helper, ModItems.CHICKEN_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.CUCUMBER, Items.BOWL);
+		craft(helper, ModItems.CAESAR_SALAD, 1, List.of(), ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
+		craft(helper, ModItems.CHICKEN_CAESAR_SALAD, 1, List.of(), ModItems.CHICKEN_STRIP, ModItems.CHICKEN_STRIP, ModItems.LETTUCE, ModItems.TOAST, ModItems.CHEESE, Items.BOWL);
 		helper.succeed();
 	}
 
@@ -103,7 +105,7 @@ public class RecipeGameTests {
 		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
 		GuidebookPayload.CODEC.encode(buffer, sent);
 		List<RecipeHolder<?>> received = GuidebookPayload.CODEC.decode(buffer).recipes();
-		helper.assertValueEqual(received.size(), 199, "recipes in the guidebook");
+		helper.assertValueEqual(received.size(), 202, "recipes in the guidebook");
 		helper.assertValueEqual(received.stream().map(RecipeHolder::id).toList(), sent.recipes().stream().map(RecipeHolder::id).toList(), "recipes in the guidebook");
 		helper.succeed();
 	}
@@ -257,6 +259,8 @@ public class RecipeGameTests {
 				Map.entry(ModItems.GARDEN_SALAD, Items.BOWL),
 				Map.entry(ModItems.FRESH_SALAD, Items.BOWL),
 				Map.entry(ModItems.CHICKEN_SALAD, Items.BOWL),
+				Map.entry(ModItems.CAESAR_SALAD, Items.BOWL),
+				Map.entry(ModItems.CHICKEN_CAESAR_SALAD, Items.BOWL),
 				Map.entry(ModItems.SALMON_RICE_BOWL, Items.BOWL),
 				Map.entry(ModItems.FRIED_RICE, Items.BOWL),
 				Map.entry(ModItems.FISH_STEW, Items.BOWL),

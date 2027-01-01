@@ -63,14 +63,16 @@ public class StoveBlock extends AbstractFurnaceBlock {
 		}
 	}
 
-	/** Smoke rises from every pan with food that is not done yet. */
+	/** Smoke rises from every pan with food that is not done yet, and steam from what is done. */
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		if (!state.getValue(LIT) || !(level.getBlockEntity(pos) instanceof StoveBlockEntity stove)) {
+		if (!(level.getBlockEntity(pos) instanceof StoveBlockEntity stove)) {
 			return;
 		}
 
-		if (random.nextInt(10) == 0) {
+		boolean lit = state.getValue(LIT);
+
+		if (lit && random.nextInt(10) == 0) {
 			level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.SMOKER_SMOKE, SoundSource.BLOCKS, 1, 1, false);
 		}
 
@@ -80,9 +82,11 @@ public class StoveBlock extends AbstractFurnaceBlock {
 
 		// Only a little, to keep the food in view.
 		for (int burner = 0; burner < StoveBlockEntity.BURNERS; burner++) {
-			if (!stove.getItem(burner).isEmpty() && random.nextInt(8) == 0) {
+			boolean cooks = !stove.getItem(burner).isEmpty();
+
+			if (!stove.getFood(burner).isEmpty() && (lit || !cooks) && random.nextInt(8) == 0) {
 				Vec3 place = Vec3.atCenterOf(pos).add(burner(burner, state.getValue(FACING)));
-				level.addParticle(ParticleTypes.SMOKE, place.x, place.y + 0.3, place.z, 0, 0, 0);
+				level.addParticle(cooks ? ParticleTypes.SMOKE : ParticleTypes.WHITE_SMOKE, place.x, place.y + 0.3, place.z, 0, 0, 0);
 			}
 		}
 	}

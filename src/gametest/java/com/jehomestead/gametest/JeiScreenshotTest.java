@@ -73,6 +73,7 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 			page(context, 7, InputConstants.KEY_R, "jei_wall_cabinet");
 			stove(context, world);
 			oven(context, world);
+			station(context, world);
 			fillFromPage(context, world);
 			GuidebookScreenshots.take(context, world);
 			counter(context, world);
@@ -115,6 +116,21 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		page(context, 1, InputConstants.KEY_R, "jei_cake");
 	}
 
+	/** What the cooking station makes, and both ways to make a salad. */
+	static void station(ClientGameTestContext context, TestSingleplayerContext world) {
+		TestServerContext server = world.getServer();
+		// The server still has the last menu open, and would send the new items to that.
+		context.runOnClient(minecraft -> minecraft.player.closeContainer());
+		context.waitTicks(5);
+		server.runCommand("clear @p");
+		server.runCommand("item replace entity @p hotbar.0 with jehomestead:chicken_caesar_salad");
+		server.runCommand("item replace entity @p hotbar.1 with jehomestead:cooking_station");
+		context.waitTicks(20);
+		page(context, 1, InputConstants.KEY_U, "jei_station");
+		page(context, 1, InputConstants.KEY_R, "jei_station_recipe");
+		page(context, 0, InputConstants.KEY_R, "jei_salad");
+	}
+
 	/** The arrows in a stove's menu show what it cooks. */
 	static void stove(ClientGameTestContext context, TestSingleplayerContext world) {
 		TestServerContext server = world.getServer();
@@ -124,7 +140,11 @@ public class JeiScreenshotTest implements FabricClientGameTest {
 		context.waitTicks(20);
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(StoveScreen.class);
+		server.runCommand("item replace block 0 -59 0 container.1 with minecraft:chicken 5");
+		server.runCommand("item replace block 0 -59 0 container.4 with minecraft:coal 5");
 		KitchenScreenshotTest.point(context, StoveScreen.ARROWS_X + StoveMenu.BURNER_DISTANCE + 5, StoveScreen.ARROWS_Y + 4 - 10);
+		context.waitTicks(20);
+		context.takeScreenshot("jei_stove_menu");
 		context.waitTick();
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);

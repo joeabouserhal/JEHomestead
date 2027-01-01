@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:mutton"
+    }
+  ],
+  "result": {
+    "id": "minecraft:cooked_mutton"
+  },
+  "tab": "meats"
+}

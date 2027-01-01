@@ -1,0 +1,27 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:toast",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:bread_slice"
+        },
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    },
+    {
+      "ingredient": "#minecraft:mushrooms"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:mushrooms_on_toast"
+  },
+  "tab": "breakfast"
+}

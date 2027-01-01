@@ -22,7 +22,7 @@ import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.plant.Vegetable;
 import com.jehomestead.plant.Vegetable.Rarity;
-import com.jehomestead.recipe.BakingRecipe;
+import com.jehomestead.recipe.BatchRecipe;
 import com.jehomestead.recipe.BlendingRecipe;
 import com.jehomestead.recipe.CuttingRecipe;
 
@@ -90,7 +90,7 @@ public final class Guidebook {
 		chapter(chapters, "cooking", () -> cooking(results(recipes, AbstractCookingRecipe.class)));
 		chapter(chapters, "cutting", () -> cutting(results(recipes, CuttingRecipe.class)));
 		chapter(chapters, "blending", () -> blending(results(recipes, BlendingRecipe.class)));
-		chapter(chapters, "baking", () -> baking(results(recipes, BakingRecipe.class)));
+		chapter(chapters, "baking", () -> baking(results(recipes, BatchRecipe.class).stream().filter(entry -> entry.getKey().kind() == BatchRecipe.Kind.BAKING).toList()));
 		chapter(chapters, "furniture", this::furniture);
 		chapter(chapters, "storage", this::storage);
 		chapter(chapters, "windows", this::windows);
@@ -167,7 +167,7 @@ public final class Guidebook {
 	private ItemStack result(Recipe<?> recipe) {
 		return switch (recipe) {
 			case BlendingRecipe blending -> blending.result().create();
-			case BakingRecipe baking -> baking.result().create();
+			case BatchRecipe baking -> baking.result().create();
 			case CuttingRecipe cutting -> cutting.assemble(new SingleRecipeInput(ItemStack.EMPTY));
 			default -> recipe.display().isEmpty() ? ItemStack.EMPTY : recipe.display().getFirst().result().resolveForFirstStack(context);
 		};
@@ -278,9 +278,14 @@ public final class Guidebook {
 		return slot % 3 < width && index < ingredients.size() ? ingredients.get(index).resolveForStacks(context) : List.of();
 	}
 
-	/** Furnaces, smokers and campfires often cook the same things, so these share a row. */
+	/** The cooking station, then every row. Furnaces, smokers and campfires often cook the same things, so these share one. */
 	private void cooking(List<Map.Entry<AbstractCookingRecipe, ItemStack>> recipes) {
 		record Cooked(Item result, Ingredient input) {
+		}
+
+		if (!recipes.isEmpty()) {
+			GuidebookPage page = titledPage(ModBlocks.COOKING_STATION_ITEM);
+			paragraph(page, Component.translatable(KEY + "cooking_station"), TITLE);
 		}
 
 		Map<Cooked, List<ItemStack>> stations = new LinkedHashMap<>();
@@ -330,7 +335,7 @@ public final class Guidebook {
 	}
 
 	/** The oven, how whole goods are eaten and where to show them, then the recipes tab by tab, as in the oven. */
-	private void baking(List<Map.Entry<BakingRecipe, ItemStack>> recipes) {
+	private void baking(List<Map.Entry<BatchRecipe, ItemStack>> recipes) {
 		if (recipes.isEmpty()) {
 			return;
 		}
@@ -351,16 +356,16 @@ public final class Guidebook {
 
 		below = paragraph(page, Component.translatable(KEY + "display_case"), TITLE);
 		paragraph(page, Component.translatable(KEY + "cake_stand"), below + 5);
-		List<Map.Entry<BakingRecipe, ItemStack>> sorted = recipes.stream().sorted(Comparator.comparing(entry -> entry.getKey().tab())).toList();
+		List<Map.Entry<BatchRecipe, ItemStack>> sorted = recipes.stream().sorted(Comparator.comparing(entry -> entry.getKey().tab())).toList();
 		rows(sorted, entry -> entry.getValue().getItem(), (recipePage, y, entry) -> {
-			List<BakingRecipe.Portion> portions = entry.getKey().ingredients();
+			List<BatchRecipe.Portion> portions = entry.getKey().ingredients();
 
 			for (int i = 0; i < portions.size(); i++) {
 				recipePage.slot(portions.get(i).stacks(), i * GuidebookPage.SLOT, y);
 			}
 
 			// Five ingredients leave no room for the arrow.
-			if (portions.size() < BakingRecipe.MAX_INGREDIENTS) {
+			if (portions.size() < BatchRecipe.Kind.BAKING.maxIngredients) {
 				recipePage.arrow(76, y + 4);
 			}
 

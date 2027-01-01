@@ -1,0 +1,23 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:bell_pepper"
+    },
+    {
+      "ingredient": "minecraft:cooked_beef",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:beef"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:stuffed_pepper"
+  },
+  "tab": "mains"
+}

@@ -1,5 +1,7 @@
 package com.jehomestead.block;
 
+import java.util.stream.IntStream;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -65,6 +67,23 @@ public class StoveMenu extends AbstractContainerMenu {
 	/** How far the food on a burner is, from 0 to 1. */
 	public float getProgress(int burner) {
 		return share(data.get(StoveBlockEntity.PROGRESS + burner), data.get(StoveBlockEntity.TIME + burner));
+	}
+
+	/** Whether the food on a burner waits because there is no room below it. */
+	public boolean isFull(int burner) {
+		return stove.getItem(burner).getCount() > 0 && !stove.getItem(StoveBlockEntity.RESULTS + burner).isEmpty() && data.get(StoveBlockEntity.TIME + burner) == 0;
+	}
+
+	/** Whether something waits for fuel. */
+	public boolean needsFuel() {
+		return getFire() == 0 && stove.getItem(StoveBlockEntity.FUEL).isEmpty()
+				&& IntStream.range(0, StoveBlockEntity.BURNERS).anyMatch(burner -> !stove.getItem(burner).isEmpty() && !isFull(burner));
+	}
+
+	/** Until all the food on a burner is done, if the fuel lasts. 0 if nothing is getting on. */
+	public int getTicksLeft(int burner) {
+		return getFire() == 0 ? 0
+				: Math.max(0, stove.getItem(burner).getCount() * data.get(StoveBlockEntity.TIME + burner) - data.get(StoveBlockEntity.PROGRESS + burner));
 	}
 
 	private static float share(int part, int whole) {

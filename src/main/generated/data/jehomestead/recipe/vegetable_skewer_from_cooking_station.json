@@ -1,0 +1,27 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:bell_pepper"
+    },
+    {
+      "ingredient": [
+        "jehomestead:onion",
+        "jehomestead:onion_slices"
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:tomato",
+        "jehomestead:tomato_slices"
+      ]
+    },
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:vegetable_skewer"
+  },
+  "tab": "mains"
+}

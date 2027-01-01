@@ -134,6 +134,8 @@ public final class ModItems {
 	public static final Item GARDEN_SALAD = registerBowl("garden_salad", ModFoods.GARDEN_SALAD);
 	public static final Item FRESH_SALAD = registerBowl("fresh_salad", ModFoods.FRESH_SALAD);
 	public static final Item CHICKEN_SALAD = registerBowl("chicken_salad", ModFoods.CHICKEN_SALAD);
+	public static final Item CAESAR_SALAD = registerBowl("caesar_salad", ModFoods.CAESAR_SALAD);
+	public static final Item CHICKEN_CAESAR_SALAD = registerBowl("chicken_caesar_salad", ModFoods.CHICKEN_CAESAR_SALAD);
 	public static final Item SALMON_ROLL = registerFood("salmon_roll", ModFoods.SALMON_ROLL);
 	public static final Item GARDEN_ROLL = registerBaked("garden_roll", ModFoods.GARDEN_ROLL);
 	public static final Item SALMON_NIGIRI = registerFood("salmon_nigiri", ModFoods.SALMON_NIGIRI);

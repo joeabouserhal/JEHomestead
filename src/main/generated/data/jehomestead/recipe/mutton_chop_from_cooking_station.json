@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_mutton_chop",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:mutton",
+          "pieces": 2
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:mutton_chop"
+  },
+  "tab": "meats"
+}

@@ -1,0 +1,28 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:wheat"
+        }
+      ]
+    },
+    {
+      "ingredient": "#minecraft:eggs"
+    },
+    {
+      "ingredient": "minecraft:milk_bucket"
+    },
+    {
+      "ingredient": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:pancakes"
+  },
+  "tab": "breakfast"
+}

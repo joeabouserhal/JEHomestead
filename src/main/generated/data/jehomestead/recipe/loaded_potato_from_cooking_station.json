@@ -1,0 +1,36 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:baked_potato",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:bacon",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_porkchop",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_bacon"
+        },
+        {
+          "ingredient": "minecraft:porkchop",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:cheese"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:loaded_potato"
+  },
+  "tab": "mains"
+}

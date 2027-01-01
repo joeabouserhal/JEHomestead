@@ -99,6 +99,8 @@ public final class ModFoods {
 	public static final FoodProperties GARDEN_SALAD = food(5, 0.6F);
 	public static final FoodProperties FRESH_SALAD = food(6, 0.6F);
 	public static final FoodProperties CHICKEN_SALAD = food(7, 0.6F);
+	public static final FoodProperties CAESAR_SALAD = food(8, 0.6F);
+	public static final FoodProperties CHICKEN_CAESAR_SALAD = food(11, 0.7F);
 	public static final FoodProperties SALMON_ROLL = food(3, 0.5F);
 	public static final FoodProperties GARDEN_ROLL = food(3, 0.5F);
 	public static final FoodProperties SALMON_NIGIRI = food(4, 0.5F);

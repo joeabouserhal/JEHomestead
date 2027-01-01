@@ -1,0 +1,33 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": [
+        "jehomestead:tomato",
+        "jehomestead:tomato_slices"
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:cucumber",
+        "jehomestead:cucumber_slices"
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:onion",
+        "jehomestead:onion_slices"
+      ]
+    },
+    {
+      "ingredient": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fresh_salad"
+  },
+  "tab": "bowls"
+}

@@ -1,0 +1,37 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:chicken_strip",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_chicken",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_chicken_strip"
+        },
+        {
+          "ingredient": "minecraft:chicken",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:fries",
+      "substitutes": [
+        {
+          "ingredient": "jehomestead:raw_fries"
+        },
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:chicken_and_fries"
+  },
+  "tab": "mains"
+}

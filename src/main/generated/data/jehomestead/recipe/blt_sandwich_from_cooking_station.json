@@ -1,0 +1,44 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:bread_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:lettuce"
+    },
+    {
+      "ingredient": "jehomestead:bacon",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_porkchop",
+          "pieces": 3
+        },
+        {
+          "ingredient": "jehomestead:raw_bacon"
+        },
+        {
+          "ingredient": "minecraft:porkchop",
+          "pieces": 3
+        }
+      ]
+    },
+    {
+      "ingredient": [
+        "jehomestead:tomato",
+        "jehomestead:tomato_slices"
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:blt_sandwich"
+  },
+  "tab": "sandwiches"
+}

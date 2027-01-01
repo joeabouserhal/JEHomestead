@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:salmon"
+    }
+  ],
+  "result": {
+    "id": "minecraft:cooked_salmon"
+  },
+  "tab": "meats"
+}

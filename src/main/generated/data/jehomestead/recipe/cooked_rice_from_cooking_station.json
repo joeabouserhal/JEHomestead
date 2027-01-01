@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:rice"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:cooked_rice"
+  },
+  "tab": "sides"
+}

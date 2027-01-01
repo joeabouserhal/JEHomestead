@@ -25,7 +25,6 @@ public class BakersOvenRenderer implements BlockEntityRenderer<BakersOvenBlockEn
 	private static final float SPRITE_HEIGHT = SPRITE_SCALE / 2 + 0.02F;
 	/** In pixels, for an oven that faces north: the middle of the baking tray and of each place on the worktop. */
 	private static final Vec3 TRAY = new Vec3(8, 3.5, 5.5);
-	private static final Vec3[] PLACES = {new Vec3(11.75, 16, 3.5), new Vec3(4.25, 16, 3.5), new Vec3(11.75, 16, 8.75), new Vec3(4.25, 16, 8.75)};
 
 	private final ItemModelResolver itemModelResolver;
 
@@ -59,8 +58,8 @@ public class BakersOvenRenderer implements BlockEntityRenderer<BakersOvenBlockEn
 	public void submit(BakersOvenRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		submit(state, state.baking, TRAY, state.lightCoords, poseStack, collector);
 
-		for (int place = 0; place < PLACES.length && !state.covered; place++) {
-			submit(state, state.cooling.get(place), PLACES[place], state.lightAbove, poseStack, collector);
+		for (int place = 0; place < BakersOvenBlock.PLACES.size() && !state.covered; place++) {
+			submit(state, state.cooling.get(place), BakersOvenBlock.PLACES.get(place), state.lightAbove, poseStack, collector);
 		}
 	}
 

@@ -1,0 +1,18 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:crimson_fungus"
+    },
+    {
+      "ingredient": "minecraft:warped_fungus"
+    },
+    {
+      "ingredient": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fungus_skewer"
+  },
+  "tab": "mains"
+}

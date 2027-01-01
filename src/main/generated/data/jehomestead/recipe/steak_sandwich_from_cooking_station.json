@@ -1,0 +1,27 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:bread_slice",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:bread",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:cooked_beef",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:beef"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:steak_sandwich"
+  },
+  "tab": "sandwiches"
+}

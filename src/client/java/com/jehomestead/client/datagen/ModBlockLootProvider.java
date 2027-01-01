@@ -61,6 +61,7 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		add(ModBlocks.BLENDER, createNameableBlockEntityTable(ModBlocks.BLENDER));
 		add(ModBlocks.STOVE, createNameableBlockEntityTable(ModBlocks.STOVE));
 		add(ModBlocks.BAKERS_OVEN, createNameableBlockEntityTable(ModBlocks.BAKERS_OVEN));
+		dropSelf(ModBlocks.COOKING_STATION);
 		Dining.ALL.forEach(set -> {
 			dropSelf(set.table());
 			add(set.chair(), chair(set.chair()));

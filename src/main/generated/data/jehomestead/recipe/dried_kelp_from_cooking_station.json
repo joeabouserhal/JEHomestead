@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:kelp"
+    }
+  ],
+  "result": {
+    "id": "minecraft:dried_kelp"
+  },
+  "tab": "sides"
+}

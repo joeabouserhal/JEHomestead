@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:chicken_strip",
+    "jehomestead:chicken_strip",
+    "jehomestead:lettuce",
+    "jehomestead:toast",
+    "jehomestead:cheese",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "jehomestead:chicken_caesar_salad"
+  }
+}

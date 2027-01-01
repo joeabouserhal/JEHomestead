@@ -1,0 +1,17 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:raw_fries",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:potato"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:fries"
+  },
+  "tab": "sides"
+}

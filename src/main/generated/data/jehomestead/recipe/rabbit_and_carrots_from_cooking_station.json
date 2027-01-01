@@ -1,0 +1,33 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:rabbit_leg",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:cooked_rabbit",
+          "pieces": 2
+        },
+        {
+          "ingredient": "jehomestead:raw_rabbit_leg"
+        },
+        {
+          "ingredient": "minecraft:rabbit",
+          "pieces": 2
+        }
+      ]
+    },
+    {
+      "ingredient": "jehomestead:roasted_carrot",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:carrot"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "jehomestead:rabbit_and_carrots"
+  },
+  "tab": "mains"
+}

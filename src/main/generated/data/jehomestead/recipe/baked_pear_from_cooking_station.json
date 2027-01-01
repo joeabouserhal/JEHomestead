@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:pear"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:baked_pear"
+  },
+  "tab": "sides"
+}
