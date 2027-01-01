@@ -183,6 +183,36 @@ a {
 	}
 }
 
+/* What is new, as a note on the wall */
+
+.news {
+	display: flex;
+	align-items: center;
+	gap: 12px 24px;
+	width: min(1192px, calc(100% - 48px));
+	margin: 4px auto 20px;
+	padding: 16px 20px;
+	background: url(img/parchment.png) 0 0 / 128px;
+	box-shadow: 0 0 0 4px var(--soot), inset -4px -4px 0 var(--paper-dark);
+	color: var(--ink);
+}
+
+.news-text {
+	flex: 1;
+}
+
+.news h2 {
+	font-size: 1.6rem;
+}
+
+.news a:not(.slot) {
+	color: var(--link);
+}
+
+.news .row {
+	flex: none;
+}
+
 /* Old copper, polished where you are */
 
 .tabs {
@@ -688,6 +718,21 @@ figure {
 
 	.search input {
 		width: 100%;
+	}
+
+	.news {
+		flex-wrap: wrap;
+		width: calc(100% - 32px);
+		margin-bottom: 14px;
+		padding: 14px 16px 16px;
+	}
+
+	.news-text {
+		flex-basis: 100%;
+	}
+
+	.news .row {
+		display: none;
 	}
 
 	.tabs {

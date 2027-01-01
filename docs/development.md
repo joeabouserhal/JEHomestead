@@ -35,4 +35,6 @@ The buttons and the rows of foods in the README are drawn by `python tools/readm
 
 The website is in `wiki/` and goes online with every push to `main` that changes it. Run `python tools/wiki.py` after changing items, recipes, models or textures: it starts the game for half a minute and writes names, recipes, pictures and models to `wiki/data`. The texts are in `tools/wiki_texts.py`, and new foods show up by themselves.
 
+Each release gets an entry at the top of `wiki/changelog.json`. Its `summary` and its first six `items` are shown in a banner until the reader closes it, and the next version brings the banner back.
+
 Minecraft's own pictures in `wiki/data` are not covered by this mod's license, see `wiki/NOTICE.md`.

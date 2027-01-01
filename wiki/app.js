@@ -164,6 +164,45 @@ function changelogPages() {
 		el('p', {class: 'small'}, el('a', {href: 'https://github.com/joeabouserhal/JEHomestead/releases/tag/v' + version}, `Get ${version} on GitHub`))));
 }
 
+/** What is new, until it is closed. It comes back with the next version. */
+const NEWS_KEY = 'jehomestead-news-closed';
+
+function newsClosed() {
+	try {
+		return localStorage.getItem(NEWS_KEY) === changelog[0].version;
+	} catch {
+		return false; // Storage is turned off in this browser.
+	}
+}
+
+function closeNews() {
+	try {
+		localStorage.setItem(NEWS_KEY, changelog[0].version);
+	} catch {
+		// It stays closed until the wiki is opened again.
+	}
+
+	$('news').remove();
+	$('board').focus({preventScroll: true});
+}
+
+function showNews() {
+	const {version, summary, changes, items: changed} = changelog[0];
+
+	if (newsClosed()) {
+		$('news').remove();
+		return;
+	}
+
+	$('news').replaceChildren(
+		el('div', {class: 'news-text'},
+			el('h2', {id: 'news-title'}, 'New in version ' + version),
+			el('p', {}, summary ?? changes[0], ' ', el('a', {href: '#/changelog'}, 'See all changes'))),
+		el('div', {class: 'row'}, ...(changed ?? []).slice(0, 6).map(item => slot([item]))),
+		el('button', {type: 'button', class: 'page-button', 'aria-label': 'Close the news', onclick: closeNews}, 'Close'));
+	$('news').hidden = false;
+}
+
 /** The tabs with text instead of items. */
 const textPages = {'how-to': howToPages, changelog: changelogPages};
 
@@ -561,4 +600,5 @@ setInterval(() => {
 	}
 }, MILLIS_PER_ITEM);
 
+showNews();
 navigate();
