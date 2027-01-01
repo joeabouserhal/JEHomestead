@@ -1,0 +1,15 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:waffle_cone"
+    },
+    {
+      "ingredient": "jehomestead:pumpkin_ice_cream"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:pumpkin_ice_cream_cone"
+  },
+  "tab": "ice_cream"
+}

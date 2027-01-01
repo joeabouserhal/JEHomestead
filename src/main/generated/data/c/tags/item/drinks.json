@@ -4,6 +4,23 @@
     "jehomestead:tropical_smoothie",
     "jehomestead:berry_smoothie",
     "jehomestead:orchard_smoothie",
-    "jehomestead:mixed_fruit_smoothie"
+    "jehomestead:mixed_fruit_smoothie",
+    "jehomestead:vanilla_milkshake",
+    "jehomestead:chocolate_milkshake",
+    "jehomestead:oreo_milkshake",
+    "jehomestead:sweet_berry_milkshake",
+    "jehomestead:glow_berry_milkshake",
+    "jehomestead:cherry_milkshake",
+    "jehomestead:plum_milkshake",
+    "jehomestead:orange_milkshake",
+    "jehomestead:lemon_milkshake",
+    "jehomestead:banana_milkshake",
+    "jehomestead:apple_milkshake",
+    "jehomestead:pear_milkshake",
+    "jehomestead:melon_milkshake",
+    "jehomestead:pumpkin_milkshake",
+    "jehomestead:honey_milkshake",
+    "jehomestead:chorus_milkshake",
+    "jehomestead:swirl_milkshake"
   ]
 }

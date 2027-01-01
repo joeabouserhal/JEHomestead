@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:brownie",
+    "jehomestead:vanilla_ice_cream",
+    "jehomestead:chocolate_sauce",
+    "jehomestead:cherries"
+  ],
+  "result": {
+    "id": "jehomestead:brownie_sundae"
+  }
+}

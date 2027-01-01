@@ -1,5 +1,6 @@
 package com.jehomestead.gametest;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -31,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Bowls and jars of food, which are placed without a plate. */
 public class PlacedFoodGameTests {
-	static final Map<Item, Block> FOODS = Map.ofEntries(
+	static final Map<Item, Block> FOODS = new HashMap<>(Map.ofEntries(
 			Map.entry(Items.MUSHROOM_STEW, ModBlocks.PLACED_BOWL),
 			Map.entry(Items.SUSPICIOUS_STEW, ModBlocks.PLACED_BOWL),
 			Map.entry(Items.RABBIT_STEW, ModBlocks.PLACED_BOWL),
@@ -70,7 +71,12 @@ public class PlacedFoodGameTests {
 			Map.entry(ModItems.TROPICAL_SMOOTHIE, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.BERRY_SMOOTHIE, ModBlocks.PLACED_JAR),
 			Map.entry(ModItems.ORCHARD_SMOOTHIE, ModBlocks.PLACED_JAR),
-			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, ModBlocks.PLACED_JAR));
+			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, ModBlocks.PLACED_JAR),
+			Map.entry(ModItems.SWIRL_MILKSHAKE, ModBlocks.PLACED_JAR)));
+
+	static {
+		ModItems.ICE_CREAMS.forEach(flavor -> FOODS.put(flavor.milkshake(), ModBlocks.PLACED_JAR));
+	}
 
 	private static final BlockPos FLOOR = new BlockPos(3, 1, 3);
 	private static final BlockPos ABOVE = FLOOR.above();

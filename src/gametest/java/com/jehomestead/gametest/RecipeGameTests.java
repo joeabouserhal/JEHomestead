@@ -2,6 +2,7 @@ package com.jehomestead.gametest;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -36,10 +37,10 @@ public class RecipeGameTests {
 		long count = helper.getLevel().recipeAccess().getRecipes().stream()
 				.filter(recipe -> recipe.id().identifier().getNamespace().equals(JEHomestead.MOD_ID))
 				.count();
-		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 35 for ice cream and crepes, 120 dishes at the cooking station, 41 baked goods, 14 drinks,
+		// 10 ingredients, 19 cooked foods at 3 stations and 1 at 2, 4 toasts, 6 sandwiches, 45 meals, 3 sweets, 56 for ice cream and what is made with it, 141 dishes at the cooking station, 41 baked goods, 31 drinks,
 		// 19 cuts, 15 goods split into slices, plate, cutting board, knife, blender, glass cutter, cooking station, furniture workbench,
 		// 4 storage upgrades and 4 chests
-		helper.assertValueEqual(count, 385L, "number of JEHomestead recipes");
+		helper.assertValueEqual(count, 444L, "number of JEHomestead recipes");
 		helper.succeed();
 	}
 
@@ -195,9 +196,26 @@ public class RecipeGameTests {
 			}
 
 			craft(helper, flavor.crepe(), 1, List.of(Items.GLASS_BOTTLE), ModItems.CREPE, flavor.scoop(), ModItems.OREO, ModItems.OREO, ModItems.CHOCOLATE_SAUCE);
+			craft(helper, flavor.cone(), 1, List.of(), ModItems.WAFFLE_CONE, flavor.scoop());
 		}
 
 		helper.succeed();
+	}
+
+	@GameTest
+	public void iceCreamDesserts(GameTestHelper helper) {
+		Item vanilla = scoop("vanilla");
+		craft(helper, ModItems.WAFFLE_CONE, 4, List.of(), ModItems.FLOUR, ModItems.FLOUR, Items.SUGAR, ModItems.BUTTER);
+		craft(helper, ModItems.BANANA_SPLIT, 2, List.of(Items.GLASS_BOTTLE), ModItems.BANANA, vanilla, scoop("chocolate"), scoop("sweet_berry"),
+				ModItems.CHOCOLATE_SAUCE, ModItems.CHERRIES);
+		craft(helper, ModItems.BROWNIE_SUNDAE, 1, List.of(Items.GLASS_BOTTLE), ModItems.BROWNIE, vanilla, ModItems.CHOCOLATE_SAUCE, ModItems.CHERRIES);
+		craft(helper, ModItems.ICE_CREAM_SANDWICH, 1, List.of(), Items.COOKIE, vanilla, Items.COOKIE);
+		craft(helper, ModItems.APPLE_PIE_A_LA_MODE, 1, List.of(), ModItems.APPLE_PIE_SLICE, vanilla);
+		helper.succeed();
+	}
+
+	static Item scoop(String flavor) {
+		return ModItems.ICE_CREAMS.stream().filter(iceCream -> iceCream.name().equals(flavor)).findFirst().orElseThrow().scoop();
 	}
 
 	@GameTest
@@ -262,7 +280,7 @@ public class RecipeGameTests {
 
 	@GameTest
 	public void eatingLeavesContainersAndSticks(GameTestHelper helper) {
-		Map<Item, Item> left = Map.ofEntries(
+		Map<Item, Item> left = new HashMap<>(Map.ofEntries(
 				Map.entry(ModItems.SWEET_BERRY_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.NETHER_WART_JAM, Items.GLASS_BOTTLE),
 				Map.entry(ModItems.PLUM_JAM, Items.GLASS_BOTTLE),
@@ -302,7 +320,9 @@ public class RecipeGameTests {
 				Map.entry(ModItems.MUTTON_SKEWER, Items.STICK),
 				Map.entry(ModItems.FUNGUS_SKEWER, Items.STICK),
 				Map.entry(ModItems.VEGETABLE_SKEWER, Items.STICK),
-				Map.entry(ModItems.MELON_POPSICLE, Items.STICK));
+				Map.entry(ModItems.SWIRL_MILKSHAKE, Items.GLASS_BOTTLE),
+				Map.entry(ModItems.MELON_POPSICLE, Items.STICK)));
+		ModItems.ICE_CREAMS.forEach(flavor -> left.put(flavor.milkshake(), Items.GLASS_BOTTLE));
 
 		for (Item food : ModItems.ALL) {
 			if (new ItemStack(food).has(DataComponents.FOOD)) {

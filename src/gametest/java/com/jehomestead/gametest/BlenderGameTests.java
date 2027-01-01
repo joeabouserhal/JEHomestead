@@ -1,5 +1,6 @@
 package com.jehomestead.gametest;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -36,7 +37,7 @@ public class BlenderGameTests {
 	private static final int RESULT = BlenderBlockEntity.RESULT;
 	private static final int TIME = BlenderBlockEntity.BLENDING_TIME;
 
-	private static final Map<Item, List<Item>> DRINKS = Map.ofEntries(
+	private static final Map<Item, List<Item>> DRINKS = new HashMap<>(Map.ofEntries(
 			Map.entry(ModItems.ORANGE_JUICE, List.of(ModItems.ORANGE, ModItems.ORANGE, ModItems.ORANGE)),
 			Map.entry(ModItems.LIMONADA, List.of(ModItems.LEMON, ModItems.LEMON, ModItems.LEMON)),
 			Map.entry(ModItems.APPLE_JUICE, List.of(Items.APPLE, Items.APPLE, Items.APPLE)),
@@ -50,7 +51,12 @@ public class BlenderGameTests {
 			Map.entry(ModItems.TROPICAL_SMOOTHIE, List.of(ModItems.ORANGE, ModItems.BANANA, Items.MELON_SLICE)),
 			Map.entry(ModItems.BERRY_SMOOTHIE, List.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES, ModItems.CHERRIES)),
 			Map.entry(ModItems.ORCHARD_SMOOTHIE, List.of(Items.APPLE, ModItems.PEAR, ModItems.PLUM)),
-			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, List.of(ModItems.ORANGE, Items.APPLE, ModItems.ORANGE)));
+			Map.entry(ModItems.MIXED_FRUIT_SMOOTHIE, List.of(ModItems.ORANGE, Items.APPLE, ModItems.ORANGE)),
+			Map.entry(ModItems.SWIRL_MILKSHAKE, List.of(RecipeGameTests.scoop("vanilla"), RecipeGameTests.scoop("cherry"), ModItems.BANANA))));
+
+	static {
+		ModItems.ICE_CREAMS.forEach(flavor -> DRINKS.put(flavor.milkshake(), List.of(flavor.scoop(), flavor.scoop(), flavor.scoop())));
+	}
 
 	/** Lets the game itself run the blender. */
 	@GameTest(maxTicks = 260)
@@ -167,10 +173,11 @@ public class BlenderGameTests {
 		helper.succeed();
 	}
 
-	/** Tries all 729 mixes. Those that aren't in a recipe of their own give the mixed smoothie. */
+	/** Tries every mix of all fruits and three flavors. Those that aren't in a recipe of their own give the swirl milkshake if there is ice cream in them, and otherwise the mixed smoothie. */
 	@GameTest
 	public void everyMixMakesADrink(GameTestHelper helper) {
-		List<Item> fruits = List.of(Items.APPLE, ModItems.PEAR, ModItems.CHERRIES, ModItems.PLUM, ModItems.ORANGE, ModItems.LEMON, ModItems.BANANA,
+		List<Item> scoops = List.of(RecipeGameTests.scoop("vanilla"), RecipeGameTests.scoop("chocolate"), RecipeGameTests.scoop("chorus"));
+		List<Item> fruits = List.of(scoops.get(0), scoops.get(1), scoops.get(2), Items.APPLE, ModItems.PEAR, ModItems.CHERRIES, ModItems.PLUM, ModItems.ORANGE, ModItems.LEMON, ModItems.BANANA,
 				Items.MELON_SLICE, Items.SWEET_BERRIES, Items.GLOW_BERRIES);
 
 		for (Item first : fruits) {
@@ -180,7 +187,7 @@ public class BlenderGameTests {
 					Item expected = DRINKS.entrySet().stream()
 							.filter(entry -> sorted(entry.getValue()).equals(sorted(mix)))
 							.map(Map.Entry::getKey)
-							.findFirst().orElse(ModItems.MIXED_FRUIT_SMOOTHIE);
+							.findFirst().orElse(mix.stream().anyMatch(scoops::contains) ? ModItems.SWIRL_MILKSHAKE : ModItems.MIXED_FRUIT_SMOOTHIE);
 					ItemStack drink = BlendingRecipe.find(helper.getLevel(), input(mix))
 							.orElseThrow(() -> helper.assertionException("no drink from " + mix))
 							.assemble(input(mix));

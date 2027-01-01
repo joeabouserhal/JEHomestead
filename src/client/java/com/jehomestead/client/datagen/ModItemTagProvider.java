@@ -9,6 +9,7 @@ import com.jehomestead.block.Chests;
 import com.jehomestead.block.BlenderBlockEntity;
 import com.jehomestead.block.CuttingBoardBlock;
 import com.jehomestead.block.PlateBlock;
+import com.jehomestead.item.IceCream;
 import com.jehomestead.item.ModItems;
 import com.jehomestead.item.Sliceable;
 import com.jehomestead.plant.ModPlants;
@@ -115,11 +116,14 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 				builder(ConventionalItemTags.FRUIT_FOODS).add(key(fruit.food()));
 			}
 		});
-		ModPlants.FRUITS.forEach(fruit -> builder(BlenderBlockEntity.BLENDABLE).add(key(fruit.food())));
-		builder(BlenderBlockEntity.BLENDABLE).add(key(Items.MELON_SLICE)).add(key(Items.SWEET_BERRIES)).add(key(Items.GLOW_BERRIES));
-		Stream.concat(JUICES.stream(), SMOOTHIES.stream()).forEach(drink -> builder(ConventionalItemTags.DRINK_CONTAINING_BOTTLE).add(key(drink)));
+		ModPlants.FRUITS.forEach(fruit -> builder(BlenderBlockEntity.BLENDABLE_FRUIT).add(key(fruit.food())));
+		builder(BlenderBlockEntity.BLENDABLE_FRUIT).add(key(Items.MELON_SLICE)).add(key(Items.SWEET_BERRIES)).add(key(Items.GLOW_BERRIES));
+		ModItems.ICE_CREAMS.forEach(flavor -> builder(BlenderBlockEntity.ICE_CREAM).add(key(flavor.scoop())));
+		builder(BlenderBlockEntity.BLENDABLE).addTag(BlenderBlockEntity.BLENDABLE_FRUIT).addTag(BlenderBlockEntity.ICE_CREAM);
+		List<Item> milkshakes = Stream.concat(ModItems.ICE_CREAMS.stream().map(IceCream::milkshake), Stream.of(ModItems.SWIRL_MILKSHAKE)).toList();
+		Stream.of(JUICES, SMOOTHIES, milkshakes).flatMap(List::stream).forEach(drink -> builder(ConventionalItemTags.DRINK_CONTAINING_BOTTLE).add(key(drink)));
 		JUICES.forEach(juice -> builder(ConventionalItemTags.JUICE_DRINKS).add(key(juice)));
-		SMOOTHIES.forEach(smoothie -> builder(ConventionalItemTags.DRINKS).add(key(smoothie)));
+		Stream.concat(SMOOTHIES.stream(), milkshakes.stream()).forEach(drink -> builder(ConventionalItemTags.DRINKS).add(key(drink)));
 	}
 
 	private static ResourceKey<Item> key(Item item) {

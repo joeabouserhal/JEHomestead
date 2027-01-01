@@ -1,0 +1,21 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:brownie"
+    },
+    {
+      "ingredient": "jehomestead:vanilla_ice_cream"
+    },
+    {
+      "ingredient": "jehomestead:chocolate_sauce"
+    },
+    {
+      "ingredient": "jehomestead:cherries"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:brownie_sundae"
+  },
+  "tab": "ice_cream"
+}

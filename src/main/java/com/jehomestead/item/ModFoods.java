@@ -184,12 +184,21 @@ public final class ModFoods {
 	/** A scoop. */
 	public static final FoodProperties ICE_CREAM = food(4, 0.3F);
 	public static final FoodProperties LOADED_CREPE = food(18, 0.5F);
+	public static final FoodProperties WAFFLE_CONE = food(2, 0.3F);
+	public static final FoodProperties ICE_CREAM_CONE = food(6, 0.3F);
+	/** One of two. */
+	public static final FoodProperties BANANA_SPLIT = food(12, 0.4F);
+	public static final FoodProperties BROWNIE_SUNDAE = food(16, 0.4F);
+	public static final FoodProperties ICE_CREAM_SANDWICH = food(9, 0.3F);
+	public static final FoodProperties APPLE_PIE_A_LA_MODE = food(8, 0.4F);
 	public static final FoodProperties CHOCOLATE_BAR = food(4, 0.2F);
 	public static final FoodProperties MELON_POPSICLE = food(5, 0.3F);
 
 	// Drinks. They are for the effect, so they also work on a full stomach, like vanilla's honey bottle.
 	public static final FoodProperties JUICE = drink(6, 0.2F);
 	public static final FoodProperties SMOOTHIE = drink(8, 0.3F);
+	/** As much as its three scoops. */
+	public static final FoodProperties MILKSHAKE = drink(12, 0.3F);
 
 	private ModFoods() {
 	}

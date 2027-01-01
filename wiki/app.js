@@ -340,7 +340,7 @@ function recipeCard(recipe) {
 		stations(recipe),
 		el('div', {class: 'steps'}, inputs,
 			el('div', {class: 'result'}, el('span', {class: 'arrow', role: 'img', 'aria-label': 'makes'}), slot([recipe.out], recipe.count))),
-		recipe.fallback ? el('p', {class: 'small'}, 'For any three fruits that make no other drink.')
+		recipe.fallback ? el('p', {class: 'small'}, recipe.out === 'swirl_milkshake' ? 'For any other mix of ice cream, or of ice cream and fruit.' : 'For any three fruits that make no other drink.')
 			: el('ul', {class: 'needs'}, ...[...list.values()].map(part => el('li', {}, ...label(part),
 				...(part.or ?? []).flatMap(other => [' or ', ...label(other)])))),
 		crafting && !recipe.width && list.size > 1 ? el('p', {class: 'small'}, 'In any order.') : null);

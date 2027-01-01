@@ -1897,12 +1897,16 @@ def umbrella(m, width, height):
                 m.layer(rows, {"p": "umbrella_pink", "w": "straw_white"}, 0.35, y * 0.35, cell=0.85)
 
 
-def cherry_on_top(m, width, height):
-    with m.at(0.2, height + 0.1, 0.1, yaw=20):
+def one_cherry(m, x, y, z):
+    with m.at(x, y, z, yaw=20):
         m.box("cherry", 1.8, 1.6, 1.8)
         m.box("cherry", 1.3, 0.25, 1.3, y=1.6)
         m.box("cherry_shine", 0.55, 0.55, 0.05, -0.35, 0.8, 0.9)
         m.box("cherry_stem", 0.3, 1.5, 0.3, 0.3, 1.75, 0, roll=-18)
+
+
+def cherry_on_top(m, width, height):
+    one_cherry(m, 0.2, height + 0.1, 0.1)
 
 
 def sweet_berries(m, width, height):
@@ -1931,6 +1935,21 @@ TOUCHES = {
     "apple_slice": rim_slice("..ccc. aaaacc ataaac aaaaac ataaac aaaacc ..ccc.", {"c": "apple", "a": "apple_inside", "t": "fruit_seed"}),
     "striped_straw": lambda m, width, height: straw(m, ["straw_red", "straw_white"], 0.1, -0.3, -14, 7.6, 1),
 }
+
+
+def whipped_cream(m, width, height, crumbs):
+    """Three turns of cream that get smaller, crumbs on it, and a straw."""
+    with m.at(-0.25, height - 0.55, 0.1):
+        for size, thick, y, yaw in ((3.9, 0.95, 0, 0), (2.9, 0.85, 0.95, 20), (1.8, 0.7, 1.8, 45)):
+            with m.at(y=y, yaw=yaw):
+                disc(m, "whipped_cream", size, thick)
+        m.box("whipped_cream", 0.8, 0.6, 0.8, 0.1, 2.5, 0, yaw=15)
+        for x, y, z, yaw in ((-1.5, 0.95, 0.7, 10), (-0.2, 0.95, 1.6, 40), (1.25, 0.95, 1.1, 70), (-0.9, 1.8, -0.8, 20), (0.7, 1.8, 0.95, 50), (-0.75, 1.8, 0.75, 30), (0.4, 2.5, -0.5, 0)):
+            m.box(crumbs, 0.5, 0.2, 0.5, x, y, z, yaw=yaw)
+    straw(m, ["straw_red", "straw_white"], 0.9, -0.7, -14, 7.6, 1)
+
+
+TOUCHES |= {f"whipped_{flavor}": functools.partial(whipped_cream, crumbs=f"{flavor}_bits") for flavor in drink_art.CRUMBS}
 
 
 def drink(name):
@@ -2586,7 +2605,7 @@ def awamat(m):
             m.box("powdered_sugar", 0.5, 0.05, 0.4, -0.3, 2.3, -0.2)
 
 
-# --- Ice cream and crepes -----------------------------------------------------
+# --- Ice cream and what goes with it -----------------------------------------------------
 
 @food("jehomestead", "chocolate_sauce", folder="placed")
 def chocolate_sauce(m):
@@ -2658,6 +2677,15 @@ def scoop(m, flavor):
         m.box(bits, 0.06, 0.5, 0.5, -2.8, y, x)
 
 
+def sauce(m):
+    """Over a scoop, with a few drops that run down."""
+    for size, height, y in ((4.7, 0.53, 3.45), (3.8, 0.42, 3.95), (2.7, 0.28, 4.37)):
+        disc(m, "chocolate_sauce", size, height, y)
+    for x, z, width, depth, length in ((-0.95, 2.5, 0.8, 0.8, 1.8), (0.7, 2.5, 0.9, 0.8, 1), (2.5, 0.8, 0.8, 0.9, 1.3), (-2.5, 0.9, 0.8, 0.8, 1),
+                                       (-2.5, -0.7, 0.8, 0.8, 1.8), (0.3, -2.5, 0.9, 0.8, 1.4)):
+        m.box("chocolate_sauce", width, length, depth, x, 3.7 - length, z)
+
+
 def loaded_crepe(m, flavor):
     """A scoop under chocolate sauce on a crepe, with two Oreos leaning on it."""
     with m.at(yaw=-14):
@@ -2666,19 +2694,111 @@ def loaded_crepe(m, flavor):
         m.layer("ccccccccc .......cc .ccccccc. .cc...... ..ccccc.. .....cc.. ...ccc...", {"c": "chocolate_sauce"}, 0.15, 1.35, z=2.3, cell=0.5)
         with m.at(-0.9, 1.35, -1.5, scale=0.84):
             scoop(m, flavor)
-            for size, height, y in ((4.7, 0.53, 3.45), (3.8, 0.42, 3.95), (2.7, 0.28, 4.37)):
-                disc(m, "chocolate_sauce", size, height, y)
-            for x, z, width, depth, length in ((-0.95, 2.5, 0.8, 0.8, 1.8), (0.7, 2.5, 0.9, 0.8, 1), (2.5, 0.8, 0.8, 0.9, 1.3), (-2.5, 0.9, 0.8, 0.8, 1),
-                                               (-2.5, -0.7, 0.8, 0.8, 1.8), (0.3, -2.5, 0.9, 0.8, 1.4)):
-                m.box("chocolate_sauce", width, length, depth, x, 3.7 - length, z)
+            sauce(m)
         for x, z, yaw, tilt in ((2.9, -2.2, 62, 66), (2.5, 0.5, 105, 58)):
             with m.at(x, 2.9, z, yaw=yaw, pitch=tilt), m.at(y=-0.8):
                 sandwich_cookie(m, 3.2)
 
 
+CONE_LENGTH = 7
+
+
+def cone(m):
+    """Four square pieces, with the tip at the bottom."""
+    for i in range(4):
+        m.box("waffle", 1.5 + i, CONE_LENGTH / 4, 1.5 + i, y=i * CONE_LENGTH / 4)
+
+
+def lying(m, x=0, z=0, yaw=0):
+    """On one of its sides, with its tip at this place and its wide end towards the player, or turned."""
+    return m.at(x, 0.6, z, yaw=yaw, pitch=76)
+
+
+@food("jehomestead", "waffle_cone")
+def waffle_cone(m):
+    with lying(m, -3, -2.9, 48):
+        cone(m)
+        m.box("waffle_inside", 3.5, 0.1, 3.5, y=CONE_LENGTH)
+        m.layer("ccccc c...c c...c c...c ccccc", {"c": "waffle"}, 0.8, CONE_LENGTH, cell=0.9)
+
+
+def ice_cream_cone(m, flavor):
+    """The scoop has large, flat sides, like the cone."""
+    ice, bits = f"{flavor}_ice_cream", f"{flavor}_bits"
+    with lying(m, -5, 2.3, 112):
+        cone(m)
+        with m.at(y=CONE_LENGTH):
+            for size, height, y in ((5.8, 1, -0.4), (5.2, 2.4, 0.6), (3.6, 0.9, 3)):
+                m.box(ice, size, height, size * 0.6, y=y)
+                m.box(ice, size * 0.6, height, size, y=y)
+            for x, y in ((-0.9, 2.1), (0.1, 1.2), (1, 2.3)):
+                for side in (-1, 1):
+                    m.box(bits, 0.5, 0.5, 0.1, x * side, y, 2.6 * side)
+                    m.box(bits, 0.1, 0.5, 0.5, 2.6 * side, y, -x * side)
+            for x, z in ((-0.8, 0.4), (0.3, -0.9), (0.6, 0.7)):
+                m.box(bits, 0.5, 0.1, 0.5, x, 3.85, z)
+
+
 for flavor in ice_cream_art.FLAVORS:
     food("jehomestead", f"{flavor}_ice_cream")(functools.partial(scoop, flavor=flavor))
     food("jehomestead", f"loaded_{flavor}_crepe")(functools.partial(loaded_crepe, flavor=flavor))
+    food("jehomestead", f"{flavor}_ice_cream_cone")(functools.partial(ice_cream_cone, flavor=flavor))
+
+
+@food("jehomestead", "banana_split")
+def banana_split(m):
+    """Three scoops between the halves of a banana, whose ends go up."""
+    with m.at(yaw=-12):
+        for side in (-1, 1):
+            for x, width, y, roll in ((0, 4.6, 0, 0), (-3.5, 3.1, 0.3, -12), (3.5, 3.1, 0.3, 12)):
+                with m.at(x, y, side * (2.35 - abs(x) * 0.1), yaw=-side * x * 3, roll=roll):
+                    m.box("banana", width, 1.3, 1.6, z=side * 0.15)
+                    # The cut side, towards the ice cream and up.
+                    m.box("banana_slice", width, 0.3, 1.4, y=1.3, z=side * 0.05)
+            for end in (-1, 1):
+                m.box("banana_tip", 0.7, 0.9, 0.9, end * 5.1, 0.85, side * 1.95, roll=end * 16)
+        for x, flavor in ((-3.1, "sweet_berry"), (3.1, "chocolate"), (0, "vanilla")):
+            with m.at(x, 0.1, 0, yaw=x * 20, scale=0.6 if x else 0.68):
+                scoop(m, flavor)
+                if not x:
+                    sauce(m)
+        for x in (-3.1, 3.1):
+            with m.at(x, 2.85, 0, yaw=x * 7):
+                m.layer("cc.. .cc. ..cc", {"c": "chocolate_sauce"}, 0.12, cell=0.5)
+        one_cherry(m, 0, 3.1, 0)
+
+
+@food("jehomestead", "brownie_sundae")
+def brownie_sundae(m):
+    brownie(m)
+    with m.at(0.1, 2.6, 0.1, yaw=-8, scale=0.86):
+        scoop(m, "vanilla")
+        sauce(m)
+        one_cherry(m, 0, 4.6, 0)
+
+
+@food("jehomestead", "ice_cream_sandwich")
+def ice_cream_sandwich(m):
+    """Lies flat, with the chips of its cookies on top and around the edge."""
+    with m.at(yaw=18):
+        disc(m, "cookie", 7.4, 1.2)
+        disc(m, "vanilla_ice_cream", 7, 2, 1.2)
+        disc(m, "cookie", 7.4, 1.2, 3.2)
+        for x, z, yaw in ((-1.6, -1.4, 10), (1.1, -2.2, 40), (0.3, 0.2, 20), (-2, 1.3, 60), (2.3, 0.6, 5), (0.9, 2.3, 30)):
+            m.box("chocolate", 1, 0.15, 1, x, 4.4, z, yaw=yaw)
+        for x, y in ((-1.3, 0.3), (0.8, 3.5)):
+            m.box("chocolate", 0.9, 0.6, 0.1, x, y, 3.72)
+            m.box("chocolate", 0.1, 0.6, 0.9, 3.72, y, -x)
+        for x, y in ((-0.6, 1.7), (1.1, 2.3), (0.3, 1.4)):
+            m.box("vanilla_bits", 0.5, 0.5, 0.06, x, y, 3.52)
+            m.box("vanilla_bits", 0.06, 0.5, 0.5, 3.52, y, -x)
+
+
+@food("jehomestead", "apple_pie_a_la_mode")
+def apple_pie_a_la_mode(m):
+    quarter(m, apple_pie)
+    with m.at(0.2, 2.5, -0.9, yaw=12, scale=0.8):
+        scoop(m, "vanilla")
 
 
 def write(path, content):

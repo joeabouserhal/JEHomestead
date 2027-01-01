@@ -283,8 +283,15 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		ModItems.ICE_CREAMS.forEach(flavor -> {
 			String name = Arrays.stream(flavor.name().split("_")).map(word -> word.substring(0, 1).toUpperCase(Locale.ROOT) + word.substring(1)).collect(Collectors.joining(" "));
 			builder.add(flavor.scoop(), name + " Ice Cream Scoop");
+			builder.add(flavor.cone(), name + " Ice Cream Cone");
 			builder.add(flavor.crepe(), "Loaded " + name + " Crepe");
+			builder.add(flavor.milkshake(), name + " Milkshake");
 		});
+		builder.add(ModItems.WAFFLE_CONE, "Waffle Cone");
+		builder.add(ModItems.BANANA_SPLIT, "Banana Split");
+		builder.add(ModItems.BROWNIE_SUNDAE, "Brownie Sundae");
+		builder.add(ModItems.ICE_CREAM_SANDWICH, "Ice Cream Sandwich");
+		builder.add(ModItems.APPLE_PIE_A_LA_MODE, "Apple Pie à la Mode");
 		builder.add(ModItems.KNAFEH, "Knafeh");
 		builder.add(ModItems.KNAFEH_SLICE, "Slice of Knafeh");
 		builder.add(ModItems.KNAFEH_SANDWICH, "Knafeh Sandwich");
@@ -307,6 +314,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add(ModItems.BERRY_SMOOTHIE, "Berry Smoothie");
 		builder.add(ModItems.ORCHARD_SMOOTHIE, "Orchard Smoothie");
 		builder.add(ModItems.MIXED_FRUIT_SMOOTHIE, "Mixed Fruit Smoothie");
+		builder.add(ModItems.SWIRL_MILKSHAKE, "Swirl Milkshake");
 
 		builder.add("jehomestead.furniture_workbench.dining", "Tables and Seats");
 		builder.add("jehomestead.furniture_workbench.kitchen", "Kitchen");
@@ -367,7 +375,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.jei.cooking", "Cooking Station");
 		builder.add("jehomestead.jei.glass_cutting", "Glass Cutting");
 		builder.add("jehomestead.jei.furniture", "Furniture");
-		builder.add("jehomestead.jei.any_other_mix", "Any other mix of fruit");
+		builder.add("jehomestead.jei.any_other_mix", "Any other mix");
 		builder.add("subtitles.jehomestead.block.blender.blend", "Blender whirs");
 		builder.add("subtitles.jehomestead.block.kitchen.done", "Food is done");
 		builder.add(ModBlocks.PLACED_BOWL, "Bowl of Food");

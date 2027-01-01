@@ -30,7 +30,7 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
   <img src="docs/foods_2.png" alt="Croissant, doughnut, cupcake, cakes, pie, baklawa, knafeh and drinks" width="708">
 </p>
 
-**216 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies, ice cream, loaded crepes and smoothies, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
+**254 foods, drinks and ingredients.** Sandwiches, pizza, tacos, sushi, salads, soups, Lebanese dishes, breads, cakes, pies, ice cream cones, banana splits, loaded crepes, smoothies and milkshakes, and a few odd ones from the Nether and the End. Put a meal on the table and you see it in 3D.
 
 **Every kind of food has its own buff.** Sweets help you dig, drinks make you fast, beef makes you strong and fish lets you breathe under water.
 
@@ -43,7 +43,7 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
 - **Stove:** cooks four foods at once on one fire.
 - **Baker's Oven:** bread, pastries, cakes and pies, baked in batches.
 - **Cooking Station:** makes whole dishes at once from what you carry.
-- **Cutting Board and Blender:** bacon, fries and fish fillets from one, juices and smoothies from the other.
+- **Cutting Board and Blender:** bacon, fries and fish fillets from one, juices, smoothies and milkshakes from the other.
 
 <p align="center">
   <img src="docs/bakery.jpg" alt="A pink bakery with cakes under glass, a display case full of pastries and a bread basket" width="100%">

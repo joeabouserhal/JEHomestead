@@ -1,0 +1,16 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "minecraft:cookie"
+    },
+    {
+      "ingredient": "jehomestead:vanilla_ice_cream"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:ice_cream_sandwich"
+  },
+  "tab": "ice_cream"
+}

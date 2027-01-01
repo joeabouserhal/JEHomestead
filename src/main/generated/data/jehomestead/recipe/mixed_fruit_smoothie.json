@@ -2,9 +2,9 @@
   "type": "jehomestead:blending",
   "fallback": true,
   "ingredients": [
-    "#jehomestead:blendable",
-    "#jehomestead:blendable",
-    "#jehomestead:blendable"
+    "#jehomestead:blendable_fruit",
+    "#jehomestead:blendable_fruit",
+    "#jehomestead:blendable_fruit"
   ],
   "result": {
     "id": "jehomestead:mixed_fruit_smoothie"

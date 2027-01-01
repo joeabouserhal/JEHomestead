@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:flour",
+    "jehomestead:flour",
+    "minecraft:sugar",
+    "jehomestead:butter"
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:waffle_cone"
+  }
+}

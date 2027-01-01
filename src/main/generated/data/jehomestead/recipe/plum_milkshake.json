@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:plum_ice_cream",
+    "jehomestead:plum_ice_cream",
+    "jehomestead:plum_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:plum_milkshake"
+  }
+}

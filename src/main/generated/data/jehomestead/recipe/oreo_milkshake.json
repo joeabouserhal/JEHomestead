@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:oreo_ice_cream",
+    "jehomestead:oreo_ice_cream",
+    "jehomestead:oreo_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:oreo_milkshake"
+  }
+}

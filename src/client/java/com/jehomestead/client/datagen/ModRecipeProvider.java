@@ -641,7 +641,50 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.requires(ModItems.CHOCOLATE_SAUCE)
 						.unlockedBy(getHasName(ModItems.CREPE), has(ModItems.CREPE))
 						.save(output);
+				shapeless(RecipeCategory.FOOD, flavor.cone())
+						.requires(ModItems.WAFFLE_CONE)
+						.requires(flavor.scoop())
+						.unlockedBy(getHasName(ModItems.WAFFLE_CONE), has(ModItems.WAFFLE_CONE))
+						.save(output);
 			}
+
+			Item vanilla = scoop("vanilla");
+			shapeless(RecipeCategory.FOOD, ModItems.WAFFLE_CONE, 4)
+					.requires(ModItems.FLOUR, 2)
+					.requires(Items.SUGAR)
+					.requires(ModItems.BUTTER)
+					.unlockedBy(getHasName(ModItems.FLOUR), has(ModItems.FLOUR))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BANANA_SPLIT, 2)
+					.requires(ModItems.BANANA)
+					.requires(vanilla)
+					.requires(scoop("chocolate"))
+					.requires(scoop("sweet_berry"))
+					.requires(ModItems.CHOCOLATE_SAUCE)
+					.requires(ModItems.CHERRIES)
+					.unlockedBy(getHasName(vanilla), has(vanilla))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.BROWNIE_SUNDAE)
+					.requires(ModItems.BROWNIE)
+					.requires(vanilla)
+					.requires(ModItems.CHOCOLATE_SAUCE)
+					.requires(ModItems.CHERRIES)
+					.unlockedBy(getHasName(vanilla), has(vanilla))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.ICE_CREAM_SANDWICH)
+					.requires(Items.COOKIE, 2)
+					.requires(vanilla)
+					.unlockedBy(getHasName(vanilla), has(vanilla))
+					.save(output);
+			shapeless(RecipeCategory.FOOD, ModItems.APPLE_PIE_A_LA_MODE)
+					.requires(ModItems.APPLE_PIE_SLICE)
+					.requires(vanilla)
+					.unlockedBy(getHasName(vanilla), has(vanilla))
+					.save(output);
+		}
+
+		private static Item scoop(String flavor) {
+			return ModItems.ICE_CREAMS.stream().filter(iceCream -> iceCream.name().equals(flavor)).findFirst().orElseThrow().scoop();
 		}
 
 		private void baking() {
@@ -736,6 +779,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			dishes(Tab.CREPES, ModItems.CREPE);
 			dishes(Tab.CREPES, ModItems.ICE_CREAMS.stream().map(IceCream::crepe).toArray(ItemLike[]::new));
 			dishes(Tab.ICE_CREAM, ModItems.ICE_CREAMS.stream().map(IceCream::scoop).toArray(ItemLike[]::new));
+			dishes(Tab.ICE_CREAM, ModItems.ICE_CREAMS.stream().map(IceCream::cone).toArray(ItemLike[]::new));
+			dishes(Tab.ICE_CREAM, ModItems.WAFFLE_CONE, ModItems.BANANA_SPLIT, ModItems.BROWNIE_SUNDAE, ModItems.ICE_CREAM_SANDWICH, ModItems.APPLE_PIE_A_LA_MODE);
 		}
 
 		/**
@@ -943,7 +988,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 			blend(ModItems.BERRY_SMOOTHIE, Items.SWEET_BERRIES, Items.GLOW_BERRIES, ModItems.CHERRIES);
 			blend(ModItems.ORCHARD_SMOOTHIE, Items.APPLE, ModItems.PEAR, ModItems.PLUM);
 			// Any three fruits that don't make one of the others.
-			blend(ModItems.MIXED_FRUIT_SMOOTHIE, Collections.nCopies(BlendingRecipe.FRUITS, tag(BlenderBlockEntity.BLENDABLE)), true);
+			blend(ModItems.MIXED_FRUIT_SMOOTHIE, Collections.nCopies(BlendingRecipe.FRUITS, tag(BlenderBlockEntity.BLENDABLE_FRUIT)), true);
+			ModItems.ICE_CREAMS.forEach(flavor -> blend(flavor.milkshake(), flavor.scoop(), flavor.scoop(), flavor.scoop()));
+			// Any other mix with at least one scoop.
+			blend(ModItems.SWIRL_MILKSHAKE, List.of(tag(BlenderBlockEntity.ICE_CREAM), tag(BlenderBlockEntity.BLENDABLE), tag(BlenderBlockEntity.BLENDABLE)), true);
 		}
 
 		private void blend(ItemLike drink, ItemLike... fruit) {

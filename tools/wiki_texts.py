@@ -34,9 +34,10 @@ ABOUT = {
         'An empty hand takes the food back.',
     ],
     'blender': [
-        'Put in three fruits and a glass bottle, and it makes a drink in 5 seconds. It needs no fuel.',
-        'Three of the same fruit make juice. Some mixes have a name, and any other mix is a Mixed Fruit Smoothie.',
-        'Hoppers put fruit in from above and bottles in from the sides, and take drinks out below.',
+        'Put in three fruits or scoops of ice cream and a glass bottle, and it makes a drink in 5 seconds. It needs no fuel.',
+        'Three of the same fruit make juice, and three scoops of the same flavor make a milkshake.',
+        'Some mixes of fruit have a name, and any other is a Mixed Fruit Smoothie. With ice cream in the mix it is a Swirl Milkshake.',
+        'Hoppers put fruit and scoops in from above and bottles in from the sides, and take drinks out below.',
     ],
     'furniture_workbench': [
         'Choose a wood, a piece and, for counters, the top. It takes what the piece needs from your inventory.',
@@ -50,7 +51,7 @@ ABOUT = {
     ],
     'buffs': [
         'Sweets give Haste, for digging faster.',
-        'Juices give Speed, Jump Boost or Night Vision, and smoothies give Speed and Jump Boost. You can also drink them on a full stomach.',
+        'Juices give Speed, Jump Boost or Night Vision, smoothies give Speed and Jump Boost, and milkshakes give Speed and Haste. You can also drink them on a full stomach.',
         'Beef and mutton meals give Strength, and fish meals give Water Breathing.',
         'Other big meals give Absorption, which is two extra hearts. Rabbit gives Jump Boost.',
         'Soups and salads give a few seconds of Regeneration.',

@@ -1,0 +1,25 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "count": 2,
+      "ingredient": "jehomestead:flour",
+      "substitutes": [
+        {
+          "ingredient": "minecraft:wheat"
+        }
+      ]
+    },
+    {
+      "ingredient": "minecraft:sugar"
+    },
+    {
+      "ingredient": "jehomestead:butter"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "jehomestead:waffle_cone"
+  },
+  "tab": "ice_cream"
+}

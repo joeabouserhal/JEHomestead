@@ -1565,6 +1565,9 @@ SPRITES["caesar_salad"] = (overlay(BOWL_SHAPE, CAESAR_TOPPING), CAESAR)
 SPRITES["chicken_caesar_salad"] = (overlay(overlay(BOWL_SHAPE, CAESAR_TOPPING), CHICKEN_ON_CAESAR), {**CAESAR, "X": "#f0d3bf", "x": "#e6bea4", "M": "#d28e62", "m": "#c4713e"})
 SPRITES["chocolate_sauce"] = (JAR_SHAPE, {**CRUST, **JAR, "R": "#6f4022", "r": "#5a311a", "D": "#3a2012", "H": "#b07a50"})
 SPRITES |= ice_cream_art.sprites()
+SPRITES["brownie_sundae"] = (overlay("\n".join(["." * 16] * 2 + rows(SPRITES["brownie"][0])[:14]), ice_cream_art.SCOOP_WITH_SAUCE),
+                             {**SPRITES["brownie"][1], **ice_cream_art.CHERRY, **ice_cream_art.SAUCE, **ice_cream_art.scoop_colors("vanilla", "ACBOW")})
+SPRITES["apple_pie_a_la_mode"] = (overlay(SPRITES["apple_pie_slice"][0], ice_cream_art.SCOOP_ON_PIE), {**SPRITES["apple_pie_slice"][1], **ice_cream_art.scoop_colors("vanilla", "ACBOW")})
 
 # Thin like a stick, in the color of beeswax.
 SPRITES["church_candle"] = ("\n" + "\n".join(

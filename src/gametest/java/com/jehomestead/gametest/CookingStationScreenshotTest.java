@@ -101,6 +101,8 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		shoot(context, 5, -20, "station_menu_six_ingredients");
 		shoot(context, CookingStationScreen.INGREDIENTS_X + 18 + 8, CookingStationScreen.INGREDIENTS_Y + 8, "station_menu_missing");
 		shoot(context, CookingStationScreen.BUTTON_X + 20, CookingStationScreen.BUTTON_Y + 8, "station_menu_reason");
+		scroll(context);
+		openTab(context, BatchRecipe.Tab.BOWLS);
 		choose(context, ModItems.CHICKEN_CAESAR_SALAD);
 		press(context);
 		press(context);
@@ -123,6 +125,42 @@ public class CookingStationScreenshotTest implements FabricClientGameTest {
 		Checks.check(below != null && below.equals(focusedRecipe(context)), "the keyboard should stay on " + below);
 		check(context, menu -> menu.getRecipes().get(menu.getChosen()).value().result().create().getHoverName().getString().equals(below), below + " should be chosen");
 		context.setScreen(() -> null);
+	}
+
+	/** With the mouse wheel, the bar and the arrow keys. */
+	private static void scroll(ClientGameTestContext context) {
+		openTab(context, BatchRecipe.Tab.ICE_CREAM);
+		List<String> all = names(context);
+		Checks.check(all.size() == 20, "two full rows should show, not " + all.size());
+		shoot(context, CookingStationScreen.TAB_X + 30, 50, "station_menu_scroll_top");
+		context.getInput().scroll(-1);
+		context.waitTicks(2);
+		Checks.check(names(context).subList(0, 10).equals(all.subList(10, 20)), "the wheel should move the list by one row");
+		context.getInput().scroll(-9);
+		context.waitTicks(2);
+		List<String> last = names(context);
+		Checks.check(last.size() == 17, "the last row should have 7 dishes, not " + (last.size() - 10));
+		choose(context, ModItems.BANANA_SPLIT);
+		shoot(context, 5, -20, "station_menu_banana_split");
+		// The upper end of the bar.
+		DiningScreenshotTest.click(context, 170, 41 + 9);
+		context.waitTicks(2);
+		Checks.check(names(context).equals(all), "the bar should go back to the top");
+		focusRecipe(context);
+
+		for (int i = 0; i < 3; i++) {
+			context.getInput().pressKey(InputConstants.KEY_DOWN);
+			context.waitTicks(2);
+		}
+
+		String focused = focusedRecipe(context);
+		Checks.check(names(context).equals(last) && last.subList(10, 17).contains(focused), "the keyboard should reach the last row, not " + focused);
+	}
+
+	/** Of the dishes that can be seen. */
+	private static List<String> names(ClientGameTestContext context) {
+		return context.computeOnClient(minecraft -> minecraft.gui.screen().children().stream().filter(IconRadioButton.class::isInstance)
+				.map(child -> ((IconRadioButton) child).getMessage().getString()).toList());
 	}
 
 	/** The menu is 18 pixels less high than the one that the other tests click in. */

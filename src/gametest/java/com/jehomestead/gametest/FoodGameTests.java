@@ -33,9 +33,9 @@ import net.minecraft.world.level.GameType;
 
 /** What foods restore and give. */
 public class FoodGameTests {
-	private static final List<Item> DRINKS = List.of(ModItems.ORANGE_JUICE, ModItems.LIMONADA, ModItems.MELON_JUICE, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE,
+	private static final List<Item> DRINKS = Stream.concat(Stream.of(ModItems.ORANGE_JUICE, ModItems.LIMONADA, ModItems.MELON_JUICE, ModItems.APPLE_JUICE, ModItems.PEAR_JUICE,
 			ModItems.CHERRY_JUICE, ModItems.PLUM_JUICE, ModItems.SWEET_BERRY_JUICE, ModItems.GLOW_BERRY_JUICE, ModItems.BANANA_SMOOTHIE, ModItems.MIXED_FRUIT_SMOOTHIE,
-			ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE, ModItems.ORCHARD_SMOOTHIE);
+			ModItems.TROPICAL_SMOOTHIE, ModItems.BERRY_SMOOTHIE, ModItems.ORCHARD_SMOOTHIE, ModItems.SWIRL_MILKSHAKE), ModItems.ICE_CREAMS.stream().map(IceCream::milkshake)).toList();
 	/** Cut bread, a raw mix, and a stew that is vanilla's own. */
 	private static final List<Item> NOT_BETTER = List.of(ModItems.BREAD_SLICE, ModItems.RAW_FALAFEL, Items.RABBIT_STEW);
 	private static final Map<Item, Map<Holder<MobEffect>, Integer>> BUFFS = new HashMap<>();
@@ -51,24 +51,29 @@ public class FoodGameTests {
 		buff(MobEffects.NIGHT_VISION, 60, ModItems.GLOW_BERRY_MUFFIN);
 		buff(MobEffects.SLOW_FALLING, 60, ModItems.CHORUS_TART);
 		buff(MobEffects.FIRE_RESISTANCE, 60, ModItems.FUNGUS_SKEWER);
-		buff(MobEffects.HASTE, 180, ModItems.KNAFEH_SANDWICH);
+		buff(MobEffects.HASTE, 180, ModItems.KNAFEH_SANDWICH, ModItems.BANANA_SPLIT, ModItems.BROWNIE_SUNDAE);
+		buff(MobEffects.HASTE, 120, ModItems.SWIRL_MILKSHAKE);
+		buff(MobEffects.SPEED, 120, ModItems.SWIRL_MILKSHAKE);
 		buff(MobEffects.HASTE, 30, ModItems.JAM_COOKIE, ModItems.OREO, ModItems.CREPE);
 
 		for (IceCream flavor : ModItems.ICE_CREAMS) {
 			buff(MobEffects.HASTE, 180, flavor.crepe());
+			buff(MobEffects.HASTE, 120, flavor.milkshake());
+			buff(MobEffects.SPEED, 120, flavor.milkshake());
 
 			switch (flavor.name()) {
-				case "chocolate" -> buff(MobEffects.SPEED, 60, flavor.scoop());
-				case "glow_berry" -> buff(MobEffects.NIGHT_VISION, 60, flavor.scoop());
-				case "chorus" -> buff(MobEffects.SLOW_FALLING, 60, flavor.scoop());
-				default -> buff(MobEffects.HASTE, 60, flavor.scoop());
+				case "chocolate" -> buff(MobEffects.SPEED, 60, flavor.scoop(), flavor.cone());
+				case "glow_berry" -> buff(MobEffects.NIGHT_VISION, 60, flavor.scoop(), flavor.cone());
+				case "chorus" -> buff(MobEffects.SLOW_FALLING, 60, flavor.scoop(), flavor.cone());
+				default -> buff(MobEffects.HASTE, 60, flavor.scoop(), flavor.cone());
 			}
 		}
 
 		buff(MobEffects.HASTE, 60, ModItems.APPLE_PIE_SLICE, ModItems.CHERRY_PIE_SLICE, ModItems.PLUM_PIE_SLICE, ModItems.BANANA_CREAM_PIE_SLICE,
 				ModItems.CHOCOLATE_CAKE_SLICE, ModItems.CARROT_CAKE_SLICE, ModItems.ORANGE_CAKE_SLICE, ModItems.BERRY_CHEESECAKE_SLICE, ModItems.KNAFEH_SLICE,
 				ModItems.BANANA_BREAD_SLICE, ModItems.DOUGHNUT, ModItems.CHOCOLATE_DOUGHNUT, ModItems.CHERRY_CUPCAKE, ModItems.BROWNIE, ModItems.ECLAIR,
-				ModItems.HONEY_BUN, ModItems.PANCAKES, ModItems.RICE_PUDDING, ModItems.BAKLAWA, ModItems.MAAMOUL, ModItems.AWAMAT, ModItems.MELON_POPSICLE);
+				ModItems.HONEY_BUN, ModItems.PANCAKES, ModItems.RICE_PUDDING, ModItems.BAKLAWA, ModItems.MAAMOUL, ModItems.AWAMAT, ModItems.MELON_POPSICLE,
+				ModItems.ICE_CREAM_SANDWICH, ModItems.APPLE_PIE_A_LA_MODE);
 		buff(MobEffects.STRENGTH, 180, ModItems.BACON_CHEESEBURGER, ModItems.STUFFED_PEPPER, ModItems.HAMBURGER, ModItems.MUTTON_CHOPS_AND_CORN,
 				ModItems.BEEF_SHAWARMA);
 		buff(MobEffects.STRENGTH, 90, ModItems.STEAK_SANDWICH, ModItems.MUTTON_SKEWER, ModItems.BEEF_TACOS, ModItems.KAFTA_SKEWER);

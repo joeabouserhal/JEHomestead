@@ -180,6 +180,7 @@ SURFACES = {
     "cooked_salmon_flesh": (PATCHES, "c97c48:3 e39a68:5 efb084:3"),
     "cooked_salmon_stripe": (SPECKLE, "f6cfa4:3 fbdcb8:3"),
     "salmon_filling": (PATCHES, "d06a5a:3 e8816e:5 f29a86:3"),
+    "whipped_cream": (PATCHES, "efe6d6:3 fbf6ec:5 fffefa:4"),
     "cream": (PATCHES, "f3dcae:3 fbeccb:4"),
     "lettuce": (PATCHES, "5f9432:3 75ab3c:5 8cc04a:4"),
     "dandelion": (SPECKLE, "f2c21c:3 ffe03a:4"),
@@ -427,7 +428,11 @@ def paint(surface, solid, face, solids, span, lengthwise, ground, glow):
                     steps += 1.2 if max(edges) > 0 and min(edges) > -0.2 else -1.4
             if normal[1] < 0.7 and point[1] - ground < 0.5:
                 steps -= 1
-            if (row + column) % 2 == 0:
+            if surface == "waffle":
+                # Lines that cross, pressed in by the iron.
+                a, b = math.floor(local[across] * 2), math.floor(local[down] * 2)
+                steps = steps * 0.6 + (-1.7 if (a + b) % 6 == 0 or (a - b) % 6 == 0 else 0.4)
+            elif (row + column) % 2 == 0:
                 steps += 0.3
             if surface.startswith(DRINKS) and normal[1] < 0.7:
                 # Light shines through a drink, so its sides are hardly in the shade.

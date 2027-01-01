@@ -35,9 +35,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Holds three fruits, glass bottles and the finished drinks, and does the blending. */
+/** Holds three fruits or scoops of ice cream, glass bottles and the finished drinks, and does the blending. */
 public class BlenderBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+	/** Fruit and scoops of ice cream. */
 	public static final TagKey<Item> BLENDABLE = TagKey.create(Registries.ITEM, JEHomestead.id("blendable"));
+	public static final TagKey<Item> BLENDABLE_FRUIT = TagKey.create(Registries.ITEM, JEHomestead.id("blendable_fruit"));
+	public static final TagKey<Item> ICE_CREAM = TagKey.create(Registries.ITEM, JEHomestead.id("ice_cream"));
 
 	/** The first slots are for fruit. */
 	public static final int FRUITS = BlendingRecipe.FRUITS;

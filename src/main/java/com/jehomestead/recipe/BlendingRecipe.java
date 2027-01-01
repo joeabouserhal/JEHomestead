@@ -25,7 +25,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 /**
- * Turns three fruits, in any order, and a glass bottle into a drink.
+ * Turns three fruits or scoops of ice cream, in any order, and a glass bottle into a drink.
  *
  * @param fallback whether this is only used when no other recipe fits the fruit
  */

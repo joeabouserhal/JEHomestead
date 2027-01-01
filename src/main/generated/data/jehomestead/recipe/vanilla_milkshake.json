@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:vanilla_ice_cream",
+    "jehomestead:vanilla_ice_cream",
+    "jehomestead:vanilla_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:vanilla_milkshake"
+  }
+}

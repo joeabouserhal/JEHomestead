@@ -1,0 +1,12 @@
+{
+  "type": "jehomestead:blending",
+  "fallback": true,
+  "ingredients": [
+    "#jehomestead:ice_cream",
+    "#jehomestead:blendable",
+    "#jehomestead:blendable"
+  ],
+  "result": {
+    "id": "jehomestead:swirl_milkshake"
+  }
+}

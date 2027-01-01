@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:glow_berry_ice_cream",
+    "jehomestead:glow_berry_ice_cream",
+    "jehomestead:glow_berry_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:glow_berry_milkshake"
+  }
+}

@@ -218,7 +218,7 @@ public final class ModItems {
 	public static final Item CHOCOLATE_BAR = registerFood("chocolate_bar", ModFoods.CHOCOLATE_BAR, FoodBuffs.CHOCOLATE);
 	public static final Item MELON_POPSICLE = registerSkewer("melon_popsicle", ModFoods.MELON_POPSICLE, FoodBuffs.SWEET);
 
-	// Ice cream, and crepes to put it in
+	// Ice cream, and what to put it in
 	public static final Item CREPE = registerBaked("crepe", ModFoods.CREPE, FoodBuffs.SMALL_SWEET);
 	/** Recipes, models, names and the wiki are all made from this list, so a new flavor needs one more entry here and its colors. */
 	public static final List<IceCream> ICE_CREAMS = List.of(
@@ -239,10 +239,18 @@ public final class ModItems {
 			iceCream("honey", Items.HONEY_BOTTLE, 1, FoodBuffs.SWEET),
 			iceCream("chorus", Items.CHORUS_FRUIT, 2, FoodBuffs.CHORUS));
 
+	public static final Item WAFFLE_CONE = registerBaked("waffle_cone", ModFoods.WAFFLE_CONE);
+
 	static {
-		// All scoops, then all crepes.
+		// All scoops, then all cones and all crepes.
+		ICE_CREAMS.forEach(flavor -> REGISTERED.add(flavor.cone()));
 		ICE_CREAMS.forEach(flavor -> REGISTERED.add(flavor.crepe()));
 	}
+
+	public static final Item BANANA_SPLIT = registerFood("banana_split", ModFoods.BANANA_SPLIT, FoodBuffs.BIG_SWEET);
+	public static final Item BROWNIE_SUNDAE = registerFood("brownie_sundae", ModFoods.BROWNIE_SUNDAE, FoodBuffs.BIG_SWEET);
+	public static final Item ICE_CREAM_SANDWICH = registerFood("ice_cream_sandwich", ModFoods.ICE_CREAM_SANDWICH, FoodBuffs.SWEET);
+	public static final Item APPLE_PIE_A_LA_MODE = registerFood("apple_pie_a_la_mode", ModFoods.APPLE_PIE_A_LA_MODE, FoodBuffs.SWEET);
 
 	// Drinks, made in a blender
 	public static final Item ORANGE_JUICE = registerDrink("orange_juice", ModFoods.JUICE, FoodBuffs.CITRUS_DRINK);
@@ -260,6 +268,13 @@ public final class ModItems {
 	public static final Item ORCHARD_SMOOTHIE = registerDrink("orchard_smoothie", ModFoods.SMOOTHIE, FoodBuffs.SMOOTHIE);
 	public static final Item MIXED_FRUIT_SMOOTHIE = registerDrink("mixed_fruit_smoothie", ModFoods.SMOOTHIE, FoodBuffs.SIMPLE_SMOOTHIE);
 
+	static {
+		ICE_CREAMS.forEach(flavor -> REGISTERED.add(flavor.milkshake()));
+	}
+
+	/** From several flavors, or from ice cream and fruit. */
+	public static final Item SWIRL_MILKSHAKE = registerDrink("swirl_milkshake", ModFoods.MILKSHAKE, FoodBuffs.MILKSHAKE);
+
 	/** Cuts food on a cutting board. */
 	public static final Item KNIFE = create("knife", new Item.Properties()
 			.durability(250)
@@ -275,10 +290,12 @@ public final class ModItems {
 	public static void initialize() {
 	}
 
-	/** A flavor of ice cream with its crepe. The crepes are listed after all scoops. */
+	/** A flavor of ice cream with what is made from it. Only the scoop is listed right away. */
 	private static IceCream iceCream(String name, Item from, int count, Consumable buff) {
 		return new IceCream(name, from, count, registerFood(name + "_ice_cream", ModFoods.ICE_CREAM, buff),
-				create("loaded_" + name + "_crepe", new Item.Properties().food(ModFoods.LOADED_CREPE, FoodBuffs.BIG_SWEET)));
+				create(name + "_ice_cream_cone", new Item.Properties().food(ModFoods.ICE_CREAM_CONE, buff)),
+				create("loaded_" + name + "_crepe", new Item.Properties().food(ModFoods.LOADED_CREPE, FoodBuffs.BIG_SWEET)),
+				create(name + "_milkshake", drink(ModFoods.MILKSHAKE, FoodBuffs.MILKSHAKE)));
 	}
 
 	/** See {@link Sliceable}. Composted like vanilla's cake. */
@@ -342,11 +359,15 @@ public final class ModItems {
 	}
 
 	private static Item registerDrink(String name, FoodProperties food, Consumable buff) {
-		return register(name, new Item.Properties()
+		return register(name, drink(food, buff));
+	}
+
+	private static Item.Properties drink(FoodProperties food, Consumable buff) {
+		return new Item.Properties()
 				.food(food, buff)
 				.craftRemainder(Items.GLASS_BOTTLE)
 				.usingConvertsTo(Items.GLASS_BOTTLE)
-				.stacksTo(16));
+				.stacksTo(16);
 	}
 
 	private static Item register(String name, Item.Properties properties) {

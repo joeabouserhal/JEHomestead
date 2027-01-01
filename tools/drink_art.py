@@ -2,6 +2,7 @@
 
 To add a drink, add a line to DRINKS. A new touch needs its picture in TOUCHES and its shape in plated_foods.py.
 """
+import ice_cream_art
 
 # Seen from the side: i j k K are the glass, L l m s the drink from light to dark. The row under the short glass's rim is empty.
 SHORT = """
@@ -42,6 +43,14 @@ TALL = """
 .....KKKKKK.....
 """
 
+# Whipped cream with a few crumbs in the color of the flavor, and a straw.
+WHIPPED = """
+..........ST....
+.......A.TS.....
+......AAAST.....
+.....AAXABB.....
+....AAAAABXB....
+....AXABAAAB...."""
 SLICE = """
 ..........CCC...
 .........CBABC..
@@ -156,6 +165,9 @@ TOUCHES = {
 .........SS.....""", {"S": "#e0353f", "T": "#fff6ee"}),
 }
 
+CRUMBS = {**{flavor: bits for flavor, (_, bits) in ice_cream_art.FLAVORS.items()}, "swirl": "#e0455f"}
+TOUCHES |= {f"whipped_{flavor}": (0, WHIPPED, {"A": "#fffdf6", "B": "#e6dcc8", "S": "#e0353f", "T": "#fff6ee", "X": bits}) for flavor, bits in CRUMBS.items()}
+
 # Its glass, its touch, and its colors from light to dark. Smoothies have a swirl in a color of its own at the end.
 DRINKS = {
     "orange_juice": ("short", "orange_slice", "#ffe2a8 #ffb03a #fb961c #e27c10"),
@@ -175,10 +187,21 @@ DRINKS = {
 }
 
 
+def milkshakes():
+    """One of each flavor of ice cream, and one of several."""
+    for flavor, (_, bits) in ice_cream_art.FLAVORS.items():
+        tones = ice_cream_art.shades(ice_cream_art.FLAVORS[flavor][0])
+        yield f"{flavor}_milkshake", ("tall", f"whipped_{flavor}", f"{tones['l']} {tones['m']} {mix(tones['m'], tones['s'], 0.5)} {tones['s']} {mix(tones['m'], bits, 0.45)}")
+    yield "swirl_milkshake", ("tall", "whipped_swirl", "#fdf3dc #f8c3c9 #ee9fac #c97686 #85502e")
+
+
 def mix(a, b, share):
     """A color between two others."""
     pairs = [(int(a[n:n + 2], 16), int(b[n:n + 2], 16)) for n in (1, 3, 5)]
     return "#" + "".join(f"{round(x + (y - x) * share):02x}" for x, y in pairs)
+
+
+DRINKS |= milkshakes()
 
 
 def foam(name):

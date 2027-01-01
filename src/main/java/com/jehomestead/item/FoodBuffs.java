@@ -40,6 +40,9 @@ public final class FoodBuffs {
 	/** From one kind of fruit or from any. */
 	public static final Consumable SIMPLE_SMOOTHIE = drink(60, MobEffects.SPEED, MobEffects.JUMP_BOOST);
 
+	/** A drink and a sweet. */
+	public static final Consumable MILKSHAKE = drink(120, MobEffects.SPEED, MobEffects.HASTE);
+
 	// Special foods
 	public static final Consumable CHOCOLATE = food(MobEffects.SPEED, 60);
 	public static final Consumable CHORUS = food(MobEffects.SLOW_FALLING, 60);

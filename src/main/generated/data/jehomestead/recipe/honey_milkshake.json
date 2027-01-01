@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:honey_ice_cream",
+    "jehomestead:honey_ice_cream",
+    "jehomestead:honey_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:honey_milkshake"
+  }
+}

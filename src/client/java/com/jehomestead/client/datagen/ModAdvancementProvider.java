@@ -125,7 +125,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
 	}
 
 	private static boolean isDrink(Item item) {
-		return name(item).endsWith("_juice") || name(item).endsWith("_smoothie");
+		return name(item).endsWith("_juice") || name(item).endsWith("_smoothie") || name(item).endsWith("_milkshake");
 	}
 
 	private static String name(Item item) {

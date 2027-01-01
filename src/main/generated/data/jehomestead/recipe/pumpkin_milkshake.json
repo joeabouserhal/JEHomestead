@@ -1,0 +1,11 @@
+{
+  "type": "jehomestead:blending",
+  "ingredients": [
+    "jehomestead:pumpkin_ice_cream",
+    "jehomestead:pumpkin_ice_cream",
+    "jehomestead:pumpkin_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:pumpkin_milkshake"
+  }
+}

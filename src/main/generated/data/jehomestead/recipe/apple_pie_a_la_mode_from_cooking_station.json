@@ -1,0 +1,15 @@
+{
+  "type": "jehomestead:cooking",
+  "ingredients": [
+    {
+      "ingredient": "jehomestead:apple_pie_slice"
+    },
+    {
+      "ingredient": "jehomestead:vanilla_ice_cream"
+    }
+  ],
+  "result": {
+    "id": "jehomestead:apple_pie_a_la_mode"
+  },
+  "tab": "ice_cream"
+}

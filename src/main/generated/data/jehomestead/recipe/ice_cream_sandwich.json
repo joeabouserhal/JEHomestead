@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cookie",
+    "minecraft:cookie",
+    "jehomestead:vanilla_ice_cream"
+  ],
+  "result": {
+    "id": "jehomestead:ice_cream_sandwich"
+  }
+}

@@ -4,7 +4,7 @@ Everything in the mod, in detail. For recipes and 3D models, see the [wiki](http
 
 ## Foods
 
-Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 216 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, ice cream, crepes, and foods from the Nether and End. A dish restores at least as much hunger as its ingredients, and mostly more. Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
+Foods are made from vanilla ingredients, wild vegetables and fruit that grows on vanilla's trees. There are 254 foods, drinks and ingredients: sandwiches, toasts, pizza, tacos, potato dishes, dairy, fish and meat meals, Lebanese dishes, sushi, salads, soups, breads, pastries, cakes, pies, sweets, ice cream, crepes, and foods from the Nether and End. A dish restores at least as much hunger as its ingredients, and mostly more. Grilled Cactus needs a smoker or campfire, because a furnace turns cactus into green dye.
 
 ### Buffs
 
@@ -16,8 +16,9 @@ Drinks, sweets and meals also give a level I effect. Point at a food in any menu
 | Other juices | Jump Boost | 2 min |
 | Glow Berry Juice | Night Vision | 2 min |
 | Smoothies | Speed and Jump Boost | 2 min, or 1 min for Banana and Mixed Fruit |
-| Sweets, and slices of cake and sweet pie | Haste | 1 min, 30 s for Jam Cookies, Oreos and plain Crepes, 3 min for the Knafeh Sandwich and loaded crepes |
-| Ice cream | Haste | 1 min. Chocolate gives Speed, Glow Berry gives Night Vision and Chorus gives Slow Falling |
+| Milkshakes | Speed and Haste | 2 min |
+| Sweets, and slices of cake and sweet pie | Haste | 1 min, 30 s for Jam Cookies, Oreos and plain Crepes, 3 min for the Knafeh Sandwich, loaded crepes, Banana Split and Brownie Sundae |
+| Ice cream, alone or in a cone | Haste | 1 min. Chocolate gives Speed, Glow Berry gives Night Vision and Chorus gives Slow Falling |
 | Beef and mutton meals | Strength | 3 min, or 1.5 min for light ones |
 | Fish meals and sushi with salmon | Water Breathing | 3 min, or 1.5 min for light ones |
 | Rabbit meals | Jump Boost | 3 min, or 1.5 min for a slice of pot pie |
@@ -39,6 +40,12 @@ Drinks also work on a full stomach. Plain breads, simple sides and ingredients o
 - **Ice cream:** milk, sugar, a snowball or ice ball and a flavor make three scoops. The 16 flavors are vanilla, chocolate, Oreo, sweet berry, glow berry, cherry, plum, orange, lemon, banana, apple, pear, melon, pumpkin, honey and chorus.
 - **Crepes:** flour, an egg, milk and butter make three.
 - **Loaded crepes:** a Crepe, Chocolate Sauce, two Oreos and a scoop of any flavor. The flavor shows on the crepe.
+- **Ice cream cones:** two flour, sugar and butter make four Waffle Cones. Each takes a scoop of any flavor.
+- **Banana Split:** a banana, scoops of vanilla, chocolate and sweet berry, Chocolate Sauce and cherries make two.
+- **Brownie Sundae:** a Brownie, a scoop of vanilla, Chocolate Sauce and cherries.
+- **Ice Cream Sandwich:** a scoop of vanilla between two cookies.
+- **Apple Pie à la Mode:** an Apple Pie Slice with a scoop of vanilla.
+- **Milkshakes:** three scoops in the [Blender](#blender).
 
 ## Advancements
 
@@ -138,9 +145,9 @@ A bell rings when everything on a stove or in a baker's oven is done, or when th
 
 ## Cooking station
 
-Makes 120 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
+Makes 141 foods at once from what is in your inventory: dishes, and single foods like eggs, toast, rice, steak and bacon. It takes no fuel and no time, so it is expensive: it needs a Stove, a Cutting Board, four blocks of copper, two diamonds and a netherite ingot. Everything can still be made in a crafting table, furnace or smoker.
 
-1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, Meat and Fish, Crepes, or Ice Cream. What you have the ingredients for comes first, and the rest is faded.
+1. Choose a tab: Breakfast, Sandwiches, Salads and Soups, Main Dishes, Rice and Sushi, Sides, Meat and Fish, Crepes, or Ice Cream. What you have the ingredients for comes first, and the rest is faded. Scroll if a tab has more than fits.
 2. Choose a dish. Below the list are the items that it will take. What is missing is red and has a mark. Point at an ingredient to see what else will do.
 3. Click **Make**, or shift-click for up to a full stack, or up to eight of food that doesn't stack.
 
@@ -171,7 +178,7 @@ Data packs can add more with recipes of the type `jehomestead:baking`: a `tab` (
 
 ## Blender
 
-Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once all three fruit slots and the bottle slot are filled. Changing the fruit starts over. Shift-clicking fruit spreads it over the three slots.
+Put three fruits or scoops of ice cream and a glass bottle in a blender to make a drink in 5 seconds. It needs no fuel, but only starts once the three slots on top and the bottle slot are filled. Changing what is in them starts over. Shift-clicking fruit or scoops spreads them over the three slots.
 
 - **Limonada:** three lemons.
 - **Juices:** three oranges, apples, pears, cherries, plums, melon slices, sweet berries or glow berries.
@@ -180,10 +187,12 @@ Put three fruits and a glass bottle in a blender to make a drink in 5 seconds. I
 - **Berry Smoothie:** sweet berries, glow berries and cherries.
 - **Orchard Smoothie:** apple, pear and plum.
 - **Mixed Fruit Smoothie:** any other three of these fruits.
+- **Milkshakes:** three scoops of the same flavor, for each of the 16 flavors.
+- **Swirl Milkshake:** any other mix with at least one scoop in it.
 
-Hoppers put fruit in from above and bottles in from the sides, and take drinks out below. Comparators show how full it is.
+Hoppers put fruit and scoops in from above and bottles in from the sides, and take drinks out below. Comparators show how full it is.
 
-Data packs can add drinks with recipes of the type `jehomestead:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jehomestead:blendable` fit in the fruit slots.
+Data packs can add drinks with recipes of the type `jehomestead:blending` (three `ingredients` in any order, a `result`, and optionally `"fallback": true` for a recipe that is only used when no other fits). Only items in the item tag `jehomestead:blendable` fit in the slots on top. It holds two tags: fruit in `jehomestead:blendable_fruit` also works in the Mixed Fruit Smoothie, and scoops in `jehomestead:ice_cream` in the Swirl Milkshake.
 
 ## Just Enough Items
 

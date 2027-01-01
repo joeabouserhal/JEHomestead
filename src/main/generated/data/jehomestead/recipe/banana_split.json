@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "jehomestead:banana",
+    "jehomestead:vanilla_ice_cream",
+    "jehomestead:chocolate_ice_cream",
+    "jehomestead:sweet_berry_ice_cream",
+    "jehomestead:chocolate_sauce",
+    "jehomestead:cherries"
+  ],
+  "result": {
+    "count": 2,
+    "id": "jehomestead:banana_split"
+  }
+}
