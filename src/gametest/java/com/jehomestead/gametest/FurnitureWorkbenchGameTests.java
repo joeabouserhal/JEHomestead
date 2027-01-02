@@ -76,7 +76,7 @@ public class FurnitureWorkbenchGameTests {
 			}
 		}
 
-		helper.assertValueEqual(made, 11 * 13 + 8 + 4 * 13 * 13 + 16 + 5 + 2 * 14 + 16 + 15 + 4 + 2 * 13 + 1, "pieces in all woods, counters with all stones, and all tableware");
+		helper.assertValueEqual(made, 12 * 13 + 8 + 4 * 13 * 13 + 16 + 2 * 5 + 2 * 14 + 16 + 15 + 4 + 2 * 13 + 1, "pieces in all woods, counters with all stones, and all tableware");
 		player.discard();
 		helper.succeed();
 	}

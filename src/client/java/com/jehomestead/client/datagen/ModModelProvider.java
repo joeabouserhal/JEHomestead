@@ -50,6 +50,7 @@ import com.jehomestead.client.render.TableclothModel;
 import com.jehomestead.client.render.WindowItemModel;
 import com.jehomestead.client.render.WindowModel;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.picture.PictureFrames;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.FruitLeavesBlock;
 import com.jehomestead.plant.ModPlants;
@@ -121,6 +122,7 @@ public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot PLATE = TextureSlot.create("plate");
 	private static final TextureSlot TRAY = TextureSlot.create("tray");
 	private static final TextureSlot FIRE = TextureSlot.create("fire");
+	private static final TextureSlot FRAME = TextureSlot.create("frame");
 
 	private static ModelTemplate template(String name, TextureSlot... slots) {
 		return new ModelTemplate(Optional.of(JEHomestead.id("block/template_" + name)), Optional.empty(), slots);
@@ -813,5 +815,7 @@ public class ModModelProvider extends FabricModelProvider {
 		Chests.ALL.forEach(chest -> generators.generateFlatItem(chest.upgrade(), ModelTemplates.FLAT_ITEM));
 		generators.generateFlatItem(ModItems.KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		generators.generateFlatItem(ModBlocks.CHURCH_CANDLE_ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
+		PictureFrames.ALL.forEach(style -> generators.itemModelOutput.accept(style.item(), ItemModelUtils.plainModel(template("picture_frame", FRAME)
+				.create(ModelLocationUtils.getModelLocation(style.item()), new TextureMapping().put(FRAME, new Material(style.texture())), generators.modelOutput))));
 	}
 }

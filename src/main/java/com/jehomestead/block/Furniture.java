@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 import com.jehomestead.item.SharedTags;
+import com.jehomestead.picture.PictureFrames;
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.Holder;
@@ -73,9 +74,17 @@ public final class Furniture {
 					lamp(Trim.OXIDIZED_COPPER, Items.COPPER_INGOT))),
 			icons("icon", Icons.Icon::block, 1),
 			icons("small_icon", Icons.Icon::small, SmallIconsBlock.PLACES));
+	private static final List<Piece> PICTURES = List.of(
+			new Piece("picture_frame", true, IntStream.range(0, Counters.ALL.size()).mapToObj(wood -> frame(PictureFrames.WOODEN.get(wood), cost(2, Counters.ALL.get(wood).planks()))).toList(), List.of()),
+			new Piece("metal_picture_frame", List.of(
+					frame(PictureFrames.METAL.get(0), cost(1, Items.IRON_INGOT), cost(1, Items.DYE.black())),
+					frame(PictureFrames.METAL.get(1), cost(1, Items.IRON_INGOT), cost(1, Items.DYE.white())),
+					frame(PictureFrames.METAL.get(2), cost(1, Items.GOLD_INGOT)),
+					frame(PictureFrames.METAL.get(3), cost(1, Items.COPPER_INGOT)),
+					frame(PictureFrames.METAL.get(4), cost(1, Items.COPPER_INGOT)))));
 	/** Each group has its own tab on the workbench. */
 	public static final Map<String, List<Piece>> GROUPS = new LinkedHashMap<>();
-	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, WALLS, BAKERY, TABLEWARE).flatMap(List::stream).toList();
+	public static final List<Piece> PIECES = Stream.of(DINING, KITCHEN, WALLS, BAKERY, TABLEWARE, PICTURES).flatMap(List::stream).toList();
 
 	static {
 		GROUPS.put("dining", DINING);
@@ -83,6 +92,7 @@ public final class Furniture {
 		GROUPS.put("walls", WALLS);
 		GROUPS.put("bakery", BAKERY);
 		GROUPS.put("tableware", TABLEWARE);
+		GROUPS.put("pictures", PICTURES);
 	}
 
 	/**
@@ -197,6 +207,11 @@ public final class Furniture {
 
 	private static Make lamp(Trim trim, Item ingot, Cost... dye) {
 		return new Make(ModBlocks.PENDANT_LAMP_ITEM, 1, Countertop.WOOD, trim, Stream.concat(Stream.of(cost(1, ingot), cost(1, Items.TORCH)), Stream.of(dye)).toList());
+	}
+
+	/** With a pane of glass, and paper behind it. */
+	private static Make frame(PictureFrames.Style style, Cost... material) {
+		return new Make(style.item(), 1, Stream.concat(Stream.of(material), Stream.of(cost(1, Items.GLASS_PANE), cost(1, Items.PAPER))).toList());
 	}
 
 	private static Piece wooden(String name, BiFunction<Counters.Counter, Dining.Set, Make> make) {

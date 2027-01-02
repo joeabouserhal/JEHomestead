@@ -16,6 +16,7 @@ import bakery_art
 import cooking_art
 import chest_art
 import drink_art
+import frame_art
 import furniture_art as furniture
 import ice_cream_art
 import kitchen_art as kitchen
@@ -1647,7 +1648,8 @@ def main():
     plain_blocks = furniture.fridge_blocks() | furniture.freezer_blocks() | furniture.stove_blocks() | bakery_art.blocks() | cooking_art.blocks() | {"sink": furniture.sink()} | furniture.range_hood() | furniture.pendant_lamps(window_art.FRAMES) | furniture.church_candles() | tableware.textures()
     for name, pixels in plain_blocks.items():
         (ASSETS / f"textures/block/{name}.png").write_bytes(png(pixels))
-    window_pictures = window_art.textures()
+    window_pictures = window_art.textures() | frame_art.textures(window_art.FRAMES)
+    (ASSETS / "models/block/template_picture_frame.json").write_text(frame_art.model(), encoding="utf-8", newline="\n")
     for name, pixels in window_pictures.items():
         file = ASSETS / f"textures/{name}.png"
         file.parent.mkdir(parents=True, exist_ok=True)

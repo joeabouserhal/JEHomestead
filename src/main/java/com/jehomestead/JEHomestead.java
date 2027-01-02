@@ -3,6 +3,7 @@ package com.jehomestead;
 import com.jehomestead.block.ModBlocks;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.picture.PictureFrames;
 import com.jehomestead.plant.ModPlants;
 import com.jehomestead.recipe.ModRecipes;
 import com.jehomestead.worldgen.ModChestLoot;
@@ -23,6 +24,7 @@ public class JEHomestead implements ModInitializer {
 	public void onInitialize() {
 		ModItems.initialize();
 		ModBlocks.initialize();
+		PictureFrames.initialize();
 		ModRecipes.initialize();
 		ModPlants.initialize();
 		ModWorldGen.initialize();

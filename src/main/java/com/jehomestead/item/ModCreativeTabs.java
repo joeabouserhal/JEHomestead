@@ -16,6 +16,7 @@ import com.jehomestead.block.TrayBlock;
 import com.jehomestead.block.Trim;
 import com.jehomestead.block.WindowDesign;
 import com.jehomestead.block.Windows;
+import com.jehomestead.picture.PictureFrames;
 import com.jehomestead.plant.ModPlants;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -80,6 +81,7 @@ public final class ModCreativeTabs {
 					Counters.displayCases().forEach(output::accept);
 					Arrays.stream(Trim.values()).forEach(trim -> output.accept(trim.on(new ItemStack(ModBlocks.PENDANT_LAMP_ITEM), PendantLampBlock.TRIM)));
 					Curtains.blocks().forEach(output::accept);
+					PictureFrames.ALL.forEach(frame -> output.accept(frame.item()));
 					Icons.blocks().forEach(output::accept);
 					Icons.ALL.forEach(icon -> output.accept(icon.small()));
 					output.accept(ModBlocks.CHURCH_CANDLE_ITEM);

@@ -22,6 +22,8 @@ import com.jehomestead.block.BakersOvenBlockEntity;
 import com.jehomestead.block.BakersOvenMenu;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
+import com.jehomestead.client.picture.PictureFrameRenderer;
+import com.jehomestead.client.picture.PictureFrameScreen;
 import com.jehomestead.client.render.BlenderRenderState;
 import com.jehomestead.client.render.BlenderRenderer;
 import com.jehomestead.client.render.DisplayRenderState;
@@ -49,6 +51,8 @@ import com.jehomestead.client.screen.GlassCutterScreen;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.client.screen.BakersOvenScreen;
 import com.jehomestead.client.screen.StoveScreen;
+import com.jehomestead.picture.FramePackets;
+import com.jehomestead.picture.PictureFrameEntity;
 import com.jehomestead.plant.Fruit;
 import com.jehomestead.plant.ModPlants;
 
@@ -56,6 +60,7 @@ import net.fabricmc.api.ClientModInitializer;
 
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -110,6 +115,9 @@ public class JEHomesteadClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("furniture_workbench"), FURNITURE_WORKBENCH_SCREEN);
 		EntityRendererProvider<SeatEntity> seat = NoopRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
+		EntityRendererProvider<PictureFrameEntity> frame = PictureFrameRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("picture_frame"), frame);
+		ClientPlayNetworking.registerGlobalReceiver(FramePackets.Open.TYPE, (packet, context) -> PictureFrameScreen.open(context.client(), packet));
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
 		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases(), Counters.pantries(), Counters.drinksRacks(), Curtains.blocks()).flatMap(Function.identity()).toArray(Block[]::new));
 		leafColors();

@@ -27,6 +27,7 @@ import com.jehomestead.block.Tableware;
 import com.jehomestead.client.screen.StorageScreen;
 import com.jehomestead.item.ModCreativeTabs;
 import com.jehomestead.item.ModItems;
+import com.jehomestead.picture.PictureFrames;
 import com.jehomestead.item.SharedTags;
 import com.jehomestead.item.StorageUpgradeItem;
 import com.jehomestead.plant.Fruit;
@@ -115,6 +116,16 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		}
 
 		builder.add(Icons.SMALL, "Small Icons");
+
+		for (PictureFrames.Style style : PictureFrames.ALL) {
+			builder.add(style.item(), words(style.name()) + " Picture Frame");
+		}
+
+		builder.add(PictureFrames.ENTITY, "Picture Frame");
+		builder.add("jehomestead.picture_frame.size", "%s x %s");
+		builder.add("jehomestead.picture_frame.sizes", "Size");
+		builder.add("jehomestead.picture_frame.no_room", "There is no room for this size here");
+		builder.add("jehomestead.picture_frame.owner", "This frame belongs to %s");
 		builder.add(ModBlocks.PENDANT_LAMP, "Pendant Lamp");
 		builder.add(ModBlocks.RANGE_HOOD, "Range Hood");
 		builder.add(ModBlocks.UTENSIL_RAIL, "Utensil Rail");
@@ -342,6 +353,7 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.furniture_workbench.walls", "Walls and Ceiling");
 		builder.add("jehomestead.furniture_workbench.bakery", "Bakery");
 		builder.add("jehomestead.furniture_workbench.tableware", "Plates, Trays and Candles");
+		builder.add("jehomestead.furniture_workbench.pictures", "Picture Frames");
 		builder.add("jehomestead.bakers_oven.bread", "Bread");
 		builder.add("jehomestead.bakers_oven.pastries", "Pastries");
 		builder.add("jehomestead.bakers_oven.cakes", "Cakes");

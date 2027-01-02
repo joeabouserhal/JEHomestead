@@ -1,0 +1,6 @@
+{
+  "parent": "jehomestead:block/template_picture_frame",
+  "textures": {
+    "frame": "jehomestead:block/picture_frame_white"
+  }
+}
