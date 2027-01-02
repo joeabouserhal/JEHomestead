@@ -1,5 +1,18 @@
 [
 	{
+		"version": "1.0.7",
+		"date": "2027-01-02",
+		"summary": "Picture frames that show photos from your own computer.",
+		"changes": [
+			"Picture Frames in all 13 woods, black, white, gold, copper and oxidized copper, made at the Furniture Workbench. Hang one on a wall in nine sizes, from 1x1 to 4x2, or stand a small one on a surface.",
+			"Use a frame to choose a photo from your computer, or drop a file onto the game. Drag to move it and scroll to zoom.",
+			"A slider turns the photo into pixel art, from 64 down to 8 pixels per block.",
+			"Works on servers: others see your photo, and only you or an operator can change your frame. Photos are made smaller to fit the frame, and the original file never leaves your computer.",
+			"Operators can turn new photos off with the game rule jehomestead:photo_uploads, and remove all photos of a player with /jehomestead photos remove."
+		],
+		"items": ["oak_picture_frame", "gold_picture_frame", "cherry_picture_frame", "oxidized_copper_picture_frame", "white_picture_frame", "dark_oak_picture_frame", "copper_picture_frame", "black_picture_frame"]
+	},
+	{
 		"version": "1.0.6",
 		"date": "2027-01-02",
 		"summary": "Ice cream cones, milkshakes, sundaes, and a mod that gets along with others.",
