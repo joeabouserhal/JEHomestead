@@ -46,6 +46,7 @@ public class PictureFrameEntity extends HangingEntity {
 	private static final EntityDataAccessor<String> STYLE = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<String> PHOTO = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.STRING);
 
 	private @Nullable UUID owner;
 	private String ownerName = "";
@@ -71,6 +72,7 @@ public class PictureFrameEntity extends HangingEntity {
 		data.define(STYLE, "");
 		data.define(SIZE, 0);
 		data.define(STANDING, false);
+		data.define(PHOTO, "");
 	}
 
 	@Override
@@ -99,6 +101,15 @@ public class PictureFrameEntity extends HangingEntity {
 		entityData.set(SIZE, size.ordinal());
 	}
 
+	/** The name of its photo in {@link PhotoStore}, or nothing. */
+	public String getPhoto() {
+		return entityData.get(PHOTO);
+	}
+
+	void setPhoto(String photo) {
+		entityData.set(PHOTO, photo);
+	}
+
 	/** @param pos one from {@link #findRoom} */
 	void resize(FrameSize size, BlockPos pos) {
 		hungAt = getHungAt();
@@ -113,7 +124,7 @@ public class PictureFrameEntity extends HangingEntity {
 	}
 
 	private FrameContents contents() {
-		return new FrameContents(getSize());
+		return new FrameContents(getSize(), getPhoto());
 	}
 
 	/** Whoever puts it up owns it. */
@@ -248,7 +259,9 @@ public class PictureFrameEntity extends HangingEntity {
 		}
 
 		hungAt = input.read("hung_at", BlockPos.CODEC).orElse(null);
-		setSize(input.read("contents", FrameContents.CODEC).orElse(FrameContents.EMPTY).size());
+		FrameContents contents = input.read("contents", FrameContents.CODEC).orElse(FrameContents.EMPTY);
+		setSize(contents.size());
+		setPhoto(contents.photo());
 		entityData.set(STYLE, input.getStringOr("style", ""));
 		entityData.set(STANDING, input.getBooleanOr("standing", false));
 		setDirection(input.read("facing", Direction.LEGACY_ID_CODEC_2D).orElse(Direction.SOUTH));

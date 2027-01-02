@@ -63,5 +63,6 @@ public final class PictureFrames {
 	public static void initialize() {
 		ItemComponentTooltipProviderRegistry.addLast(CONTENTS);
 		FramePackets.initialize();
+		PhotoStore.initialize();
 	}
 }

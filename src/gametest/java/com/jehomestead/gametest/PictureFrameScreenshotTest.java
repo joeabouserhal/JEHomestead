@@ -1,5 +1,7 @@
 package com.jehomestead.gametest;
 
+import java.util.List;
+
 import com.jehomestead.client.picture.PictureFrameScreen;
 import com.jehomestead.client.screen.FurnitureWorkbenchScreen;
 import com.jehomestead.picture.FrameSize;
@@ -92,11 +94,10 @@ public class PictureFrameScreenshotTest implements FabricClientGameTest {
 		DiningScreenshotTest.shoot(context, -60, -20, "frame_screen");
 		size(context, FrameSize.LARGE_WIDE);
 		DiningScreenshotTest.shoot(context, -60, -20, "frame_screen_wide");
+		done(context);
 		Checks.check(context.computeOnClient(minecraft -> minecraft.level.getEntitiesOfClass(PictureFrameEntity.class, minecraft.player.getBoundingBox().inflate(8)).getFirst().getSize())
 				== FrameSize.LARGE_WIDE, "the frame should be large");
 		server.runCommand("setblock 1 -58 -3 minecraft:stone");
-		context.getInput().pressKey(options -> options.keyInventory);
-		context.waitForScreen(null);
 		context.takeScreenshot("frame_large_by_hand");
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(PictureFrameScreen.class);
@@ -105,9 +106,8 @@ public class PictureFrameScreenshotTest implements FabricClientGameTest {
 		point(context, FrameSize.LARGE_SQUARE);
 		context.waitTicks(20);
 		context.takeScreenshot("frame_screen_no_room");
-		context.getInput().pressKey(options -> options.keyInventory);
-		context.waitForScreen(null);
-		context.waitTicks(4);
+		size(context, FrameSize.SQUARE);
+		done(context);
 		context.takeScreenshot("frame_moved_over");
 		server.runCommand("setblock 1 -58 -3 air");
 		context.getInput().pressKey(options -> options.keyAttack);
@@ -134,7 +134,34 @@ public class PictureFrameScreenshotTest implements FabricClientGameTest {
 		DiningScreenshotTest.shoot(context, -15, 4 + 27 * 5 + 13, "metal_frame_workbench");
 	}
 
-	private static void size(ClientGameTestContext context, FrameSize size) {
+	static void openFrame(ClientGameTestContext context) {
+		context.getInput().pressKey(options -> options.keyUse);
+		context.waitForScreen(PictureFrameScreen.class);
+	}
+
+	static void done(ClientGameTestContext context) {
+		at(context, PictureFrameScreen.WIDTH - 50, PictureFrameScreen.DONE_Y + 10);
+		click(context);
+		context.waitForScreen(null);
+		context.waitTicks(6);
+	}
+
+	static void click(ClientGameTestContext context) {
+		context.waitTick();
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(6);
+	}
+
+	/** In the screen. */
+	static void at(ClientGameTestContext context, double x, double y) {
+		double[] cursor = context.computeOnClient(minecraft -> {
+			double scale = minecraft.getWindow().getGuiScale();
+			return new double[] {((minecraft.getWindow().getGuiScaledWidth() - PictureFrameScreen.WIDTH) / 2 + x) * scale, ((minecraft.getWindow().getGuiScaledHeight() - PictureFrameScreen.HEIGHT) / 2 + y) * scale};
+		});
+		context.getInput().setCursorPos(cursor[0], cursor[1]);
+	}
+
+	static void size(ClientGameTestContext context, FrameSize size) {
 		point(context, size);
 		context.waitTick();
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
@@ -146,16 +173,16 @@ public class PictureFrameScreenshotTest implements FabricClientGameTest {
 			double scale = minecraft.getWindow().getGuiScale();
 			int left = (minecraft.getWindow().getGuiScaledWidth() - PictureFrameScreen.WIDTH) / 2;
 			int top = (minecraft.getWindow().getGuiScaledHeight() - PictureFrameScreen.HEIGHT) / 2;
-			return new double[] {(left + PictureFrameScreen.SIZES_X + size.ordinal() % 3 * 28 + 13) * scale, (top + PictureFrameScreen.SIZES_Y + size.ordinal() / 3 * 28 + 13) * scale};
+			return new double[] {(left + PictureFrameScreen.LEFT + size.ordinal() % 3 * 28 + 13) * scale, (top + PictureFrameScreen.TOP + size.ordinal() / 3 * 28 + 13) * scale};
 		});
 		context.getInput().setCursorPos(cursor[0], cursor[1]);
 	}
 
-	private static PictureFrames.Style style(String name) {
+	static PictureFrames.Style style(String name) {
 		return PictureFrames.ALL.stream().filter(style -> style.name().equals(name)).findFirst().orElseThrow();
 	}
 
-	private static void clear(TestServerContext server) {
+	static void clear(TestServerContext server) {
 		server.runCommand("kill @e[type=jehomestead:picture_frame]");
 	}
 
@@ -164,15 +191,19 @@ public class PictureFrameScreenshotTest implements FabricClientGameTest {
 	}
 
 	private static void hang(TestServerContext server, PictureFrames.Style style, FrameSize size, int x, int y, int z, String facing) {
-		summon(server, style, size, x, y, z, java.util.List.of("south", "west", "north", "east").indexOf(facing), false);
+		summon(server, style, size, x, y, z, List.of("south", "west", "north", "east").indexOf(facing), false);
 	}
 
 	private static void stand(TestServerContext server, PictureFrames.Style style, int x, int y, int z, int facing) {
 		summon(server, style, FrameSize.SMALL_SQUARE, x, y, z, facing, true);
 	}
 
-	private static void summon(TestServerContext server, PictureFrames.Style style, FrameSize size, int x, int y, int z, int facing, boolean standing) {
+	static void summon(TestServerContext server, PictureFrames.Style style, FrameSize size, int x, int y, int z, int facing, boolean standing) {
+		summon(server, style, size, x, y, z, facing, standing, "");
+	}
+
+	static void summon(TestServerContext server, PictureFrames.Style style, FrameSize size, int x, int y, int z, int facing, boolean standing, String photo) {
 		server.runCommand("summon jehomestead:picture_frame " + x + " " + y + " " + z + " {block_pos:[I;" + x + "," + y + "," + z + "],facing:" + facing + "b,standing:" + standing
-				+ ",style:\"" + style.name() + "\",contents:{size:\"" + size.getSerializedName() + "\"}}");
+				+ ",style:\"" + style.name() + "\",contents:{size:\"" + size.getSerializedName() + "\"" + (photo.isEmpty() ? "" : ",photo:\"" + photo + "\"") + "}}");
 	}
 }

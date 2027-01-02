@@ -38,6 +38,7 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 	private static final float RIM = 1.5F;
 	private static final float LIP = 1;
 	private static final float PICTURE = 0.5F;
+	private static final float PHOTO = 0.7F;
 	/** How far a standing one leans back, and its leg. */
 	private static final float LEAN = 22.5F;
 	private static final float LEG_LEAN = -12;
@@ -63,6 +64,7 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 		state.style = frame.getStyle();
 		state.size = size;
 		state.standing = frame.isStanding();
+		state.photo = Photos.get(frame.getPhoto());
 
 		if (state.light.length != size.width() * size.height()) {
 			state.light = new int[size.width() * size.height()];
@@ -105,6 +107,11 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 				painter.sheet(material, 0, 0, true);
 			}
 		});
+
+		if (state.photo != null) {
+			collector.submitCustomGeometry(poseStack, RenderTypes.entitySolidZOffsetForward(state.photo.id()),
+					(pose, buffer) -> new Painter(pose, buffer, material, width, height, state.light).photo(state.photo));
+		}
 
 		if (state.standing) {
 			poseStack.translate(0, LEG_TOP - height / 2.0F, 0);
@@ -163,6 +170,34 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 					vertex(sprite, last, y0, depth, last - x, 16 - y0 + y, WHITE, 0, 0, side);
 					vertex(sprite, last, y1, depth, last - x, 16 - y1 + y, WHITE, 0, 0, side);
 					vertex(sprite, first, y1, depth, first - x, 16 - y1 + y, WHITE, 0, 0, side);
+				}
+			}
+		}
+
+		/** All of it, in the middle. Lit from above, because the game makes walls darker than photos should be. */
+		void photo(PhotoTexture photo) {
+			float photoWidth = photo.widthIn(width - 2 * FrameSize.BORDER, height - 2 * FrameSize.BORDER);
+			float photoHeight = photo.heightIn(width - 2 * FrameSize.BORDER, height - 2 * FrameSize.BORDER);
+			float left = (width - photoWidth) / 2;
+			float bottom = (height - photoHeight) / 2;
+
+			for (int i = 0; i < width; i += 8) {
+				for (int j = 0; j < height; j += 8) {
+					float x0 = Math.max(i, left);
+					float x1 = Math.min(i + 8, left + photoWidth);
+					float y0 = Math.max(j, bottom);
+					float y1 = Math.min(j + 8, bottom + photoHeight);
+
+					if (x0 < x1 && y0 < y1) {
+						float u0 = (x0 - left) / photoWidth;
+						float u1 = (x1 - left) / photoWidth;
+						float v0 = 1 - (y0 - bottom) / photoHeight;
+						float v1 = 1 - (y1 - bottom) / photoHeight;
+						place(x0, y0, PHOTO, u0, v0, WHITE, 0, 1, 0);
+						place(x1, y0, PHOTO, u1, v0, WHITE, 0, 1, 0);
+						place(x1, y1, PHOTO, u1, v1, WHITE, 0, 1, 0);
+						place(x0, y1, PHOTO, u0, v1, WHITE, 0, 1, 0);
+					}
 				}
 			}
 		}
@@ -248,7 +283,11 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 
 		/** The frame looks to negative z, so its left is where x is positive. */
 		private void vertex(TextureAtlasSprite sprite, float x, float y, float depth, float u, float v, int color, int nx, int ny, int nz) {
-			buffer.addVertex(pose, width / 2.0F - x, y - height / 2.0F, -depth).setColor(color).setUv(sprite.getU(u / 16), sprite.getV(v / 16))
+			place(x, y, depth, sprite.getU(u / 16), sprite.getV(v / 16), color, nx, ny, nz);
+		}
+
+		private void place(float x, float y, float depth, float u, float v, int color, int nx, int ny, int nz) {
+			buffer.addVertex(pose, width / 2.0F - x, y - height / 2.0F, -depth).setColor(color).setUv(u, v)
 					.setOverlay(OverlayTexture.NO_OVERLAY).setLight(lightAt(x, y)).setNormal(pose, nx, ny, nz);
 		}
 	}

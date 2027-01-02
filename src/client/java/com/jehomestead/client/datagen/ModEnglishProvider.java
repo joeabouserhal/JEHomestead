@@ -123,7 +123,21 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 
 		builder.add(PictureFrames.ENTITY, "Picture Frame");
 		builder.add("jehomestead.picture_frame.size", "%s x %s");
-		builder.add("jehomestead.picture_frame.sizes", "Size");
+		builder.add("jehomestead.picture_frame.photo", "Photo");
+		builder.add("jehomestead.picture_frame.choose", "Choose Photo");
+		builder.add("jehomestead.picture_frame.remove", "Remove Photo");
+		builder.add("jehomestead.picture_frame.files", "Pictures");
+		builder.add("jehomestead.picture_frame.drop", "Choose a photo, or drop one here");
+		builder.add("jehomestead.picture_frame.choose_again", "Choose the photo again to change it");
+		builder.add("jehomestead.picture_frame.reading", "Reading the photo...");
+		builder.add("jehomestead.picture_frame.move", "%s KB. Drag to move, scroll to zoom");
+		builder.add("jehomestead.picture_frame.others", "Everyone on this server can see it");
+		builder.add("jehomestead.picture_frame.unreadable", "Can't read this file. Try a JPG or PNG");
+		builder.add("jehomestead.picture_frame.no_window", "No file window here. Drop a photo instead");
+		builder.add("jehomestead.picture_frame.too_fast", "Wait a moment before you change the photo again");
+		builder.add("jehomestead.picture_frame.pixels.original", "Pixels: Original");
+		builder.add("jehomestead.picture_frame.pixels", "Pixels: %s per block");
+		builder.add("jehomestead.picture_frame.pixels.vanilla", "Pixels: %s per block, like Minecraft");
 		builder.add("jehomestead.picture_frame.no_room", "There is no room for this size here");
 		builder.add("jehomestead.picture_frame.owner", "This frame belongs to %s");
 		builder.add(ModBlocks.PENDANT_LAMP, "Pendant Lamp");

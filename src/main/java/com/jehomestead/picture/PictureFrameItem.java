@@ -31,7 +31,8 @@ public class PictureFrameItem extends Item {
 
 		boolean standing = side == Direction.UP;
 		PictureFrameEntity frame = new PictureFrameEntity(level, pos, standing ? context.getHorizontalDirection().getOpposite() : side, standing, PictureFrames.of(this));
-		FrameSize size = standing ? FrameSize.SMALL_SQUARE : stack.getOrDefault(PictureFrames.CONTENTS, FrameContents.EMPTY).size();
+		FrameContents contents = stack.getOrDefault(PictureFrames.CONTENTS, FrameContents.EMPTY);
+		FrameSize size = standing ? FrameSize.SMALL_SQUARE : contents.size();
 		BlockPos room = frame.findRoom(size);
 
 		if (room == null) {
@@ -45,6 +46,7 @@ public class PictureFrameItem extends Item {
 		}
 
 		frame.resize(size, room);
+		frame.setPhoto(contents.photo());
 
 		if (player != null) {
 			frame.setOwner(player);

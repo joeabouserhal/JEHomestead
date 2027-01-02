@@ -37,6 +37,18 @@ final class FrameDrawing {
 		graphics.fill(x + border, y + border + 1, x + border + 1, y + height - border, SHADOW);
 	}
 
+	/** All of a photo, in the middle of a place. */
+	static void photo(GuiGraphicsExtractor graphics, PhotoTexture photo, int x, int y, int width, int height) {
+		float photoWidth = photo.widthIn(width, height);
+		float photoHeight = photo.heightIn(width, height);
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		pose.translate(x + (width - photoWidth) / 2, y + (height - photoHeight) / 2);
+		pose.scale(photoWidth, photoHeight);
+		graphics.blit(photo.id(), 0, 0, 1, 1, 0, 1, 0, 1);
+		pose.popMatrix();
+	}
+
 	/** One side of a frame, with its outer edge on the left before it is turned. */
 	private static void bar(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int length, int border, int turn) {
 		Matrix3x2fStack pose = graphics.pose();

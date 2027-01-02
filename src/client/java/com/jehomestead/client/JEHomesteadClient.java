@@ -23,6 +23,7 @@ import com.jehomestead.block.BakersOvenMenu;
 import com.jehomestead.block.StoveBlockEntity;
 import com.jehomestead.block.StoveMenu;
 import com.jehomestead.client.picture.PictureFrameRenderer;
+import com.jehomestead.client.picture.Photos;
 import com.jehomestead.client.picture.PictureFrameScreen;
 import com.jehomestead.client.render.BlenderRenderState;
 import com.jehomestead.client.render.BlenderRenderer;
@@ -117,6 +118,7 @@ public class JEHomesteadClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("seat"), seat);
 		EntityRendererProvider<PictureFrameEntity> frame = PictureFrameRenderer::new;
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, JEHomestead.id("picture_frame"), frame);
+		Photos.initialize();
 		ClientPlayNetworking.registerGlobalReceiver(FramePackets.Open.TYPE, (packet, context) -> PictureFrameScreen.open(context.client(), packet));
 		Registry.register(BuiltInClientRegistries.MENU_SCREEN, JEHomestead.id("storage"), STORAGE_SCREEN);
 		BlockColorRegistry.register(Arrays.stream(COUNTER_SHADES).mapToObj(BlockTintSources::constant).toList(), Stream.of(Counters.blocks(), Counters.wallCabinets(), Counters.displayCases(), Counters.pantries(), Counters.drinksRacks(), Curtains.blocks()).flatMap(Function.identity()).toArray(Block[]::new));
