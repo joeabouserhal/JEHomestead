@@ -149,7 +149,7 @@ const howToTitle = Object.fromEntries(howTo.map(([text, entry]) => [entry, text]
 
 function howToPages() {
 	return howTo.map(([text, entry]) => el('article', {class: 'recipe-card', id: 'how-to-' + entry},
-		el('h2', {}, entry === 'install' ? el('img', {src: 'img/icon.png', alt: '', width: 48, height: 48}) : slot([entry === 'buffs' ? 'orange_juice' : firstItem(entry)]), text),
+		el('h2', {}, entry === 'install' ? el('img', {src: 'img/icon.png', alt: '', width: 48, height: 48}) : slot([{buffs: 'orange_juice', photos_on_servers: 'gold_picture_frame'}[entry] ?? firstItem(entry)]), text),
 		el(entry === 'install' ? 'ol' : 'ul', {}, ...about[entry].map(line => el('li', {}, line))),
 		entry === 'install' ? el('a', {class: 'plate-button', href: 'https://github.com/joeabouserhal/JEHomestead/releases/latest'}, 'Download the mod') : null));
 }

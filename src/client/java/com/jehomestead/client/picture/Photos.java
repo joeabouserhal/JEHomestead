@@ -6,7 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 import com.google.gson.JsonParser;
@@ -14,6 +16,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.picture.FramePackets;
 import com.jehomestead.picture.PhotoFile;
 import com.jehomestead.picture.PhotoFolder;
+import com.jehomestead.picture.PictureFrameEntity;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -39,6 +42,8 @@ public final class Photos {
 	private static final int TICKS_BETWEEN_CLEANING = 100;
 
 	private static final Map<String, Entry> ENTRIES = new HashMap<>();
+	/** Whether the player doesn't want to see anything from somebody. Asked elsewhere, because it may take a while. */
+	private static final Map<UUID, Boolean> BLOCKED = new ConcurrentHashMap<>();
 	private static int asked;
 	private static int ticks;
 
@@ -79,6 +84,29 @@ public final class Photos {
 			SEEN.trim(MAX_BYTES);
 			ORIGINALS.trim(MAX_BYTES);
 		});
+	}
+
+	/** Photos from players who are blocked or hidden in the Social Interactions. Also for a moment while that is being looked up. */
+	static boolean isHidden(PictureFrameEntity frame) {
+		UUID from = frame.whoUploadedPhoto();
+
+		if (from == null) {
+			return false;
+		}
+
+		Boolean blocked = BLOCKED.get(from);
+
+		if (blocked == null) {
+			BLOCKED.put(from, true);
+			lookUp(from);
+			return true;
+		}
+
+		return blocked;
+	}
+
+	private static void lookUp(UUID player) {
+		Util.nonCriticalIoPool().execute(() -> BLOCKED.put(player, Minecraft.getInstance().isBlocked(player)));
 	}
 
 	/** Nothing while it is on its way, or if it is gone. */
@@ -161,6 +189,7 @@ public final class Photos {
 
 	private static void clean() {
 		long now = Util.getMillis();
+		BLOCKED.keySet().forEach(Photos::lookUp);
 		ENTRIES.values().removeIf(entry -> {
 			if (entry.state == State.ASKED && now - entry.askedAt > PATIENCE) {
 				asked--;
@@ -182,6 +211,7 @@ public final class Photos {
 	private static void clear() {
 		ENTRIES.values().stream().filter(entry -> entry.texture != null).forEach(entry -> entry.texture.close());
 		ENTRIES.clear();
+		BLOCKED.clear();
 		asked = 0;
 	}
 

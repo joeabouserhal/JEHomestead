@@ -312,7 +312,7 @@ def check(raw, data, shapes):
     problems += [f'{item}: nothing says how to get it' for item in shown if item not in made]
     problems += [f'{item} is not listed' for item in items if ':' not in item and item not in shown]
     problems += [f'{entry} is listed twice' for entry in set(listed) if listed.count(entry) > 1]
-    problems += [f'The text about {entry} belongs to nothing' for entry in data['about'] if entry not in listed and entry not in ('install', 'buffs')]
+    problems += [f'The text about {entry} belongs to nothing' for entry in data['about'] if entry not in listed and entry not in ('install', 'buffs', 'photos_on_servers')]
     fires = sum(len(recipe['times']) for recipe in data['recipes'] if recipe['type'] == 'fire')
     others = sum(recipe['type'] not in ('fire', 'furniture', 'windows') for recipe in data['recipes'])
 

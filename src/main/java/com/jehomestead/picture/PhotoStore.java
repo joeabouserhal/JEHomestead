@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -14,6 +15,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.storage.LevelResource;
@@ -91,6 +93,23 @@ public final class PhotoStore {
 		recent.put(name, CompletableFuture.completedFuture(bytes));
 		Util.ioPool().execute(() -> folder.write(name, bytes));
 		return name;
+	}
+
+	/**
+	 * Empties all frames with photos that only this player uploaded, now or when they are loaded, and deletes the files.
+	 *
+	 * @return how many photos there were
+	 */
+	public int removeAllOf(UUID player) {
+		List<String> photos = PhotoUploads.of(server).removeAllOf(player);
+		photos.forEach(recent::remove);
+		Util.ioPool().execute(() -> photos.forEach(folder::delete));
+
+		for (ServerLevel level : server.getAllLevels()) {
+			level.getEntities(PictureFrames.ENTITY, frame -> photos.contains(frame.getPhoto())).forEach(frame -> frame.setPhoto(""));
+		}
+
+		return photos.size();
 	}
 
 	/** Nothing if it isn't there, for example in a world whose folder was copied without it. */

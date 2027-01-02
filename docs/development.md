@@ -7,6 +7,7 @@ Building needs JDK 25.
 - Regenerate recipes, models and translations: `./gradlew runDatagen`
 - Test the recipes, blocks and plants: `./gradlew runGameTest`
 - Photograph the foods, blocks and plants: `./gradlew runClientGameTest` (pictures go to `build/run/clientGameTest/screenshots/`)
+- Also test the photos on a real server: `./gradlew runClientGameTest -Peula=true`. With this you accept the [Minecraft EULA](https://aka.ms/MinecraftEULA)
 - The blender was modelled in Blockbench: `tools/blender.bbmodel`
 - The counters were modelled there too: `tools/counters/`. Export them as `template_<name>.json` and keep the `textures` part that is there now; `runDatagen` makes all woods from them
 - So were the sink and the wall cabinets: `tools/kitchen/`. `sink_basin` and `sink_tap` are exported under their own names

@@ -20,12 +20,13 @@ public final class FramePackets {
 	/**
 	 * Opens the screen of a frame.
 	 *
-	 * @param sizes those that there is room for
+	 * @param sizes   those that there is room for
+	 * @param uploads whether new photos are allowed
 	 */
-	public record Open(int frame, List<FrameSize> sizes) implements CustomPacketPayload {
+	public record Open(int frame, List<FrameSize> sizes, boolean uploads) implements CustomPacketPayload {
 		public static final Type<Open> TYPE = new Type<>(JEHomestead.id("open_picture_frame"));
 		static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Open::frame,
-				FrameSize.STREAM_CODEC.apply(ByteBufCodecs.list(FrameSize.values().length)), Open::sizes, Open::new);
+				FrameSize.STREAM_CODEC.apply(ByteBufCodecs.list(FrameSize.values().length)), Open::sizes, ByteBufCodecs.BOOL, Open::uploads, Open::new);
 
 		@Override
 		public Type<Open> type() {
@@ -117,6 +118,10 @@ public final class FramePackets {
 				return null;
 			}
 
+			if (!player.level().getGameRules().get(PictureFrames.PHOTO_UPLOADS)) {
+				return Component.translatable("jehomestead.picture_frame.turned_off");
+			}
+
 			PhotoStore store = PhotoStore.of(player.level().getServer());
 
 			if (!store.mayUpload(player)) {
@@ -124,6 +129,7 @@ public final class FramePackets {
 			}
 
 			photo = store.save(packet.photo(), file.png());
+			PhotoUploads.of(player.level().getServer()).add(photo, player.getUUID());
 			JEHomestead.LOGGER.info("{} hung up photo {} ({} KB) at {}", player.getPlainTextName(), photo, (packet.photo().length + 1023) / 1024, room.toShortString());
 		}
 

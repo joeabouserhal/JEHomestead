@@ -50,7 +50,7 @@ public class PhotoScreenshotTest implements FabricClientGameTest {
 		afterNewStart(context, save, photo);
 	}
 
-	private static void room(TestServerContext server) {
+	static void room(TestServerContext server) {
 		server.runCommand("gamerule send_command_feedback false");
 		server.runCommand("time set noon");
 		server.runCommand("fill -9 -60 -4 9 -60 6 minecraft:spruce_planks");
@@ -58,7 +58,7 @@ public class PhotoScreenshotTest implements FabricClientGameTest {
 	}
 
 	/** So that the photos come from the server, as for somebody who sees them for the first time. */
-	private static void forget() {
+	static void forget() {
 		for (String name : List.of("photos", "originals")) {
 			try (Stream<Path> files = Files.list(FabricLoader.getInstance().getGameDir().resolve("jehomestead").resolve(name))) {
 				for (Path file : files.toList()) {
@@ -208,7 +208,7 @@ public class PhotoScreenshotTest implements FabricClientGameTest {
 		return server.computeOnServer(minecraft -> PhotoStore.of(minecraft).save(bytes, pixels != 0));
 	}
 
-	private static Path save(String name, byte[] bytes) {
+	static Path save(String name, byte[] bytes) {
 		try {
 			return Files.write(Files.createDirectories(FabricLoader.getInstance().getGameDir().resolve("test photos")).resolve(name), bytes);
 		} catch (IOException e) {
@@ -216,7 +216,7 @@ public class PhotoScreenshotTest implements FabricClientGameTest {
 		}
 	}
 
-	private static void drop(ClientGameTestContext context, Path file) {
+	static void drop(ClientGameTestContext context, Path file) {
 		context.runOnClient(minecraft -> minecraft.gui.screen().onFilesDrop(List.of(file)));
 		context.waitTicks(40);
 	}
@@ -226,11 +226,11 @@ public class PhotoScreenshotTest implements FabricClientGameTest {
 		PictureFrameScreenshotTest.click(context);
 	}
 
-	private static <T> T frame(ClientGameTestContext context, Function<PictureFrameEntity, T> what) {
+	static <T> T frame(ClientGameTestContext context, Function<PictureFrameEntity, T> what) {
 		return context.computeOnClient(minecraft -> what.apply(minecraft.level.getEntitiesOfClass(PictureFrameEntity.class, minecraft.player.getBoundingBox().inflate(6)).getFirst()));
 	}
 
-	private static void check(ClientGameTestContext context, FrameSize size, boolean pixels) {
+	static void check(ClientGameTestContext context, FrameSize size, boolean pixels) {
 		String photo = frame(context, PictureFrameEntity::getPhoto);
 		Checks.check(frame(context, PictureFrameEntity::getSize) == size && photo.endsWith(pixels ? ".png" : ".jpg"), "the frame has " + photo);
 	}

@@ -46,6 +46,7 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 
 	private final PictureFrameEntity frame;
 	private final List<FrameSize> sizes;
+	private final boolean uploads;
 	private final PhotoEditor editor;
 	private FrameSize size;
 	/** The one that is in the frame already. */
@@ -56,18 +57,19 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 	private @Nullable Button remove;
 	private @Nullable Button done;
 
-	private PictureFrameScreen(Minecraft minecraft, PictureFrameEntity frame, List<FrameSize> sizes) {
+	private PictureFrameScreen(Minecraft minecraft, PictureFrameEntity frame, FramePackets.Open packet) {
 		super(frame.getStyle().item().getDefaultInstance().getHoverName());
 		this.frame = frame;
-		this.sizes = sizes;
+		sizes = packet.sizes();
+		uploads = packet.uploads();
 		size = frame.getSize();
 		photo = frame.getPhoto();
-		editor = new PhotoEditor(minecraft, size, photo);
+		editor = new PhotoEditor(minecraft, size, uploads ? photo : "");
 	}
 
 	public static void open(Minecraft minecraft, FramePackets.Open packet) {
 		if (minecraft.level != null && minecraft.level.getEntity(packet.frame()) instanceof PictureFrameEntity frame) {
-			minecraft.gui.setScreen(new PictureFrameScreen(minecraft, frame, packet.sizes()));
+			minecraft.gui.setScreen(new PictureFrameScreen(minecraft, frame, packet));
 		}
 	}
 
@@ -83,7 +85,7 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 		}
 
 		addRenderableWidget(Button.builder(Component.translatable("jehomestead.picture_frame.choose"), button -> choose())
-				.bounds(left + LEFT, top + TOP + PICTURE - Button.DEFAULT_HEIGHT, SIZES_WIDTH, Button.DEFAULT_HEIGHT).build());
+				.bounds(left + LEFT, top + TOP + PICTURE - Button.DEFAULT_HEIGHT, SIZES_WIDTH, Button.DEFAULT_HEIGHT).build()).active = uploads;
 		addRenderableWidget(new PhotoView(left + PICTURE_X, top + TOP, PICTURE, frame.getStyle(), this));
 		slider = addRenderableWidget(new PixelSlider(left + LEFT, top + SLIDER_Y, CONTENT, editor.crop().pixels(), editor::setPixels));
 		int half = (CONTENT - 4) / 2;
@@ -116,7 +118,7 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 	/** Dropping a file onto the game is the same as choosing it. */
 	@Override
 	public void onFilesDrop(List<Path> files) {
-		if (!files.isEmpty()) {
+		if (uploads && !files.isEmpty()) {
 			editor.read(files.getFirst());
 		}
 	}
@@ -148,7 +150,7 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 
 	@Override
 	public @Nullable PhotoTexture photo() {
-		return editor.hasPicture() && editor.preview() != null ? editor.preview() : Photos.get(photo);
+		return editor.hasPicture() && editor.preview() != null ? editor.preview() : Photos.isHidden(frame) ? null : Photos.get(photo);
 	}
 
 	@Override
@@ -204,7 +206,7 @@ public class PictureFrameScreen extends Screen implements PhotoView.Content {
 			case READING -> Component.translatable("jehomestead.picture_frame.reading");
 			case UNREADABLE -> Component.translatable("jehomestead.picture_frame.unreadable");
 			case NO_WINDOW -> Component.translatable("jehomestead.picture_frame.no_window");
-			case EMPTY -> Component.translatable(photo.isEmpty() ? "jehomestead.picture_frame.drop" : "jehomestead.picture_frame.choose_again");
+			case EMPTY -> Component.translatable(!uploads ? "jehomestead.picture_frame.turned_off" : photo.isEmpty() ? "jehomestead.picture_frame.drop" : "jehomestead.picture_frame.choose_again");
 			case READY -> editor.made() == null ? Component.translatable("jehomestead.picture_frame.reading")
 					: Component.translatable("jehomestead.picture_frame.move", (editor.made().length + 1023) / 1024);
 		};

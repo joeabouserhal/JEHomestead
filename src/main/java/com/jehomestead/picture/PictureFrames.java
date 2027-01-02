@@ -8,6 +8,7 @@ import com.jehomestead.JEHomestead;
 import com.jehomestead.block.Counters;
 import com.jehomestead.block.Trim;
 
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -18,6 +19,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRuleCategory;
 
 /** Picture frames in every wood and every trim. Names, models and recipes are all made from these lists. */
 public final class PictureFrames {
@@ -29,6 +32,9 @@ public final class PictureFrames {
 
 	public static final DataComponentType<FrameContents> CONTENTS = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, JEHomestead.id("picture_frame"),
 			DataComponentType.<FrameContents>builder().persistent(FrameContents.CODEC).networkSynchronized(FrameContents.STREAM_CODEC).build());
+
+	/** For servers that don't want photos. Those that are there already stay. */
+	public static final GameRule<Boolean> PHOTO_UPLOADS = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.PLAYER).buildAndRegister(JEHomestead.id("photo_uploads"));
 
 	private static final ResourceKey<EntityType<?>> ENTITY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, JEHomestead.id("picture_frame"));
 	/** Like vanilla's paintings. */
@@ -64,5 +70,6 @@ public final class PictureFrames {
 		ItemComponentTooltipProviderRegistry.addLast(CONTENTS);
 		FramePackets.initialize();
 		PhotoStore.initialize();
+		PhotoCommand.initialize();
 	}
 }

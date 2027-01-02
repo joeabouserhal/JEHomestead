@@ -276,6 +276,52 @@ public class PictureFrameGameTests {
 		});
 	}
 
+	/** From frames that are there, from those that are loaded or hung up later, and from the folder. Not what somebody else uploaded too. */
+	@GameTest(maxTicks = 130)
+	public void removesPhotosOfOnePlayer(GameTestHelper helper) {
+		wall(helper);
+		ServerPlayer bad = player(helper, GameType.SURVIVAL);
+		ServerPlayer good = player(helper, GameType.SURVIVAL);
+		PhotoStore store = PhotoStore.of(helper.getLevel().getServer());
+		// The test world remembers who uploaded what in the last run, so these are new ones each time.
+		int seed = helper.getLevel().getRandom().nextInt(1000, 1_000_000);
+		byte[] both = picture("png", 100, 100, seed);
+		byte[] own = picture("png", 100, 100, seed + 1);
+		String bothName = PhotoFile.nameOf(both, true);
+		String ownName = PhotoFile.nameOf(own, true);
+		PictureFrameEntity first = hang(helper, bad);
+		PictureFrameEntity second = use(helper, good, new ItemStack(PictureFrames.ALL.getLast().item()), WALL.east(), Direction.SOUTH);
+		upload(bad, first, FrameSize.SMALL_SQUARE, both);
+		upload(good, second, FrameSize.SMALL_SQUARE, both);
+		helper.assertValueEqual(second.whoUploadedPhoto(), bad.getUUID(), "the first one counts");
+		helper.runAfterDelay(65, () -> {
+			upload(bad, first, FrameSize.SMALL_SQUARE, own);
+			helper.assertValueEqual(first.getPhoto(), ownName, "photo");
+			helper.assertValueEqual(first.whoUploadedPhoto(), bad.getUUID(), "who uploaded it");
+			ItemStack item = first.getPickResult();
+			TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
+			first.saveWithoutId(output);
+
+			helper.assertValueEqual(store.removeAllOf(bad.getUUID()), 1, "only one was nobody else's");
+			helper.assertTrue(first.getPhoto().isEmpty() && first.whoUploadedPhoto() == null, "should be empty");
+			helper.assertValueEqual(second.getPhoto(), bothName, "somebody else's photo");
+			helper.assertValueEqual(store.removeAllOf(bad.getUUID()), 0, "nothing is left");
+			PictureFrameEntity loaded = new PictureFrameEntity(PictureFrames.ENTITY, helper.getLevel());
+			loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), output.buildResult()));
+			helper.assertValueEqual(loaded.getPhoto(), "", "one that is loaded later");
+			first.discard();
+			PictureFrameEntity again = use(helper, good, item, WALL, Direction.SOUTH);
+			helper.assertValueEqual(again.getPhoto(), "", "one that is hung up later");
+
+			helper.runAfterDelay(20, () -> {
+				helper.assertTrue(store.load(ownName).join() == null && store.load(bothName).join() != null, "the files");
+				upload(good, again, FrameSize.SMALL_SQUARE, own);
+				helper.assertTrue(again.getPhoto().equals(ownName) && good.getUUID().equals(again.whoUploadedPhoto()), "somebody else may still use the same picture");
+				helper.succeed();
+			});
+		});
+	}
+
 	private static void upload(ServerPlayer player, PictureFrameEntity frame, FrameSize size, byte[] photo) {
 		FramePackets.change(player, new FramePackets.Change(frame.getId(), size, false, photo));
 	}

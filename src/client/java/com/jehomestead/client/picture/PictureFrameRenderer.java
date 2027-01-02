@@ -64,7 +64,7 @@ public class PictureFrameRenderer extends EntityRenderer<PictureFrameEntity, Pic
 		state.style = frame.getStyle();
 		state.size = size;
 		state.standing = frame.isStanding();
-		state.photo = Photos.get(frame.getPhoto());
+		state.photo = Photos.isHidden(frame) ? null : Photos.get(frame.getPhoto());
 
 		if (state.light.length != size.width() * size.height()) {
 			state.light = new int[size.width() * size.height()];

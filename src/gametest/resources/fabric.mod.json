@@ -49,6 +49,7 @@
 			"com.jehomestead.gametest.IconScreenshotTest",
 			"com.jehomestead.gametest.PictureFrameScreenshotTest",
 			"com.jehomestead.gametest.PhotoScreenshotTest",
+			"com.jehomestead.gametest.PhotoServerScreenshotTest",
 			"com.jehomestead.gametest.FullKitchenScreenshotTest",
 			"com.jehomestead.gametest.FreezerScreenshotTest",
 			"com.jehomestead.gametest.BendScreenshotTest",

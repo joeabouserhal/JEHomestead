@@ -4,6 +4,13 @@ CHANGE_TRIM = ('A placed one can still change: use black or white dye, a gold nu
                'Oxidized copper only comes from the cutter.')
 
 # What is special about an entry, by its id. The popup shows it, and the tab "How to" lists those in HOW_TO.
+PHOTOS = [
+    'Use it on a wall to hang it up. On top of a block, a table or a counter it stands, in the smallest size only.',
+    'Use it again to choose one of nine sizes, from 1x1 to 4x2, and a photo from your computer. You can also drop a PNG or JPG file onto the game.',
+    'Drag the photo to move it and scroll to zoom. The slider turns it into pixel art, from 64 down to 8 pixels per block.',
+    'Only the player who hung it up, or an operator, can change it. Broken frames keep their photo and size.',
+]
+
 ABOUT = {
     'install': [
         'Install Fabric Loader 0.20.1 or newer for Minecraft 26.4.1.',
@@ -107,6 +114,15 @@ ABOUT = {
         'Up to four fit in one block, on a wall or standing on a surface, in any mix. Each goes where you point.',
         'Use an empty hand on one to take it out again. Any planks and any egg will do.',
     ],
+    'picture_frame': PHOTOS,
+    'metal_picture_frame': PHOTOS,
+    'photos_on_servers': [
+        'Only the finished picture is sent, cut and made smaller to fit its frame. The original file, its name and hidden data such as the place stay on your computer.',
+        'Everyone on the server who comes near the frame can see the photo.',
+        'Photos from players whom you hide or block in the Social Interactions are not shown to you.',
+        'Operators can turn new photos off with the game rule jehomestead:photo_uploads.',
+        '/jehomestead photos remove <player> removes all photos of a player, also of one who is not there. The server log says who hung up what.',
+    ],
     'church_candle': [
         'Up to nine stand in one block. Use more on them to add them.',
         'Light them with flint and steel, and put them out with an empty hand. The more there are, the brighter it gets.',
@@ -144,4 +160,6 @@ HOW_TO = [
     ('Build furniture', 'furniture_workbench'),
     ('Cut windows and glass', 'glass_cutter'),
     ('Upgrade storage', 'iron_storage_upgrade'),
+    ('Hang up your own photos', 'picture_frame'),
+    ('Share photos on a server', 'photos_on_servers'),
 ]

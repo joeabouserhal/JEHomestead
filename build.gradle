@@ -37,6 +37,8 @@ fabricApi {
 		createSourceSet = true
 		modId = "jehomestead-gametest"
 		enableClientGameTests = true
+		// With -Peula=true you accept https://aka.ms/MinecraftEULA, and the photos are also tested on a real server
+		eula = providers.gradleProperty("eula").getOrElse("false").toBoolean()
 	}
 }
 

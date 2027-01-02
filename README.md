@@ -53,6 +53,7 @@ Welcome! JEHomestead gives you a reason to build a kitchen and then use it. Pick
 
 - **Kitchens and dining rooms** in all 13 vanilla woods: counters, sinks, cabinets, tables and chairs that join up by themselves, and stools for the counter.
 - **Walls and light:** a range hood that keeps the smoke out, racks for drinks and utensils, curtains that open with one click, pendant lamps, and icons of saints, large and small, to hang up or lean on a shelf, with thin church candles to light in front of them.
+- **Your own photos:** picture frames in 18 styles and nine sizes show any picture from your computer, sharp or as pixel art. They work on servers too.
 - **Places for your food:** tablecloths, plates, trays, cake stands, bread baskets and glass display cases.
 - **Storage:** a fridge, a chest freezer, a pantry, and iron, golden, diamond and netherite chests. Upgrades work on what you have already placed.
 - **Windows:** six patterns in every glass color, as panes and as blocks, with a black, white, gold or copper trim.

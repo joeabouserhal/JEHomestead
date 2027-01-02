@@ -75,6 +75,7 @@ Tables, chairs, bar stools, counters, sinks, pantries, wall cabinets, drinks rac
 - **Curtain:** one wool and a stick make two. Hangs flat against a wall, in front of a window. Curtains of the same color join sideways and down. Using one opens or closes all of it: open curtains gather at the two ends, and you can reach and walk through what is between them.
 - **Pendant Lamp:** an ingot and a torch: iron with black or white dye, gold, or copper, which also makes the oxidized one. Hangs from a ceiling or a chain, as bright as a lantern. Use it to turn it off or on.
 - **Icons:** any planks, an egg and a gold nugget, for egg paint and gilding. Fourteen to choose from: Christ Pantocrator, Christ of Sinai, Christ the Teacher, the Holy Face, the Mother of God, the Glykophilousa (the Mother of God kissing her child), Archangel Michael, Saints John the Baptist, George, Barbara, Spyridon, Paisios and Charbel, and Patriarch Elias Hoayek. Use one on a wall to hang it, or on top of a block, table or counter, where it leans back on a small leg. The same makes four small icons instead. Up to four of them fit in one block, on a wall or standing, in any mix: each goes where you point, and an empty hand takes it out again.
+- **Picture Frame:** two planks, or an ingot (iron with black or white dye, gold, or copper, which also makes the oxidized one), with a glass pane and a paper. Shows a photo from your own computer. See [Picture frames](#picture-frames).
 - **Church Candle:** a honeycomb and a string make four, for the price of one of vanilla's candles. Thin beeswax candles, of which up to nine stand in one block. Use more on them to add them. They are lit and put out like vanilla's: with flint and steel, and with an empty hand. The more there are, the brighter it gets.
 - **Stove:** six iron ingots and a smoker. It fits into a row of counters and cooks four foods at once, each on its own burner. See [Stove](#stove).
 - **Fridge:** six iron ingots, two chests, and a snow block or ice. Two blocks high, holds 54 stacks of anything. It doesn't cool or need power, because food doesn't spoil.
@@ -87,6 +88,32 @@ Tables, chairs, bar stools, counters, sinks, pantries, wall cabinets, drinks rac
 - **Chest Freezer:** four iron ingots, a chest, and a snow block or ice. Holds 27 stacks of anything. Two side by side join into one with 54, exactly like chests: sneak while placing to keep them apart, and a solid block on top keeps the lid shut.
 
 Hoppers and comparators work with everything that has storage, and with both halves of the fridge and the pantry. Tables, chairs and counters use vanilla's own textures, so resource packs change them too.
+
+## Picture frames
+
+Use a frame on a wall to hang it up, or on top of a block, table or counter, where it stands on a small leg. Then use it again to open its screen:
+
+- **Size:** nine of them, from 1x1 to 4x2. Sizes that there is no room for are greyed out. Standing frames are always 1x1.
+- **Choose Photo** opens the file window of your computer. You can also drop a file onto the game. PNG, JPG, BMP and GIF work (of a GIF, the first picture). HEIC and WebP don't.
+- **Move and zoom:** drag the photo, and scroll.
+- **Pixels:** the slider goes from Original through 64, 48, 32, 24, 16 and 12 down to 8 pixels per block. 16 is Minecraft's own size.
+- **Done** hangs it up. Nothing changes before that.
+
+Only the player who hung up a frame can change it, or an operator. A broken frame drops with its size and photo, so you can move it or give it away.
+
+Before you see it, the photo is made smaller to fit its frame: 256 pixels per block, usually well under 200 KB. To make a frame bigger later, the game keeps a sharper copy on your own computer. On another computer, choose the photo again.
+
+### On servers
+
+The server and all players need the mod. Only the finished picture is sent, without the original file, its name or hidden data such as where it was taken. Everyone who comes near the frame can see it. Photos are saved once each in the world's folder, in `jehomestead/photos`, and each player keeps a copy of up to 100 MB of them in `jehomestead/photos` in the game's folder.
+
+The server only accepts a real PNG or JPG of at most 512 KB, from the frame's owner, close to it, where they may build, and one every three seconds. For operators:
+
+- `/gamerule jehomestead:photo_uploads false` turns new photos off. Those that are there stay.
+- `/jehomestead photos remove <player>` empties all frames with photos of that player and deletes the files. It works for players who are not there too. If somebody else uploaded the same picture, it stays.
+- The server log says who hung up which photo, and where.
+
+Photos from players whom you hide or block in Minecraft's Social Interactions are not shown to you.
 
 ## Storage
 

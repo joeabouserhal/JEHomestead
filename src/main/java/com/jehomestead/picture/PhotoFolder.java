@@ -48,6 +48,14 @@ public record PhotoFolder(Path path) {
 		}
 	}
 
+	public synchronized void delete(String name) {
+		try {
+			Files.deleteIfExists(path.resolve(name));
+		} catch (IOException e) {
+			JEHomestead.LOGGER.error("Could not delete {}", path.resolve(name), e);
+		}
+	}
+
 	/** Those that were used last stay the longest in {@link #trim}. */
 	public void markUsed(String name) {
 		try {

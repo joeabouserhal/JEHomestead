@@ -47,6 +47,7 @@ public class PictureFrameEntity extends HangingEntity {
 	private static final EntityDataAccessor<Integer> SIZE = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<String> PHOTO = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.STRING);
+	private static final EntityDataAccessor<String> PHOTO_FROM = SynchedEntityData.defineId(PictureFrameEntity.class, EntityDataSerializers.STRING);
 
 	private @Nullable UUID owner;
 	private String ownerName = "";
@@ -73,6 +74,7 @@ public class PictureFrameEntity extends HangingEntity {
 		data.define(SIZE, 0);
 		data.define(STANDING, false);
 		data.define(PHOTO, "");
+		data.define(PHOTO_FROM, "");
 	}
 
 	@Override
@@ -106,8 +108,24 @@ public class PictureFrameEntity extends HangingEntity {
 		return entityData.get(PHOTO);
 	}
 
+	/** Empty instead if an operator removed it. */
 	void setPhoto(String photo) {
+		UUID from = null;
+
+		if (!photo.isEmpty() && level() instanceof ServerLevel level) {
+			PhotoUploads uploads = PhotoUploads.of(level.getServer());
+			photo = uploads.isRemoved(photo) ? "" : photo;
+			from = uploads.whoUploaded(photo);
+		}
+
 		entityData.set(PHOTO, photo);
+		entityData.set(PHOTO_FROM, from == null ? "" : from.toString());
+	}
+
+	/** The player who uploaded the photo. It may be somebody else's frame by now. */
+	public @Nullable UUID whoUploadedPhoto() {
+		String from = entityData.get(PHOTO_FROM);
+		return from.isEmpty() ? null : UUID.fromString(from);
 	}
 
 	/** @param pos one from {@link #findRoom} */
@@ -163,7 +181,8 @@ public class PictureFrameEntity extends HangingEntity {
 	public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
 		if (player instanceof ServerPlayer serverPlayer) {
 			if (canBeChangedBy(serverPlayer)) {
-				ServerPlayNetworking.send(serverPlayer, new FramePackets.Open(getId(), Arrays.stream(FrameSize.values()).filter(size -> findRoom(size) != null).toList()));
+				ServerPlayNetworking.send(serverPlayer, new FramePackets.Open(getId(), Arrays.stream(FrameSize.values()).filter(size -> findRoom(size) != null).toList(),
+						serverPlayer.level().getGameRules().get(PictureFrames.PHOTO_UPLOADS)));
 			} else if (owner != null && !owner.equals(player.getUUID())) {
 				player.sendOverlayMessage(Component.translatable("jehomestead.picture_frame.owner", ownerName));
 			}

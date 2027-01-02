@@ -134,6 +134,11 @@ public class ModEnglishProvider extends FabricLanguageProvider {
 		builder.add("jehomestead.picture_frame.others", "Everyone on this server can see it");
 		builder.add("jehomestead.picture_frame.unreadable", "Can't read this file. Try a JPG or PNG");
 		builder.add("jehomestead.picture_frame.no_window", "No file window here. Drop a photo instead");
+		builder.add("jehomestead.picture_frame.turned_off", "New photos are turned off here");
+		builder.add("gamerule.jehomestead.photo_uploads", "Photos in picture frames");
+		builder.add("gamerule.jehomestead.photo_uploads.description", "Whether players can hang up photos from their own computers. Photos that are there already stay.");
+		builder.add("commands.jehomestead.photos.removed", "Photos removed: %s, by %s");
+		builder.add("commands.jehomestead.photos.none", "There are no photos of this player");
 		builder.add("jehomestead.picture_frame.too_fast", "Wait a moment before you change the photo again");
 		builder.add("jehomestead.picture_frame.pixels.original", "Pixels: Original");
 		builder.add("jehomestead.picture_frame.pixels", "Pixels: %s per block");
